@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #===============================================================================
-# VICIDIAL ONE-CODE INSTALLER for Ubuntu / Debian     #--VICIDIAL-ONECODE-INSTALLER--
+# VICIDIAL ONE-CODE INSTALLER for Ubuntu / Debian
 #-------------------------------------------------------------------------------
 # Fresh install (one line, as root):
 #   curl -fsSL https://raw.githubusercontent.com/anupamnath/vicidial-pbx/main/install.sh | bash
@@ -570,4 +570,3 @@ step_conf
 step_install_pl
 step_cron_rclocal
 step_summary
-#<<APPEND>>
