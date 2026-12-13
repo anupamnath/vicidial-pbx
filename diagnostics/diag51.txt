@@ -1,0 +1,66 @@
+=== FIND INSTALL.PL ===
+/usr/src/astguiclient/trunk/install.pl
+=== TRUNK CONTENTS ===
+INSTALL
+LANG_www
+SuSE
+UPGRADE
+agi
+bin
+docs
+experimental
+extras
+install.pl
+libs
+sounds
+translations
+version
+www
+=== SRC ASTGUICLIENT DEEP ===
+/usr/src/astguiclient
+/usr/src/astguiclient/trunk
+/usr/src/astguiclient/trunk/.svn
+/usr/src/astguiclient/trunk/.svn/pristine
+/usr/src/astguiclient/trunk/.svn/tmp
+/usr/src/astguiclient/trunk/agi
+/usr/src/astguiclient/trunk/experimental
+/usr/src/astguiclient/trunk/experimental/VCA
+/usr/src/astguiclient/trunk/experimental/FastAGIServer
+/usr/src/astguiclient/trunk/libs
+/usr/src/astguiclient/trunk/translations
+/usr/src/astguiclient/trunk/translations/old_translations
+/usr/src/astguiclient/trunk/translations/raw_translation_files
+/usr/src/astguiclient/trunk/bin
+/usr/src/astguiclient/trunk/SuSE
+/usr/src/astguiclient/trunk/sounds
+/usr/src/astguiclient/trunk/sounds/digits
+/usr/src/astguiclient/trunk/www
+/usr/src/astguiclient/trunk/www/chat_customer
+/usr/src/astguiclient/trunk/www/vicidial
+=== PACKAGES DIR ===
+BUILD
+BUILDROOT
+RPMS
+SOURCES
+SPECS
+SRPMS
+=== RUNTIME LAYOUT ===
+ADMIN_adjust_GMTnow_on_leads.pl
+ADMIN_archive_leads.pl
+ADMIN_archive_log_tables.pl
+ADMIN_area_code_populate.pl
+ADMIN_audio_store_sync.pl
+ADMIN_backup.pl
+ADMIN_bcrypt_convert.pl
+ADMIN_central_lead_repository.pl
+ADMIN_cold_storage_log_tables.pl
+ADMIN_custom_table_clean.pl
+ADMIN_keepalive_ALL.pl
+ADMIN_purge_log_tables.pl
+ADMIN_qm_sync.pl
+ADMIN_reset_failed_count.pl
+ADMIN_restart_roll_logs.pl
+=== VICIDIAL VERSION ===
+=== DONE ===
+
+--- EXIT: 0 ---

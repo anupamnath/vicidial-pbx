@@ -1,0 +1,24 @@
+=== /usr/src ===
+astguiclient
+packages
+=== VICIDIAL SRC ===
+=== ASTGUICLIENT SRC ===
+conf
+trunk
+=== VCS INFO ===
+=== VERSIONS ===
+NAME="openSUSE Leap"
+VERSION="15.6"
+ID="opensuse-leap"
+Asterisk 18.26.4-vici built by abuild @ i02-ch1b on a x86_64 running Linux on 2026-11-25 01:19:50 UTC
+asterisk-sounds-base-18.26.4-lp156.11.25.noarch
+libasteriskssl1-18.26.4-lp156.11.25.x86_64
+asterisk-perl-0.08-lp156.3.1.noarch
+libasteriskpj2-18.26.4-lp156.11.25.x86_64
+asterisk-moh-base-18.26.4-lp156.11.25.noarch
+asterisk-18.26.4-lp156.11.25.x86_64
+asterisk-dahdi-18.26.4-lp156.11.25.x86_64
+=== INSTALL.PL OPTIONS ===
+=== DONE ===
+
+--- EXIT: 0 ---
