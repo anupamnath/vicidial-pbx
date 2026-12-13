@@ -429,3 +429,151 @@ after CloakShield confirms recovery → `pkill -f probe.sh` (stop when `/tmp/pro
 200/answered), `asterisk -rx 'pjsip set logger off'`, and optionally trim the probe script.
 If the probe log goes red→green while you idle, that's the recovery timestamp to quote in the
 ticket.
+
+## 8. User-settable outbound Caller ID (CLI) on the ViciPhone webphone (2026-12-13, fourth pass)
+
+### Goal
+Let the agent choose the outbound CLI **from the phone itself** instead of every INVITE always
+going out with the fixed `9094040795` fallback (Fix 4/4b). Dial format: **11-digit CLI + `*` +
+`020…` destination**, e.g. `19094040795*02012125551212`.
+
+### Architecture (all primitives empirically verified on the box)
+- **Asterisk string functions:** `${CUT(...)}`, `${T#*}`, `${T%*}` all return **empty** on this
+  box (broken build/config); only fixed-width substring `${EXTEN:0:11}` / `${EXTEN:12}` works
+  (same op the voicemail route uses via `${EXTEN:14}`). Hence the rigid `XXXXXXXXXXX*020X.`
+  pattern — no delimiter parsing anywhere.
+- **JS side** (`src/js/vici_phone.js`):
+  - `vp_init_cli()` — prefill from base64 `?cli=` URL param (persists to `localStorage.vp_cli`),
+    else from `localStorage`; writes into `#cli` field.
+  - `vp_set_cli()` — sanitizes the field to digits, 10 digits ⇒ prepend `1`, requires 11,
+    stores in `myCli` + `localStorage`. Bound to `#cli_set` click **and** `#cli` change.
+  - `dialNumber()` — if CLI resolves to 11 digits, builds invite target
+    `<CLI11>*<digits>` (so the whole thing travels as the request URI); else legacy path
+    (digits only, Fix 4b fallback applies as before).
+- **Dialplan** (`/etc/asterisk/extensions-vicidial.conf`, context `vicidial-auto-external`,
+  inserted before the existing `_020X.` route):
+  ```
+  exten => _XXXXXXXXXXX*020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+   same => n,NoOp(VP-CLI: caller=${CALLERID(num)} target=${EXTEN})
+   same => n,Set(CALLERID(name)=)
+   same => n,Set(CALLERID(num)=${EXTEN:0:11})
+   same => n,Dial(PJSIP/${EXTEN:12}@Cloak020,60,To)
+   same => n,Hangup()
+  ```
+  Longer pattern matches first, so the legacy `_020X.` fallback is untouched.
+- **HTML** (`src/vp_template.php`, lines 58–59, inside `#dial_control` after the Dial button):
+  `<input id="cli" maxlength="16" placeholder="CLI">` + `<button id="cli_set">CLI</button>`.
+  `src/index.html` is only the "thank you" page — no change needed.
+- **CSS** (`src/css/default.css` lines 442–443): `#cli` flex-grow input, `#cli_set` compact
+  button; `#controls` height 147→172 px, `#dial_control` 39→64 px flex row,
+  `#audio_control` top 99→124 px. No collision with the dialpad (left:264px).
+
+### Verification (all live, 17:05 UTC)
+| Check | Result |
+|---|---|
+| `dialplan show 19094040795*02012125551212@vicidial-auto-external` | resolves to VP-CLI block (4 apps) |
+| `dialplan show 02012125551212@vicidial-auto-external` | legacy `_020X.` fallback intact |
+| Served page (`curl viciphone.php?phone_login=Z3MxMDM=…`) | `#cli` input + `#cli_set` button present |
+| Served JS (`node --check` on the fetched file) | **syntax OK**; `vp_init_cli` L34, call L215, listeners L218/220, `vp_set_cli` L224 |
+| Served CSS | `#cli` / `#cli_set` rules present (L442–443) |
+| `php -l vp_template.php` | no syntax errors |
+
+### Gotchas found & fixed during the pass
+1. **Missing `vp_init_cli` definition** — the earlier patch had inserted the *call*
+   (`myCli = vp_init_cli();`) but the function definition never landed, which would have thrown
+   a `ReferenceError` at page init and bricked the webphone. Fixed 17:05 UTC by inserting the
+   definition after the `var myCallUri = false;` anchor (idempotent: skipped if already present).
+2. **DB creds confirmed** — `/etc/astguiclient.conf`: `VARDB_user => cron`,
+   `VARDB_pass => 1234`, database **`asterisk`** (not `vicidial`). Note the `=>` format:
+   extract with `sed 's/.*=> *//'`.
+3. **`vicidial_list.lead_cli_code` does not exist** in this schema (`SHOW COLUMNS` → empty) and
+   no `.pl` in `/usr/share/astguiclient` references it — the planned DB flag update is moot.
+4. **Rebuild mechanism** — keepalive (`ADMIN_keepalive_ALL.pl`, cron every minute) reads
+   `servers` table: `generate_vicidial_conf='Y'`, `rebuild_conf_files='N'`,
+   `custom_dialplan_entry=NULL`. No script greps for the literal string
+   `generated-extensions-vicidial`; the generated file is rewritten only when a rebuild is
+   triggered. **Risk:** a future `rebuild_conf_files='Y'` regenerates
+   `extensions-vicidial.conf` from the DB and would **drop the VP-CLI block**. Mitigation when
+   that happens: re-insert the block (script in §8 backup list) or migrate it into
+   `servers.custom_dialplan_entry` after verifying the injection format.
+5. **Remote exec pattern** (for the record): `sshx.py @cmd.txt` output is only flushed at exit;
+   launching via `start /b` or a plain foreground command gets killed when the terminal recycles.
+   Working pattern: `run.vbs` (WScript.Shell `Run …, 0, False`) → detached `cmd /c python sshx.py
+   @cmd.txt > diagNN.txt 2>&1`, then poll `diagNN.txt`. Never `taskkill` python — it also kills
+   the LLM host process.
+
+### Backups (suffix `.bak_20261213_cli`)
+`vici_phone.js`, `default.css`, `extensions-vicidial.conf`, `generated-extensions-vicidial`
+(+ `vp_template.php` patched in place; original recoverable from the VSAGC source tree).
+
+### How to use / test
+1. Open the gs103 softphone URL (hard-refresh, Ctrl+F5 — JS/CSS changed).
+2. Type the CLI in the new **CLI** field (e.g. `9094040795` → auto-prefixed to `19094040795`),
+   click **CLI** (or just leave it — it persists in localStorage).
+3. Dial `02012125551212` → invite goes out as `19094040795*02012125551212`; dialplan strips the
+   CLI, sets `CALLERID(num)=19094040795`, dials `02012125551212@Cloak020`.
+4. Or prefill via URL: append `&cli=` + base64 of the 10/11-digit CLI to the viciphone.php URL.
+5. Confirm on the wire: `grep 'VP-CLI' /var/log/asterisk/full` shows the NoOp with caller/target;
+   terminating party should see the chosen CLI instead of `9094040795`.
+   (Note: until CloakShield's `020` route recovers from the §7 Round-4 480 state, the call will
+   still fail downstream — but the INVITE's From/CLI header is what we're testing.)
+
+### Rollback
+Restore the four `.bak_20261213_cli` files, remove the two lines from `vp_template.php`,
+`asterisk -rx 'dialplan reload'`. Nothing else was changed.
+
+### Round 2 — CLI field was invisible + wrong-field confusion (17:29 UTC)
+User typed `18889098888` into the **right-hand `#dtmf_digits` field** (the one next to "Send" —
+that field is *in-call DTMF only*; dialpad keys actually append to the main `#digits` field),
+so the CLI path never ran and the far end saw the `9094040795` fallback. Meanwhile the `#cli`
+input itself was rendered ~15 px wide and half-hidden: `#dial_control` was `display:flex` but
+`#digits` is 176 px and `#dial` is `position:absolute`, squeezing `#cli` (flex:1) under the dial
+button. Fixes (both idempotent, verified served):
+- **CSS**: replaced the flex block with a deterministic two-row absolute layout —
+  `#digits` (4,6) + `#dial` (190,0) on row 1, `#cli` (4,37, 172×22) + `#cli_set` (184,37, 44×24)
+  on row 2; `#dial_control` height 64 px, `#audio_control` top 124 px unchanged.
+- **JS**: `dialNumber()` now also accepts **`CLI*DEST` typed directly into the main digits
+  field** (splits on `*`, copies part 0 into `#cli`, rest becomes the destination) — so
+  `18889098888*02012125551212` in the main field works with no CLI field needed.
+- Served-JS re-verified with `node --check` (OK); served CSS contains the new rules (L444–445).
+
+**Usage (two equivalent ways):**
+1. Type the CLI (e.g. `18889098888`) in the **small field under the number field** (label
+   placeholder "CLI"), click **CLI**, then type the destination (`02012125551212`) in the main
+   field and press the green dial button.
+2. Or type `18889098888*02012125551212` straight into the main field and dial.
+The CLI persists in `localStorage` between sessions; a 10-digit CLI is auto-prefixed with `1`.
+
+### Round 3 — CLI feature proven working; gateway rejects non-provisioned CLI (17:45 UTC)
+User reported the far end still showed `9094040795`. The 484 MB `messages` log (SIP logger
+left **on** in §7 Round 3; note: there is **no `/var/log/asterisk/full`** on this box) plus
+the raw SIP capture settled it:
+
+| Time (UTC) | Call | Digits / CLI | Gateway response |
+|---|---|---|---|
+| 17:33:02 | C-0000004e | `02013479519529`, no CLI → fallback `19094040795` | **200 OK, ANSWER**, ~29 s talk, cause 16 — far end displayed `9094040795` (correct for a CLI-less call) |
+| 17:35:32 | C-0000004f | `18889097788*02019094040795` → VP-CLI block, `CALLERID(num)=18889097788` | INVITE `From: <sip:18889097788@78.17.72.209>` + `Remote-Party-ID: <sip:18889097788@…>` → 100 Trying → **603 Decline** (cause 21 CHANUNAVAIL) |
+| 12:41 (§7) | — | same dest `02019094040795`, `From: 19094040795` | **200 OK, answered** |
+
+**Verdict:** phone → dialplan → Asterisk is provably correct (From **and** RPID carry the
+custom CLI). The VOS3000 at 69.197.176.87 answers calls whose CLI equals the account's
+provisioned DID (`19094040795`) and **603-Declines any other CLI** — carrier CLI
+anti-spoof/whitelist. Same dest, same route, only the CLI differs between connect and decline.
+
+**Escalation text for CloakShield:**
+> Gateway/route CLOAK020 (VOS3000 69.197.176.87, account `cloak020`, trunk from 78.17.72.209),
+> 2026-12-13: 17:33 UTC INVITE To `02013479519529` From `<sip:19094040795@78.17.72.209>` → 200 OK;
+> 17:35:32 UTC INVITE Call-ID `1fa92b5e-3963-4cac-9abe-d2d225ed7aeb` To `02019094040795`
+> From `<sip:18889097788@78.17.72.209>` + RPID 18889097788 → **603 Decline**.
+> Please authorize CLIs `18889098888` / `18889097788` for outbound on this route (VOS3000
+> caller-number / CLI-whitelist / anti-fraud setting) or enable CLI passthrough from the
+> inbound From/RPID.
+
+**Retest after their change:** set the CLI in the field (or type `18889098888*<dest>`), dial,
+then `grep -a 'HVcauses' /var/log/asterisk/messages | tail -3` — expect `16 ANSWER`, not 603.
+
+Housekeeping notes: `pjsip.conf` includes only `pjsip-vicidial.conf` (no `pjsip_custom.conf`);
+the `?v=20261213b` cache-bust was applied to `vp_template.php` (JS ref; CSS link in the
+template differs in form — CSS is served fresh once the JS-tag cache-bust forces a page
+reload, and Ctrl+F5 covers it). `pjsip set logger` is still ON — turn off with
+`asterisk -rx 'pjsip set logger off'` when done diagnosing (484 MB messages log).

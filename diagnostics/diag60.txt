@@ -1,0 +1,30 @@
+=== DATE ===
+Sun Dec 13 16:52:42 UTC 2026
+=== CLI PATTERNS ===
+There is no existence of 19094040795*02012125551212@vicidial-auto-external extension
+Command 'dialplan show 19094040795*02012125551212@vicidial-auto-external' failed.
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== VP-CLI IN CONFS ===
+grep: /usr/share/asterisk/local/generated-extensions-vicidial: No such file or directory
+=== FILE PATCH MARKERS ===
+1
+8
+1
+=== DB ===
+grep: /etc/asterisk/vicidial.list: No such file or directory
+ERROR 1044 (42000): Access denied for user ''@'localhost' to database 'vicidial'
+=== AGI LOG TAIL ===
+=== CRITICAL COUNT ===
+0
+=== DONE ===
+
+--- STDERR ---
+grep: /etc/asterisk/astmv.conf: No such file or directory
+
+--- EXIT: 0 ---

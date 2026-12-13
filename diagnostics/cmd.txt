@@ -1,15 +1,5 @@
-echo '=== FIND INSTALL.PL ==='
-find /usr/src /usr/share/astguiclient /root -maxdepth 4 -name 'install.pl' 2>/dev/null | head -10
-echo '=== TRUNK CONTENTS ==='
-ls /usr/src/astguiclient/trunk/ 2>/dev/null | head -30
-echo '=== SRC ASTGUICLIENT DEEP ==='
-find /usr/src/astguiclient -maxdepth 3 -type d 2>/dev/null | head -20
-echo '=== PACKAGES DIR ==='
-ls /usr/src/packages/ 2>/dev/null | head -10
-echo '=== RUNTIME LAYOUT ==='
-ls /usr/share/astguiclient/ 2>/dev/null | head -15
-ls /var/www/html/ 2>/dev/null | head -15
-echo '=== VICIDIAL VERSION ==='
-grep -rm1 'our \$VERSION\|VICIDIAL VERSION\|version =' /usr/share/astguiclient/AST_version.pl 2>/dev/null
-cat /usr/share/astguiclient/AST_version.pl 2>/dev/null | head -20
-echo '=== DONE ==='
+echo '=== DATE ==='
+date
+echo '=== CALL C-0000004e (17:33, no-CLI) ==='
+grep -a 'C-0000004e' /var/log/asterisk/messages | grep -aE 'Hangup|HVcauses|Dial\(|Answer' | head -12
+echo '=== DONE ==='  

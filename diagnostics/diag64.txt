@@ -1,0 +1,9 @@
+=== DATE ===
+Sun Dec 13 17:44:59 UTC 2026
+=== CALL C-0000004e (17:33, no-CLI) ===
+[2026-12-13 17:33:02.524] VERBOSE[1759][C-0000004e] pbx.c: Executing [02013479519529@default:3] Dial("PJSIP/gs103-0000005b", "PJSIP/02013479519529@Cloak020,60,To") in new stack
+[2026-12-13 17:33:31.799] VERBOSE[1759][C-0000004e] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-0000005b", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----29-----21-----SIP 200 OK)") in new stack
+[2026-12-13 17:33:31.819] VERBOSE[1759][C-0000004e] res_agi.c: <PJSIP/gs103-0000005b>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----29-----21-----SIP 200 OK) completed, returning 0
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,557 @@
+=== DATE ===
+Sun Dec 13 16:38:55 UTC 2026
+=== SRC/JS DIR ===
+total 1004
+drwxr-xr-x 2 wwwrun www   4096 Nov 25 17:53 .
+drwxr-xr-x 7 wwwrun www   4096 Nov 25 17:53 ..
+-rwxr-xr-x 1 wwwrun www 981295 Nov 25 17:53 sip.js
+-rwxr-xr-x 1 wwwrun www  34392 Nov 25 17:53 vici_phone.js
+=== SIZES ===
+  20593 /srv/www/htdocs/agc/ViciPhone/src/js/sip.js
+   1210 /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+    171 /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+     44 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+      7 /srv/www/htdocs/agc/ViciPhone/src/index.html
+  22025 total
+=== INDEX.HTML ===
+     1	<html>
+     2		<body>
+     3		<p>Thank you for choosing ViciPhone.</p>
+     4		<p>In order to use ViciPhone you must use &quot;https://phone1.viciphone.com/viciphone.php&quot; as your Webphone URL.</p>
+     5		<p>If you are using ViciPhone in conjunction with Vicidial you will need to change this setting in ADMIN &#8594; System Settings.</p>
+     6		</body>
+     7	</html>
+=== VP_INTERPRETER.PHP ===
+     1	<?php
+     2		// default VICIphone variables
+     3		$layout = "css/default.css";
+     4		$cid_name = "100";
+     5		$sip_uri = "100@192.168.0.100";
+     6		$auth_user = "100";
+     7		$password = "1234";
+     8		$ws_server = "wss://yourdialerurl.com/8089";
+     9		$debug_enabled = false;
+    10		$hide_dialpad = false;
+    11		$hide_dialbox = false;
+    12		$hide_mute = false;
+    13		$hide_volume = false;
+    14		$auto_answer= false;
+    15	
+    16		// get / post data retrieval
+    17		$layout = get_post( "layout", $layout );
+    18		$cid_name = get_post( "cid_name", $cid_name ) ;
+    19		$sip_uri = get_post( "sip_uri", $sip_uri ) ;
+    20		$auth_user = get_post( "auth_user", $auth_user ) ;
+    21		$password = get_post( "password", $password ) ;
+    22		$ws_server = get_post( "ws_server", $ws_server ) ;
+    23		$debug_enabled = get_post( "debug_enabled", $debug_enabled ) ;
+    24		$hide_dialpad = get_post( "hide_dialpad", $hide_dialpad) ;
+    25		$hide_dialbox = get_post( "hide_dialbox", $hide_dialbox ) ;
+    26		$hide_mute = get_post( "hide_mute", $hide_mute ) ;
+    27		$hide_volume = get_post( "hide_volume", $hide_volume ) ;
+    28		$auto_answer= get_post( "auto_answer", $auto_answer ) ;
+    29	
+    30	
+    31		// call the template
+    32		require_once('vp_template.php');
+    33			
+    34		function get_post( $string, $variable ) {
+    35			if (isset($_GET[$string])) {
+    36				$variable = $_GET[$string];
+    37			} elseif (isset($_POST[$string])) {
+    38				$variable = $_POST[$string];
+    39			}
+    40			
+    41			return $variable;
+    42		}
+    43	?>
+    44	
+=== VP_TEMPLATE.PHP ===
+     1	<!DOCTYPE html>
+     2	<!--
+     3	*******************************************************************************
+     4	*
+     5	*    HTML File for the Vicidial WebRTC Phone
+     6	*
+     7	*    Copyright (C) 2016  Michael Cargile
+     8	*
+     9	*    This program is free software: you can redistribute it and/or modify
+    10	*    it under the terms of the GNU Affero General Public License as
+    11	*    published by the Free Software Foundation, either version 3 of the
+    12	*    License, or (at your option) any later version.
+    13	*
+    14	*    This program is distributed in the hope that it will be useful,
+    15	*    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    16	*    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    17	*    GNU Affero General Public License for more details.
+    18	*
+    19	*    You should have received a copy of the GNU Affero General Public License
+    20	*    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+    21	*
+    22	*******************************************************************************
+    23	-->
+    24	<html manifest="viciphone.appcache">
+    25		<head>
+    26			<title>Vicidial Web Phone</title>
+    27			<link rel="stylesheet" href="<?php echo $layout; ?>" />
+    28			<meta http-equiv="Pragma" content="no-cache">
+    29			<meta http-equiv="Expires" content="-1">
+    30			<meta http-equiv="CACHE-CONTROL" content="NO-CACHE">
+    31		</head>
+    32		<body>
+    33			<!-- Container -->
+    34			<div id="container">
+    35	
+    36				<!-- Main -->
+    37				<div id="main">
+    38					<!-- Video element to handle audio -->
+    39					<audio autoplay width='0' hieght='0' id="audio"></audio>
+    40					<!--<video width='0' hieght='0' id="audio"></video>-->
+    41	
+    42					<!-- Logo -->
+    43					<section id="logo">
+    44						<img id="logo_img" src="images/wp_logo.png">
+    45					</section>
+    46					<!-- End Logo -->
+    47	
+    48					<!-- Controls -->
+    49					<section id="controls">
+    50						<section id="registration_control">
+    51							<input type="text" value="Unregistered" id="reg_status" readonly>
+    52							<button class="button" id="register"><img id="reg_icon" src="images/wp_register_inactive.gif" alt="register"></button>
+    53							<button class="button" id="unregister"><img id="unreg_icon" src="images/wp_unregister_inactive.gif" alt="register"></button>
+    54						</section>
+    55						<section id="dial_control">
+    56							<input type="text" name="digits" value="" id="digits"/>
+    57							<button class="button" id="dial"><img id="dial_icon" src="images/wp_dial.gif" alt="register"></button>
+    58						</section>
+    59						<section id="audio_control">
+    60							<button class="button" id="mic_mute"><img id="mute_icon" src="images/wp_mic_on.gif" alt="mute"></button>
+    61							<button class="button" id="vol_up"><img id="vol_up_icon" src="images/wp_speaker_up.gif" alt="register"></button>
+    62							<button class="button" id="vol_down"><img id="vol_down_icon" src="images/wp_speaker_down.gif" alt="register"></button>
+    63						</section>
+    64					</section>
+    65					<!-- End Controls -->
+    66	
+    67					<!-- Dialpad -->
+    68					<section id="dialpad">
+    69						<section id="dial_row1">
+    70						<button class="dialpad_button" id="one">1</button>
+    71						<button class="dialpad_button" id="two">2</button>
+    72						<button class="dialpad_button" id="three">3</button>
+    73						</section>
+    74						<section id="dial_row2">
+    75						<button class="dialpad_button" id="four">4</button>
+    76						<button class="dialpad_button" id="five">5</button>
+    77						<button class="dialpad_button" id="six">6</button>
+    78						</section>
+    79						<section id="dial_row3">
+    80						<button class="dialpad_button" id="seven">7</button>
+    81						<button class="dialpad_button" id="eight">8</button>
+    82						<button class="dialpad_button" id="nine">9</button>
+    83						</section>
+    84						<section id="dial_row4">
+    85						<button class="dialpad_button" id="star">*</button>
+    86						<button class="dialpad_button" id="zero">0</button>
+    87						<button class="dialpad_button" id="pound">#</button>
+    88						</section>
+    89						<section id="dial_dtmf">
+    90						<input type="text" name="dtmf_digits" value="" id="dtmf_digits"/>
+    91						<button class="button" id="send_dtmf">Send</button>
+    92						</section>
+    93					</section>
+    94					<!-- End Dialpad -->
+    95	
+    96				</div>
+    97				<!-- End Main -->
+    98	
+    99			</div>
+   100			<!-- End Container -->
+   101	
+   102			<!-- Debug Output -->
+   103			<div id="debug"></div>
+   104	
+   105			<!-- <?php echo "$options $settings"; ?> -->
+   106	
+   107			<!-- variables to pass vici_phone.js -->
+   108			<script>
+   109	
+   110			// SIP configuration variables
+   111			var cid_name = '<?php echo $cid_name; ?>';
+   112			var sip_uri = '<?php echo $sip_uri; ?>';
+   113			var auth_user = '<?php echo $auth_user; ?>';
+   114			var password = '<?php echo $password; ?>';
+   115			var ws_server = '<?php echo $ws_server; ?>';
+   116	
+   117			// whether debug should be enabled
+   118			var debug_enabled = '<?php echo $debug_enabled; ?>';
+   119	
+   120			// display restriction options
+   121			var hide_dialpad = '<?php echo $hide_dialpad; ?>';
+   122			var hide_dialbox = '<?php echo $hide_dialbox; ?>';
+   123			var hide_mute = '<?php echo $hide_mute; ?>';
+   124			var hide_volume = '<?php echo $hide_volume; ?>';
+   125	
+   126			// audio settings
+   127			var auto_gain = '<?php echo $auto_gain_control; ?>';
+   128			var echo_can = '<?php echo $echo_cancellation; ?>';
+   129			var noise_sup = '<?php echo $noise_suppression; ?>';
+   130	
+   131			// behavior options
+   132			var auto_answer = '<?php echo $auto_answer; ?>';
+   133			var dial_reg_exten = '<?php echo $dial_reg_exten; ?>';
+   134			var reg_exten = '<?php echo $session_id; ?>';
+   135			var region = '<?php echo $progress_region; ?>';
+   136	
+   137			var langAttempting 		= '<?php echo $langAttempting; ?>';
+   138			var langConnected 		= '<?php echo $langConnected; ?>';
+   139			var langDisconnected 		= '<?php echo $langDisconnected; ?>';
+   140			var langExten 			= '<?php echo $langExten; ?>';
+   141			var langIncall 			= '<?php echo $langIncall; ?>';
+   142			var langInit 			= '<?php echo $langInit; ?>';
+   143			var langRedirect 		= '<?php echo $langRedirect; ?>';
+   144			var langRegFailed 		= '<?php echo $langRegFailed; ?>';
+   145			var langRegistering 		= '<?php echo $langRegistering; ?>';
+   146			var langRegistered 		= '<?php echo $langRegistered; ?>';
+   147			var langReject 			= '<?php echo $langReject; ?>';
+   148			var langRinging 		= '<?php echo $langRinging; ?>';
+   149			var langSend 			= '<?php echo $langSend; ?>';
+   150			var langTrying 			= '<?php echo $langTrying; ?>';
+   151			var langUnregFailed 		= '<?php echo $langUnregFailed; ?>';
+   152			var langUnregistered 		= '<?php echo $langUnregistered; ?>';
+   153			var langUnregistering		= '<?php echo $langUnregistering; ?>';
+   154			var langWebrtcError 		= '<?php echo $langWebrtcError; ?>';
+   155	
+   156	
+   157			</script>
+   158	
+   159			<!-- WebRTC adapter -->
+   160			<!--<script src="js/adapter.js"></script>-->
+   161			<!--<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script> -->
+   162	
+   163			<!-- SIP.js library -->
+   164			<script  type="text/javascript" src="js/sip.js"></script>
+   165	
+   166			<!-- Our Java Script Code -->
+   167			<script  type="text/javascript" src="js/vici_phone.js"></script>
+   168	
+   169		</body>
+   170	</html>
+   171	
+=== JSSIP FILES ===
+--- /srv/www/htdocs/agc/ViciPhone/src/js/jssip*.js
+grep: /srv/www/htdocs/agc/ViciPhone/src/js/jssip*.js: No such file or directory
+=== extraHeaders in jssip ===
+grep: /srv/www/htdocs/agc/ViciPhone/src/js/jssip*.js: No such file or directory
+=== vici_phone.js: function list ===
+172:function initialize() {
+235:function initLanguage() {
+257:function onConnect() {
+263:function onDisconnect(error) {
+271:// function called when a SIP INVITE is recieved
+272:function onInvite(invitation) {
+356:// function called to place an outbound call
+357:function dialNumber() {
+434:function handleInviteAccept(response){
+464:function handleInviteProgress(response){
+475:function handleInviteRedirect(response){
+489:function handleInviteReject(response) {
+505:function handleInviteTrying(response) {
+511:function handleInviteFailed(error) {
+516:function handleSessionInitial() {
+520:function handleSessionEstablishing() {
+524:function handleSessionEstablished() {
+545:function handleSessionTerminated() {
+579:function handleUnload() {
+594:// function called when a SIP MESSAGE is recieved
+596:function handleMessage(message) {
+600:// function called when a SIP MESSAGE is recieved
+602:function handleNotify(notification) {
+606:// function called when a SIP MESSAGE is recieved
+608:function handleRefer(referral) {
+612:// function called when a SIP MESSAGE is recieved
+614:function handleSubscription(subscription) {
+619:function handleRegRegistered() {
+634:function handleRegUnregistered() {
+641:function handleRegTerminated() {
+649:function handleRegRegistering(request) {
+657:function handleRegFailed(error) {
+665:function handleRegUnregistering(request) {
+673:function handleRegUnregFailed(error) {
+681:function registerButton( ) {
+697:function unregisterButton() {
+713:function configureAudio( ) {
+750:function startBlink( ) {
+756:function stopBlink( ) {
+762:function dialPadPressed( digit, mySession ) {
+829:async function sendButton( mySession ) {
+907:function dialButton() {
+959:function muteButton() {
+985:			pc.getSenders().forEach(function (sender) {
+993:			pc.getLocalStreams().forEach(function (stream) {
+994:				stream.getAudioTracks().forEach(function (track) {
+999:				stream.getVideoTracks().forEach(function (track) {
+1016:function volumeUpButton() {
+1028:function volumeDownButton() {
+1039:function adjustVolume( value ) {
+=== vici_phone.js: head 1-60 ===
+/*
+*******************************************************************************
+*
+*       HTML File for the Vicidial WebRTC Phone
+*
+*       Copyright (C) 2016  Michael Cargile
+*
+*       This program is free software: you can redistribute it and/or modify
+*       it under the terms of the GNU Affero General Public License as
+*       published by the Free Software Foundation, either version 3 of the
+*       License, or (at your option) any later version.
+*
+*       This program is distributed in the hope that it will be useful,
+*       but WITHOUT ANY WARRANTY; without even the implied warranty of
+*       MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+*       GNU Affero General Public License for more details.
+*
+*       You should have received a copy of the GNU Affero General Public License
+*       along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*
+*******************************************************************************
+*/
+var debug = debug_enabled;
+
+var myUserAgent = false;
+var myRegisterer = false;
+var mySession = false;
+var myMediaStream = false;
+var myRegUri = false;
+var myCallUri = false;
+var mySipServer = false;
+
+var incall = false;
+var ringing = false;
+var progress = false;
+var muted = false;
+var caller = '';
+
+const dtmfVolume = 0.15;
+
+// Array of the various UI elements
+var uiElements = {
+	container:		document.getElementById('container'),
+	main:			document.getElementById('main'),
+	audio:			document.getElementById('audio'),
+	logo:			document.getElementById('logo'),
+	controls:		document.getElementById('controls'),
+	registration_control:   document.getElementById('registration_control'),
+	reg_status:		document.getElementById('reg_status'),
+	register:		document.getElementById('register'),
+	unregister:		document.getElementById('unregister'),
+	dial_control:		document.getElementById('dial_control'),
+	digits:			document.getElementById('digits'),
+	dial:			document.getElementById('dial'),
+	audio_control:		document.getElementById('audio_control'),
+	mic_mute:		document.getElementById('mic_mute'),
+	vol_up  :		document.getElementById('vol_up'),
+	vol_down:		document.getElementById('vol_down'),
+	dialpad:		document.getElementById('dialpad'),
+	one:			document.getElementById('one'),
+=== vici_phone.js: dialNumber ===
+function dialNumber() {
+	// check if currently in a call
+	if ( incall ) {
+		debugOut( 'Already in a call' );
+	} else {
+		myCallUri = SIP.UserAgent.makeURI( 'sip:' + uiElements.digits.value + '@' + mySipServer );
+
+		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+
+		// Setup session state change handler
+		mySession.stateChange.addListener((state) => {
+			switch (state) {
+				case SIP.SessionState.Initial:
+					handleSessionInitial();
+					break;
+				case SIP.SessionState.Establishing:
+					handleSessionEstablishing();
+					break;
+				case SIP.SessionState.Established:
+					handleSessionEstablished();
+					break;
+				case SIP.SessionState.Terminating:
+				case SIP.SessionState.Terminated:
+					handleSessionTerminated();
+					break;
+				default:
+					debugOut("Unknown session state.");
+			}
+		});
+
+		debugOut( 'Audio Settings: autoGainControl=' + auto_gain + ' echoCancellation=' + echo_can + ' noiseSuppression=' + noise_sup );
+		// Options including delegate to capture response messages
+		const inviteOptions = {
+			requestDelegate: {
+				onAccept: (response) => {
+					handleInviteAccept(response);
+				}
+				,
+				onProgress: (response) => {
+					handleInviteProgress(response);
+				},
+				onRedirect: (response) => {
+					handleInviteRedirect(response);
+				},
+				onReject: (response) => {
+					handleInviteReject(response);
+				},
+				onTrying: (response) => {
+					handleInviteTrying(response);
+				}
+			},
+			sessionDescriptionHandlerOptions: {
+				constraints: {
+					audio: {
+						autoGainControl: auto_gain,
+						echoCancellation: echo_can,
+						noiseSuppression: noise_sup,
+					},
+					video: false
+				}
+			}
+		};
+
+		mySession.invite(inviteOptions);
+
+		incall = true;
+		uiElements.reg_status.value = lang.attempting + ' - ' + uiElements.digits.value;
+
+		caller = uiElements.digits.value;
+
+		uiElements.digits.value = '';
+	}
+
+	return true;
+}
+=== vici_phone.js: uiElements ===
+var uiElements = {
+	container:		document.getElementById('container'),
+	main:			document.getElementById('main'),
+	audio:			document.getElementById('audio'),
+	logo:			document.getElementById('logo'),
+	controls:		document.getElementById('controls'),
+	registration_control:   document.getElementById('registration_control'),
+	reg_status:		document.getElementById('reg_status'),
+	register:		document.getElementById('register'),
+	unregister:		document.getElementById('unregister'),
+	dial_control:		document.getElementById('dial_control'),
+	digits:			document.getElementById('digits'),
+	dial:			document.getElementById('dial'),
+	audio_control:		document.getElementById('audio_control'),
+	mic_mute:		document.getElementById('mic_mute'),
+	vol_up  :		document.getElementById('vol_up'),
+	vol_down:		document.getElementById('vol_down'),
+	dialpad:		document.getElementById('dialpad'),
+	one:			document.getElementById('one'),
+	two:			document.getElementById('two'),
+	three:			document.getElementById('three'),
+	four:			document.getElementById('four'),
+	five:			document.getElementById('five'),
+	six:			document.getElementById('six'),
+	seven:			document.getElementById('seven'),
+	eight:			document.getElementById('eight'),
+	nine:			document.getElementById('nine'),
+	star:			document.getElementById('star'),
+	zero:			document.getElementById('zero'),
+	pound:			document.getElementById('pound'),
+	dial_dtmf:		document.getElementById('dial_dtmf'),
+	dtmf_digits:		document.getElementById('dtmf_digits'),
+	send_dtmf:		document.getElementById('send_dtmf'),
+	debug:			document.getElementById('debug'),
+	reg_icon:		document.getElementById('reg_icon'),
+	unreg_icon:		document.getElementById('unreg_icon'),
+	dial_icon:		document.getElementById('dial_icon'),
+	hangup_icon:		document.getElementById('hangup_icon'),
+	mute_icon:		document.getElementById('mute_icon'),
+	vol_up_icon:		document.getElementById('vol_up_icon'),
+	vol_down_icon:		document.getElementById('vol_down_icon')
+};
+=== vici_phone.js: reg_exten / invite / makeURI ===
+27:var mySession = false;
+113:myRegUri = SIP.UserAgent.makeURI("sip:" + sip_uri);
+285:		mySession = invitation;
+288:		mySession.stateChange.addListener((state) => {
+311:		var remoteUri = mySession.remoteIdentity.uri.toString();
+312:		var displayName = mySession.remoteIdentity.displayName;
+342:			mySession.accept(options);
+362:		myCallUri = SIP.UserAgent.makeURI( 'sip:' + uiElements.digits.value + '@' + mySipServer );
+364:		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+367:		mySession.stateChange.addListener((state) => {
+389:		const inviteOptions = {
+420:		mySession.invite(inviteOptions);
+435:	if (mySession != false) {
+531:	var pc = mySession.sessionDescriptionHandler.peerConnection;
+548:	mySession = false;
+582:		mySession.bye();
+583:		mySession = false;
+626:		if (( dial_reg_exten == 1 ) && ( reg_exten != '' )) {
+627:			uiElements.digits.value = reg_exten;
+762:function dialPadPressed( digit, mySession ) {
+808:	// check if the mySession is not there
+809:	if ( mySession == false ) {
+823:		mySession.info(options);
+829:async function sendButton( mySession ) {
+835:	// check if the mySession is not there
+836:	if ( mySession == false ) {
+852:			mySession.info(options);
+943:			mySession.accept(options);
+982:		var pc = mySession.sessionDescriptionHandler.peerConnection;
+1061:		if ( mySession != false ) {
+=== PATTERN PROBE v2 ===
+Context 'cliprobe' did not exist prior to add extension - the context will be created.
+Extension '_X*020X.,1,NoOp(P)' added into 'cliprobe' context
+Extension '_XX*020X.,1,NoOp(P)' added into 'cliprobe' context
+Extension '_X.*020X.,1,NoOp(P)' added into 'cliprobe' context
+Extension '_X.,1,NoOp(P)' added into 'cliprobe' context
+Extension '9998,1,Set(T=11*22)' added into 'cliprobe' context
+Extension '9998,4,NoOp(H=[])' added into 'cliprobe' context
+--- probe: 1*0201234567890
+[ Context 'cliprobe' created by 'pbx_config' ]
+  '_X*020X.' =>     1. NoOp(P)                                    [pbx_config]
+  '_X.*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.' =>          1. NoOp(P)                                    [pbx_config]
+--- probe: 19094040795*02019094040795
+[ Context 'cliprobe' created by 'pbx_config' ]
+  '_X.*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.' =>          1. NoOp(P)                                    [pbx_config]
+
+--- probe: 12*0201234567890
+[ Context 'cliprobe' created by 'pbx_config' ]
+  '_XX*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.' =>          1. NoOp(P)                                    [pbx_config]
+--- probe: 0*020999
+[ Context 'cliprobe' created by 'pbx_config' ]
+  '_X*020X.' =>     1. NoOp(P)                                    [pbx_config]
+  '_X.*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.' =>          1. NoOp(P)                                    [pbx_config]
+--- probe: 12345*02099
+[ Context 'cliprobe' created by 'pbx_config' ]
+  '_X.*020X.' =>    1. NoOp(P)                                    [pbx_config]
+  '_X.' =>          1. NoOp(P)                                    [pbx_config]
+
+=== CUT EVAL PROBE (originate through 9998) ===
+=== CLEANUP ===
+Dialplan reloaded.
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== DONE ===
+
+--- STDERR ---
+bash: line 33: dialplan add extension 9998,2,NoOp(A=[${CUT(${T},*,1)}] B=[${CUT(${T},*,2)}]) into cliprobe: bad substitution
+bash: line 34: dialplan add extension 9998,3,NoOp(C=[${CUT(${T},*,*,1)}]) into cliprobe: bad substitution
+
+--- EXIT: 0 ---

@@ -1,0 +1,444 @@
+=== DATE ===
+Sun Dec 13 16:36:09 UTC 2026
+=== VICIPHONE DIRS ===
+ls: cannot access '/srv/www/htdocs/agc/ViciPhone/js/': No such file or directory
+/srv/www/htdocs/agc/ViciPhone/:
+total 60
+drwxr-xr-x 4 wwwrun www   4096 Nov 25 17:53 .
+drwxrwxrwx 8 root   root  4096 Nov 25 17:53 ..
+drwxr-xr-x 7 wwwrun www   4096 Nov 25 17:53 .git
+-rwxr-xr-x 1 wwwrun www     66 Nov 25 17:53 .gitattributes
+-rwxr-xr-x 1 wwwrun www  34499 Nov 25 17:53 LICENSE
+-rwxr-xr-x 1 wwwrun www   1762 Nov 25 17:53 README.md
+drwxr-xr-x 7 wwwrun www   4096 Nov 25 17:53 src
+
+/srv/www/htdocs/agc/ViciPhone/src/:
+total 64
+drwxr-xr-x 7 wwwrun www 4096 Nov 25 17:53 .
+drwxr-xr-x 4 wwwrun www 4096 Nov 25 17:53 ..
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 css
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 debug
+-rwxr-xr-x 1 wwwrun www  318 Nov 25 17:53 favicon.ico
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 images
+-rwxr-xr-x 1 wwwrun www  333 Nov 25 17:53 index.html
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 js
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 sounds
+-rwxr-xr-x 1 wwwrun www   43 Nov 25 17:53 viciphone.appcache
+-rwxr-xr-x 1 wwwrun www 7175 Nov 25 17:53 viciphone.php
+-rwxr-xr-x 1 wwwrun www  407 Nov 25 17:53 vp_int_example.php
+-rwxr-xr-x 1 wwwrun www 1291 Nov 25 17:53 vp_interpreter.php
+-rwxr-xr-x 1 wwwrun www 6495 Nov 25 17:53 vp_template.php
+=== AGC TOP ===
+DQ_dispo.php
+Evaluator.php
+SCRIPT_busy_button.php
+SCRIPT_multirecording.php
+SCRIPT_multirecording_AJAX.php
+SCRIPT_virido_crm_call.php
+ViciPhone
+abandon_check_queue.php
+active_list_refresh.php
+agc_agent_manager_chat_interface.php
+agentCORS.php
+alt_display.php
+api.php
+astguiclient.php
+astguiclient_auth_entries.txt
+attachments
+audit_comments.php
+bp.pl
+calendar.css
+calendar_db.js
+call_log_display.php
+chat_db_query.php
+conf_exten_check.php
+confetti.php
+css
+dbconnect.php
+dbconnect_mysqli.php
+deactivate_lead.php
+dispo_add_FPG.php
+dispo_change_status.php
+=== SIZES ===
+ 247 /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+wc: /srv/www/htdocs/agc/ViciPhone/js/vici_phone.js: No such file or directory
+ 247 total
+=== VICIPHONE.PHP FULL ===
+     1	<?php
+     2	
+     3	// Enable to enable the debug access log 
+     4	$debug_access_log = true;
+     5	
+     6	// GET / POST Options
+     7	// the phone login used as the auth_user
+     8	if (isset($_POST["phone_login"])) {
+     9		$phone_login=$_POST["phone_login"];
+    10	} elseif (isset($_GET["phone_login"])) {
+    11		$phone_login=$_GET["phone_login"];
+    12	}
+    13	
+    14	// the phone registration password
+    15	if (isset($_POST["phone_pass"])) {
+    16		$phone_pass=$_POST["phone_pass"];
+    17	} elseif (isset($_GET["phone_pass"])) {
+    18		$phone_pass=$_GET["phone_pass"];
+    19	}
+    20	
+    21	// the server IP to register to
+    22	if (isset($_POST["server_ip"])) {
+    23		$server_ip=$_POST["server_ip"];
+    24	} elseif (isset($_GET["server_ip"])) {
+    25		$server_ip=$_GET["server_ip"];
+    26	}
+    27	
+    28	// the audio codecs to use ( currently not supported )
+    29	if (isset($_POST["codecs"])) {
+    30		$codecs=$_POST["codecs"];
+    31	} elseif (isset($_GET["codecs"])) {
+    32		$codecs=$_GET["codecs"];
+    33	}
+    34	
+    35	// additional webphone options
+    36	if (isset($_POST["options"])) {
+    37		$options=$_POST["options"];
+    38	} elseif (isset($_GET["options"])) { 
+    39		$options=$_GET["options"];
+    40	}
+    41	
+    42	// decode the GET/POST data
+    43	$phone_login =              base64_decode($phone_login);
+    44	$phone_pass =               base64_decode($phone_pass);
+    45	$server_ip =                base64_decode($server_ip);
+    46	$codecs =                   base64_decode($codecs);
+    47	$options =                  base64_decode($options);
+    48	
+    49	// Encryption check
+    50	// Get remote address
+    51	$referring_url = "https://viciphone.com";
+    52	if (!empty($_SERVER['HTTP_REFERER'])) {
+    53		$referring_url = $_SERVER['HTTP_REFERER'];
+    54	}
+    55	$ref_url_array = parse_url( $referring_url );
+    56	
+    57	// Do not include 
+    58	// user / pass / port / get / post 
+    59	// data in the URL that is logged or displayed
+    60	$base_referring_url = $ref_url_array['scheme'] . "://" . $ref_url_array['host'] . $ref_url_array['path'];
+    61	
+    62	// Create the debug log string
+    63	$log_string = date("Y-m-d H:i:s");
+    64	$log_string .= "\t";
+    65	if (!empty($_SERVER['REMOTE_ADDR'])) {
+    66		$log_string .= $_SERVER['REMOTE_ADDR'];
+    67	}
+    68	$log_string .= "\t";
+    69	$log_string .= $base_referring_url;
+    70	$log_string .= "\t";
+    71	if (!empty($_SERVER['HTTP_USER_AGENT'])) {
+    72		$log_string .= $_SERVER['HTTP_USER_AGENT'];
+    73	}
+    74	$log_string .= "\t";
+    75	$log_string .= get_browser(null,true);
+    76	$log_string .= "\n";
+    77	
+    78	if ( $debug_access_log ) {
+    79		// log it
+    80		file_put_contents( "debug/viciphone_access.log",$log_string,FILE_APPEND );
+    81	}
+    82	
+    83	// Encryption Check
+    84	if ( $ref_url_array['scheme'] != 'https' ) {
+    85	        // Remote address is not https
+    86	        // Throw and Alert and exit
+    87	        echo "<script language='javascript'>";
+    88	        echo "alert('Referring URL ( $base_referring_url ) is not encrypted. VICIphone cannot load without encryption. Please make sure you are using the correct URL.')";
+    89	        echo "</script>";
+    90	        exit;
+    91	}
+    92	
+    93	
+    94	// whether debug should be enabled
+    95	$debug_enabled = false;
+    96	
+    97	// sip connection info
+    98	$cid_name = "$phone_login";
+    99	$sip_uri = "$phone_login@$server_ip";
+   100	$auth_user = "$phone_login";
+   101	$password = "$phone_pass";
+   102	
+   103	// process options
+   104	$options_array = explode("--", $options);
+   105	
+   106	// DEBUG options
+   107	if ( in_array( "DEBUG" , $options_array ) ) {
+   108	        $debug_enabled = true;
+   109	} else {
+   110	        // default to enabled
+   111	        $debug_enabled = false;
+   112	}
+   113	
+   114	// display restriction options
+   115	// whether to disable the dialpad
+   116	if ( in_array( "DIALPAD_N" , $options_array ) ) {
+   117		$hide_dialpad = true;
+   118	} else {
+   119		// default to enabled
+   120		$hide_dialpad = false;
+   121	}
+   122	// whether to disable the dial box
+   123	if ( in_array( "DIALBOX_N" , $options_array ) ) {
+   124		$hide_dialbox = true;
+   125	} else {
+   126		// default to enabled
+   127		$hide_dialbox = false;
+   128	}
+   129	// whether to disable the mute button
+   130	if ( in_array( "MUTE_N" , $options_array ) ) {
+   131		$hide_mute = true;
+   132	} else {
+   133		// default to enabled
+   134		$hide_mute = false;
+   135	}
+   136	// whether to disable the volume buttons
+   137	if ( in_array( "VOLUME_N" , $options_array ) ) {
+   138		$hide_volume = true;
+   139	} else {
+   140		// default to enabled
+   141		$hide_volume = false;
+   142	}
+   143	
+   144	// behavior options
+   145	// whether to enable auto answer
+   146	if ( in_array( "AUTOANSWER_Y" , $options_array ) ) {
+   147		$auto_answer = true;
+   148	} else {
+   149		$auto_answer = false;
+   150	}
+   151	
+   152	// WEBSOCKET url
+   153	$ws_server = '';
+   154	
+   155	// Layout file handling
+   156	$layout = '';
+   157	
+   158	// general settings
+   159	$settings = '';
+   160	
+   161	// session id
+   162	$session_id = '';
+   163	
+   164	foreach( $options_array as $value ) {
+   165		if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+   166			$ws_server = $value;
+   167			$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+   168		}
+   169	
+   170		if ( strpos( $value, 'WEBPHONELAYOUT' ) !== false ) {
+   171	                $layout = $value;
+   172	                $layout = str_replace( 'WEBPHONELAYOUT', '', $layout );
+   173		}
+   174	
+   175		if ( strpos( $value, 'SETTINGS' ) !== false ) {
+   176	                $settings = $value;
+   177	                $settings = str_replace( 'SETTINGS', '', $settings );
+   178		}
+   179	
+   180		if ( strpos( $value, 'SESSION' ) !== false ) {
+   181	                $session_id = $value;
+   182	                $session_id = str_replace( 'SESSION', '', $session_id );
+   183	        }
+   184	}
+   185	
+   186	
+   187	if ( $layout == '' ) {
+   188		# layout is blank use the default
+   189		$layout = 'css/default.css';
+   190	} elseif ( preg_match('#^https?://#i', $layout) === 1 ) {
+   191		# layout begins with http:// or https:// so it is a link
+   192		# do nothing
+   193	} elseif ( preg_match('#^css/#i', $layout) === 1 ) {
+   194		# layout begins with css/ 
+   195		if ( preg_match('#\.css$#i', $layout) === 1 ) {
+   196			# layout ends in .css
+   197			# do nothing
+   198		} else {
+   199			# append .css to the layout
+   200			$layout .= ".css";
+   201		}
+   202	} elseif ( preg_match('#\.css$#i', $layout) === 1 ) {
+   203		# layout ends in .css
+   204		$layout = "css/" . $layout;
+   205	} else {
+   206		$layout = "css/" . $layout . ".css";
+   207	}
+   208	# sanitize the layout to try to prevent XSS
+   209	$layout = filter_var($layout, FILTER_SANITIZE_URL );
+   210	
+   211	# build the settings array
+   212	$settings_array = explode('\n',$settings);
+   213	foreach( $settings_array as $line ) {
+   214		$key = strstr( $line, ":", true );
+   215		$value = strstr( $line, ":" );
+   216		$value = preg_replace( '/:/', '', $value );
+   217		$value = preg_replace( '/"/', '', $value );
+   218	
+   219		if ( $key == 'autoGain' ) { $auto_gain_control = $value; }
+   220		if ( $key == 'echoCan' ) { $echo_cancellation = $value; }
+   221		if ( $key == 'noiseSup' ) { $noise_suppression = $value; }
+   222		if ( $key == 'dialRegExten' ) { $dial_reg_exten = $value; }
+   223		if ( $key == 'progReg' ) { $progress_region = $value; }
+   224		if ( $key == 'langAttempting' ) { $langAttempting = $value; }
+   225		if ( $key == 'langConnected' ) { $langConnected = $value; }
+   226		if ( $key == 'langDisconnected' ) { $langDisconnected = $value; }
+   227		if ( $key == 'langExten' ) { $langExten = $value; }
+   228		if ( $key == 'langIncall' ) { $langIncall = $value; }
+   229		if ( $key == 'langInit' ) { $langInit = $value; }
+   230		if ( $key == 'langRedirect' ) { $langRedirect = $value; }
+   231		if ( $key == 'langRegFailed' ) { $langRegFailed = $value; }
+   232		if ( $key == 'langRegistering' ) { $langRegistering = $value; }
+   233		if ( $key == 'langRegistered' ) { $langRegistered = $value; }
+   234		if ( $key == 'langReject' ) { $langReject = $value; }
+   235		if ( $key == 'langRinging' ) { $langRinging = $value; }
+   236		if ( $key == 'langSend' ) { $langSend = $value; }
+   237		if ( $key == 'langTrying' ) { $langTrying = $value; }
+   238		if ( $key == 'langUnregFailed' ) { $langUnregFailed = $value; }
+   239		if ( $key == 'langUnregistered' ) { $langUnregistered = $value; }
+   240		if ( $key == 'langUnregistering' ) { $langUnregistering = $value; }
+   241		if ( $key == 'langWebrtcError' ) { $langWebrtcError = $value; }
+   242	}
+   243	
+   244	
+   245	// call the template
+   246	require_once('vp_template.php');
+   247	?>
+=== JS: dialNumber ===
+awk: fatal: cannot open file `/srv/www/htdocs/agc/ViciPhone/js/vici_phone.js' for reading (No such file or directory)
+=== JS: uiElements block ===
+awk: fatal: cannot open file `/srv/www/htdocs/agc/ViciPhone/js/vici_phone.js' for reading (No such file or directory)
+=== JS: cli/cid mentions ===
+grep: /srv/www/htdocs/agc/ViciPhone/js/vici_phone.js: No such file or directory
+=== JS: addListeners ===
+awk: fatal: cannot open file `/srv/www/htdocs/agc/ViciPhone/js/vici_phone.js' for reading (No such file or directory)
+=== JSSIP VERSION ===
+ls: cannot access '/srv/www/htdocs/agc/ViciPhone/js/': No such file or directory
+grep: /srv/www/htdocs/agc/ViciPhone/js/jssip*.js: No such file or directory
+=== JSSIP extraHeaders support ===
+grep: /srv/www/htdocs/agc/ViciPhone/js/jssip*.js: No such file or directory
+grep: /srv/www/htdocs/agc/ViciPhone/js/jssip*.js: No such file or directory
+=== CARRIER DIALPLAN_ENTRY (live DB) ===
+*************************** 1. row ***************************
+dialplan_entry: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+=== GS103 PHONES ROW ===
+*************************** 1. row ***************************
+                   extension: gs103
+             dialplan_number: 103
+                voicemail_id: 103
+                    phone_ip: NULL
+                 computer_ip: NULL
+                   server_ip: 78.17.72.209
+                       login: gs103
+                        pass: Vici103!
+                      status: AGENT
+                      active: Y
+                  phone_type: NULL
+                    fullname: Client Agent 03
+                     company: NULL
+                     picture: NULL
+                    messages: 0
+                old_messages: 0
+                    protocol: PJSIP
+                   local_gmt: -5.00
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+                  login_user: NULL
+                  login_pass: NULL
+              login_campaign: NULL
+           park_on_extension: 8301
+           conf_on_extension: 8302
+  VICIDIAL_park_on_extension: 8301
+   VICIDIAL_park_on_filename: park
+              monitor_prefix: 8612
+             recording_exten: 8309
+             voicemail_exten: 8501
+        voicemail_dump_exten: 85026666666666
+                 ext_context: default
+         dtmf_send_extension: local/8500998@default
+       call_out_number_group: Zap/g2/
+              client_browser: /usr/bin/mozilla
+           install_directory: /usr/local/perl_TK
+      local_web_callerID_URL: http://www.vicidial.org/test_callerid_output.php
+            VICIDIAL_web_URL: http://www.vicidial.org/test_VICIDIAL_output.php
+    AGI_call_logging_enabled: 1
+      user_switching_enabled: 1
+        conferencing_enabled: 1
+        admin_hangup_enabled: 0
+        admin_hijack_enabled: 0
+       admin_monitor_enabled: 1
+        call_parking_enabled: 1
+       updater_check_enabled: 1
+           AFLogging_enabled: 1
+        QUEUE_ACTION_enabled: 1
+      CallerID_popup_enabled: 1
+    voicemail_button_enabled: 1
+         enable_fast_refresh: 0
+           fast_refresh_rate: 1000
+     enable_persistant_mysql: 0
+       auto_dial_next_number: 1
+  VDstop_rec_after_each_call: 1
+                  DBX_server: NULL
+                DBX_database: asterisk
+                    DBX_user: cron
+                    DBX_pass: 1234
+=== LIVE 020 ROUTE ===
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== PATTERN PROBES (temp cliprobe ctx) ===
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+Usage: dialplan add extension <exten>,<priority>,<app> into <context> [replace]
+--- probe: 1*0201234567890
+There is no existence of 'cliprobe' context
+Command 'dialplan show 1*0201234567890@cliprobe' failed.
+--- probe: 19094040795*02019094040795
+There is no existence of 'cliprobe' context
+Command 'dialplan show 19094040795*02019094040795@cliprobe' failed.
+--- probe: 12*0201234567890
+There is no existence of 'cliprobe' context
+Command 'dialplan show 12*0201234567890@cliprobe' failed.
+--- probe: 0*020999
+There is no existence of 'cliprobe' context
+Command 'dialplan show 0*020999@cliprobe' failed.
+--- probe: 5*02099
+There is no existence of 'cliprobe' context
+Command 'dialplan show 5*02099@cliprobe' failed.
+--- probe: 02019094040795
+There is no existence of 'cliprobe' context
+Command 'dialplan show 02019094040795@cliprobe' failed.
+=== PROBE CLEANUP (dialplan reload wipes CLI-added) ===
+Dialplan reloaded.
+There is no existence of 'cliprobe' context
+Command 'dialplan show 1*0201234567890@cliprobe' failed.
+=== LIVE ROUTE AFTER RELOAD ===
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== DONE ===
+
+--- EXIT: 0 ---

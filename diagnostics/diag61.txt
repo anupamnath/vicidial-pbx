@@ -1,0 +1,152 @@
+=== DATE ===
+Sun Dec 13 16:53:37 UTC 2026
+=== CONF CONTEXTS ===
+11:[2FA_say_auth_code]
+39:[default---agent]
+63:[defaultlog]
+86:[vicidial-auto-external]
+179:[vicidial-auto-internal]
+246:[vicidial-auto-phones]
+260:[vicidial-auto]
+267:[vici_monitor_menu_exec]
+278:[vici_monitor_whisper]
+=== CONF 160-185 ===
+; Enhanced Agent Monitoring Whisper to agent channel GoTo
+exten => _473782219600XXX,1,GoTo(vici_monitor_whisper,${EXTEN},1)
+
+; Inbound Answer Config DISABLED
+; Unanswered inbound VICIDIAL transfer calls
+exten => _98009.,1,Dial(${TRUNKloop}/9${EXTEN},,to)
+exten => _98009.,n,Hangup()
+exten => _998009.,1,AGI(agi-VDAD_ALL_inbound.agi,CLOSER-----LB-----CL_TESTCAMP-----7275551212-----Closer-----park----------999-----1)
+exten => _998009.,n,Hangup()
+; Unanswered DID forwarded calls
+exten => _99809*.,1,AGI(agi-VDAD_ALL_inbound.agi)
+exten => _99809*.,n,Hangup()
+; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+; Outbound prefix 020 routed to gateway 69.197.176.87
+exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+
+[vicidial-auto-internal]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+; Voicemail Extensions:
+exten => _85026666666666.,1,Wait(1)
+exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+exten => _85026666666666.,n,Hangup()
+exten => _85026666666667.,1,Wait(1)
+=== BUILD CONF ===
+ls: cannot access '/etc/asterisk/BUILDextensions-vicidial.conf': No such file or directory
+grep: /etc/asterisk/BUILDextensions-vicidial.conf: No such file or directory
+grep: /etc/asterisk/BUILDextensions-vicidial.conf: No such file or directory
+=== EXTENSIONS.CONF INCLUDES ===
+[general]
+static=yes
+writeprotect=no
+
+[globals]
+CONSOLE=Console/dsp                             ; Console interface for demo
+TRUNK=DAHDI/r1                                    ; Trunk interface
+TRUNKX=DAHDI/r2					; 2nd trunk interface
+TRUNKIAX=IAX2/ASTtest1:test@10.10.10.16:4569	; IAX trunk interface
+TRUNKIAX1=IAX2/ASTtest1:test@10.10.10.16:4569	; IAX trunk interface
+TRUNKBINFONE=IAX2/1112223333:PASSWORD@iax.binfone.com	; IAX trunk interface
+SIPtrunk=SIP/1234:PASSWORD@sip.provider.net	; SIP trunk
+
+#include extensions-vicidial.conf
+
+[trunkinbound]
+; DID call routing process
+; exten => _XXXXXXXXXX,1,AGI(agi-DID_route.agi)  ; use this one instead of the one below if you are having delay issues, and match to number of received digits
+exten => _X.,1,AGI(agi-DID_route.agi)
+exten => _X.,n,Hangup()
+; If you have DIDs that arrive with a plus sign at the beginning then uncomment
+;exten => _+X.,1,AGI(agi-DID_route.agi)
+;exten => _+X.,n,Hangup()
+; If you have DIDs that arrive with a plus and 1 at the beginning that you want to filter out, then uncomment
+;exten => _+1X.,1,Goto(trunkinbound,${EXTEN:2},1)
+
+; FastAGI for VICIDIAL/astGUIclient call logging
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+
+[loopback-no-log]
+; This context is to accept calls that have already been logged in another context in Vicidial 
+; and has been sent through one of the loopbacks. This is why this context is missing the h extension.
+; Do not put any extensions in this context unless you specifically understand what this means.
+
+;exten => _91NXXNXXXXXX,1,Dial(${TRUNKX}/${EXTEN:1},,To)
+;exten => _91NXXNXXXXXX,n,Hangup()
+
+; special Canadian PRI callerIDname settings FOR USE IN LOOPBACK CONTEXT ONLY
+;exten => _91NXXNXXXXXX,1,Set(CALLERID(name)="ACME Widgets")
+;exten => _91NXXNXXXXXX,n,AGI(agi-CANADA_PRI_CIDname.agi)
+=== VP URL ===
+=== DB CRED CANDIDATES ===
+--- /etc/asterisk/astivc.conf
+--- /etc/asterisk/vicidial.conf
+--- /etc/asterisk/astigp.conf
+--- /usr/share/astguiclient/AST_DB_password.pl
+=== REBUILD MECHANISM ===
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl:5587:	print ext "[vicidial-auto-external]\n";
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl:5609:	print ext "include => vicidial-auto-external\n";
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl:7170:	$temp_dp =~ s/TrySystem\(|System\(|Shell\(|FILE\(|\[default\]|\[defaultlog\]|\[general\]|\[globals\]|\[loopback-no-log\]|\[monitor\]|\[monitor_exit\]|\[phones\]|\[SPEECH\]|\[trunkinbound\]|\[vici_monitor_menu_exec\]|\[vici_monitor_whisper\]|\[vicidial-auto-external\]|\[vicidial-auto-internal\]|\[vicidial-auto-phones\]|\[vicidial-auto-server-custom\]|\[vicidial-auto-system-setting-custom\]|\[vicidial-auto\]//gi;
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl:7178:	$temp_dp =~ s/TrySystem\(|System\(|Shell\(|FILE\(|\[default\]|\[defaultlog\]|\[general\]|\[globals\]|\[loopback-no-log\]|\[monitor\]|\[monitor_exit\]|\[phones\]|\[SPEECH\]|\[trunkinbound\]|\[vici_monitor_menu_exec\]|\[vici_monitor_whisper\]|\[vicidial-auto-external\]|\[vicidial-auto-internal\]|\[vicidial-auto-phones\]|\[vicidial-auto-server-custom\]|\[vicidial-auto-system-setting-custom\]|\[vicidial-auto\]//gi;
+/tmp/vicidial_did_rebuild_flag
+=== JS VERIFY ===
+43:	cli:			document.getElementById('cli'),
+44:	cli_set:		document.getElementById('cli_set'),
+198:	myCli = vp_init_cli();
+201:		uiElements.cli.addEventListener('change', function() { vp_set_cli(); });
+203:			uiElements.cli_set.addEventListener('click', function() { vp_set_cli(); });
+207:function vp_set_cli() {
+441:		var vp_cli_num = '';
+444:		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
+445:		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
+447:		if ( vp_cli_num.length == 11 ) {
+448:			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
+449:			myCli = vp_cli_num;
+// Array of default phrases used when a phrase is not initialized
+var defaultPhrases = {
+};
+
+
+var nav = window.navigator;
+
+window.addEventListener("unload",handleUnload);
+
+// get the Registration URI object
+myRegUri = SIP.UserAgent.makeURI("sip:" + sip_uri);
+
+var myUserAgentConfig = {
+	autostart: false,
+	autostop: true,
+	contactName: '',
+	contactParams: {
+		transport: "wss",
+	},
+	allowLegacyNotifications: true,
+	authorizationUsername: auth_user,
+	authorizationPassword: password,
+	displayName: cid_name,
+	delegate: {
+		onInvite,
+		onConnect,
+		onDisconnect
+	},
+	forceRport: false,
+	hackIpInContact: true,
+	hackAllowUnregisteredOptionTags: false,
+=== CSS VERIFY ===
+}
+
+/* --- ViciPhone CLI custom (AGC) --- */
+#controls { height: 172px; }
+#dial_control { height: 64px; display: flex; align-items: center; }
+#cli { flex: 1; min-width: 0; height: 22px; margin-left: 4px; text-align: center; font-size: 12px; border: 1px solid #2a4a6f; border-radius: 7px; background: #f0f0f0; color: #2a4a6f; }
+#cli_set { height: 24px; min-width: 26px; font-size: 11px; margin-left: 2px; margin-right: 4px; }
+#audio_control { top: 124px; }
+=== DONE ===
+
+--- EXIT: 0 ---

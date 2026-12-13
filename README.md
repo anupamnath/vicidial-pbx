@@ -81,8 +81,10 @@ bash install.sh --update-self     # git pull --ff-only
 install.sh     one-code installer/updater (this file's companion)
 crontab        full VICIDIAL crontab template pulled by install.sh
 README.md      this file
-diagnostics/   ViciBox PBX 480-diagnosis archive: REPORT.md, sshx.py
-               harness, 51 diag captures, fix/test transcripts
+diagnostics/   ViciBox PBX investigation archive: REPORT.md (480 root-cause,
+               CloakShield/VOS3000 route, ViciPhone custom outbound CLI
+               feature), sshx.py harness, 64 diag captures, run.vbs remote
+               exec, served-asset captures (vp_served*)
 ```
 
 ## Notes & caveats
