@@ -1,0 +1,139 @@
+=== PJSIP EXAMPLE CARRIER FULL ===
+*************************** 1. row ***************************
+         carrier_id: PJSIPExample
+registration_string: 
+      account_entry: [ExamplePJSIP]
+type = aor
+contact = sip:10.10.10.15
+qualify_frequency = 15
+maximum_expiration = 3600
+minimum_expiration = 60
+default_expiration = 120
+
+[ExamplePJSIP]
+type = identify
+endpoint = ExamplePJSIP
+match = 10.10.10.15
+
+[ExamplePJSIP]
+type = endpoint
+context = trunkinbound
+dtmf_mode = rfc4733
+disallow = all
+allow = ulaw
+rtp_symmetric = yes
+rewrite_contact = yes
+rtp_timeout = 60
+use_ptime = yes
+moh_suggest = default
+direct_media = no
+trust_id_inbound = yes
+send_rpid = yes
+inband_progress = no
+tos_audio = ef
+language = en
+aors = ExamplePJSIP
+dtmf_mode=auto
+     globals_string: PJTRUNK=ExamplePJSIP
+     dialplan_entry: exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _91999NXXXXXX,n,Dial(PJSIP/${EXTEN:1}@${PJTRUNK},${CAMPDTO},To)
+exten => _91999NXXXXXX,n,Hangup()
+*************************** 2. row ***************************
+         carrier_id: PJSIPWIZExample
+registration_string: 
+      account_entry: [ExamplePJSIPWIZ]
+type = wizard
+remote_hosts = 10.10.10.15:5060
+sends_registrations = no
+accepts_registrations = no
+sends_auth = no
+accepts_auth = no
+aor/qualify_frequency = 15
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+endpoint/allow_subscribe = no
+endpoint/context = trunkinbound
+endpoint/dtmf_mode = auto
+endpoint/disallow = all
+endpoint/allow = ulaw
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = yes
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+endpoint/tos_audio = ef
+endpoint/language = en
+     globals_string: WIZTRK=ExamplePJSIPWIZ
+     dialplan_entry: exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _91999NXXXXXX,n,Dial(PJSIP/${EXTEN:1}@${WIZTRK},${CAMPDTO},To)
+exten => _91999NXXXXXX,n,Hangup()
+=== TEMPLATES ===
+template_id
+calling.cloaksh
+IAX_generic
+SIP_generic
+VICIphonePJSIP
+VICIphoneSIP
+=== 6666 PASS FORMAT ===
+user	pass
+1001	kane1001
+6666	mryJan389005
+=== PHONES DESCRIBE ===
+Field	Type	Null	Key	Default	Extra
+extension	varchar(100)	YES	MUL	NULL	
+dialplan_number	varchar(20)	YES	MUL	NULL	
+voicemail_id	varchar(10)	YES	MUL	NULL	
+phone_ip	varchar(15)	YES		NULL	
+computer_ip	varchar(15)	YES		NULL	
+server_ip	varchar(15)	YES	MUL	NULL	
+login	varchar(15)	YES		NULL	
+pass	varchar(100)	YES		NULL	
+status	varchar(10)	YES		NULL	
+active	enum('Y','N')	YES		NULL	
+phone_type	varchar(50)	YES		NULL	
+fullname	varchar(50)	YES		NULL	
+company	varchar(10)	YES		NULL	
+picture	varchar(19)	YES		NULL	
+messages	int(4)	YES		NULL	
+old_messages	int(4)	YES		NULL	
+protocol	enum('SIP','PJSIP','Zap','IAX2','EXTERNAL')	YES		SIP	
+local_gmt	varchar(6)	YES		-5.00	
+ASTmgrUSERNAME	varchar(20)	YES		cron	
+ASTmgrSECRET	varchar(20)	YES		1234	
+login_user	varchar(20)	YES		NULL	
+login_pass	varchar(100)	YES		NULL	
+login_campaign	varchar(10)	YES		NULL	
+park_on_extension	varchar(10)	YES		8301	
+conf_on_extension	varchar(10)	YES		8302	
+VICIDIAL_park_on_extension	varchar(10)	YES		8301	
+VICIDIAL_park_on_filename	varchar(10)	YES		park	
+monitor_prefix	varchar(10)	YES		8612	
+recording_exten	varchar(10)	YES		8309	
+voicemail_exten	varchar(10)	YES		8501	
+voicemail_dump_exten	varchar(20)	YES		85026666666666	
+ext_context	varchar(20)	YES		default	
+dtmf_send_extension	varchar(100)	YES		local/8500998@default	
+call_out_number_group	varchar(100)	YES		Zap/g2/	
+client_browser	varchar(100)	YES		/usr/bin/mozilla	
+install_directory	varchar(100)	YES		/usr/local/perl_TK	
+local_web_callerID_URL	varchar(255)	YES		http://www.vicidial.org/test_callerid_output.php	
+VICIDIAL_web_URL	varchar(255)	YES		http://www.vicidial.org/test_VICIDIAL_output.php	
+AGI_call_logging_enabled	enum('0','1')	YES		1	
+user_switching_enabled	enum('0','1')	YES		1	
+conferencing_enabled	enum('0','1')	YES		1	
+admin_hangup_enabled	enum('0','1')	YES		0	
+admin_hijack_enabled	enum('0','1')	YES		0	
+admin_monitor_enabled	enum('0','1')	YES		1	
+=== VICIPHONE WS DEFAULT ===
+153:$ws_server = '';
+166:		$ws_server = $value;
+167:		$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+=== CARRIER LOG RECENT ===
+=== DONE ===
+
+--- EXIT: 0 ---

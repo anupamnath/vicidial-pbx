@@ -1,0 +1,25 @@
+VARDB_user => cron
+VARDB_pass => 1234
+===PS===
+root      1428  0.0  1.1 215888 46188 ?        Ss   Dec08   1:17 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+root      2043  0.0  0.0   9248  2692 ?        Ss   Dec08   5:27 SCREEN -L -S asterisk
+root      2049  2.9  2.0 1197140 81744 pts/2   S<l+ Dec08 221:45 /usr/sbin/asterisk -vvvvvvvvvvvvvvvvvvvvvgcT
+wwwrun    3281  0.0  0.5 216724 20292 ?        S    04:05   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun    3283  0.0  0.5 216728 20164 ?        S    04:05   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+===SIPFILES===
+extensions-vicidial.conf
+extensions.ael
+extensions.conf
+extensions.lua
+extensions_minivm.conf
+pjsip-vicidial.conf
+pjsip.conf
+pjsip_notify.conf
+pjsip_wizard-vicidial.conf
+pjsip_wizard.conf
+sip-vicidial.conf
+sip.conf
+sip_notify.conf
+===DONE===
+
+--- EXIT: 0 ---

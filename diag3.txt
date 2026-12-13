@@ -1,0 +1,85 @@
+=== AGI FILES ===
+=== AGI.SPOOLER / PORT 4577 ===
+LISTEN 0      10           0.0.0.0:8088       0.0.0.0:*    users:(("asterisk",pid=2049,fd=7))                                                                                                                                                                                                                                                                                                                                      
+LISTEN 0      10           0.0.0.0:8089       0.0.0.0:*    users:(("asterisk",pid=2049,fd=8))                                                                                                                                                                                                                                                                                                                                      
+LISTEN 0      4096               *:4577             *:*    users:(("FastAGI_log.pl",pid=2000,fd=3),("FastAGI_log.pl",pid=1999,fd=3),("FastAGI_log.pl",pid=1998,fd=3),("FastAGI_log.pl",pid=1997,fd=3),("FastAGI_log.pl",pid=1996,fd=3),("FastAGI_log.pl",pid=1947,fd=3))                                                                                                                                                           
+root      1946  0.0  0.0   9116  2560 ?        Ss   Dec08   0:00 /usr/bin/SCREEN -d -m -S ASTfastlog /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1947  0.0  0.6  32412 25344 pts/6    Ss+  Dec08   0:29 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1996  0.0  0.4  32412 18808 pts/6    S+   Dec08   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1997  0.0  0.4  32412 18680 pts/6    S+   Dec08   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1998  0.0  0.4  32412 18680 pts/6    S+   Dec08   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+=== AGI DEBUG TEST (call_log) ===
+/etc/asterisk/extensions-vicidial.conf:35:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:53:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:77:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:87:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:174:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+/etc/asterisk/extensions-vicidial.conf:179:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:246:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:260:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:268:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+/etc/asterisk/extensions-vicidial.conf:279:exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+=== TLS PROBE 5060 ===
+807BD7C21F7F0000:error:8000006F:system library:BIO_connect:Connection refused:crypto/bio/bio_sock2.c:114:calling connect()
+807BD7C21F7F0000:error:10000067:BIO routines:BIO_connect:connect error:crypto/bio/bio_sock2.c:116:
+connect:errno=111
+=== TLS PROBE 8089 ===
+Can't use SSL_get_servername
+depth=3 C = US, O = Internet Security Research Group, CN = ISRG Root X2
+verify return:1
+depth=2 C = US, O = ISRG, CN = Root YE
+verify return:1
+depth=1 C = US, O = Let's Encrypt, CN = YE2
+verify return:1
+depth=0 CN = calling.cloakshield.info
+=== WS UPGRADE PROBE 8089/ws ===
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+Sec-WebSocket-Protocol: sip
+
+=== WS UPGRADE PROBE 8089/ ===
+HTTP/1.1 404 Not Found
+Server: Asterisk
+Date: Sun, 13 Dec 2026 11:45:10 GMT
+Cache-Control: no-cache, no-store
+Content-type: text/html
+Content-Length: 240
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+<html><head>
+<title>404 Not Found</title>
+</head><body>
+<h1>Not Found</h1>
+=== COUNTS ===
+vlog
+0
+clog
+0
+vdl
+0
+=== DEFAULT CONTEXT ===
+[ Context 'default' created by 'pbx_config' ]
+  '#' =>            1. Playback(invalid)                          [extensions.conf:103]
+                    2. Hangup()                                   [extensions.conf:104]
+  '34567890123456789' => 1. Answer()                                   [extensions.conf:445]
+                    2. Goto(monitor,s,1)                          [extensions.conf:446]
+                    3. Hangup()                                   [extensions.conf:447]
+  '8159' =>         1. ZapBarge()                                 [extensions.conf:325]
+                    2. Hangup()                                   [extensions.conf:326]
+  '8162' =>         1. Dial(${TRUNKblind}/34567890123456789,55,to) [extensions.conf:442]
+                    2. Hangup()                                   [extensions.conf:443]
+  '8300' =>         1. Hangup()                                   [extensions.conf:349]
+  '8301' =>         1. Answer()                                   [extensions.conf:387]
+                    2. AGI(park_CID.agi)                          [extensions.conf:388]
+                    3. Playback(park)                             [extensions.conf:389]
+                    4. Hangup()                                   [extensions.conf:390]
+  '8302' =>         1. Answer()                                   [extensions.conf:399]
+                    2. Playback(conf)                             [extensions.conf:400]
+                    3. Hangup()                                   [extensions.conf:401]
+  '8303' =>         1. Answer()                                   [extensions.conf:391]
+                    2. AGI(park_CID.agi)                          [extensions.conf:392]
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,38 @@
+Sun Dec 13 13:45:02 UTC 2026
+=== PROBE: 0019094040795 ===
+=== PROBETEST TRACE ===
+[2026-12-13 13:37:15.369] VERBOSE[5976] dial.c: Called 19094040795@probetest
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:1] ExecIf("Local/19094040795@probetest-0000000e;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:2] Dial("Local/19094040795@probetest-0000000e;2", "PJSIP/19094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:37:15.537] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:3] Hangup("Local/19094040795@probetest-0000000e;2", "") in new stack
+[2026-12-13 13:37:15.537] VERBOSE[5978][C-00000016] pbx.c: Spawn extension (probetest, 19094040795, 3) exited non-zero on 'Local/19094040795@probetest-0000000e;2'
+[2026-12-13 13:45:02.679] VERBOSE[7081] dial.c: Called 0019094040795@probetest
+[2026-12-13 13:45:02.684] VERBOSE[7083][C-0000001a] pbx.c: Executing [0019094040795@probetest:1] ExecIf("Local/0019094040795@probetest-00000012;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:45:02.684] VERBOSE[7083][C-0000001a] pbx.c: Executing [0019094040795@probetest:2] Dial("Local/0019094040795@probetest-00000012;2", "PJSIP/0019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:45:02.907] VERBOSE[7083][C-0000001a] pbx.c: Executing [0019094040795@probetest:3] Hangup("Local/0019094040795@probetest-00000012;2", "") in new stack
+[2026-12-13 13:45:02.907] VERBOSE[7083][C-0000001a] pbx.c: Spawn extension (probetest, 0019094040795, 3) exited non-zero on 'Local/0019094040795@probetest-00000012;2'
+=== RAW WINDOW ===
+G=399931
+INVITE sip:0019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=4965bf34-fd76-48da-a5d1-317f7d83ddc1
+To: <sip:0019094040795@69.197.176.87>
+Content-Length:   235
+c=IN IP4 78.17.72.209
+m=audio 10722 RTP/AVP 0 101
+SIP/2.0 100 Trying
+From: <sip:19094040795@78.17.72.209>;tag=4965bf34-fd76-48da-a5d1-317f7d83ddc1
+To: <sip:0019094040795@69.197.176.87>;tag=4afe6bbc512f077a
+Server: VOS3000 V2.1.8.05
+Content-Length: 0
+SIP/2.0 404 Not Found
+From: <sip:19094040795@78.17.72.209>;tag=4965bf34-fd76-48da-a5d1-317f7d83ddc1
+To: <sip:0019094040795@69.197.176.87>;tag=0b2cae944d701609
+Content-Length: 0
+ACK sip:0019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=4965bf34-fd76-48da-a5d1-317f7d83ddc1
+To: <sip:0019094040795@69.197.176.87>;tag=0b2cae944d701609
+Content-Length:  0
+[2026-12-13 13:45:02.906] VERBOSE[7083][C-0000001a] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+=== DONE ===
+
+--- EXIT: 0 ---

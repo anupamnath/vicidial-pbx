@@ -1,0 +1,46 @@
+=== SET CLEAN CODECS FOR WEBRTC PHONES ===
+extension	codecs_list
+gs103	ulaw,alaw
+gs104	ulaw,alaw
+=== REBUILD FLAG ===
+=== WAIT FOR KEEPALIVE (85s) ===
+=== WIZARD FILE CODEC LINES ===
+23:endpoint/disallow=all
+24:endpoint/allow=ulaw
+25:endpoint/allow=alaw
+65:endpoint/disallow=all
+66:endpoint/allow=ulaw
+67:endpoint/allow=alaw
+=== LIVE gs103 ALLOW ===
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+ allow                              : (ulaw|alaw)
+ allow_overlap                      : true
+=== FLAG RESET? ===
+rebuild_conf_files
+N
+=== FINAL STATE ===
+carrier_id	server_ip	active
+CLOAK020	78.17.72.209	Y
+*************************** 1. row ***************************
+              server_ip: 78.17.72.209
+         web_socket_url: wss://calling.cloakshield.info:8089/ws
+external_web_socket_url: wss://calling.cloakshield.info:8089/ws
+      Aor:  Cloak020                                             1
+    Contact:  Cloak020/sip:cloak020@69.197.176.87          601a7d6cee Avail       130.729
+
+      Aor:  gs103                                                1
+
+      Aor:  gs104                                                1
+
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:175]
+                    3. Hangup()                                   [extensions-vicidial.conf:176]
+
+-= 1 extension (3 priorities) in 1 context. =-
+=== DONE ===
+
+--- EXIT: 0 ---

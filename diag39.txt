@@ -1,0 +1,19 @@
+Sun Dec 13 13:37:51 UTC 2026
+=== PROBETEST IN CONF? ===
+1
+=== PROBETEST TRACE (probe result) ===
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:1] ExecIf("Local/19094040795@probetest-0000000e;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:2] Dial("Local/19094040795@probetest-0000000e;2", "PJSIP/19094040795@Cloak020,60,To") in new stack
+=== GATEWAY RESPONSES FOR bare 1909 ===
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+ACK sip:19094040795@69.197.176.87 SIP/2.0
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+ACK sip:19094040795@69.197.176.87 SIP/2.0
+=== PROBE LOOP TAIL ===
+13:28:59 cause=SIP 480 Temporarily Unavailable out=
+13:31:29 cause=SIP 480 Temporarily Unavailable out=
+13:33:59 cause=SIP 480 Temporarily Unavailable out=
+13:36:30 cause=SIP 480 Temporarily Unavailable out=
+=== DONE ===
+
+--- EXIT: 0 ---

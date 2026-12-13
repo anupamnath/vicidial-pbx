@@ -1,0 +1,15 @@
+=== STATE CHECK ===
+extension	login	protocol	template_id	active
+gs102	gs102	SIP		Y
+callin	callin	EXTERNAL		Y
+gs103	gs103	PJSIP	VICIphonePJSIP	Y
+gs104	gs104	PJSIP	VICIphonePJSIP	Y
+user	full_name	user_level	user_group	phone_login	active
+1003	Client Agent 03	1	Agent	gs103	Y
+1004	Client Agent 04	1	Agent	gs104	Y
+server_ip	rebuild_conf_files
+78.17.72.209	Y
+-rw-r--r-- 1 root root 29835 Dec 13 11:31 /root/vici-backup-2026-12-13-1131.sql
+=== DONE ===
+
+--- EXIT: 0 ---

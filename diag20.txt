@@ -1,0 +1,29 @@
+=== DATE ===
+Sun Dec 13 12:36:09 UTC 2026
+=== CURRENT ROUTE BLOCK STATE ===
+174:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+175:exten => _020X.,n,Set(CALLERID(num)=19094040795)
+176:exten => _020X.,n,Set(CALLERID(name)=CloakTest)
+177:exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+178:exten => _020X.,n,Hangup()
+179-
+180-[vicidial-auto-internal]
+181-exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+182-; Voicemail Extensions:
+183-exten => _85026666666666.,1,Wait(1)
+184-exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+=== TEST CALL EVIDENCE 12:35-12:39 ===
+[2026-12-13 12:35:22.250] VERBOSE[30706][C-00000007] pbx.c: Executing [02019094040795@default:3] Set("Local/02019094040795@default-00000004;2", "CALLERID(name)=CloakTest") in new stack
+[2026-12-13 12:35:22.258] VERBOSE[30706][C-00000007] app_dial.c: Called PJSIP/02019094040795@Cloak020
+=== ENSURE REVERTED ===
+Dialplan reloaded.
+REVERTED
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:175]
+                    3. Hangup()                                   [extensions-vicidial.conf:176]
+
+-= 1 extension (3 priorities) in 1 context. =-
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,34 @@
+=== DATE ===
+Sun Dec 13 12:38:54 UTC 2026
+=== ROW (AFTER) ===
+*************************** 1. row ***************************
+    carrier_id: CLOAK020
+dialplan_entry: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+=== SERVERS COLUMNS ===
+Field	Type	Null	Key	Default	Extra
+server_id	varchar(10)	NO	PRI	NULL	
+server_description	varchar(255)	YES		NULL	
+server_ip	varchar(15)	NO		NULL	
+active	enum('Y','N')	YES		NULL	
+asterisk_version	varchar(20)	YES		1.4.21.2	
+max_vicidial_trunks	smallint(4)	YES		23	
+telnet_host	varchar(20)	NO		localhost	
+telnet_port	int(5)	NO		5038	
+ASTmgrUSERNAME	varchar(20)	NO		cron	
+ASTmgrSECRET	varchar(20)	NO		1234	
+ASTmgrUSERNAMEupdate	varchar(20)	NO		updatecron	
+ASTmgrUSERNAMElisten	varchar(20)	NO		listencron	
+ASTmgrUSERNAMEsend	varchar(20)	NO		sendcron	
+local_gmt	varchar(6)	YES		-5.00	
+=== SET REBUILD FLAG ===
+--------------
+select VicidialID,server_ip,rebuild_conf_files from asterisk.servers
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'VicidialID' in 'SELECT'
+=== DONE ===
+
+--- EXIT: 0 ---

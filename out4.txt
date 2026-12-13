@@ -1,0 +1,11 @@
+=== DATABASES ===
+Database
+asterisk
+information_schema
+test
+=== CARRIER TABLE ===
+=== USERS ===
+=== GROUPS ===
+=== DONE ===
+
+--- EXIT: 0 ---

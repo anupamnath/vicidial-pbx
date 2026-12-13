@@ -1,0 +1,62 @@
+=== DATE ===
+Sun Dec 13 12:39:24 UTC 2026
+=== DB ROW NOW ===
+*************************** 1. row ***************************
+dialplan_entry: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+=== SERVERS STATE ===
+server_id	server_ip	rebuild_conf_files
+vicibox12	78.17.72.209	N
+=== RE-SET REBUILD FLAG ===
+=== WAIT FOR KEEPALIVE (95s) ===
+server_id	rebuild_conf_files
+vicibox12	N
+=== GENERATED FILE BLOCK ===
+171-exten => _99809*.,n,Hangup()
+172-; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+173-; Outbound prefix 020 routed to gateway 69.197.176.87
+174:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+175:exten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))
+176:exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+177:exten => _020X.,n,Hangup()
+178-
+179-[vicidial-auto-internal]
+180-exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+181-; Voicemail Extensions:
+182-exten => _85026666666666.,1,Wait(1)
+183-exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+184-exten => _85026666666666.,n,Hangup()
+=== DIALPLAN RELOAD + SHOW ===
+Dialplan reloaded.
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== LIVE TEST CALL ===
+PJSIP Logging enabled
+PJSIP Logging disabled
+last INVITE at line 2070860
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+SIP/2.0 100 Trying
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+Server: VOS3000 V2.1.8.05
+SIP/2.0 180 Ringing
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+Server: VOS3000 V2.1.8.05
+From: <sip:1@1>;tag=1
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+SIP/2.0 180 Ringing
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+Server: VOS3000 V2.1.8.05
+From: <sip:1@1>;tag=1
+SIP/2.0 401 Unauthorized
+=== DONE ===
+
+--- EXIT: 0 ---

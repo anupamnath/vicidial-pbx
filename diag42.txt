@@ -1,0 +1,28 @@
+Sun Dec 13 13:42:06 UTC 2026
+=== ALL PROBETEST LINES ===
+[2026-12-13 13:37:15.369] VERBOSE[5976] dial.c: Called 19094040795@probetest
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:1] ExecIf("Local/19094040795@probetest-0000000e;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:37:15.374] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:2] Dial("Local/19094040795@probetest-0000000e;2", "PJSIP/19094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:37:15.537] VERBOSE[5978][C-00000016] pbx.c: Executing [19094040795@probetest:3] Hangup("Local/19094040795@probetest-0000000e;2", "") in new stack
+[2026-12-13 13:37:15.537] VERBOSE[5978][C-00000016] pbx.c: Spawn extension (probetest, 19094040795, 3) exited non-zero on 'Local/19094040795@probetest-0000000e;2'
+=== SIP RX/TX 13:37:1x-5x ===
+[2026-12-13 13:37:10.693] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:157.15.110.131:40764 --->
+[2026-12-13 13:37:10.699] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (355 bytes) to UDP:157.15.110.131:40764 --->
+[2026-12-13 13:37:10.925] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:157.15.111.138:47940 --->
+[2026-12-13 13:37:10.926] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (355 bytes) to UDP:157.15.111.138:47940 --->
+[2026-12-13 13:37:12.845] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (422 bytes) to UDP:69.197.176.87:5060 --->
+[2026-12-13 13:37:12.971] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+[2026-12-13 13:37:13.981] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:160.187.122.181:41955 --->
+[2026-12-13 13:37:13.983] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (356 bytes) to UDP:160.187.122.181:41955 --->
+[2026-12-13 13:37:14.832] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:95.38.54.123:41515 --->
+[2026-12-13 13:37:14.833] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (353 bytes) to UDP:95.38.54.123:41515 --->
+[2026-12-13 13:37:15.403] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (994 bytes) to UDP:69.197.176.87:5060 --->
+[2026-12-13 13:37:15.526] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (393 bytes) from UDP:69.197.176.87:5060 --->
+[2026-12-13 13:37:15.529] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (369 bytes) from UDP:69.197.176.87:5060 --->
+[2026-12-13 13:37:15.536] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (400 bytes) to UDP:69.197.176.87:5060 --->
+=== PROBE LOOP ===
+13:39:00 cause=SIP 480 Temporarily Unavailable out=
+13:41:30 cause=SIP 480 Temporarily Unavailable out=
+=== DONE ===
+
+--- EXIT: 0 ---

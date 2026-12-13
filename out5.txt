@@ -1,0 +1,36 @@
+vicidial_agent_dial_campaigns
+vicidial_campaign_agents
+vicidial_campaign_cid_areacodes
+vicidial_campaign_dnc
+vicidial_campaign_hotkeys
+vicidial_campaign_hour_counts
+vicidial_campaign_hour_counts_archive
+vicidial_campaign_server_stats
+vicidial_campaign_stats
+vicidial_campaign_stats_debug
+vicidial_campaign_statuses
+vicidial_campaigns
+vicidial_campaigns_list_mix
+vicidial_carrier_hour_counts
+vicidial_carrier_hour_counts_archive
+vicidial_carrier_log
+vicidial_carrier_log_archive
+vicidial_server_carriers
+vicidial_users
+=== COUNTS ===
+users
+5
+--------------
+select count(*) as groups_n from vicidial_groups
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.vicidial_groups' doesn't exist
+=== CARRIER ===
+--------------
+select * from CARRIER
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.CARRIER' doesn't exist
+=== DONE ===
+
+--- EXIT: 0 ---

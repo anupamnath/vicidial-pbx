@@ -1,0 +1,45 @@
+=== DATE ===
+Sun Dec 13 13:23:58 UTC 2026
+=== ORIGINATE TEST (no display name; CLI set by route ExecIf) ===
+=== TEST TRACE ===
+[2026-12-13 13:08:56.294] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-0000000f", "") in new stack
+[2026-12-13 13:19:39.599] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000011", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:19:39.633] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-00000011", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:19:39.633] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-00000011", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:19:39.785] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-00000011", "") in new stack
+[2026-12-13 13:20:38.003] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000013", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:20:38.037] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-00000013", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:20:38.038] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-00000013", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:20:38.198] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-00000013", "") in new stack
+[2026-12-13 13:23:58.884] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000006;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:23:58.937] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:2] ExecIf("Local/02019094040795@default-00000006;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:23:58.938] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:3] Dial("Local/02019094040795@default-00000006;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:4] Hangup("Local/02019094040795@default-00000006;2", "") in new stack
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000006;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:23:59.163] VERBOSE[4179][C-0000000c] res_agi.c: <Local/02019094040795@default-00000006;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== LAST GATEWAY INVITE WINDOW ===
+line 2075774
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>
+Contact: <sip:Asterisk@78.17.72.209:5060>
+User-Agent: Asterisk
+SIP/2.0 100 Trying
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+Server: VOS3000 V2.1.8.05
+SIP/2.0 480 Temporarily Unavailable
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+Server: VOS3000 V2.1.8.05
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+User-Agent: Asterisk
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=f
+=== DONE ===
+
+--- EXIT: 0 ---

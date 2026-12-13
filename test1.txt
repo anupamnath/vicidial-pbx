@@ -1,0 +1,80 @@
+=== ENCRYPTION CHECK (viciphone.php 58-95) ===
+// user / pass / port / get / post 
+// data in the URL that is logged or displayed
+$base_referring_url = $ref_url_array['scheme'] . "://" . $ref_url_array['host'] . $ref_url_array['path'];
+
+// Create the debug log string
+$log_string = date("Y-m-d H:i:s");
+$log_string .= "\t";
+if (!empty($_SERVER['REMOTE_ADDR'])) {
+	$log_string .= $_SERVER['REMOTE_ADDR'];
+}
+$log_string .= "\t";
+$log_string .= $base_referring_url;
+$log_string .= "\t";
+if (!empty($_SERVER['HTTP_USER_AGENT'])) {
+	$log_string .= $_SERVER['HTTP_USER_AGENT'];
+}
+$log_string .= "\t";
+$log_string .= get_browser(null,true);
+$log_string .= "\n";
+
+if ( $debug_access_log ) {
+	// log it
+	file_put_contents( "debug/viciphone_access.log",$log_string,FILE_APPEND );
+}
+
+// Encryption Check
+if ( $ref_url_array['scheme'] != 'https' ) {
+        // Remote address is not https
+        // Throw and Alert and exit
+        echo "<script language='javascript'>";
+        echo "alert('Referring URL ( $base_referring_url ) is not encrypted. VICIphone cannot load without encryption. Please make sure you are using the correct URL.')";
+        echo "</script>";
+        exit;
+}
+
+
+// whether debug should be enabled
+$debug_enabled = false;
+=== CODECS_LIST ===
+extension	codecs_list
+gs102	
+callin	
+gs103	
+gs104	
+=== SIP LOGGER ON ===
+PJSIP Logging enabled
+=== TEST ORIGINATE VIA ROUTE (max ~75s) ===
+  There are two ways to use this command. A call can be originated between a
+channel and a specific application, or between a channel and an extension in
+the dialplan. This is similar to call files or the manager originate action.
+Calls originated with this command are given a timeout of 30 seconds.
+
+Usage1: channel originate <tech/data> application <appname> [appdata]
+  This will originate a call between the specified channel tech/data and the
+given application. Arguments to the application are optional. If the given
+arguments to the application include spaces, all of the arguments to the
+application need to be placed in quotation marks.
+
+Usage2: channel originate <tech/data> extension [exten@][context]
+  This will originate a call between the specified channel tech/data and the
+given extension. If no context is specified, the 'default' context will be
+used. If no extension is given, the 's' extension will be used.
+=== LOGGER OFF ===
+PJSIP Logging disabled
+=== SIP TRACE WITH GATEWAY ===
+[2026-12-13 11:35:12.076] VERBOSE[2049] pbx_variables.c: Setting global variable 'CLOAK020TRK' to 'Cloak020'
+[2026-12-13 11:35:27.971] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:35:27.972] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 is now Reachable.  RTT: 127.122 msec
+=== VICIDIAL_LOG AFTER TEST ===
+--------------
+select uniqueid,status,lead_phone_code,call_date from vicidial_log order by call_date desc limit 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'lead_phone_code' in 'SELECT'
+=== PYTHON3 ===
+Python 3.6.15
+=== DONE ===
+
+--- EXIT: 0 ---

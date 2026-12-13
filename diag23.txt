@@ -1,0 +1,99 @@
+=== DATE ===
+Sun Dec 13 12:38:01 UTC 2026
+Field	Type	Null	Key	Default	Extra
+carrier_id	varchar(15)	NO	PRI	NULL	
+carrier_name	varchar(50)	NO		NULL	
+registration_string	varchar(255)	YES		NULL	
+template_id	varchar(15)	NO		NULL	
+account_entry	text	YES		NULL	
+protocol	enum('SIP','PJSIP','PJSIP_WIZ','Zap','IAX2','EXTERNAL')	YES		SIP	
+globals_string	varchar(255)	YES		NULL	
+dialplan_entry	text	YES		NULL	
+server_ip	varchar(15)	NO	MUL	NULL	
+active	enum('Y','N')	YES		Y	
+carrier_description	varchar(255)	YES		NULL	
+user_group	varchar(20)	YES		---ALL---	
+=== ROW ===
+*************************** 1. row ***************************
+         carrier_id: OLD_SIPEXAMPLE
+       carrier_name: OLD TEST SIP carrier example
+registration_string: register => testcarrier:test@10.10.10.15:5060
+        template_id: --NONE--
+      account_entry: [testcarrier]
+disallow=all
+allow=ulaw
+type=friend
+username=testcarrier
+secret=test
+host=dynamic
+dtmfmode=rfc2833
+context=trunkinbound
+
+           protocol: SIP
+     globals_string: TESTSIPTRUNK = SIP/testcarrier
+     dialplan_entry: exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _91999NXXXXXX,2,Dial(${TESTSIPTRUNK}/${EXTEN:2},${CAMPDTO},To)
+exten => _91999NXXXXXX,3,Hangup
+
+          server_ip: 10.10.10.15
+             active: N
+carrier_description: NULL
+         user_group: ---ALL---
+*************************** 2. row ***************************
+         carrier_id: OLD_IAXEXAMPLE
+       carrier_name: OLD TEST IAX carrier example
+registration_string: register => testcarrier:test@10.10.10.15:4569
+        template_id: --NONE--
+      account_entry: [testcarrier]
+disallow=all
+allow=ulaw
+type=friend
+accountcode=testcarrier
+secret=test
+host=dynamic
+context=trunkinbound
+
+           protocol: IAX2
+     globals_string: TESTIAXTRUNK = IAX2/testcarrier
+     dialplan_entry: exten => _71999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _71999NXXXXXX,2,Dial(${TESTIAXTRUNK}/${EXTEN:2},${CAMPDTO},To)
+exten => _71999NXXXXXX,3,Hangup
+
+          server_ip: 10.10.10.15
+             active: N
+carrier_description: NULL
+         user_group: ---ALL---
+*************************** 3. row ***************************
+         carrier_id: SIPExample
+       carrier_name: SIP Example
+registration_string: 
+        template_id: --NONE--
+      account_entry: [ExampleSIP]
+type = peer
+context = trunkinbound
+usecallerid = yes
+trustrpid = no
+sendrpid = yes
+host = 10.10.10.15
+qualify = yes
+insecure = port,invite
+disallow = all
+allow = ulaw
+dtmfmode = auto
+           protocol: SIP
+     globals_string: SIPTRUNK = SIP/ExampleSIP
+     dialplan_entry: exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _91999NXXXXXX,2,Dial(${SIPTRUNK}/${EXTEN:1},${CAMPDTO},To)
+exten => _91999NXXXXXX,3,Hangup
+          server_ip: 0.0.0.0
+             active: N
+carrier_description: A SIP example carrier using IP Authentication
+         user_group: ---ALL---
+*************************** 4. row ***************************
+         carrier_id: PJSIPExample
+       carrier_name: PJSIP Example
+registration_string: 
+        template_id: --NONE--
+=== DONE ===
+
+--- EXIT: 0 ---

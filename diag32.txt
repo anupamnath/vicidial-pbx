@@ -1,0 +1,124 @@
+=== DATE ===
+Sun Dec 13 13:21:58 UTC 2026
+=== ROUTE TRACES since 13:16 ===
+[2026-12-13 13:19:39.599] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000011", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:19:39.633] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-00000011", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:19:39.633] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-00000011", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:19:39.785] VERBOSE[3637][C-0000000a] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-00000011", "") in new stack
+[2026-12-13 13:20:38.003] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000013", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:20:38.037] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-00000013", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:20:38.038] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-00000013", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:20:38.198] VERBOSE[3744][C-0000000b] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-00000013", "") in new stack
+=== HVCAUSES since 13:16 ===
+[2026-12-13 13:19:39.785] VERBOSE[3637][C-0000000a] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000011", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:19:39.810] VERBOSE[3637][C-0000000a] res_agi.c: <PJSIP/gs103-00000011>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 13:20:38.198] VERBOSE[3744][C-0000000b] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000013", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:20:38.234] VERBOSE[3744][C-0000000b] res_agi.c: <PJSIP/gs103-00000013>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== LAST GATEWAY INVITE + RESPONSES ===
+last gateway INVITE at line 2074220
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>
+Contact: <sip:Asterisk@78.17.72.209:5060>
+User-Agent: Asterisk
+SIP/2.0 100 Trying
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+Server: VOS3000 V2.1.8.05
+SIP/2.0 480 Temporarily Unavailable
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+Server: VOS3000 V2.1.8.05
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+User-Agent: Asterisk
+SIP/2.0 480 Temporarily Unavailable
+From: "gs103" <sip:gs103@78.17.72.209>;tag=0buqk6olr9
+To: <sip:02019094040795@78.17.72.209>;tag=33cde182-e7e9-4dec-86c6-ca82731cd4d2
+To: <sip:02019094040795@78.17.72.209>;tag=33cde182-e7e9-4dec-86c6-ca82731cd4d2
+From: "gs103" <sip:gs103@78.17.72.209>;tag=0buqk6olr9
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=f
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=6
+From: <sip:Cloak020@78.17.72.209>;tag=41d0afea-7f1c-4d4c-9562-8d6ac0703db4
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+User-Agent: Asterisk
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=41d0afea-7f1c-4d4c-9562-8d6ac0703db4
+To: <sip:cloak020@69.197.176.87>
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=8
+From: <sip:Cloak020@78.17.72.209>;tag=7d7cf01f-e7db-463b-be2e-b7bd3b336367
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+User-Agent: Asterisk
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=7d7cf01f-e7db-463b-be2e-b7bd3b336367
+To: <sip:cloak020@69.197.176.87>
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=2
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=1
+=== LAST PHONE-SIDE INVITE ===
+last phone INVITE at line 2074135
+INVITE sip:02019094040795@78.17.72.209 SIP/2.0
+To: <sip:02019094040795@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=0buqk6olr9
+Contact: <sip:9ntka2cn@192.0.2.199;transport=wss;ob>
+SIP/2.0 100 Trying
+From: "gs103" <sip:gs103@78.17.72.209>;tag=0buqk6olr9
+To: <sip:02019094040795@78.17.72.209>
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>
+Contact: <sip:Asterisk@78.17.72.209:5060>
+SIP/2.0 100 Trying
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+SIP/2.0 480 Temporarily Unavailable
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+From: "gs103" <sip:19094040795@78.17.72.209>;tag=bb77cc0e-7b02-423d-9872-8001fb024f2e
+To: <sip:02019094040795@69.197.176.87>;tag=71ab477f1f2599e5
+=== CHANNELS NOW ===
+=== CLOAK020 ENDPOINT ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Aor:  Cloak020                                           1
+      Contact:  Cloak020/sip:cloak020@69.197.176.87        601a7d6cee Avail       126.805
+   Identify:  Cloak020/Cloak020
+        Match: 69.197.176.87/32
+
+
+ ParameterName                      : ParameterValue
+=== DONE ===
+
+--- EXIT: 0 ---

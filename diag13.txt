@@ -1,0 +1,47 @@
+=== DATE ===
+Sun Dec 13 12:24:14 UTC 2026
+=== TEST CHANNELS C-00000005/6/7 full trace ===
+[2026-12-13 12:23:47.971] VERBOSE[29133][C-00000005] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000002;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:23:48.011] VERBOSE[29133][C-00000005] res_agi.c: <Local/02019094040795@default-00000002;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:23:48.011] VERBOSE[29133][C-00000005] pbx.c: Executing [02019094040795@default:2] Dial("Local/02019094040795@default-00000002;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:23:48.015] VERBOSE[29148][C-00000006] pbx.c: Executing [020019094040795@default:1] AGI("Local/020019094040795@default-00000003;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:23:48.042] VERBOSE[29133][C-00000005] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:23:48.046] VERBOSE[29148][C-00000006] res_agi.c: <Local/020019094040795@default-00000003;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:23:48.047] VERBOSE[29148][C-00000006] pbx.c: Executing [020019094040795@default:2] Dial("Local/020019094040795@default-00000003;2", "PJSIP/020019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:23:48.054] VERBOSE[29148][C-00000006] app_dial.c: Called PJSIP/020019094040795@Cloak020
+[2026-12-13 12:23:48.224] VERBOSE[29148][C-00000006] app_dial.c: No one is available to answer at this time (1:0/0/0)
+[2026-12-13 12:23:48.224] VERBOSE[29148][C-00000006] pbx.c: Executing [020019094040795@default:3] Hangup("Local/020019094040795@default-00000003;2", "") in new stack
+[2026-12-13 12:23:48.224] VERBOSE[29148][C-00000006] pbx.c: Spawn extension (default, 020019094040795, 3) exited non-zero on 'Local/020019094040795@default-00000003;2'
+[2026-12-13 12:23:48.225] VERBOSE[29148][C-00000006] pbx.c: Executing [h@default:1] AGI("Local/020019094040795@default-00000003;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 12:23:48.253] VERBOSE[29148][C-00000006] res_agi.c: <Local/020019094040795@default-00000003;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 12:24:07.121] VERBOSE[29133][C-00000005] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:24:07.122] VERBOSE[29133][C-00000005] pbx.c: Executing [02019094040795@default:3] Hangup("Local/02019094040795@default-00000002;2", "") in new stack
+[2026-12-13 12:24:07.122] VERBOSE[29133][C-00000005] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'Local/02019094040795@default-00000002;2'
+[2026-12-13 12:24:07.122] VERBOSE[29133][C-00000005] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000002;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:24:07.160] VERBOSE[29133][C-00000005] res_agi.c: <Local/02019094040795@default-00000002;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+=== HANGUP CAUSES since 12:23 ===
+[2026-12-13 12:23:48.225] VERBOSE[29148][C-00000006] pbx.c: Executing [h@default:1] AGI("Local/020019094040795@default-00000003;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 12:23:48.253] VERBOSE[29148][C-00000006] res_agi.c: <Local/020019094040795@default-00000003;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 12:24:07.121] VERBOSE[29133][C-00000005] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:24:07.122] VERBOSE[29133][C-00000005] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000002;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:24:07.160] VERBOSE[29133][C-00000005] res_agi.c: <Local/02019094040795@default-00000002;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+=== SIP RESPONSES in window ===
+=== CHANNELS NOW ===
+=== CARRIER LOG COLUMNS ===
+Field	Type	Null	Key	Default	Extra
+uniqueid	varchar(20)	NO	PRI	NULL	
+call_date	datetime	YES	MUL	NULL	
+server_ip	varchar(15)	NO		NULL	
+lead_id	int(9) unsigned	YES	MUL	NULL	
+hangup_cause	tinyint(1) unsigned	YES		0	
+dialstatus	varchar(16)	YES		NULL	
+channel	varchar(100)	YES		NULL	
+dial_time	smallint(3) unsigned	YES		0	
+answered_time	smallint(4) unsigned	YES		0	
+sip_hangup_cause	smallint(4) unsigned	YES		0	
+sip_hangup_reason	varchar(50)	YES			
+caller_code	varchar(30)	YES			
+=== CARRIER LOG last 2 ===
+=== DONE ===
+
+--- EXIT: 0 ---

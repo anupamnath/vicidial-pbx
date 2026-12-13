@@ -1,0 +1,10 @@
+date
+echo '=== ORIGINATE (same command that connected at 12:41) ==='
+asterisk -rx 'originate Local/02019094040795@default application Wait(8)&Hangup() 30' 2>&1
+sleep 2
+tail -n 200000 /var/log/asterisk/messages > /tmp/w.txt
+G=$(grep -an 'INVITE sip:02019094040795@69.197.176.87' /tmp/w.txt | tail -1 | cut -d: -f1)
+echo "G=$G"
+sed -n "$((G-2)),$((G+150))p" /tmp/w.txt | grep -aE 'INVITE sip|^From:|^To:|SIP/2.0 [0-9]{3}|Server:|Reason|app_dial|making progress|Everyone|No one'
+rm -f /tmp/w.txt
+echo '=== DONE ==='

@@ -1,0 +1,17 @@
+=== TEMPLATE SEARCH ===
+=== SIP LOGGER ON ===
+PJSIP Logging enabled
+=== TEST 1: DIRECT GATEWAY LEG (timeout 45) ===
+=== TEST 2: VIA DIALPLAN ROUTE (timeout 75) ===
+=== LOGGER OFF ===
+PJSIP Logging disabled
+=== SIP TRACE WITH GATEWAY ===
+[2026-12-13 11:35:12.076] VERBOSE[2049] pbx_variables.c: Setting global variable 'CLOAK020TRK' to 'Cloak020'
+[2026-12-13 11:35:27.971] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:35:27.972] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 is now Reachable.  RTT: 127.122 msec
+[2026-12-13 11:48:33.006] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:48:33.006] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+=== VICIDIAL_LOG AFTER TESTS ===
+=== DONE ===
+
+--- EXIT: 0 ---

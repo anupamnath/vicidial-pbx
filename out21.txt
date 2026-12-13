@@ -1,0 +1,40 @@
+=== CRON ===
+### keepalive script for astguiclient processes
+* * * * * /usr/share/astguiclient/ADMIN_keepalive_ALL.pl
+=== PJSIP-VICIDIAL.CONF ===
+=== EXTENSIONS-VICIDIAL.CONF ===
+=== REBUILD FLAG ===
+rebuild_conf_files
+N
+=== LIVE ENDPOINTS ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+        Aor:  gs104                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+Objects found: 2
+
+=== LIVE DIALPLAN ===
+There is no existence of 0201234567890@vicidial-auto-external extension
+Command 'dialplan show 0201234567890@vicidial-auto-external' failed.
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,11 @@
+=== DATE ===
+Sun Dec 13 12:37:47 UTC 2026
+=== CARRIERS TABLE ===
+--------------
+select id,cname,account_entry from asterisk.vicidial_server_carriers
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'id' in 'SELECT'
+=== DONE ===
+
+--- EXIT: 0 ---

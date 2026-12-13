@@ -1,0 +1,37 @@
+=== DATE ===
+Sun Dec 13 13:25:18 UTC 2026
+=== GATEWAY INVITE INDEX (lines + timestamps) ===
+2070404-[2026-12-13 12:35:22.276] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+2070405-[2026-12-13 12:35:22.276] WARNING[29143] acl.c: Unable to lookup 'calling'
+2070406-[2026-12-13 12:35:22.277] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1020 bytes) to UDP:69.197.176.87:5060 --->
+2070407:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+--
+2070857-[2026-12-13 12:41:02.803] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+2070858-[2026-12-13 12:41:02.803] WARNING[29143] acl.c: Unable to lookup 'calling'
+2070859-[2026-12-13 12:41:02.805] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1001 bytes) to UDP:69.197.176.87:5060 --->
+2070860:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+--
+2073511-[2026-12-13 13:19:39.654] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+2073512-[2026-12-13 13:19:39.654] WARNING[29143] acl.c: Unable to lookup 'calling'
+2073513-[2026-12-13 13:19:39.655] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1014 bytes) to UDP:69.197.176.87:5060 --->
+2073514:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+--
+2074217-[2026-12-13 13:20:38.063] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+2074218-[2026-12-13 13:20:38.063] WARNING[29143] acl.c: Unable to lookup 'calling'
+2074219-[2026-12-13 13:20:38.064] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1017 bytes) to UDP:69.197.176.87:5060 --->
+2074220:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+--
+2075771-[2026-12-13 13:23:58.967] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+2075772-[2026-12-13 13:23:58.967] WARNING[29143] acl.c: Unable to lookup 'calling'
+2075773-[2026-12-13 13:23:58.969] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1001 bytes) to UDP:69.197.176.87:5060 --->
+2075774:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+=== PROBE A: fake 0201 number (route-match discriminator) ===
+[2026-12-13 13:25:21.209] VERBOSE[4392][C-0000000d] pbx.c: Executing [h@default:1] AGI("Local/02019095551234@default-00000007;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:25:21.251] VERBOSE[4392][C-0000000d] res_agi.c: <Local/02019095551234@default-00000007;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== PROBE B: real number again (transient check) ===
+[2026-12-13 13:23:59.163] VERBOSE[4179][C-0000000c] res_agi.c: <Local/02019094040795@default-00000006;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 13:25:22.201] VERBOSE[4402][C-0000000e] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000008;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:25:22.241] VERBOSE[4402][C-0000000e] res_agi.c: <Local/02019094040795@default-00000008;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,56 @@
+=== INSERT CARRIER RETRY ===
+rc=1
+carrier_id	protocol	server_ip	active	globals_string
+OLD_SIPEXAMPLE	SIP	10.10.10.15	N	TESTSIPTRUNK = SIP/testcarrier
+OLD_IAXEXAMPLE	IAX2	10.10.10.15	N	TESTIAXTRUNK = IAX2/testcarrier
+SIPExample	SIP	0.0.0.0	N	SIPTRUNK = SIP/ExampleSIP
+PJSIPExample	PJSIP	0.0.0.0	N	PJTRUNK=ExamplePJSIP
+PJSIPWIZExample	PJSIP_WIZ	0.0.0.0	N	WIZTRK=ExamplePJSIPWIZ
+=== DONE ===
+
+--- STDERR ---
+--------------
+INSERT INTO vicidial_server_carriers
+(carrier_id,carrier_name,registration_string,template_id,account_entry,protocol,globals_string,dialplan_entry,server_ip,active,carrier_description,user_group)
+VALUES
+('CLOAK020','CloakShield Route 020','','--NONE--',
+'[Cloak020]
+type = aor
+contact = sip:69.197.176.87
+qualify_frequency = 15
+maximum_expiration = 3600
+minimum_expiration = 60
+default_expiration = 120
+
+[Cloak020]
+type = identify
+endpoint = Cloak020
+match = 69.197.176.87
+
+[Cloak020]
+type = endpoint
+context = default
+dtmf_mode = rfc4733
+disallow = all
+allow = ulaw
+rtp_symmetric = yes
+rewrite_contact = yes
+rtp_timeout = 60
+use_ptime = yes
+direct_media = no
+trust_id_inbound = yes
+send_rpid = yes
+inband_progress = no
+tos_audio = ef
+language = en
+aors = Cloak020',
+'CLOAK020TRK=Cloak020',
+'exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()',
+'78.17.72.209','Y','Outbound prefix 020 routed to gateway 69.197.176.87','---ALL---')
+--------------
+
+ERROR 1136 (21S01) at line 1: Column count doesn't match value count at row 1
+
+--- EXIT: 0 ---

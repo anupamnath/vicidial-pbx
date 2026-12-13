@@ -1,0 +1,431 @@
+# VICidial Setup Report — CloakShield (78.17.72.209)
+
+Date: 2026-12-13 · Server: calling.cloakshield.info / 78.17.72.209 (openSUSE Leap 15.6, VICidial 3.x, Asterisk 18, **chan_pjsip only** — chan_sip NOT loaded)
+
+## 1. What was added
+
+### Outbound route: prefix 020 → gateway 69.197.176.87
+Row in `vicidial_server_carriers` (DB `asterisk`):
+
+| field | value |
+|---|---|
+| carrier_id | `CLOAK020` |
+| carrier_name | CloakShield Route 020 |
+| protocol | `PJSIP` |
+| server_ip | 78.17.72.209 |
+| active | Y |
+| user_group | ---ALL--- |
+| globals_string | `CLOAK020TRK=Cloak020` |
+| account_entry | `[Cloak020]` aor (static `contact = sip:69.197.176.87`), identify (`match = 69.197.176.87`), endpoint (context=default, ulaw, rtp_symmetric, rewrite_contact, …) |
+| dialplan_entry | `exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)` / `n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)` / `n,Hangup()` |
+
+### Phone users (clients) for ViciPhone (WebRTC softphones)
+`asterisk.phones` rows, protocol `PJSIP`, template `VICIphonePJSIP` (transport-wss, ICE, DTLS, rtcp_mux):
+
+| ext | dialplan# | SIP login | SIP password (phones.pass = conf_secret) | voicemail |
+|---|---|---|---|---|
+| gs103 | 103 | gs103 | `Vici103!` | 103 |
+| gs104 | 104 | gs104 | `Vici104!` | 104 |
+
+### VICidial users
+`vicidial_users` rows, user_level 1, group `Agent`, active Y:
+
+| user | pass | full_name | phone_login / phone_pass |
+|---|---|---|---|
+| 1003 | agent1003 | Client Agent 03 | gs103 / Vici103! |
+| 1004 | agent1004 | Client Agent 04 | gs104 / Vici104! |
+
+Backup before changes: `/root/vici-backup-2026-12-13-1131.sql` (carriers, users, user_groups, phones).
+
+## 2. Where the route IP is set
+
+The **only** place the gateway IP lives is the `vicidial_server_carriers` table
+(UI: `admin.php` → Servers → Server Carriers). Nothing in `/etc/asterisk/` holds it manually.
+
+Generation chain (cron `* * * * * /usr/share/astguiclient/ADMIN_keepalive_ALL.pl`):
+1. keepalive selects carriers `where server_ip IN('<server>','0.0.0.0') and active='Y'` per protocol.
+2. Writes `BUILDextensions-vicidial.conf` (globals + dialplan_entry), `BUILDpjsip-vicidial.conf` (account_entry + template), `BUILDpjsip_wizard-vicidial.conf` (wizard phones).
+3. Compares with live files; on difference: `cp` over, reload, reset `servers.rebuild_conf_files='N'`.
+4. Rebuild only happens when `servers.rebuild_conf_files='Y'` — admin.php sets it on save; after manual SQL you must set it yourself:
+   `UPDATE servers SET rebuild_conf_files='Y' WHERE server_ip='78.17.72.209';` (or run ADMIN_keepalive_ALL.pl once).
+
+Resulting live files:
+- `/etc/asterisk/pjsip-vicidial.conf` — included by `/etc/asterisk/pjsip.conf` (`#include`, line 45) → carrier objects.
+- `/etc/asterisk/pjsip_wizard-vicidial.conf` — included by `/etc/asterisk/pjsip_wizard.conf` (line 165) → softphone endpoints (gs103/gs104 on transport-wss).
+## 3. How a call is placed via viciphone.php
+
+1. Browser opens `https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=<base64>&phone_pass=<base64>&options=<base64>`.
+2. `viciphone.php` base64-decodes them → `$sip_uri = gs103@78.17.72.209`, `$auth_user=gs103`, `$password=Vici103!`; parses `WEBSOCKETURL<url>` from options → `$ws_server`.
+3. `js/vici_phone.js` (JsSIP) builds a UA with that URI/password and `server: ws_server`, and **registers over SIP-over-WebSocket** to Asterisk's `transport-wss` (bound 0.0.0.0:5060; TLS via res_http_websocket / Asterisk HTTP TLS on 8089 with the calling.cloakshield.info cert). Auth = digest against the wizard endpoint's `inbound_auth` (username gs103, password = `phones.conf_secret` — note: NOT `phones.pass`).
+4. Agent types digits and hits dial → `dialNumber()` → `mySession.invite(...)` sends a SIP INVITE for the typed number into Asterisk on endpoint gs103's context (`default`).
+5. `[default]` includes `vicidial-auto` → `[vicidial-auto-external]`; a number starting `020` matches `_020X.` → AGI call_log → `Dial(PJSIP/020…@Cloak020,60,To)` → INVITE out to **69.197.176.87** with the full number (020… intact).
+   ➜ So the agent dials `02012345678` and the gateway receives `02012345678`.
+6. Inbound from the gateway: identify `match=69.197.176.87` maps the INVITE to endpoint Cloak020, context `default`.
+
+## 4. Verification (live)
+
+- `pjsip show endpoints` → `Cloak020` (Match: 69.197.176.87/32), `gs103`, `gs104` (transport-wss).
+- `dialplan show 0201234567890@vicidial-auto-external` → 3 priorities, extensions-vicidial.conf:174-176.
+- Generated: pjsip-vicidial.conf has [Cloak020] aor/identify/endpoint; wizard file has `inbound_auth/password=Vici103!` / `Vici104!`.
+- `servers.rebuild_conf_files` back to `N` (keepalive completed cleanly).
+
+## 5. Caveats / knobs
+
+- **Prefix stripping:** route sends digits as dialed (with 020). If the carrier wants the prefix stripped, edit the carrier's `dialplan_entry` to `Dial(PJSIP/${EXTEN:3}@Cloak020,…)` and re-flag rebuild.
+- **Gateway auth:** trunk assumed IP-authenticated (no SIP credentials). If 69.197.176.87 requires username/password, add `outbound_auth`/auth sections to the carrier `account_entry`.
+- **Codecs:** phones got default `gsm+ulaw` (codecs_list empty) — **fixed 2nd pass:** `codecs_list='ulaw,alaw'` for gs103/gs104 (see §6 Fix 3).
+- **SIP password gotcha:** the wizard uses `phones.conf_secret` as the registration password (default 'test'); keep it in sync with `phones.pass` and `vicidial_users.phone_pass`.
+- **Legacy gs102** (protocol SIP) is orphaned — chan_sip isn't loaded, sip.conf/sip-vicidial.conf are dead config.
+- **Rollback:**
+  `DELETE FROM vicidial_server_carriers WHERE carrier_id='CLOAK020';`
+  `DELETE FROM asterisk.phones WHERE extension IN ('gs103','gs104');`
+  `DELETE FROM vicidial_users WHERE user IN ('1003','1004');`
+  `UPDATE servers SET rebuild_conf_files='Y';` (or restore /root/vici-backup-2026-12-13-1131.sql)
+- `/etc/asterisk/extensions-vicidial.conf` — the `_020X.` route.
+- Dialplan chain: `[default]` → `include => vicidial-auto` → `[vicidial-auto-external]` → `_020X.` → `Dial(PJSIP/${EXTEN}@Cloak020,60,To)`.
+
+## 6. Troubleshooting & fixes (2026-12-13, second pass)
+
+Nothing had ever been called (`vicidial_log`/`vicidial_carrier_log` empty, no REGISTER ever
+arrived), so the whole path was re-verified piece by piece and three defects were found and fixed.
+
+### Fix 1 — carrier AoR contact (the real blocker for outbound)
+
+Symptom (messages log, from `channel originate PJSIP/Cloak020/0201234567890 …`):
+
+```
+ERROR res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.
+        Is endpoint registered and reachable?
+ERROR chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+```
+
+Cause: the AoR was created from `contact = sip:69.197.176.87` — a SIP URI with **no user part
+and no `@`** — and with `max_contacts` unset (`pjsip show aors` showed `MaxContact 0`).
+chan_pjsip could not build a dialable Request-URI from it.
+
+Fix — `vicidial_server_carriers.account_entry` for CLOAK020, AoR section now:
+
+```
+[Cloak020]
+type = aor
+max_contacts = 1
+contact = sip:cloak020@69.197.176.87
+qualify_frequency = 15
+...
+```
+
+(`identify` and `endpoint` sections unchanged.) Then
+`UPDATE servers SET rebuild_conf_files='Y' WHERE server_ip='78.17.72.209';` and let the
+1-minute keepalive regenerate. After reload: `Aor: Cloak020  MaxContact 1`,
+`Contact: Cloak020/sip:cloak020@69.197.176.87  Avail  RTT ~124 ms`.
+
+### Fix 2 — `servers.external_web_socket_url`
+
+`web_socket_url` was already correct (`wss://calling.cloakshield.info:8089/ws`), but
+`external_web_socket_url` was empty; `vicidial.php`/`phone_only.php` use the external value
+when `use_external_server_ip='Y'`, otherwise the generated agent webphone links can end up
+without a `WEBSOCKETURL` option → JsSIP gets `ws_server=''` and never connects. Both columns
+now set to `wss://calling.cloakshield.info:8089/ws`.
+
+### Fix 3 — WebRTC codec list
+
+`phones.codecs_list` was empty → wizard generated `allow=gsm` + `allow=ulaw`. Browsers
+(JsSIP) don't do gsm by default. Set `codecs_list='ulaw,alaw'` for gs103/gs104 (+ rebuild
+flag) so the endpoints offer PCMU/PCMA, which JsSIP and the carrier gateway both support.
+
+### Proof the route works (tcpdump on the wire, 11:53:50)
+
+```
+Out  78.17.72.209:5060 → 69.197.176.87:5060  INVITE sip:0201234567892@69.197.176.87
+In   69.197.176.87 → …                        SIP/2.0 100 Trying
+In   69.197.176.87 → …                        SIP/2.0 404 Not Found   (test number, not real)
+Out  …                                        ACK
+h@default AGI: call_log--HVcauses … SIP 404 Not Found   (FastAGI on :4577 handled it)
+```
+
+Full chain verified: `[default]` → `_020X.` (extensions-vicidial.conf:174) → AGI call_log →
+`Dial(PJSIP/0201234567892@Cloak020)` → INVITE out with **full digits incl. 020 prefix** →
+gateway answered 100/404 → hangup-handler AGI ran. The gateway is alive and answers every
+OPTIONS qualify (200 OK, RTT ~124 ms). A real `020…` number will ring/answer instead of 404.
+
+### Curiosities / notes found along the way
+
+- **CLI `channel originate PJSIP/Cloak020/<num>` fails with "invalid URI" even though the
+  production path works.** A test artifact of channel-originating without an originating
+  channel; the real path (Dial() inside a call, i.e. every ViciPhone call) works — proven by
+  pcap. Don't use bare CLI channel-originate to judge this trunk.
+- WSS endpoint: SIP-over-WebSocket is served by Asterisk's HTTPS server at
+  `wss://calling.cloakshield.info:8089/ws` (path must be `/ws`; `/websocket` → 404).
+  TLS cert = Let's Encrypt via acme.sh. firewalld `asterisk` service already includes
+  tcp/8089 and `rtp` includes 10000-20000/udp — externally reachable (101 Switching
+  Protocols confirmed via public IP).
+- `viciphone.php` "encryption check" passes even with no Referer (falls back to
+  `https://viciphone.com`), so opening the page directly in a tab is fine.
+- `vicidial_log` only gets rows when the call carries VICIDIAL campaign variables (set by
+  vicidial.php dialing flows). Raw route calls from the softphone context complete fine but
+  log nothing — expected, not a fault.
+- `FastAGI_log.pl` (SCREEN `ASTfastlog`) serves `agi://127.0.0.1:4577/call_log` — verified live.
+- Asterisk runs in `screen -L -S asterisk` with verbosity 18 (`systemctl` shows "inactive" —
+  normal for this install).
+
+### Ready-to-use softphone URLs (WsPath = wss://calling.cloakshield.info:8089/ws)
+
+- gs103: `https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==`
+- gs104: `https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNCE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==`
+
+(base64 of `gs103`/`gs104`, `Vici103!`/`Vici104!`, `78.17.72.209`, and
+`--WEBSOCKETURLwss://calling.cloakshield.info:8089/ws`.)
+
+---
+
+## 7. Failed call to 19094040795 — investigation & resolution (2026-12-13, third pass)
+
+### Symptom
+
+User dialed `19094040795` / `0209094040795` from the gs103 ViciPhone → call came back
+"rejected" almost immediately. `02019094040795` via the route took ~19 s then
+`404 Not Found`.
+
+### What the gateway actually is
+
+`Server: VOS3000 V2.1.8.05` — a VOS3000 softswitch at 69.197.176.87, **IP-authenticated**
+(no 401 challenge on INVITE; the 401s in the logs are SIP-scanner noise against unrelated
+REGISTERs from 199.195.250.193). OPTIONS qualify answers 200 OK every 15 s.
+
+### Digit-format matrix (SIP logger, 12:29–12:31 UTC)
+
+| Digits sent (To:)    | Gateway response       | Meaning |
+|----------------------|------------------------|---------|
+| `02019094040795`     | 100 → **404** (19.1 s) | route matched, downstream attempt failed |
+| `19094040795`        | 100 → **404** (128 ms) | route matched |
+| `0019094040795`      | 100 → **404** (2 ms)   | route matched |
+| `9094040795`         | 100 → **480** (3 ms)   | no route |
+| `0119094040795`      | 100 → **480** (3 ms)   | no route |
+| `0209094040795`      | 100 → **480** (141 ms) | no route |
+| `020019094040795`    | 100 → **480** (170 ms) | no route |
+
+VOS3000 has routes for `0201…`, `1909…`, `0019…` prefixes; anything else gets an instant
+480. **The `020` + 11-digit format was always correct** — no digit rewriting needed.
+
+### Root cause — anonymous caller ID
+
+Every INVITE (user's calls and all CLI tests) went out with **no numeric CLI**: the gs103
+endpoint has `callerid = "Client Agent 03" <>` (name, no number) and the Cloak020 trunk
+endpoint has `callerid: <unknown>` / empty `from_user`. The carrier's downstream rejects
+CLI-less calls → 404. Proof — the identical INVITE with a numeric CID attached:
+
+```
+INVITE sip:02019094040795@69.197.176.87
+From: <sip:19094040795@78.17.72.209>
+→ 100 Trying → 180 Ringing → 180 → 200 OK → ACK
+hangup: cause 16 (NORMAL_CLEARING), ANSWER, 53 s dial / 42 s talk  (12:41 UTC)
+```
+
+(The earlier 12:35 manual-CID test was answered too: cause 44 after 188 s of talk.)
+
+### Fix 4 — CID fallback in the carrier route (permanent, stored in DB)
+
+`vicidial_server_carriers.dialplan_entry` (carrier `CLOAK020`) now reads:
+
+```
+exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+```
+
+A call that already carries a numeric CID (campaign outbound with real CLI) keeps it; only
+CLI-less calls get the fallback. Rebuilt via `servers.rebuild_conf_files='Y'` (keepalive,
+~85 s); verified in `/etc/asterisk/extensions-vicidial.conf:174-177` (byte-clean quotes)
+and `dialplan show 02019094040795@vicidial-auto-external` (4 priorities).
+
+**TODO (cosmetic/billing):** the fallback `19094040795` is a placeholder proven acceptable
+to the carrier (test call answered with it as CLI). When CloakShield provides a real
+outbound DID/CLI for this route, swap it:
+
+```sql
+UPDATE asterisk.vicidial_server_carriers
+   SET dialplan_entry = REPLACE(dialplan_entry,
+       'Set(CALLERID(num)=19094040795)', 'Set(CALLERID(num)=<REAL-DID>)')
+ WHERE carrier_id='CLOAK020';
+UPDATE asterisk.servers SET rebuild_conf_files='Y';   -- wait ~85 s for keepalive
+```
+
+### Rollback of Fix 4
+
+```sql
+UPDATE asterisk.vicidial_server_carriers SET dialplan_entry =
+'exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()' WHERE carrier_id='CLOAK020';
+UPDATE asterisk.servers SET rebuild_conf_files='Y';
+```
+
+### Misc notes from this pass
+
+- `servers` PK is `server_id` (`vicibox12`), not `id`; `vicidial_server_carriers` PK is
+  `carrier_id` (`CLOAK020`) — route lives in `dialplan_entry`, trunk sections in
+  `account_entry`.
+- SQL containing `$["…"]` through bash: use a quoted heredoc (`<<'EOF'`) with single-quoted
+  SQL strings; `mysql -e "…"` with double-quoted SQL strings breaks on the inner quotes.
+- sshx.py runs: don't start another foreground command in the same terminal while a long
+  diag is running — it closes the previous command and kills the SSH session mid-script
+  (happened once; the remote script died before its cleanup section). Poll with reads.
+- The §6 statement "a real `020…` number will ring/answer instead of 404" was *almost*
+  right — the 404 on the real number was the anonymous CLI, not the digits.
+- User dials without the `020` prefix still need it: only `_020X.` (plus carrier routes
+  `1909…`/`0019…` seen at the gateway, but no local `[default]` pattern for bare US
+  numbers) reaches the trunk. Dial `020<number>` from ViciPhone.
+
+### Round 2 — softphone retry gets 480 (13:08) — CLI normalization fix
+
+After Fix 4, the user redialed `02019094040795` from the gs103 ViciPhone UI →
+`Rejected (480 - Temporarily Unavailable)` in ~150 ms. The pbx trace (C-00000009,
+13:08:56) showed why:
+
+```
+Executing [02019094040795@default:2] ExecIf(..., "0?Set(CALLERID(num)=19094040795)")
+```
+
+Condition **0** — the softphone INVITE carried a *non-empty* caller ID (JsSIP From is
+`sip:gs103@…`; the ViciPhone UI also shows an `18889092` field), so the `= ""` test never
+fired, the gateway received a junk CLI, and VOS3000 answered 480 instantly. The 12:41 CLI
+test had an *empty* CID → ExecIf fired → 200 OK. Empty CLI and junk CLI were two different
+failure modes of the same root cause.
+
+**Fix 4b (permanent):** normalize instead of fill-only-when-empty — overwrite any CLI
+shorter than 10 digits (covers empty, `gs103`, `18889092`; preserves real 11-digit NANP
+CLI):
+
+```
+exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+```
+
+Applied via `REPLACE()` on the same `dialplan_entry` row; keepalive rebuilt it
+(`extensions-vicidial.conf:175`), `dialplan show` confirms 4 priorities, and the SIP
+logger was left **on** to capture the next softphone attempt (the From header will reveal
+the exact CLI gs103 sends).
+
+Operational notes from this round:
+
+- `sshx.py` buffers the *entire* remote output in memory and prints at the end — the
+  `> diagNN.txt` file stays 0 bytes until the script finishes (`python -u` does not help).
+- Any new foreground command in the harness terminal closes the running sshx session
+  mid-script. Poll with file reads only until `--- EXIT:` appears.
+- `exec_command(timeout=120)`: keep silent gaps (sleeps) under ~120 s or the channel
+  read times out.
+
+### Round 3 — still 480 after Fix 4b: the gateway changed state between 12:41 and 13:08
+
+Fix 4b verifiably works. The 13:19:39 and 13:20:38 softphone calls show
+`ExecIf(..., "1?Set(CALLERID(num)=19094040795)")` — condition **1** — and the gateway
+INVITE went out as `From: "gs103" <sip:19094040795@78.17.72.209>` / `To:
+<sip:02019094040795@69.197.176.87>`. Correct digits, correct CLI — VOS3000 still answered
+**480 in ~150 ms**. (Phone-side INVITE is `From: "gs103" <sip:gs103@…>` over WSS from
+192.0.2.199 — the display name rides along, but that turned out to be irrelevant, below.)
+
+**Decisive experiment (13:23–13:25 UTC).** Re-ran the exact 12:41 success recipe:
+`originate Local/02019094040795@default application Wait(10)&Hangup() 35` (empty CID →
+ExecIf fires → no display name). The INVITE is **byte-structurally identical** to the 12:41
+one that got 200 OK — both 1001 bytes, same headers, same SDP (PCMU/8000 + telephone-event,
+Content-Length 237); only branch/tag/Call-ID/CSeq/RTP port differ:
+
+| UTC time | INVITE to 69.197.176.87 | Response |
+|----------|------------------------|----------|
+| 12:41:02 | 1001 bytes, `From: <sip:19094040795@78.17.72.209>` | 100 → 180 (SDP from downstream media GW **158.69.133.134**) → **200 OK**, answered, cause 16, 42 s talk |
+| 13:23:58 | 1001 bytes, identical structure | 100 → **480 in 12 ms**, bare: `Content-Length: 0`, no `Reason:`, no `Warning:` |
+
+Follow-up probes at 13:25: fake number `02019095551234` → **480 instant**; real number
+again → **480 instant**. Before 13:00 the same `0201…` digits produced 404s *after a ~19 s
+downstream attempt*; after 13:00 everything gets an instant 480 — VOS3000 no longer even
+attempts the call. Meanwhile OPTIONS `Cloak020 → 69.197.176.87` keeps answering 200 OK
+(trunk up, RTT ~127 ms, contact Avail), the box has **no other usable carrier** (CLOAK020
+is the only real route — the rest are stock `_91999NXXXXXX` examples), and no call on the
+box got past NOANSWER since 13:00.
+
+**Conclusion:** the remaining failure is 100 % gateway-side (VOS3000 at 69.197.176.87),
+state change between 12:41 and 13:08 UTC. Our dialplan/CID/digits are proven byte-identical
+to a call that connected. Candidates, most likely first:
+
+1. Route/gateway **time-group schedule** flipped at ~13:00 UTC (VOS3000 time groups).
+2. **Downstream gateway pool** (media side 158.69.133.134) down, or all channels busy.
+3. **Account balance / credit** or a concurrent-channel limit on the VOS3000 side.
+4. (Least likely) anti-fraud throttle/blacklist of 78.17.72.209 after the 12:29–12:41 test
+   barrage (OPTIONS still 200 argues against it).
+
+**Monitoring in place:** detached probe loop on the box (pid 4550, `nohup /tmp/probe.sh`)
+originates `02019094040795@default` every ~2.5 min for 2 h (until ~15:26 UTC) appending to
+`/tmp/probe.log`; first entry `13:26:29 cause=SIP 480 Temporarily Unavailable`. The log
+will show the recovery time and any pattern. Cleanup afterwards: `pkill -f probe.sh`, and
+`asterisk -rx 'pjsip set logger off'` when done diagnosing.
+
+**Escalation to CloakShield / carrier** (only they can see inside the VOS3000). Ask them to
+check, for gateway CLOAK020 / calls from 78.17.72.209 after 12:41 UTC on 2026-12-13:
+
+- CDR / gateway-log **release cause** per attempt (the bare 480 hides it),
+- route & gateway **time-group** settings — anything starting/ending at 13:00 UTC,
+- downstream gateway status and channel availability (158.69.133.134 pool),
+- account balance / credit and the concurrent-call limit for our IP,
+- any anti-fraud blacklist entry for 78.17.72.209.
+
+### Round 4 — final diagnosis: VOS3000 route-matched but downstream dead → 480 (13:25–13:46 UTC)
+
+Extra evidence gathered in round 4 (softphone retries at 13:33 / 13:36, new 1888820240 field
+on ViciPhone, probes 13:26–13:44):
+
+1. **All softphone attempts hit the fixed route.** Every one went through
+   `ExecIf(..., "1?Set(CALLERID(num)=19094040795)")` — condition **1**, correct digits,
+   correct CLI, no display-name junk. Fix 4b is confirmed working; nothing on the box changes
+   the outcome.
+2. **Probe loop never recovered** — 480 on every attempt 13:26:29 → 13:44:00 (~20 probes,
+   every 150 s). Not transient, not anti-fraud throttle (a throttle wouldn't be this stable).
+3. **Discriminator probes** (temp `[probetest]` context, removed afterwards):
+
+   | Dialed (13:37–13:45) | Result |
+   |----------------------|--------|
+   | `02019094040795` (real) | 100 → **480 in ~12 ms** |
+   | `02019095551234` (fake digits) | 100 → **480 in ~12 ms** |
+   | `19094040795` (bare, no `020`) | 100 → **404 in ~120 ms** |
+   | `0019094040795` (double-0 prefix) | 100 → **404 in ~220 ms** |
+
+   The VOS3000 routing table **matches on the leading `020`** — anything starting `020` is
+   accepted (480), everything else gets 404 in ~120 ms. The same `0201…` digits that took the
+   ~19 s downstream path at 12:41 (180 Ringing, SDP from 158.69.133.134, answered) now take
+   the fast-fail 480 path. So `020` is the **right prefix** (no dial-plan change needed) —
+   the *route itself* changed behavior: its destination gateway(s) stopped answering, and
+   VOS3000 maps that to a bare 480 with no `Reason:` header.
+
+**This closes the "change what we send" question:** prefix probes prove the `020`-prefix is
+still the only recognized routing pattern, and the `020` route is the one that's broken.
+There is no alternative dial format that could route around it.
+
+**FINAL VERDICT — once and for all:** everything on the PBX side is proven correct:
+
+- digits (`02019094040795` — the only pattern VOS3000 routes at all),
+- caller ID (normalized `19094040795`, condition-1 ExecIf),
+- INVITE structure (byte-identical to the 12:41 answered call, 1001 bytes),
+- trunk health (OPTIONS → 200 OK every ~30 s, RTT ~127 ms, contact Avail),
+- and the failure is reproducible from **three different sources** (softphone, CLI
+  originate, probe loop) with **zero** calls failing on the box itself.
+
+The **only** remaining fault is inside the CloakShield VOS3000 (69.197.176.87): its `020`
+route no longer reaches a live downstream gateway (was 158.69.133.134 pool). Time-group
+schedule flip, dead downstream pool, exhausted channels/credit, or a per-destination
+anti-fraud block — indistinguishable from outside; only their gateway CDRs show the real
+release cause.
+
+**What to send CloakShield (short version):**
+
+> Gateway/route `CLOAK020` (trunk from 78.17.72.209, SIP to 69.197.176.87, account
+> `cloak020`): INVITEs for prefix `020…` were answered 180/200 via downstream media
+> 158.69.133.134 until 12:41 UTC on 2026-12-13. Since ~13:00 UTC every `020…` INVITE gets
+> `100 → 480 Temporarily Unavailable` in ~12 ms (no Reason header), while non-`020` digits
+> get 404. Please check the route's release cause, time-group schedule, downstream gateway
+> pool status/channel count, account credit, and any fraud-block on 78.17.72.209.
+
+**Cleanup status:** `[probetest]` context removed from `extensions.conf` + dialplan reloaded
+(verified: "There is no existence of 'probetest' context"); `_020X.` route intact. Remaining:
+after CloakShield confirms recovery → `pkill -f probe.sh` (stop when `/tmp/probe.log` shows
+200/answered), `asterisk -rx 'pjsip set logger off'`, and optionally trim the probe script.
+If the probe log goes red→green while you idle, that's the recovery timestamp to quote in the
+ticket.

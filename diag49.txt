@@ -1,0 +1,26 @@
+Sun Dec 13 14:00:18 UTC 2026
+=== ORIGINATE (same command that connected at 12:41) ===
+G=199909
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=778fe5f3-1c3b-42a2-99a8-a178368f5a57
+To: <sip:02019094040795@69.197.176.87>
+SIP/2.0 100 Trying
+From: <sip:19094040795@78.17.72.209>;tag=778fe5f3-1c3b-42a2-99a8-a178368f5a57
+To: <sip:02019094040795@69.197.176.87>;tag=514767ed3e2d824a
+Server: VOS3000 V2.1.8.05
+SIP/2.0 480 Temporarily Unavailable
+From: <sip:19094040795@78.17.72.209>;tag=778fe5f3-1c3b-42a2-99a8-a178368f5a57
+To: <sip:02019094040795@69.197.176.87>;tag=514767ed3e2d824a
+Server: VOS3000 V2.1.8.05
+From: <sip:19094040795@78.17.72.209>;tag=778fe5f3-1c3b-42a2-99a8-a178368f5a57
+To: <sip:02019094040795@69.197.176.87>;tag=514767ed3e2d824a
+[2026-12-13 14:00:18.579] VERBOSE[9220][C-00000025] app_dial.c: No one is available to answer at this time (1:0/0/0)
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+SIP/2.0 401 Unauthorized
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=b
+Server: Asterisk
+=== DONE ===
+
+--- EXIT: 0 ---

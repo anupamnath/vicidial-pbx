@@ -1,0 +1,67 @@
+=== CHAN MODULES ===
+Module                         Description                              Use Count  Status      Support Level
+chan_pjsip.so                  PJSIP Channel Driver                     1          Running              core
+1 modules loaded
+Module                         Description                              Use Count  Status      Support Level
+0 modules loaded
+
+Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress....................>
+==========================================================================================
+
+Transport:  transport-udp             udp      0     96  0.0.0.0:5060
+Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+Objects found: 2
+
+=== IAX PEERS ===
+Name/Username    Host                                           Mask                                      Port           Status      Description                     
+ASTloop          127.0.0.1                                (D)  (null)                                    55195          OK (1 ms)                                   
+ASTblind         127.0.0.1                                (D)  (null)                                    55475          OK (2 ms)                                   
+ASTplay          127.0.0.1                                (D)  (null)                                    41936          OK (2 ms)                                   
+3 iax2 peers [3 online, 0 offline, 0 unmonitored]
+=== PHONES TABLE ===
+count(*)
+2
+extension	dialplan_number	voicemail_id	login	pass	protocol	status	active	server_ip
+gs102	102	102	gs102	test	SIP	ADMIN	Y	78.17.72.209
+callin	8300	8300	callin	test	EXTERNAL	ACTIVE	Y	78.17.72.209
+=== RECENT CALLS ===
+--------------
+select uniqueid,user,phone_code,status,call_date,call_length from vicidial_log order by call_date desc limit 8
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'call_length' in 'SELECT'
+=== PJSIP_WIZ ===
+; PJSIP Wizard Configuration Samples and Quick Reference
+;
+; This file has several very basic configuration examples, to serve as a quick
+; reference to jog your memory when you need to write up a new configuration.
+; It is not intended to teach PJSIP configuration or serve as an exhaustive
+; reference of options and potential scenarios.
+;
+; This file has two main sections.
+; First, manually written examples to serve as a handy reference.
+; Second, a list of all possible PJSIP config options by section. This is
+; pulled from the XML config help. It only shows the synopsis for every item.
+; If you want to see more detail please check the documentation sources
+; mentioned at the top of this file.
+
+; ============================================================================
+; NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE NOTICE
+;
+; This file does not maintain the complete option documentation.
+; ============================================================================
+
+; Documentation
+;
+; The official documentation is at http://wiki.asterisk.org
+; You can read the XML configuration help via Asterisk command line with
+; "config show help res_pjsip_config_wizard", then you can drill down through
+; the various sections and their options.
+;
+
+
+;============EXAMPLE WIZARD CONFIGURATION FOR A PHONE=======================
+=== DONE ===
+
+--- EXIT: 0 ---

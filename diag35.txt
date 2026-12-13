@@ -1,0 +1,16 @@
+=== DATE ===
+Sun Dec 13 13:26:26 UTC 2026
+=== CARRIERS ON BOX ===
+carrier_id	dp
+OLD_SIPEXAMPLE	exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/
+OLD_IAXEXAMPLE	exten => _71999NXXXXXX,1,AGI(agi://127.0.0.1:4577/
+SIPExample	exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/
+PJSIPExample	exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/
+PJSIPWIZExample	exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/
+CLOAK020	exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_lo
+=== NON-NOANSWER HVCAUSES since 13:00 (any call that got further) ===
+=== START PROBE LOOP (detached, every ~2.5min, 2h) ===
+probe loop pid 4550
+=== DONE ===
+
+--- EXIT: 0 ---

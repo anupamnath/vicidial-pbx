@@ -1,0 +1,106 @@
+=== TABLES group/carrier/user ===
+Tables_in_asterisk (%group%)
+groups_alias
+leave_vm_message_groups
+leave_vm_message_groups_entries
+vicidial_cid_groups
+vicidial_drop_rate_groups
+vicidial_extension_groups
+vicidial_filter_phone_groups
+vicidial_inbound_group_agents
+vicidial_inbound_groups
+vicidial_ingroup_hour_counts
+vicidial_ingroup_hour_counts_archive
+vicidial_queue_groups
+vicidial_status_groups
+vicidial_user_groups
+Tables_in_asterisk (%carrier%)
+vicidial_carrier_hour_counts
+vicidial_carrier_hour_counts_archive
+vicidial_carrier_log
+vicidial_carrier_log_archive
+vicidial_server_carriers
+Tables_in_asterisk (%user%)
+user_call_log
+user_call_log_archive
+vicidial_user_closer_log
+vicidial_user_dial_log
+vicidial_user_dial_log_archive
+vicidial_user_groups
+vicidial_user_list_new_lead
+vicidial_user_log
+vicidial_user_logins_daily
+vicidial_user_territories
+vicidial_user_territory_log
+vicidial_users
+=== SERVER CARRIERS ===
+*************************** 1. row ***************************
+         carrier_id: OLD_SIPEXAMPLE
+       carrier_name: OLD TEST SIP carrier example
+registration_string: register => testcarrier:test@10.10.10.15:5060
+        template_id: --NONE--
+      account_entry: [testcarrier]
+disallow=all
+allow=ulaw
+type=friend
+username=testcarrier
+secret=test
+host=dynamic
+dtmfmode=rfc2833
+context=trunkinbound
+
+           protocol: SIP
+     globals_string: TESTSIPTRUNK = SIP/testcarrier
+     dialplan_entry: exten => _91999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _91999NXXXXXX,2,Dial(${TESTSIPTRUNK}/${EXTEN:2},${CAMPDTO},To)
+exten => _91999NXXXXXX,3,Hangup
+
+          server_ip: 10.10.10.15
+             active: N
+carrier_description: NULL
+         user_group: ---ALL---
+*************************** 2. row ***************************
+         carrier_id: OLD_IAXEXAMPLE
+       carrier_name: OLD TEST IAX carrier example
+registration_string: register => testcarrier:test@10.10.10.15:4569
+        template_id: --NONE--
+      account_entry: [testcarrier]
+disallow=all
+allow=ulaw
+type=friend
+accountcode=testcarrier
+secret=test
+host=dynamic
+context=trunkinbound
+
+           protocol: IAX2
+     globals_string: TESTIAXTRUNK = IAX2/testcarrier
+     dialplan_entry: exten => _71999NXXXXXX,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _71999NXXXXXX,2,Dial(${TESTIAXTRUNK}/${EXTEN:2},${CAMPDTO},To)
+exten => _71999NXXXXXX,3,Hangup
+
+          server_ip: 10.10.10.15
+             active: N
+carrier_description: NULL
+         user_group: ---ALL---
+*************************** 3. row ***************************
+         carrier_id: SIPExample
+       carrier_name: SIP Example
+registration_string: 
+        template_id: --NONE--
+      account_entry: [ExampleSIP]
+type = peer
+context = trunkinbound
+usecallerid = yes
+trustrpid = no
+sendrpid = yes
+=== USERS ===
+--------------
+select user,pass,group_set,is_admin,can_make_outbound_calls,active from vicidial_users
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'group_set' in 'SELECT'
+=== TRUNK IPS IN CONFIGS ===
+=== DONE ===
+
+--- EXIT: 0 ---

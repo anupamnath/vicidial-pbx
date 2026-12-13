@@ -1,0 +1,51 @@
+=== WEBSOCKETURL IN VICIDIAL.PHP / PHONE_ONLY.PHP ===
+/srv/www/htdocs/agc/vicidial.php-5258-				if ($webphone_mute == 'N') {$webphone_options .= "--MUTE_N";}
+/srv/www/htdocs/agc/vicidial.php-5259-				if ($webphone_volume == 'Y') {$webphone_options .= "--VOLUME_Y";}
+/srv/www/htdocs/agc/vicidial.php-5260-				if ($webphone_volume == 'N') {$webphone_options .= "--VOLUME_N";}
+/srv/www/htdocs/agc/vicidial.php-5261-				if ($webphone_debug == 'Y') {$webphone_options .= "--DEBUG";}
+/srv/www/htdocs/agc/vicidial.php:5262:				if (strlen($web_socket_url) > 5) {$webphone_options .= "--WEBSOCKETURL$web_socket_url";}
+/srv/www/htdocs/agc/vicidial.php-5263-				if (strlen($webphone_layout) > 0) {$webphone_options .= "--WEBPHONELAYOUT$webphone_layout";}
+/srv/www/htdocs/agc/vicidial.php-5264-				if (strlen($session_id) > 0) { $webphone_options .= "--SESSION$session_id";}
+/srv/www/htdocs/agc/vicidial.php-5265-				if (strlen($webphone_settings_scrubbed) > 0) {$webphone_options .= "--SETTINGS$webphone_settings_scrubbed";}
+/srv/www/htdocs/agc/vicidial.php-5266-				$webphone_url = preg_replace("/LOCALFQDN/",$FQDN,$webphone_url);
+--
+/srv/www/htdocs/agc/phone_only.php-922-		if ($webphone_mute == 'N') {$webphone_options .= "--MUTE_N";}
+/srv/www/htdocs/agc/phone_only.php-923-		if ($webphone_volume == 'Y') {$webphone_options .= "--VOLUME_Y";}
+/srv/www/htdocs/agc/phone_only.php-924-		if ($webphone_volume == 'N') {$webphone_options .= "--VOLUME_N";}
+/srv/www/htdocs/agc/phone_only.php-925-		if ($webphone_debug == 'Y') {$webphone_options .= "--DEBUG";}
+/srv/www/htdocs/agc/phone_only.php:926:		if (strlen($web_socket_url) > 5) {$webphone_options .= "--WEBSOCKETURL$web_socket_url";}
+/srv/www/htdocs/agc/phone_only.php-927-		if (strlen($webphone_layout) > 0) {$webphone_options .= "--WEBPHONELAYOUT$webphone_layout";}
+/srv/www/htdocs/agc/phone_only.php-928-		if (strlen($session_id) > 0) { $webphone_options .= "--SESSION$session_id";}
+/srv/www/htdocs/agc/phone_only.php-929-		if (strlen($webphone_settings_scrubbed) > 0) {$webphone_options .= "--SETTINGS$webphone_settings_scrubbed";}
+/srv/www/htdocs/agc/phone_only.php-930-		$webphone_url = preg_replace("/LOCALFQDN/",$FQDN,$webphone_url);
+=== APACHE PROXY CONFIG ===
+=== FIREWALLD ASTERISK SERVICE XML ===
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>Asterisk SIP/IAX/RTC control ports</short>
+  <description>Asterisk SIP/IAX/RTC control ports</description>
+  <port protocol="udp" port="5060"/> <!-- SIP -->
+  <port protocol="udp" port="4569"/> <!-- IAX -->
+  <port protocol="tcp" port="8089"/> <!-- RTC -->
+</service>
+
+=== JSSIP DEFAULT WS PATH ===
+=== WS PROBE /websocket PATH ===
+HTTP/1.1 404 Not Found
+Server: Asterisk
+Date: Sun, 13 Dec 2026 11:46:22 GMT
+Cache-Control: no-cache, no-store
+Content-type: text/html
+Content-Length: 240
+
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">
+=== EXTERNAL REACH 8089 (from box via public IP) ===
+HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+Sec-WebSocket-Protocol: sip
+
+=== DONE ===
+
+--- EXIT: 0 ---

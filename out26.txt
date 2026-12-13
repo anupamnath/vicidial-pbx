@@ -1,0 +1,9 @@
+=== FIX CONF_SECRET + FLAG ===
+extension	login	pass	conf_secret
+gs103	gs103	Vici103!	Vici103!
+gs104	gs104	Vici104!	Vici104!
+=== LAUNCH KEEPALIVE BG ===
+ka_pid=22998
+=== DONE ===
+
+--- EXIT: 0 ---

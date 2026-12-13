@@ -1,0 +1,145 @@
+=== ENDPOINT Cloak020 LIVE ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Aor:  Cloak020                                           1
+      Contact:  Cloak020/sip:cloak020@69.197.176.87        601a7d6cee Avail       124.623
+   Identify:  Cloak020/Cloak020
+        Match: 69.197.176.87/32
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ accept_multiple_sdp_answers        : false
+ accountcode                        : 
+ acl                                : 
+ aggregate_mwi                      : true
+ allow                              : (ulaw)
+ allow_overlap                      : true
+ allow_subscribe                    : true
+ allow_transfer                     : true
+ allow_unauthenticated_options      : false
+ aors                               : Cloak020
+ asymmetric_rtp_codec               : false
+ auth                               : 
+ bind_rtp_to_media_address          : false
+ bundle                             : false
+ call_group                         : 
+ callerid                           : <unknown>
+ callerid_privacy                   : allowed_not_screened
+ callerid_tag                       : 
+ codec_prefs_incoming_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_incoming_offer         : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_offer         : prefer:pending, operation:union, keep:all, transcode:allow
+ connected_line_method              : invite
+=== ENDPOINT gs103 LIVE ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ @pjsip_wizard                      : gs103
+ accept_multiple_sdp_answers        : false
+ accountcode                        : gs103
+ acl                                : 
+ aggregate_mwi                      : true
+ allow                              : (gsm|ulaw)
+ allow_overlap                      : true
+ allow_subscribe                    : true
+ allow_transfer                     : true
+ allow_unauthenticated_options      : false
+ aors                               : gs103
+ asymmetric_rtp_codec               : false
+ auth                               : gs103-iauth
+ bind_rtp_to_media_address          : false
+ bundle                             : false
+ call_group                         : 
+ callerid                           : Client Agent 03
+ callerid_privacy                   : allowed_not_screened
+ callerid_tag                       : 
+ codec_prefs_incoming_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_incoming_offer         : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_offer         : prefer:pending, operation:union, keep:all, transcode:allow
+ connected_line_method              : invite
+=== PJSIP-WIZARD-VICIDIAL.CONF PHONE SECTIONS ===
+14:[gs103]
+15-type=wizard
+16-accepts_auth=yes
+17-accepts_registrations=yes
+18:inbound_auth/username=gs103
+19-inbound_auth/password=Vici103!
+20-endpoint/callerid="Client Agent 03" <>
+21-endpoint/mailboxes=103
+22:endpoint/accountcode=gs103
+23-endpoint/disallow=all
+24-endpoint/allow=gsm
+25-endpoint/allow=ulaw
+26-inbound_auth/nonce_lifetime = 32
+27-aor/max_contacts = 1
+28-aor/maximum_expiration = 3600
+29-aor/minimum_expiration = 60
+30-aor/default_expiration = 120
+31-
+32-endpoint/context = default
+33-endpoint/dtmf_mode = rfc4733
+34-endpoint/rtp_symmetric = yes
+35-endpoint/rewrite_contact = yes
+36-endpoint/rtp_timeout = 60
+37-endpoint/use_ptime = yes
+38-endpoint/moh_suggest = default
+39-endpoint/direct_media = no
+40-endpoint/trust_id_inbound = no
+41-endpoint/send_rpid = yes
+42-endpoint/inband_progress = no
+=== MODULES ===
+Module                         Description                              Use Count  Status      Support Level
+res_pjsip.so                   Basic SIP resource                       49         Running              core
+res_pjsip_acl.so               PJSIP ACL Resource                       0          Running              core
+res_pjsip_aoc.so               PJSIP AOC Support                        0          Running          extended
+res_pjsip_authenticator_digest.so PJSIP authentication resource            0          Running              core
+res_pjsip_caller_id.so         PJSIP Caller ID Support                  1          Running              core
+res_pjsip_config_wizard.so     PJSIP Config Wizard                      1          Running              core
+res_pjsip_dialog_info_body_generator.so PJSIP Extension State Dialog Info+XML Pr 0          Running              core
+res_pjsip_diversion.so         PJSIP Add Diversion Header Support       1          Running              core
+res_pjsip_dlg_options.so       SIP OPTIONS in dialog handler            0          Running              core
+res_pjsip_dtmf_info.so         PJSIP DTMF INFO Support                  0          Running              core
+res_pjsip_empty_info.so        PJSIP Empty INFO Support                 0          Running              core
+res_pjsip_endpoint_identifier_anonymous.so PJSIP Anonymous endpoint identifier      0          Running              core
+res_pjsip_endpoint_identifier_ip.so PJSIP IP endpoint identifier             0          Running              core
+res_pjsip_endpoint_identifier_user.so PJSIP username endpoint identifier       0          Running              core
+=== ASTERISK VERSION ===
+Asterisk 18.26.4-vici built by abuild @ i02-ch1b on a x86_64 running Linux on 2026-11-25 01:19:50 UTC
+=== ORIGIVATE RETEST (capture output) ===
+CLI_EXIT=0
+=== DONE ===
+
+--- EXIT: 0 ---

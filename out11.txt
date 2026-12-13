@@ -1,0 +1,210 @@
+=== SIP.CONF INCLUDES + GENERAL ===
+/etc/asterisk/sip.conf:90:#include sip-vicidial.conf
+/etc/asterisk/pjsip.conf:45:#include "pjsip-vicidial.conf"
+[general]
+context=trunkinbound            ; Default context for incoming calls
+allowguest=no                  ; Allow or reject guest calls (default is yes)
+allowoverlap=no                 ; Disable overlap dialing support. (Default is yes)
+;allowtransfer=no               ; Disable all transfers (unless enabled in peers or users)
+;realm=mydomain.tld             ; Realm for digest authentication
+bindport=5061                   ; UDP Port to bind to (SIP standard port is 5060)
+bindaddr=0.0.0.0                ; IP address to bind to (0.0.0.0 binds to all)
+srvlookup=yes                   ; Enable DNS SRV lookups on outbound calls
+;domain=mydomain.tld            ; Set default domain for this host
+;pedantic=yes                   ; Enable checking of tags in headers,
+;tos_sip=cs3                    ; Sets TOS for SIP packets.
+;tos_audio=ef                   ; Sets TOS for RTP audio packets.
+;tos_video=af41                 ; Sets TOS for RTP video packets.
+;maxexpiry=3600                 ; Maximum allowed time of incoming registrations
+;minexpiry=60                   ; Minimum length of registrations/subscriptions (default 60)
+;defaultexpiry=120              ; Default length of incoming/outgoing registration
+;t1min=100                      ; Minimum roundtrip time for messages to monitored hosts
+;notifymimetype=text/plain      ; Allow overriding of mime type in MWI NOTIFY
+;checkmwi=10                    ; Default time between mailbox checks for peers
+;buggymwi=no                    ; Cisco SIP firmware doesn't support the MWI RFC
+;vmexten=voicemail              ; dialplan extension to reach mailbox sets the
+disallow=all                    ; First disallow all codecs
+allow=ulaw                      ; Allow codecs in order of preference
+allow=gsm
+mohinterpret=default
+mohsuggest=default
+language=en                     ; Default language setting for all users/peers
+relaxdtmf=yes                   ; Relax dtmf handling
+trustrpid = no                  ; If Remote-Party-ID should be trusted
+sendrpid = yes                  ; If Remote-Party-ID should be sent
+progressinband=no               ; If we should generate in-band ringing always
+;useragent=Asterisk PBX         ; Allows you to change the user agent string
+;promiscredir = no              ; If yes, allows 302 or REDIR to non-local SIP address
+;usereqphone = no               ; If yes, ";user=phone" is added to uri that contains
+dtmfmode = rfc2833              ; Set default dtmfmode for sending DTMF. Default: rfc2833
+;compactheaders = yes           ; send compact sip headers.
+videosupport=no                 ; Turn on support for SIP video. You need to turn this on
+;maxcallbitrate=384             ; Maximum bitrate for video calls (default 384 kb/s)
+callevents=yes                  ; generate manager events when sip ua
+=== ADMIN.PHP 22100-22260 (carrier save) ===
+		if ( (strlen($carrier_id) < 1) or (strlen($server_ip) < 7) or (strlen($protocol) < 1) )
+			{echo "<br>"._QXZ("CARRIER NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+		else
+			{
+			$stmt="UPDATE vicidial_server_carriers set carrier_name='$carrier_name',registration_string='$registration_string',template_id='$template_id',account_entry='" . mysqli_real_escape_string($link, $account_entry) . "',protocol='$protocol',globals_string='$globals_string',dialplan_entry='$dialplan_entry',server_ip='$server_ip',active='$active',carrier_description='$carrier_description',user_group='$user_group' where carrier_id='$carrier_id';";
+			$rslt=mysql_to_mysqli($stmt, $link);
+
+			$stmtA="UPDATE servers SET rebuild_conf_files='Y' where generate_vicidial_conf='Y' and active_asterisk_server='Y' and server_ip='$server_ip';";
+			if ($server_ip == '0.0.0.0')
+				{$stmtA="UPDATE servers SET rebuild_conf_files='Y' where generate_vicidial_conf='Y' and active_asterisk_server='Y';";}
+			$rslt=mysql_to_mysqli($stmtA, $link);
+
+			echo "<br>"._QXZ("CARRIER MODIFIED").": $carrier_id\n";
+
+			### LOG INSERTION Admin Log Table ###
+			$SQL_log = "$stmt|$stmtA|";
+			$SQL_log = preg_replace('/;/', '', $SQL_log);
+			$SQL_log = addslashes($SQL_log);
+			$stmt="INSERT INTO vicidial_admin_log set event_date='$SQLdate', user='$PHP_AUTH_USER', ip_address='$ip', event_section='CARRIERS', event_type='MODIFY', record_id='$carrier_id', event_code='ADMIN MODIFY CARRIER', event_sql=\"$SQL_log\", event_notes='';";
+			if ($DB) {echo "|$stmt|\n";}
+			$rslt=mysql_to_mysqli($stmt, $link);
+			}
+		}
+	else
+		{
+		echo _QXZ("You do not have permission to view this page")."\n";
+		exit;
+		}
+	$ADD=341111111111;	# go to carrier modification form below
+	}
+
+
+######################
+# ADD=451111111111 modify tts record in the system
+######################
+if ($ADD==451111111111)
+	{
+	if ( ($LOGmodify_servers==1) or ($LOGmodify_tts==1) )
+		{
+		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+
+		if ( (strlen($tts_id) < 2) or (strlen($tts_name) < 5) )
+			{echo "<br>"._QXZ("TTS ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+		else
+			{
+			$stmt="UPDATE vicidial_tts_prompts set tts_name='$tts_name',active='$active',tts_voice='$tts_voice',tts_text=\"$tts_text\",user_group='$user_group' where tts_id='$tts_id';";
+			$rslt=mysql_to_mysqli($stmt, $link);
+
+			echo "<br>"._QXZ("TTS ENTRY MODIFIED").": $tts_id\n";
+
+			### LOG INSERTION Admin Log Table ###
+			$SQL_log = "$stmt|";
+			$SQL_log = preg_replace('/;/', '', $SQL_log);
+			$SQL_log = addslashes($SQL_log);
+			$stmt="INSERT INTO vicidial_admin_log set event_date='$SQLdate', user='$PHP_AUTH_USER', ip_address='$ip', event_section='TTS', event_type='MODIFY', record_id='$tts_id', event_code='ADMIN MODIFY TTS', event_sql=\"$SQL_log\", event_notes='';";
+			if ($DB) {echo "|$stmt|\n";}
+			$rslt=mysql_to_mysqli($stmt, $link);
+			}
+		}
+	else
+		{
+		echo _QXZ("You do not have permission to view this page")."\n";
+		exit;
+		}
+	$ADD=351111111111;	# go to tts entry modification form below
+	}
+
+
+######################
+# ADD=461111111111 modify music on hold record in the system
+######################
+if ($ADD==461111111111)
+	{
+	if ( ($LOGmodify_servers==1) or ($LOGmodify_moh==1) )
+		{
+		echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+
+		if ($stage == "FILEDELETE")
+			{
+			if ( (strlen($moh_id) < 2) or (strlen($filename) < 1) or ($moh_id=='sounds') or ($moh_id=='agi-bin') or ($moh_id=='astdb') or ($moh_id=='keys') )
+				{echo "<br>"._QXZ("MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered")."\n";}
+			else
+				{
+				$stmt="DELETE FROM vicidial_music_on_hold_files where moh_id='$moh_id' and filename='$filename';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+
+				$stmtA="UPDATE servers SET rebuild_conf_files='Y',rebuild_music_on_hold='Y',sounds_update='Y' where generate_vicidial_conf='Y' and active_asterisk_server='Y';";
+				$rslt=mysql_to_mysqli($stmtA, $link);
+
+				echo "<br>"._QXZ("MUSIC ON HOLD ENTRY MODIFIED").": $moh_id - $filename\n";
+
+				### LOG INSERTION Admin Log Table ###
+				$SQL_log = "$stmt|$stmtA|";
+				$SQL_log = preg_replace('/;/', '', $SQL_log);
+				$SQL_log = addslashes($SQL_log);
+				$stmt="INSERT INTO vicidial_admin_log set event_date='$SQLdate', user='$PHP_AUTH_USER', ip_address='$ip', event_section='MOH', event_type='MODIFY', record_id='$moh_id', event_code='ADMIN MODIFY MOH', event_sql=\"$SQL_log\", event_notes='FILE DELETE';";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				}
+			}
+		else
+			{
+			if ( (strlen($moh_id) < 2) or (strlen($moh_name) < 5) or ($moh_id=='sounds') or ($moh_id=='agi-bin') or ($moh_id=='astdb') or ($moh_id=='keys') )
+				{echo "<br>MUSIC ON HOLD ENTRY NOT MODIFIED - Please go back and look at the data you entered\n";}
+			else
+				{
+				$stmt="UPDATE vicidial_music_on_hold set moh_name='$moh_name',active='$active',random='$random',user_group='$user_group' where moh_id='$moh_id';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				$stmtLIST = $stmt;
+
+				$mohfiles = $MT;
+				$mohranks = $MT;
+
+				$stmt="SELECT filename,rank from vicidial_music_on_hold_files where moh_id='$moh_id' order by rank;";
+				$rsltx=mysql_to_mysqli($stmt, $link);
+				$mohfiles_to_print = mysqli_num_rows($rsltx);
+				$ranks = ($mohfiles_to_print + 1);
+				$o=0;
+				while ($mohfiles_to_print > $o)
+					{
+					$rowx=mysqli_fetch_row($rsltx);
+					$mohfiles[$o] = $rowx[0];
+					$mohranks[$o] = $rowx[1];
+					$o++;
+					}
+
+				$o=0;
+				while ($mohfiles_to_print > $o)
+					{
+					$new_rank=0;
+					$Ffilename = $mohfiles[$o];
+					if (isset($_GET[$Ffilename]))			{$new_rank=$_GET[$Ffilename];}
+						elseif (isset($_POST[$Ffilename]))	{$new_rank=$_POST[$Ffilename];}
+					$new_rank = preg_replace("/\<|\>|\'|\"|\\\\|;/","",$new_rank);
+
+					$stmt="UPDATE vicidial_music_on_hold_files set rank='$new_rank' where moh_id='$moh_id' and filename='$mohfiles[$o]';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					$stmtLIST .= "|$stmt";
+					$o++;
+					}
+
+				if (strlen($filename) > 0)
+					{
+					$stmt="INSERT INTO vicidial_music_on_hold_files set filename='$filename',rank='$ranks',moh_id='$moh_id';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					$stmtLIST .= "|$stmt";
+					}
+
+				$stmtA="UPDATE servers SET rebuild_conf_files='Y',rebuild_music_on_hold='Y',sounds_update='Y' where generate_vicidial_conf='Y' and active_asterisk_server='Y';";
+				$rslt=mysql_to_mysqli($stmtA, $link);
+
+				echo "<br>"._QXZ("MUSIC ON HOLD ENTRY MODIFIED").": $moh_id\n";
+
+				### LOG INSERTION Admin Log Table ###
+				$SQL_log = "$stmtLIST|$stmtA|";
+				$SQL_log = preg_replace('/;/', '', $SQL_log);
+				$SQL_log = addslashes($SQL_log);
+				$stmt="INSERT INTO vicidial_admin_log set event_date='$SQLdate', user='$PHP_AUTH_USER', ip_address='$ip', event_section='MOH', event_type='MODIFY', record_id='$moh_id', event_code='ADMIN MODIFY MOH', event_sql=\"$SQL_log\", event_notes='';";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				}
+=== GREP astguiclient FOR GEN ===
+/usr/share/astguiclient/ADMIN_keepalive_ALL.pl
+=== DONE ===
+
+--- EXIT: 0 ---

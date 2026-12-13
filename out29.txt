@@ -1,0 +1,176 @@
+=== VICIPHONE.PHP 90-230 ===
+        exit;
+}
+
+
+// whether debug should be enabled
+$debug_enabled = false;
+
+// sip connection info
+$cid_name = "$phone_login";
+$sip_uri = "$phone_login@$server_ip";
+$auth_user = "$phone_login";
+$password = "$phone_pass";
+
+// process options
+$options_array = explode("--", $options);
+
+// DEBUG options
+if ( in_array( "DEBUG" , $options_array ) ) {
+        $debug_enabled = true;
+} else {
+        // default to enabled
+        $debug_enabled = false;
+}
+
+// display restriction options
+// whether to disable the dialpad
+if ( in_array( "DIALPAD_N" , $options_array ) ) {
+	$hide_dialpad = true;
+} else {
+	// default to enabled
+	$hide_dialpad = false;
+}
+// whether to disable the dial box
+if ( in_array( "DIALBOX_N" , $options_array ) ) {
+	$hide_dialbox = true;
+} else {
+	// default to enabled
+	$hide_dialbox = false;
+}
+// whether to disable the mute button
+if ( in_array( "MUTE_N" , $options_array ) ) {
+	$hide_mute = true;
+} else {
+	// default to enabled
+	$hide_mute = false;
+}
+// whether to disable the volume buttons
+if ( in_array( "VOLUME_N" , $options_array ) ) {
+	$hide_volume = true;
+} else {
+	// default to enabled
+	$hide_volume = false;
+}
+
+// behavior options
+// whether to enable auto answer
+if ( in_array( "AUTOANSWER_Y" , $options_array ) ) {
+	$auto_answer = true;
+} else {
+	$auto_answer = false;
+}
+
+// WEBSOCKET url
+$ws_server = '';
+
+// Layout file handling
+$layout = '';
+
+// general settings
+$settings = '';
+
+// session id
+$session_id = '';
+
+foreach( $options_array as $value ) {
+	if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+		$ws_server = $value;
+		$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+	}
+
+	if ( strpos( $value, 'WEBPHONELAYOUT' ) !== false ) {
+                $layout = $value;
+                $layout = str_replace( 'WEBPHONELAYOUT', '', $layout );
+	}
+
+	if ( strpos( $value, 'SETTINGS' ) !== false ) {
+                $settings = $value;
+                $settings = str_replace( 'SETTINGS', '', $settings );
+	}
+
+	if ( strpos( $value, 'SESSION' ) !== false ) {
+                $session_id = $value;
+                $session_id = str_replace( 'SESSION', '', $session_id );
+        }
+}
+
+
+if ( $layout == '' ) {
+	# layout is blank use the default
+	$layout = 'css/default.css';
+} elseif ( preg_match('#^https?://#i', $layout) === 1 ) {
+	# layout begins with http:// or https:// so it is a link
+	# do nothing
+} elseif ( preg_match('#^css/#i', $layout) === 1 ) {
+	# layout begins with css/ 
+	if ( preg_match('#\.css$#i', $layout) === 1 ) {
+		# layout ends in .css
+		# do nothing
+	} else {
+		# append .css to the layout
+		$layout .= ".css";
+	}
+} elseif ( preg_match('#\.css$#i', $layout) === 1 ) {
+	# layout ends in .css
+	$layout = "css/" . $layout;
+} else {
+	$layout = "css/" . $layout . ".css";
+}
+# sanitize the layout to try to prevent XSS
+$layout = filter_var($layout, FILTER_SANITIZE_URL );
+
+# build the settings array
+$settings_array = explode('\n',$settings);
+foreach( $settings_array as $line ) {
+	$key = strstr( $line, ":", true );
+	$value = strstr( $line, ":" );
+	$value = preg_replace( '/:/', '', $value );
+	$value = preg_replace( '/"/', '', $value );
+
+	if ( $key == 'autoGain' ) { $auto_gain_control = $value; }
+	if ( $key == 'echoCan' ) { $echo_cancellation = $value; }
+	if ( $key == 'noiseSup' ) { $noise_suppression = $value; }
+	if ( $key == 'dialRegExten' ) { $dial_reg_exten = $value; }
+	if ( $key == 'progReg' ) { $progress_region = $value; }
+	if ( $key == 'langAttempting' ) { $langAttempting = $value; }
+	if ( $key == 'langConnected' ) { $langConnected = $value; }
+	if ( $key == 'langDisconnected' ) { $langDisconnected = $value; }
+	if ( $key == 'langExten' ) { $langExten = $value; }
+	if ( $key == 'langIncall' ) { $langIncall = $value; }
+	if ( $key == 'langInit' ) { $langInit = $value; }
+	if ( $key == 'langRedirect' ) { $langRedirect = $value; }
+=== VICI_PHONE.JS CALL/WS ===
+4:*       HTML File for the Vicidial WebRTC Phone
+52:	dial_control:		document.getElementById('dial_control'),
+54:	dial:			document.getElementById('dial'),
+59:	dialpad:		document.getElementById('dialpad'),
+72:	dial_dtmf:		document.getElementById('dial_dtmf'),
+78:	dial_icon:		document.getElementById('dial_icon'),
+141:		server: ws_server,
+174:	debugOut ( '<br />&nbsp;&nbsp;displayName: ' + cid_name + "<br />&nbsp;&nbsp;uri: " + sip_uri + "<br />&nbsp;&nbsp;authorizationUser: " + auth_user + "<br />&nbsp;&nbsp;authorizationPassword: " + password + "<br />&nbsp;&nbsp;wsServers: " + ws_server );
+327:			uiElements.dial_icon.src = 'images/wp_hangup.gif';
+357:function dialNumber() {
+389:		const inviteOptions = {
+420:		mySession.invite(inviteOptions);
+558://		uiElements.dial_icon.src = 'images/wp_dial.gif';
+563://		uiElements.dial_icon.src = 'images/wp_dial.gif';
+626:		if (( dial_reg_exten == 1 ) && ( reg_exten != '' )) {
+628:			dialNumber();
+761:// called when one of the dial pad buttons is pressed
+762:function dialPadPressed( digit, mySession ) {
+763:	// if the dialpad is hidden do nothing
+764:	if ( hide_dialpad ) {
+810:		debugOut( 'Adding key press ' + digit + ' to dial digits' );
+830:	// if the dialpad is hidden do nothing
+831:	if ( hide_dialpad ) {
+907:function dialButton() {
+912:		uiElements.dial_icon.src = 'images/wp_dial.gif';
+928:			uiElements.dial_icon.src = 'images/wp_hangup.gif';
+948:			// make sure the dial box is not hidden
+949:			if ( !hide_dialbox ) {
+950:				uiElements.dial_icon.src = 'images/wp_hangup.gif';
+951:				dialNumber();
+=== DONE ===
+
+--- EXIT: 0 ---

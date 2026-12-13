@@ -1,0 +1,32 @@
+=== CHANNELS NOW ===
+=== MESSAGES TRACE ===
+[2026-12-13 11:35:12.076] VERBOSE[2049] pbx_variables.c: Setting global variable 'CLOAK020TRK' to 'Cloak020'
+[2026-12-13 11:35:27.971] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:35:27.972] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 is now Reachable.  RTT: 127.122 msec
+[2026-12-13 11:48:33.006] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:48:33.006] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:48:33.032] VERBOSE[24911] dial.c: Called 0201234567891@default
+[2026-12-13 11:48:33.069] VERBOSE[24913][C-00000001] pbx.c: Executing [0201234567891@default:2] Dial("Local/0201234567891@default-00000000;2", "PJSIP/0201234567891@Cloak020,60,To") in new stack
+[2026-12-13 11:48:33.075] VERBOSE[24913][C-00000001] app_dial.c: Called PJSIP/0201234567891@Cloak020
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 has been deleted
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Unreachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:cloak020@69.197.176.87 is now Reachable.  RTT: 124.134 msec
+[2026-12-13 11:51:46.234] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:51:46.234] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:52:32.384] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:52:32.384] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+=== FIND SCREENLOG ===
+=== RUN TEST WITH FRAMES ===
+SCR=
+PJSIP Logging enabled
+CLI_EXIT=0
+PJSIP Logging disabled
+=== FRAMES SINCE TEST ===
+=== CHANNELS AFTER TEST ===
+=== DONE ===
+
+--- STDERR ---
+bash: line 10: : No such file or directory
+
+--- EXIT: 0 ---

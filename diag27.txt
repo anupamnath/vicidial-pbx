@@ -1,0 +1,37 @@
+=== DATE ===
+Sun Dec 13 12:42:14 UTC 2026
+=== DB VALUE BYTES (ExecIf line) ===
+0000000
+=== CONF FILE BYTES (line 175) ===
+0000000   e   x   t   e   n       =   >       _   0   2   0   X   .   ,
+0000020   n   ,   E   x   e   c   I   f   (   $   [   "   $   {   C   A
+0000040   L   L   E   R   I   D   (   n   u   m   )   }   "       =    
+0000060   "   "   ]   ?   S   e   t   (   C   A   L   L   E   R   I   D
+0000100   (   n   u   m   )   =   1   9   0   9   4   0   4   0   7   9
+0000120   5   )   )  \n
+=== TEST CALL DISPOSITION 12:39-12:44 ===
+[2026-12-13 12:39:02.596] VERBOSE[30706][C-00000007] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000004;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----44-----ANSWER-----220-----188-----SIP 200 OK)") in new stack
+[2026-12-13 12:39:02.660] VERBOSE[30706][C-00000007] res_agi.c: <Local/02019094040795@default-00000004;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----44-----ANSWER-----220-----188-----SIP 200 OK) completed, returning 0
+[2026-12-13 12:41:56.286] VERBOSE[31574][C-00000008] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000005;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----53-----42-----SIP 200 OK)") in new stack
+[2026-12-13 12:41:56.330] VERBOSE[31574][C-00000008] res_agi.c: <Local/02019094040795@default-00000005;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----53-----42-----SIP 200 OK) completed, returning 0
+=== FINAL SIP OUTCOME for last INVITE ===
+SIP/2.0 100 Trying
+Server: VOS3000 V2.1.8.05
+SIP/2.0 180 Ringing
+Server: VOS3000 V2.1.8.05
+SIP/2.0 401 Unauthorized
+SIP/2.0 180 Ringing
+Server: VOS3000 V2.1.8.05
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 200 OK
+SIP/2.0 200 OK
+Server: VOS3000 V2.1.8.05
+ACK sip:02019094040795@69.197.176.87:5060 SIP/2.0
+SIP/2.0 401 Unauthorized
+SIP/2.0 200 OK
+=== CHANNELS NOW ===
+=== DONE ===
+
+--- EXIT: 0 ---

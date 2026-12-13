@@ -1,0 +1,44 @@
+=== DATE ===
+Sun Dec 13 12:37:16 UTC 2026
+PJSIP Logging disabled
+=== SIP BLOCK OF TEST CALL (C-00000007, 12:35:22) ===
+INVITE at line 2070407
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: "CloakTest" <sip:19094040795@78.17.72.209>;tag=32964da9-d724-4737-8f78-d5dc57a91a45
+To: <sip:02019094040795@69.197.176.87>
+Call-ID: f61418b7-0565-48ad-9c7f-d712d377d457
+Remote-Party-ID: "CloakTest" <sip:19094040795@78.17.72.209>;party=calling;privacy=off;screen=no
+SIP/2.0 100 Trying
+From: "CloakTest" <sip:19094040795@78.17.72.209>;tag=32964da9-d724-4737-8f78-d5dc57a91a45
+To: <sip:02019094040795@69.197.176.87>;tag=535c918266b1c366
+Call-ID: f61418b7-0565-48ad-9c7f-d712d377d457
+Server: VOS3000 V2.1.8.05
+SIP/2.0 180 Ringing
+From: "CloakTest" <sip:19094040795@78.17.72.209>;tag=32964da9-d724-4737-8f78-d5dc57a91a45
+To: <sip:02019094040795@69.197.176.87>;tag=535c918266b1c366
+Call-ID: f61418b7-0565-48ad-9c7f-d712d377d457
+Server: VOS3000 V2.1.8.05
+From: <sip:Cloak020@78.17.72.209>;tag=2c272880-2f1e-444c-ae39-2bf31409eeae
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 37676c94-e6b4-4f6c-854f-56661f6096d4
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=2c272880-2f1e-444c-ae39-2bf31409eeae
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 37676c94-e6b4-4f6c-854f-56661f6096d4
+SIP/2.0 180 Ringing
+From: "CloakTest" <sip:19094040795@78.17.72.209>;tag=32964da9-d724-4737-8f78-d5dc57a91a45
+To: <sip:02019094040795@69.197.176.87>;tag=535c918266b1c366
+Call-ID: f61418b7-0565-48ad-9c7f-d712d377d457
+Server: VOS3000 V2.1.8.05
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+SIP/2.0 401 Unauthorized
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=5
+=== C-00000007 OUTCOME ===
+[2026-12-13 12:35:22.258] VERBOSE[30706][C-00000007] app_dial.c: Called PJSIP/02019094040795@Cloak020
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,23 @@
+Sun Dec 13 13:46:16 UTC 2026
+=== REMOVE PROBETEST CONTEXT ===
+exten => t,1,Goto(monitor,s,1)
+exten => t,n,Hangup()
+
+Dialplan reloaded.
+=== CONFIRM GONE ===
+There is no existence of 'probetest' context
+Command 'dialplan show 19094040795@probetest' failed.
+=== ROUTE STILL INTACT ===
+[ Included context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:175]
+                    3. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:176]
+                    4. Hangup()                                   [extensions-vicidial.conf:177]
+
+-= 1 extension (4 priorities) in 1 context. =-
+=== PROBE LOOP ===
+13:41:30 cause=SIP 480 Temporarily Unavailable out=
+13:44:00 cause=SIP 480 Temporarily Unavailable out=
+=== DONE ===
+
+--- EXIT: 0 ---

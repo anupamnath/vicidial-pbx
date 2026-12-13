@@ -1,0 +1,53 @@
+=== TCPDUMP? ===
+/usr/sbin/tcpdump
+=== VICIDIAL_LOG NOW ===
+=== CAPTURED ROUTE TEST ===
+=== KEEP CAPTURING 75s WHILE LEG RINGS ===
+=== SIP FRAMES CAPTURED ===
+11:53:50.380873 eth0  Out IP 78.17.72.209.5060 > 69.197.176.87.5060: SIP: INVITE sip:0201234567892@69.197.176.87 SIP/2.0
+E`..d.@.@.E.N.H.E..W........INVITE sip:0201234567892@69.197.176.87 SIP/2.0
+Contact: <sip:Asterisk@78.17.72.209:5060>
+CSeq: 11525 INVITE
+11:53:50.503712 eth0  In  IP 69.197.176.87.5060 > 78.17.72.209.5060: SIP: SIP/2.0 100 Trying
+E.....@....$E..WN.H.......	+SIP/2.0 100 Trying
+CSeq: 11525 INVITE
+11:53:57.159902 eth0  In  IP 69.197.176.87.5060 > 78.17.72.209.5060: SIP: SIP/2.0 404 Not Found
+E.....@.....E..WN.H.......[.SIP/2.0 404 Not Found
+CSeq: 11525 INVITE
+CSeq: 11525 ACK
+11:53:57.844865 eth0  Out IP 78.17.72.209.5060 > 69.197.176.87.5060: SIP: OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+E`..i.@.@.B N.H.E..W........OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Contact: <sip:Cloak020@78.17.72.209:5060>
+CSeq: 38921 OPTIONS
+11:53:57.995136 eth0  In  IP 69.197.176.87.5060 > 78.17.72.209.5060: SIP: SIP/2.0 200 OK
+E..m..@.....E..WN.H......Y..SIP/2.0 200 OK
+CSeq: 38921 OPTIONS
+11:54:12.844315 eth0  Out IP 78.17.72.209.5060 > 69.197.176.87.5060: SIP: OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+E`..j @.@.A.N.H.E..W........OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Contact: <sip:Cloak020@78.17.72.209:5060>
+CSeq: 47391 OPTIONS
+=== MESSAGES AFTER TEST ===
+[2026-12-13 11:48:33.075] VERBOSE[24913][C-00000001] app_dial.c: Called PJSIP/0201234567891@Cloak020
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 has been deleted
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Unreachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:cloak020@69.197.176.87 is now Reachable.  RTT: 124.134 msec
+[2026-12-13 11:51:46.234] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:51:46.234] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:52:32.384] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:52:32.384] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:52:58.385] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:52:58.385] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:53:50.292] VERBOSE[25693] dial.c: Called 0201234567892@default
+[2026-12-13 11:53:50.293] VERBOSE[25694][C-00000002] pbx.c: Executing [0201234567892@default:1] AGI("Local/0201234567892@default-00000001;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 11:53:50.321] VERBOSE[25694][C-00000002] res_agi.c: <Local/0201234567892@default-00000001;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 11:53:50.322] VERBOSE[25694][C-00000002] pbx.c: Executing [0201234567892@default:2] Dial("Local/0201234567892@default-00000001;2", "PJSIP/0201234567892@Cloak020,60,To") in new stack
+[2026-12-13 11:53:50.324] VERBOSE[25694][C-00000002] app_dial.c: Called PJSIP/0201234567892@Cloak020
+[2026-12-13 11:53:57.162] VERBOSE[25694][C-00000002] pbx.c: Executing [0201234567892@default:3] Hangup("Local/0201234567892@default-00000001;2", "") in new stack
+[2026-12-13 11:53:57.162] VERBOSE[25694][C-00000002] pbx.c: Spawn extension (default, 0201234567892, 3) exited non-zero on 'Local/0201234567892@default-00000001;2'
+[2026-12-13 11:53:57.163] VERBOSE[25694][C-00000002] pbx.c: Executing [h@default:1] AGI("Local/0201234567892@default-00000001;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 11:53:57.195] VERBOSE[25694][C-00000002] res_agi.c: <Local/0201234567892@default-00000001;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+=== VICIDIAL_LOG AFTER TEST ===
+=== DONE ===
+
+--- EXIT: 0 ---

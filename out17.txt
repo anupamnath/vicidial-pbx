@@ -1,0 +1,157 @@
+=== USER GROUPS ===
+Field	Type	Null	Key	Default	Extra
+user_group	varchar(20)	NO		NULL	
+group_name	varchar(40)	NO		NULL	
+allowed_campaigns	text	YES		NULL	
+qc_allowed_campaigns	text	YES		NULL	
+qc_allowed_inbound_groups	text	YES		NULL	
+group_shifts	text	YES		NULL	
+forced_timeclock_login	enum('Y','N','ADMIN_EXEMPT')	YES		N	
+shift_enforcement	enum('OFF','START','ALL','ADMIN_EXEMPT')	YES		OFF	
+agent_status_viewable_groups	text	YES		NULL	
+agent_status_view_time	enum('Y','N')	YES		N	
+agent_call_log_view	enum('Y','N')	YES		N	
+agent_xfer_consultative	enum('Y','N')	YES		Y	
+agent_xfer_dial_override	enum('Y','N')	YES		Y	
+agent_xfer_vm_transfer	enum('Y','N')	YES		Y	
+agent_xfer_blind_transfer	enum('Y','N')	YES		Y	
+agent_xfer_dial_with_customer	enum('Y','N')	YES		Y	
+agent_xfer_park_customer_dial	enum('Y','N')	YES		Y	
+agent_fullscreen	enum('Y','N')	YES		N	
+allowed_reports	varchar(4000)	YES		ALL REPORTS	
+=== GROUPS ===
+--------------
+select group_id from vicidial_groups
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.vicidial_groups' doesn't exist
+=== CARRIER COLUMNS ===
+Field	Type	Null	Key	Default	Extra
+carrier_id	varchar(15)	NO	PRI	NULL	
+carrier_name	varchar(50)	NO		NULL	
+registration_string	varchar(255)	YES		NULL	
+template_id	varchar(15)	NO		NULL	
+account_entry	text	YES		NULL	
+protocol	enum('SIP','PJSIP','PJSIP_WIZ','Zap','IAX2','EXTERNAL')	YES		SIP	
+globals_string	varchar(255)	YES		NULL	
+dialplan_entry	text	YES		NULL	
+server_ip	varchar(15)	NO	MUL	NULL	
+active	enum('Y','N')	YES		Y	
+carrier_description	varchar(255)	YES		NULL	
+user_group	varchar(20)	YES		---ALL---	
+=== VICIPHONEPJSIP TEMPLATE ===
+*************************** 1. row ***************************
+template_contents: inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+
+endpoint/context = default
+endpoint/dtmf_mode = rfc4733
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = no
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+endpoint/tos_audio = ef
+endpoint/language = en
+
+endpoint/ice_support = yes
+endpoint/media_encryption = dtls
+endpoint/media_use_received_transport=yes
+endpoint/dtls_verify = no
+endpoint/dtls_cert_file = /etc/apache2/ssl.crt/vicibox.crt
+endpoint/dtls_private_key = /etc/apache2/ssl.key/vicibox.key
+endpoint/dtls_setup = actpass
+endpoint/transport=transport-wss
+endpoint/rtcp_mux=yes
+=== PHONES REST OF COLUMNS ===
+admin_monitor_enabled	enum('0','1')	YES		1	
+call_parking_enabled	enum('0','1')	YES		1	
+updater_check_enabled	enum('0','1')	YES		1	
+AFLogging_enabled	enum('0','1')	YES		1	
+QUEUE_ACTION_enabled	enum('0','1')	YES		1	
+CallerID_popup_enabled	enum('0','1')	YES		1	
+voicemail_button_enabled	enum('0','1')	YES		1	
+enable_fast_refresh	enum('0','1')	YES		0	
+fast_refresh_rate	int(5)	YES		1000	
+enable_persistant_mysql	enum('0','1')	YES		0	
+auto_dial_next_number	enum('0','1')	YES		1	
+VDstop_rec_after_each_call	enum('0','1')	YES		1	
+DBX_server	varchar(15)	YES		NULL	
+DBX_database	varchar(15)	YES		asterisk	
+DBX_user	varchar(15)	YES		cron	
+DBX_pass	varchar(15)	YES		1234	
+DBX_port	int(6)	YES		3306	
+DBY_server	varchar(15)	YES		NULL	
+DBY_database	varchar(15)	YES		asterisk	
+DBY_user	varchar(15)	YES		cron	
+DBY_pass	varchar(15)	YES		1234	
+DBY_port	int(6)	YES		3306	
+outbound_cid	varchar(20)	YES		NULL	
+enable_sipsak_messages	enum('0','1')	YES		0	
+email	varchar(255)	YES		NULL	
+template_id	varchar(15)	NO		NULL	
+conf_override	text	YES		NULL	
+phone_context	varchar(20)	YES		default	
+phone_ring_timeout	smallint(3)	YES		60	
+conf_secret	varchar(100)	YES		test	
+delete_vm_after_email	enum('N','Y')	YES		N	
+is_webphone	enum('Y','N','Y_API_LAUNCH')	YES		N	
+use_external_server_ip	enum('Y','N')	YES		N	
+codecs_list	varchar(100)	YES			
+codecs_with_template	enum('0','1')	YES		0	
+webphone_dialpad	enum('Y','N','TOGGLE','TOGGLE_OFF')	YES		Y	
+on_hook_agent	enum('Y','N')	YES		N	
+webphone_auto_answer	enum('Y','N')	YES		Y	
+voicemail_timezone	varchar(30)	YES		eastern	
+voicemail_options	varchar(255)	YES			
+user_group	varchar(20)	YES		---ALL---	
+voicemail_greeting	varchar(100)	YES			
+voicemail_dump_exten_no_inst	varchar(20)	YES		85026666666667	
+voicemail_instructions	enum('Y','N')	YES		Y	
+on_login_report	enum('Y','N')	NO		N	
+unavail_dialplan_fwd_exten	varchar(40)	YES			
+unavail_dialplan_fwd_context	varchar(100)	YES			
+nva_call_url	text	YES		NULL	
+nva_search_method	varchar(40)	YES		NONE	
+nva_error_filename	varchar(255)	YES			
+nva_new_list_id	bigint(14) unsigned	YES		995	
+=== USERS ===
+user	full_name	user_level	user_group	active
+6666	Admin	9	ADMIN	Y
+VDAD	Outbound Auto Dial	1	ADMIN	N
+VDCL	Inbound No Agent	1	ADMIN	N
+1001	Kane	1	Agent	Y
+1002	Jake	1	Agent	Y
+=== USERS COLS ===
+Field	Type	Null	Key	Default	Extra
+pass	varchar(100)	NO		NULL	
+full_name	varchar(50)	YES		NULL	
+user_level	tinyint(3) unsigned	YES		1	
+user_group	varchar(20)	YES		NULL	
+phone_login	varchar(20)	YES		NULL	
+phone_pass	varchar(100)	YES		NULL	
+delete_user_groups	enum('0','1')	YES		0	
+ast_delete_phones	enum('0','1')	YES		0	
+qc_user_level	int(2)	YES		1	
+qc_pass	enum('0','1')	YES		0	
+alter_custphone_override	enum('NOT_ACTIVE','ALLOW_ALTER')	YES		NOT_ACTIVE	
+active	enum('Y','N')	YES		Y	
+force_change_password	enum('Y','N')	YES		N	
+modify_phones	enum('1','0')	YES		0	
+modify_statuses	enum('1','0')	YES		0	
+modify_same_user_level	enum('0','1')	YES		1	
+admin_hide_phone_data	enum('0','1','2_DIGITS','3_DIGITS','4_DIGITS')	YES		0	
+pass_hash	varchar(500)	YES			
+max_inbound_filter_statuses	text	YES		NULL	
+status_group_id	varchar(20)	YES			
+user_group_two	varchar(20)	YES			
+=== DONE ===
+
+--- EXIT: 0 ---

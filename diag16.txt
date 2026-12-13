@@ -1,0 +1,70 @@
+=== DATE ===
+Sun Dec 13 12:33:17 UTC 2026
+=== SENT INVITEs to gateway (with timestamps) ===
+[2026-12-13 12:23:48.040] VERBOSE[22285] res_pjsip_logger.c: <--- Transmitting SIP request (925 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+[2026-12-13 12:29:55.999] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (925 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+[2026-12-13 12:30:18.076] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (928 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:0019094040795@69.197.176.87 SIP/2.0
+[2026-12-13 12:30:40.099] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (923 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:9094040795@69.197.176.87 SIP/2.0
+[2026-12-13 12:31:02.473] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (928 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:0119094040795@69.197.176.87 SIP/2.0
+=== RECEIVED gateway responses (paired with timestamp) ===
+[2026-12-13 12:29:56.127] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (409 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+[2026-12-13 12:29:56.127] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (385 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 404 Not Found
+[2026-12-13 12:29:57.975] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+[2026-12-13 12:30:12.968] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+[2026-12-13 12:30:18.202] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (410 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+[2026-12-13 12:30:18.204] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (386 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 404 Not Found
+[2026-12-13 12:30:27.971] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (336 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+[2026-12-13 12:30:40.223] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (408 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+[2026-12-13 12:30:40.226] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (425 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 480 Temporarily Unavailable
+[2026-12-13 12:30:42.974] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+[2026-12-13 12:30:57.968] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (336 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+[2026-12-13 12:31:02.599] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (410 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+[2026-12-13 12:31:02.599] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (427 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 480 Temporarily Unavailable
+[2026-12-13 12:31:12.977] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (336 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+=== To: headers of our INVITEs ===
+To: <sip:0019094040795@69.197.176.87>
+To: <sip:0019094040795@69.197.176.87>;tag=2c591b131d4a3071
+To: <sip:0019094040795@69.197.176.87>;tag=1086616d30246e90
+To: <sip:0019094040795@69.197.176.87>;tag=1086616d30246e90
+To: <sip:9094040795@69.197.176.87>
+To: <sip:9094040795@69.197.176.87>;tag=03ddf0295db36cab
+To: <sip:9094040795@69.197.176.87>;tag=03ddf0295db36cab
+To: <sip:9094040795@69.197.176.87>;tag=03ddf0295db36cab
+To: <sip:0119094040795@69.197.176.87>
+To: <sip:0119094040795@69.197.176.87>;tag=43fbf88b274a8c5f
+To: <sip:0119094040795@69.197.176.87>;tag=43fbf88b274a8c5f
+To: <sip:0119094040795@69.197.176.87>;tag=43fbf88b274a8c5f
+=== From: headers used on our INVITEs (last 8) ===
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=50c0b5c4-50d7-483c-846d-86383128f102
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=50c0b5c4-50d7-483c-846d-86383128f102
+From: <sip:Cloak020@78.17.72.209>;tag=0792aedc-9834-47d9-9c9f-e54991c399b7
+From: <sip:Cloak020@78.17.72.209>;tag=0792aedc-9834-47d9-9c9f-e54991c399b7
+From: <sip:1@1>;tag=1
+From: <sip:1@1>;tag=1
+From: <sip:1@1>;tag=1
+From: <sip:1@1>;tag=1
+=== SERVER strings seen ===
+6
+=== 180/183 ringing ever seen? ===
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,121 @@
+=== FIREWALL ===
+running
+
+apache2 apache2-ssl asterisk dhcpv6-client rtp ssh
+=== IPTABLES (filter INPUT head) ===
+-P INPUT ACCEPT
+=== REGISTRATION EVIDENCE ===
+=== UA CONFIG IN VICI_PHONE.JS (100-200) ===
+	progress	: new Audio('sounds/progress-na.mp3'),
+};
+
+// Array of default phrases used when a phrase is not initialized
+var defaultPhrases = {
+};
+
+
+var nav = window.navigator;
+
+window.addEventListener("unload",handleUnload);
+
+// get the Registration URI object
+myRegUri = SIP.UserAgent.makeURI("sip:" + sip_uri);
+
+var myUserAgentConfig = {
+	autostart: false,
+	autostop: true,
+	contactName: '',
+	contactParams: {
+		transport: "wss",
+	},
+	allowLegacyNotifications: true,
+	authorizationUsername: auth_user,
+	authorizationPassword: password,
+	displayName: cid_name,
+	delegate: {
+		onInvite,
+		onConnect,
+		onDisconnect
+	},
+	forceRport: false,
+	hackIpInContact: true,
+	hackAllowUnregisteredOptionTags: false,
+	hackViaTcp: true,
+	logBuiltinEnabled: true,
+	logConfiguration: true,
+	logLevel: "debug",
+	noAnswerTimeout: 60,
+	transportOptions: {
+		traceSip: true,
+		server: ws_server,
+	},
+	uri: myRegUri,
+	userAgentString: 'VICIphone 3.0.0',
+};
+
+var lang = {
+	attempting:'Attempting',
+	connected:'WS Connected',
+	disconnected:'WS Disconnected',
+	exten:'Extension',
+	incall:'Incall',
+	init:'Initializing...',
+	redirect:'Redirect',
+	regFailed:'Reg. Failed',
+	registering:'Registering',
+	registered:'Registered',
+	reject:'Rejected',
+	ringing:'Ringing',
+	send:'Send',
+	trying:'Trying',
+	unregFailed:'Unreg. Failed',
+	unregistered:'Unregistered',
+	unregistering:'Unregistering',
+	webrtcError:'Something went wrong with WebRTC. Either your browser does not support the necessary WebRTC functions, you did not allow your browser to access the microphone, or there is a configuration issue. Please check your browsers error console for more details. For a list of compatible browsers please vist http://webrtc.org/',
+};
+
+initialize();
+
+
+
+function initialize() {
+	// Initialization
+	debugOut ( '<br />&nbsp;&nbsp;displayName: ' + cid_name + "<br />&nbsp;&nbsp;uri: " + sip_uri + "<br />&nbsp;&nbsp;authorizationUser: " + auth_user + "<br />&nbsp;&nbsp;authorizationPassword: " + password + "<br />&nbsp;&nbsp;wsServers: " + ws_server );
+
+	// initialize the language translation
+	initLanguage();
+
+	// report which microphone and speakers are available
+	reportMediaDevices();
+
+	// configure the audio playbacks
+	configureAudio();
+
+	// adjust the display settings
+	processDisplaySettings();
+
+
+	// set the mySipServer variable based off the sip_uri sent in
+	mySipServer = sip_uri.replace(/^.*@/,'');
+
+	// add event listeners for the various buttons
+	addListeners();
+
+	// set the reg status variable
+	uiElements.reg_status.value = lang.init;
+
+	myUserAgent = new SIP.UserAgent(myUserAgentConfig);
+	myUserAgent.start()
+		.then(() => {
+=== WEBSOCKETURL SOURCES ===
+/srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+/srv/www/htdocs/agc/vicidial.php
+/srv/www/htdocs/agc/phone_only.php
+/srv/www/htdocs/agc/ViciPhone/src/viciphone.php:165:	if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+/srv/www/htdocs/agc/ViciPhone/src/viciphone.php:167:		$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+=== VICIDIAL-AUTO INCLUDE ===
+14:#include extensions-vicidial.conf
+51:include => vicidial-auto
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,168 @@
+=== ADMIN.CPHP CARRIER HANDLING ===
+12887:		$stmt="SELECT carrier_id,carrier_name,server_ip from vicidial_server_carriers $whereLOGadmin_viewable_groupsSQL order by carrier_id;";
+16926:		$stmt="SELECT count(*) from vicidial_server_carriers where carrier_id='$carrier_id';";
+16942:				$stmt="INSERT INTO vicidial_server_carriers (carrier_id,carrier_name,registration_string,template_id,account_entry,protocol,globals_string,dialplan_entry,server_ip,active,carrier_description,user_group) values('$carrier_id','$carrier_name','$registration_string','$template_id','" . mysqli_real_escape_string($link, $account_entry) . "','$protocol','$globals_string','$dialplan_entry','$server_ip','N','$carrier_description','$user_group');";
+16974:		$stmt="SELECT count(*) from vicidial_server_carriers where carrier_id='$carrier_id';";
+16990:				$stmt="INSERT INTO vicidial_server_carriers (carrier_id,carrier_name,registration_string,template_id,account_entry,protocol,globals_string,dialplan_entry,server_ip,active,carrier_description,user_group) SELECT \"$carrier_id\",\"$carrier_name\",registration_string,template_id,account_entry,protocol,globals_string,dialplan_entry,\"$server_ip\",\"N\",carrier_description,user_group from vicidial_server_carriers where carrier_id=\"$source_carrier\";";
+22104:			$stmt="UPDATE vicidial_server_carriers set carrier_name='$carrier_name',registration_string='$registration_string',template_id='$template_id',account_entry='" . mysqli_real_escape_string($link, $account_entry) . "',protocol='$protocol',globals_string='$globals_string',dialplan_entry='$dialplan_entry',server_ip='$server_ip',active='$active',carrier_description='$carrier_description',user_group='$user_group' where carrier_id='$carrier_id';";
+26502:			$stmtB="UPDATE vicidial_server_carriers SET template_id='' where template_id='$template_id';";
+26541:		$stmt="SELECT count(*) from vicidial_server_carriers where carrier_id='$carrier_id' $LOGadmin_viewable_groupsSQL;";
+26548:			$stmt="SELECT server_ip from vicidial_server_carriers where carrier_id='$carrier_id';";
+26553:			$stmt="DELETE from vicidial_server_carriers where carrier_id='$carrier_id' $LOGadmin_viewable_groupsSQL;";
+44190:			$stmt="SELECT carrier_id,carrier_name,registration_string,active from vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') $LOGadmin_viewable_groupsSQL;";
+44452:			$stmt="SELECT carrier_id,active,carrier_name,server_ip from vicidial_server_carriers where template_id='$template_id' $LOGadmin_viewable_groupsSQL;";
+44510:		$stmt="SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,protocol,globals_string,dialplan_entry,server_ip,active,carrier_description,user_group from vicidial_server_carriers where carrier_id='$carrier_id' $LOGadmin_viewable_groupsSQL;";
+50499:	$stmt="SELECT carrier_id,carrier_name,server_ip,protocol,registration_string,active,user_group from vicidial_server_carriers $whereLOGadmin_viewable_groupsSQL order by carrier_id";
+=== USERS FULL ===
+user_id	user	full_name	user_level	user_group	phone_login	phone_pass	active
+1	6666	Admin	9	ADMIN			Y
+2	VDAD	Outbound Auto Dial	1	ADMIN	NULL	NULL	N
+3	VDCL	Inbound No Agent	1	ADMIN	NULL	NULL	N
+4	1001	Kane	1	Agent			Y
+5	1002	Jake	1	Agent			Y
+=== ASTERISK PHONES ===
+*************************** 1. row ***************************
+                   extension: gs102
+             dialplan_number: 102
+                voicemail_id: 102
+                    phone_ip: 10.10.10.16
+                 computer_ip: 10.10.9.16
+                   server_ip: 78.17.72.209
+                       login: gs102
+                        pass: test
+                      status: ADMIN
+                      active: Y
+                  phone_type: Grandstream BT 102
+                    fullname: Test Admin Phone
+                     company: TEST
+                     picture: 
+                    messages: 0
+                old_messages: 0
+                    protocol: SIP
+                   local_gmt: -5.00
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+                  login_user: NULL
+                  login_pass: NULL
+              login_campaign: NULL
+           park_on_extension: 8301
+           conf_on_extension: 8302
+  VICIDIAL_park_on_extension: 8301
+   VICIDIAL_park_on_filename: park
+              monitor_prefix: 8612
+             recording_exten: 8309
+             voicemail_exten: 8501
+        voicemail_dump_exten: 85026666666666
+                 ext_context: default
+         dtmf_send_extension: local/8500998@default
+       call_out_number_group: Zap/g2/
+              client_browser: /usr/bin/mozilla
+           install_directory: /usr/local/perl_TK
+      local_web_callerID_URL: http://www.vicidial.org/test_callerid_output.php
+            VICIDIAL_web_URL: http://www.vicidial.org/test_VICIDIAL_output.php
+    AGI_call_logging_enabled: 1
+=== SIP/HTTP WS PORTS ===
+=== VICIPHONE.PHP HEAD ===
+<?php
+
+// Enable to enable the debug access log 
+$debug_access_log = true;
+
+// GET / POST Options
+// the phone login used as the auth_user
+if (isset($_POST["phone_login"])) {
+	$phone_login=$_POST["phone_login"];
+} elseif (isset($_GET["phone_login"])) {
+	$phone_login=$_GET["phone_login"];
+}
+
+// the phone registration password
+if (isset($_POST["phone_pass"])) {
+	$phone_pass=$_POST["phone_pass"];
+} elseif (isset($_GET["phone_pass"])) {
+	$phone_pass=$_GET["phone_pass"];
+}
+
+// the server IP to register to
+if (isset($_POST["server_ip"])) {
+	$server_ip=$_POST["server_ip"];
+} elseif (isset($_GET["server_ip"])) {
+	$server_ip=$_GET["server_ip"];
+}
+
+// the audio codecs to use ( currently not supported )
+if (isset($_POST["codecs"])) {
+	$codecs=$_POST["codecs"];
+} elseif (isset($_GET["codecs"])) {
+	$codecs=$_GET["codecs"];
+}
+
+// additional webphone options
+if (isset($_POST["options"])) {
+	$options=$_POST["options"];
+} elseif (isset($_GET["options"])) { 
+	$options=$_GET["options"];
+}
+
+// decode the GET/POST data
+$phone_login =              base64_decode($phone_login);
+$phone_pass =               base64_decode($phone_pass);
+$server_ip =                base64_decode($server_ip);
+$codecs =                   base64_decode($codecs);
+$options =                  base64_decode($options);
+
+// Encryption check
+// Get remote address
+$referring_url = "https://viciphone.com";
+if (!empty($_SERVER['HTTP_REFERER'])) {
+	$referring_url = $_SERVER['HTTP_REFERER'];
+}
+$ref_url_array = parse_url( $referring_url );
+
+// Do not include 
+// user / pass / port / get / post 
+// data in the URL that is logged or displayed
+$base_referring_url = $ref_url_array['scheme'] . "://" . $ref_url_array['host'] . $ref_url_array['path'];
+
+// Create the debug log string
+$log_string = date("Y-m-d H:i:s");
+$log_string .= "\t";
+if (!empty($_SERVER['REMOTE_ADDR'])) {
+	$log_string .= $_SERVER['REMOTE_ADDR'];
+}
+$log_string .= "\t";
+$log_string .= $base_referring_url;
+$log_string .= "\t";
+if (!empty($_SERVER['HTTP_USER_AGENT'])) {
+	$log_string .= $_SERVER['HTTP_USER_AGENT'];
+}
+$log_string .= "\t";
+$log_string .= get_browser(null,true);
+$log_string .= "\n";
+
+if ( $debug_access_log ) {
+	// log it
+	file_put_contents( "debug/viciphone_access.log",$log_string,FILE_APPEND );
+}
+
+// Encryption Check
+if ( $ref_url_array['scheme'] != 'https' ) {
+        // Remote address is not https
+        // Throw and Alert and exit
+        echo "<script language='javascript'>";
+        echo "alert('Referring URL ( $base_referring_url ) is not encrypted. VICIphone cannot load without encryption. Please make sure you are using the correct URL.')";
+        echo "</script>";
+        exit;
+}
+
+
+// whether debug should be enabled
+$debug_enabled = false;
+
+// sip connection info
+$cid_name = "$phone_login";
+$sip_uri = "$phone_login@$server_ip";
+$auth_user = "$phone_login";
+=== DONE ===
+
+--- EXIT: 0 ---

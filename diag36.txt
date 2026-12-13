@@ -1,0 +1,352 @@
+=== DATE ===
+Sun Dec 13 13:27:06 UTC 2026
+A=2070843 B=2075761
+=== RAW WINDOW: 12:41 INVITE (SUCCESS) ===
+[2026-12-13 12:41:02.307] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-13 12:41:02.330] VERBOSE[31566] asterisk.c: Remote UNIX connection disconnected
+[2026-12-13 12:41:02.451] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-13 12:41:02.483] VERBOSE[31569] asterisk.c: Remote UNIX connection disconnected
+[2026-12-13 12:41:02.607] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-13 12:41:02.644] VERBOSE[31571] asterisk.c: Remote UNIX connection disconnected
+[2026-12-13 12:41:02.670] VERBOSE[31572] dial.c: Called 02019094040795@default
+[2026-12-13 12:41:02.687] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000005;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:41:02.750] VERBOSE[31574][C-00000008] res_agi.c: <Local/02019094040795@default-00000005;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:41:02.752] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:2] ExecIf("Local/02019094040795@default-00000005;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 12:41:02.752] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:3] Dial("Local/02019094040795@default-00000005;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:41:02.755] VERBOSE[31574][C-00000008] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:41:02.760] VERBOSE[29143] netsock2.c: Using SIP RTP Audio TOS bits 184
+[2026-12-13 12:41:02.760] VERBOSE[29143] netsock2.c: Using SIP RTP Audio TOS bits 184 in TCLASS field.
+[2026-12-13 12:41:02.803] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+[2026-12-13 12:41:02.803] WARNING[29143] acl.c: Unable to lookup 'calling'
+[2026-12-13 12:41:02.805] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1001 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj5940e922-7fbc-4eef-bd03-5ccd637c8376
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+To: <sip:02019094040795@69.197.176.87>
+Contact: <sip:Asterisk@78.17.72.209:5060>
+Call-ID: 84ff2391-05ba-4f39-b3ae-41096a9234c6
+CSeq: 18680 INVITE
+Allow: OPTIONS, REGISTER, SUBSCRIBE, NOTIFY, PUBLISH, INVITE, ACK, BYE, CANCEL, UPDATE, PRACK, INFO, MESSAGE, REFER
+Supported: 100rel, timer, replaces, norefersub, histinfo
+Session-Expires: 1800
+Min-SE: 90
+Remote-Party-ID: <sip:19094040795@78.17.72.209>;party=calling;privacy=off;screen=no
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Type: application/sdp
+Content-Length:   237
+
+v=0
+o=- 1909197898 1909197898 IN IP4 78.17.72.209
+s=Asterisk
+c=IN IP4 78.17.72.209
+t=0 0
+m=audio 17556 RTP/AVP 0 101
+a=rtpmap:0 PCMU/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=ptime:20
+a=maxptime:140
+a=sendrecv
+
+[2026-12-13 12:41:02.939] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (397 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj5940e922-7fbc-4eef-bd03-5ccd637c8376
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Call-ID: 84ff2391-05ba-4f39-b3ae-41096a9234c6
+CSeq: 18680 INVITE
+Server: VOS3000 V2.1.8.05
+Content-Length: 0
+
+
+[2026-12-13 12:41:03.352] VERBOSE[31578] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 12:41:03.377] VERBOSE[31579] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 12:41:03.380] VERBOSE[31579] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 12:41:03.726] VERBOSE[31578] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 12:41:05.821] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (740 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 180 Ringing
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj5940e922-7fbc-4eef-bd03-5ccd637c8376
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Call-ID: 84ff2391-05ba-4f39-b3ae-41096a9234c6
+CSeq: 18680 INVITE
+Contact: <sip:02019094040795@69.197.176.87:5060>
+Allow: INVITE, ACK, CANCEL, BYE, OPTIONS, INFO, UPDATE, PRACK
+Server: VOS3000 V2.1.8.05
+Content-Type: application/sdp
+Content-Length: 196
+
+v=0
+o=- 37470 37471 IN IP4 158.69.133.134
+s=-
+c=IN IP4 158.69.133.134
+t=0 0
+m=audio 29960 RTP/AVP 0 101
+a=rtpmap:0 PCMU/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=sendrecv
+
+[2026-12-13 12:41:05.822] VERBOSE[29143] res_rtp_asterisk.c: 0x7f5488042070 -- Strict RTP learning after remote address set to: 158.69.133.134:29960
+[2026-12-13 12:41:05.823] VERBOSE[31574][C-00000008] app_dial.c: PJSIP/Cloak020-0000000e is making progress passing it to Local/02019094040795@default-00000005;2
+[2026-12-13 12:41:05.823] VERBOSE[31574][C-00000008] app_dial.c: Dial Tiemout Reset on channel PJSIP/Cloak020-0000000e due to PROGRESS message.
+[2026-12-13 12:41:05.823] VERBOSE[31574][C-00000008] res_rtp_asterisk.c: 0x7f5488042070 -- Strict RTP switching to RTP target address 158.69.133.134:29960 as source
+[2026-12-13 12:41:05.824] VERBOSE[31572] dial.c: Local/02019094040795@default-00000005;1 is making progress
+[2026-12-13 12:41:06.914] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:194.1.155.120:48273 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=2
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 12:41:06.914] NOTICE[29143] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '194.1.155.120:48273' (callid: 1) - No matching endpoint found
+[2026-12-13 12:41:06.919] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:194.1.155.120:48273 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=48273;received=194.1.155.120;branch=2
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=2
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797165666/b3c76314eabd96e0228202115a299941",opaque="66a918475262f3d9",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 12:41:08.389] VERBOSE[31606] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 12:41:08.392] VERBOSE[31606] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 12:41:10.833] VERBOSE[31574][C-00000008] res_rtp_asterisk.c: 0x7f5488042070 -- Strict RTP learning complete - Locking on source address 158.69.133.134:29960
+[2026-12-13 12:41:10.857] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (740 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 180 Ringing
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj5940e922-7fbc-4eef-bd03-5ccd637c8376
+From: <sip:19094040795@78.17.72.209>;tag=64e6d17a-7c8a-47d6-bf35-3364dd88f29c
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Call-ID: 84ff2391-05ba-4f39-b3ae-41096a9234c6
+CSeq: 18680 INVITE
+Contact: <sip:02019094040795@69.197.176.87:5060>
+Allow: INVITE, ACK, CANCEL, BYE, OPTIONS, INFO, UPDATE, PRACK
+Server: VOS3000 V2.1.8.05
+Content-Type: application/sdp
+Content-Length: 196
+
+v=0
+o=- 37470 37471 IN IP4 158.69.133.134
+s=-
+c=IN IP4 158.69.133.134
+t=0 0
+m=audio 29960 RTP/AVP 0 101
+a=rtpmap:0 PCMU/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=sendrecv
+
+[2026-12-13 12:41:10.859] VERBOSE[31574][C-00000008] app_dial.c: PJSIP/Cloak020-0000000e is making progress passing it to Local/02019094040795@default-00000005;2
+[2026-12-13 12:41:10.859] VERBOSE[31572] dial.c: Local/02019094040795@default-00000005;1 is making progress
+[2026-12-13 12:41:10.903] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:217.18.94.244:59896 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=a
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 12:41:10.904] NOTICE[29143] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.244:59896' (callid: 1) - No matching endpoint found
+[2026-12-13 12:41:10.904] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:217.18.94.244:59896 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=59896;received=217.18.94.244;branch=a
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=a
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797165670/2a823f2be90a5ebaa03f793aec51dcc7",opaque="60e3b7de54b1b73b",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 12:41:11.467] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:194.1.155.120:49311 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=f
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+=== RAW WINDOW: 13:23 INVITE (480) ===
+[2026-12-13 13:23:58.861] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-13 13:23:58.865] VERBOSE[4174] asterisk.c: Remote UNIX connection disconnected
+[2026-12-13 13:23:58.884] VERBOSE[4175] dial.c: Called 02019094040795@default
+[2026-12-13 13:23:58.884] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000006;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:23:58.936] VERBOSE[4179][C-0000000c] res_agi.c: <Local/02019094040795@default-00000006;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 13:23:58.937] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:2] ExecIf("Local/02019094040795@default-00000006;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:23:58.938] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:3] Dial("Local/02019094040795@default-00000006;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:23:58.947] VERBOSE[4179][C-0000000c] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 13:23:58.952] VERBOSE[29143] netsock2.c: Using SIP RTP Audio TOS bits 184
+[2026-12-13 13:23:58.953] VERBOSE[29143] netsock2.c: Using SIP RTP Audio TOS bits 184 in TCLASS field.
+[2026-12-13 13:23:58.967] ERROR[29143] netsock2.c: getaddrinfo("calling", "(null)", ...): Name or service not known
+[2026-12-13 13:23:58.967] WARNING[29143] acl.c: Unable to lookup 'calling'
+[2026-12-13 13:23:58.969] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (1001 bytes) to UDP:69.197.176.87:5060 --->
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj0a9c093b-cabb-49ad-ba18-e6ec1ebe358c
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>
+Contact: <sip:Asterisk@78.17.72.209:5060>
+Call-ID: 2f25b6f3-5962-4c58-b5d0-c391e519d3e1
+CSeq: 16258 INVITE
+Allow: OPTIONS, REGISTER, SUBSCRIBE, NOTIFY, PUBLISH, INVITE, ACK, BYE, CANCEL, UPDATE, PRACK, INFO, MESSAGE, REFER
+Supported: 100rel, timer, replaces, norefersub, histinfo
+Session-Expires: 1800
+Min-SE: 90
+Remote-Party-ID: <sip:19094040795@78.17.72.209>;party=calling;privacy=off;screen=no
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Type: application/sdp
+Content-Length:   237
+
+v=0
+o=- 2103611894 2103611894 IN IP4 78.17.72.209
+s=Asterisk
+c=IN IP4 78.17.72.209
+t=0 0
+m=audio 19176 RTP/AVP 0 101
+a=rtpmap:0 PCMU/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=ptime:20
+a=maxptime:140
+a=sendrecv
+
+[2026-12-13 13:23:59.103] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (397 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 100 Trying
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj0a9c093b-cabb-49ad-ba18-e6ec1ebe358c
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+Call-ID: 2f25b6f3-5962-4c58-b5d0-c391e519d3e1
+CSeq: 16258 INVITE
+Server: VOS3000 V2.1.8.05
+Content-Length: 0
+
+
+[2026-12-13 13:23:59.115] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (414 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 480 Temporarily Unavailable
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj0a9c093b-cabb-49ad-ba18-e6ec1ebe358c
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+Call-ID: 2f25b6f3-5962-4c58-b5d0-c391e519d3e1
+CSeq: 16258 INVITE
+Server: VOS3000 V2.1.8.05
+Content-Length: 0
+
+
+[2026-12-13 13:23:59.116] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (407 bytes) to UDP:69.197.176.87:5060 --->
+ACK sip:02019094040795@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj0a9c093b-cabb-49ad-ba18-e6ec1ebe358c
+From: <sip:19094040795@78.17.72.209>;tag=4a819525-91c8-41f5-90a9-8144c6207c10
+To: <sip:02019094040795@69.197.176.87>;tag=1036011a2d61ea0c
+Call-ID: 2f25b6f3-5962-4c58-b5d0-c391e519d3e1
+CSeq: 16258 ACK
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] app_dial.c: No one is available to answer at this time (1:0/0/0)
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] pbx.c: Executing [02019094040795@default:4] Hangup("Local/02019094040795@default-00000006;2", "") in new stack
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] pbx.c: Spawn extension (default, 02019094040795, 4) exited non-zero on 'Local/02019094040795@default-00000006;2'
+[2026-12-13 13:23:59.116] VERBOSE[4179][C-0000000c] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000006;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:23:59.163] VERBOSE[4179][C-0000000c] res_agi.c: <Local/02019094040795@default-00000006;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 13:24:03.131] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:185.10.240.151:51810 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=f
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 13:24:03.132] NOTICE[29143] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '185.10.240.151:51810' (callid: 1) - No matching endpoint found
+[2026-12-13 13:24:03.132] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (355 bytes) to UDP:185.10.240.151:51810 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=51810;received=185.10.240.151;branch=f
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=f
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797168243/cdd418605dd624e9bed67e02ef757934",opaque="7ca715e5479f368f",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 13:24:03.389] VERBOSE[4205] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 13:24:03.392] VERBOSE[4205] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 13:24:04.474] VERBOSE[4210] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 13:24:04.797] VERBOSE[4210] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 13:24:08.398] VERBOSE[4237] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 13:24:08.401] VERBOSE[4237] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 13:24:12.844] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP request (422 bytes) to UDP:69.197.176.87:5060 --->
+OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj8a79faaf-e349-48cb-b921-a37f7814be8e
+From: <sip:Cloak020@78.17.72.209>;tag=dbaaa6ca-9b67-43f6-889a-b4c0d9204b54
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+Call-ID: 289c436e-473a-45a0-93a4-b22279e48650
+CSeq: 63424 OPTIONS
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 13:24:12.993] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj8a79faaf-e349-48cb-b921-a37f7814be8e
+From: <sip:Cloak020@78.17.72.209>;tag=dbaaa6ca-9b67-43f6-889a-b4c0d9204b54
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 289c436e-473a-45a0-93a4-b22279e48650
+CSeq: 63424 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 13:24:18.389] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:157.10.43.11:56599 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=2
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 13:24:18.390] NOTICE[29143] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '157.10.43.11:56599' (callid: 1) - No matching endpoint found
+[2026-12-13 13:24:18.391] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (353 bytes) to UDP:157.10.43.11:56599 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=56599;received=157.10.43.11;branch=2
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=2
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797168258/2492a9cb5613c9a1c66a00fe72877f1d",opaque="221c56a425e2d2b4",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-13 13:24:22.173] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:157.15.109.25:50248 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=d
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-13 13:24:22.175] NOTICE[29143] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '157.15.109.25:50248' (callid: 1) - No matching endpoint found
+[2026-12-13 13:24:22.176] VERBOSE[29143] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:157.15.109.25:50248 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=50248;received=157.15.109.25;branch=d
+=== PROBE LOG SO FAR ===
+13:26:29 cause=SIP 480 Temporarily Unavailable out=
+=== DONE ===
+
+--- EXIT: 0 ---

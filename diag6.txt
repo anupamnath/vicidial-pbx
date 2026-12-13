@@ -1,0 +1,79 @@
+=== VICIPHONE.PHP HEAD (1-60) ===
+<?php
+
+// Enable to enable the debug access log 
+$debug_access_log = true;
+
+// GET / POST Options
+// the phone login used as the auth_user
+if (isset($_POST["phone_login"])) {
+	$phone_login=$_POST["phone_login"];
+} elseif (isset($_GET["phone_login"])) {
+	$phone_login=$_GET["phone_login"];
+}
+
+// the phone registration password
+if (isset($_POST["phone_pass"])) {
+	$phone_pass=$_POST["phone_pass"];
+} elseif (isset($_GET["phone_pass"])) {
+	$phone_pass=$_GET["phone_pass"];
+}
+
+// the server IP to register to
+if (isset($_POST["server_ip"])) {
+	$server_ip=$_POST["server_ip"];
+} elseif (isset($_GET["server_ip"])) {
+	$server_ip=$_GET["server_ip"];
+}
+
+// the audio codecs to use ( currently not supported )
+if (isset($_POST["codecs"])) {
+	$codecs=$_POST["codecs"];
+} elseif (isset($_GET["codecs"])) {
+	$codecs=$_GET["codecs"];
+}
+
+// additional webphone options
+if (isset($_POST["options"])) {
+	$options=$_POST["options"];
+} elseif (isset($_GET["options"])) { 
+	$options=$_GET["options"];
+}
+
+// decode the GET/POST data
+$phone_login =              base64_decode($phone_login);
+$phone_pass =               base64_decode($phone_pass);
+$server_ip =                base64_decode($server_ip);
+$codecs =                   base64_decode($codecs);
+$options =                  base64_decode($options);
+
+// Encryption check
+// Get remote address
+$referring_url = "https://viciphone.com";
+if (!empty($_SERVER['HTTP_REFERER'])) {
+	$referring_url = $_SERVER['HTTP_REFERER'];
+}
+$ref_url_array = parse_url( $referring_url );
+
+// Do not include 
+// user / pass / port / get / post 
+// data in the URL that is logged or displayed
+$base_referring_url = $ref_url_array['scheme'] . "://" . $ref_url_array['host'] . $ref_url_array['path'];
+=== WEB_SOCKET_URL SOURCE ===
+607:# 181003-1737 - Added external_web_socket_url option
+4791:		$stmt="SELECT asterisk_version,web_socket_url,external_web_socket_url,conf_engine from servers where server_ip='$server_ip';";
+4797:		$web_socket_url =			$row[1];
+4798:		$external_web_socket_url =	$row[2];
+4800:		if ( ($use_external_server_ip=='Y') and (strlen($external_web_socket_url) > 5) )
+2756:			$webphone_url =					$row[13];
+5190:						$webphone_url =$row[0];
+5266:				$webphone_url = preg_replace("/LOCALFQDN/",$FQDN,$webphone_url);
+5299:			$stmt="INSERT INTO vicidial_session_data SET session_name='$session_name',user='$VD_login',campaign_id='$VD_campaign',server_ip='$server_ip',conf_exten='$session_id',extension='$extension',login_time='$NOW_TIME',webphone_url='$WebPhonEurl',agent_login_call='$agent_login_data';";
+=== VICIDIAL_SYSTEM WEBSOCKET/FQDN COLS ===
+=== FQDN IN VICIDIAL.PHP ===
+1267:$FQDN = "$server_name$server_port";
+6352:	var FQDN = '<?php echo $FQDN ?>';
+6589:	var regLOCALFQDN = new RegExp("LOCALFQDN","g");
+=== DONE ===
+
+--- EXIT: 0 ---

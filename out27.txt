@@ -1,0 +1,35 @@
+=== KA OUTPUT ===
+=== GENERATED CONFIG CHECK ===
+11:[Cloak020]
+19:[Cloak020]
+21:endpoint = Cloak020
+24:[Cloak020]
+40:aors = Cloak020
+5:CLOAK020TRK=Cloak020
+174:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+175:exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+176:exten => _020X.,n,Hangup()
+19:inbound_auth/password=Vici103!
+61:inbound_auth/password=Vici104!
+=== LIVE ENDPOINTS ===
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+        Match:  <criteria.........................>
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Match: 69.197.176.87/32
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+=== LIVE DIALPLAN 020 ===
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:175]
+                    3. Hangup()                                   [extensions-vicidial.conf:176]
+
+-= 1 extension (3 priorities) in 1 context. =-
+=== FLAG ===
+rebuild_conf_files
+N
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,22 @@
+=== DATE ===
+Sun Dec 13 13:36:31 UTC 2026
+=== PROBE LOG ===
+13:26:29 cause=SIP 480 Temporarily Unavailable out=
+13:28:59 cause=SIP 480 Temporarily Unavailable out=
+13:31:29 cause=SIP 480 Temporarily Unavailable out=
+13:33:59 cause=SIP 480 Temporarily Unavailable out=
+13:36:30 cause=SIP 480 Temporarily Unavailable out=
+=== PROBETEST IN CONF? ===
+0
+=== PROBETEST LOADED? ===
+There is no existence of 'probetest' context
+Command 'dialplan show 19094040795@probetest' failed.
+=== 1888 NUMBERS IN SIGNALING? ===
+=== LATEST PHONE INVITE + HEADERS ===
+rel-line 297193
+To: <sip:02019094040795@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=8imv0mc8un
+Contact: <sip:9nvih4v4@192.0.2.246;transport=wss;ob>
+=== DONE ===
+
+--- EXIT: 0 ---

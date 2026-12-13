@@ -1,0 +1,76 @@
+=== PJSIP.CONF INCLUDES ===
+/etc/asterisk/pjsip.conf:45:#include "pjsip-vicidial.conf"
+/etc/asterisk/pjsip_wizard.conf:165:#include "pjsip_wizard-vicidial.conf"
+=== VICIPHONE.PHP KEY LINES ===
+8:if (isset($_POST["phone_login"])) {
+9:	$phone_login=$_POST["phone_login"];
+10:} elseif (isset($_GET["phone_login"])) {
+11:	$phone_login=$_GET["phone_login"];
+15:if (isset($_POST["phone_pass"])) {
+16:	$phone_pass=$_POST["phone_pass"];
+17:} elseif (isset($_GET["phone_pass"])) {
+18:	$phone_pass=$_GET["phone_pass"];
+43:$phone_login =              base64_decode($phone_login);
+44:$phone_pass =               base64_decode($phone_pass);
+98:$cid_name = "$phone_login";
+99:$sip_uri = "$phone_login@$server_ip";
+100:$auth_user = "$phone_login";
+101:$password = "$phone_pass";
+115:// whether to disable the dialpad
+117:	$hide_dialpad = true;
+120:	$hide_dialpad = false;
+122:// whether to disable the dial box
+124:	$hide_dialbox = true;
+127:	$hide_dialbox = false;
+153:$ws_server = '';
+165:	if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+166:		$ws_server = $value;
+167:		$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+222:	if ( $key == 'dialRegExten' ) { $dial_reg_exten = $value; }
+=== JS FILES ===
+/srv/www/htdocs/agc/ViciPhone/src/:
+css
+debug
+favicon.ico
+images
+index.html
+js
+sounds
+viciphone.appcache
+viciphone.php
+vp_int_example.php
+vp_interpreter.php
+vp_template.php
+
+/srv/www/htdocs/agc/ViciPhone/src/js/:
+sip.js
+vici_phone.js
+=== JS DIAL/WS ===
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:329:        super(message ? message : "An error occurred during state transition.");
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:1291:            // of circumstances where this can happen - sending a BYE during a re-INVITE for example.
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:2448:        extraHeaders.push("Referred-By: <" + this.userAgent.configuration.uri + ">");
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:2905:    494: "Security Agreement Required",
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3031:     * @param uri -
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3033:    function URIParse(uri) {
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3035:        const parsedUri = Grammar.parse(uri, "SIP_URI");
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3052:/* harmony import */ var _uri__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(23);
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3309:            options.data.uri = new _uri__WEBPACK_IMPORTED_MODULE_0__.URI(options.data.scheme, options.data.user, options.data.host, options.data.port);
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3318:            options.data.uri = new _uri__WEBPACK_IMPORTED_MODULE_0__.URI(options.data.scheme, options.data.user, options.data.host, options.data.port, options.data.uri_params, options.data.uri_headers);
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3324:            delete options.data.uri_params;
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3326:                options.data = options.data.uri;
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3333:        function (uri_scheme) {
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3335:            options.data.scheme = uri_scheme;
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3406:            if (!options.data.uri_params)
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3407:                options.data.uri_params = {};
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3408:            options.data.uri_params['transport'] = transport.toLowerCase();
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3418:            if (!options.data.uri_params)
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3419:                options.data.uri_params = {};
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3420:            options.data.uri_params['user'] = user.toLowerCase();
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3426:            if (!options.data.uri_params)
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3427:                options.data.uri_params = {};
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3428:            options.data.uri_params['method'] = method;
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3442:            if (!options.data.uri_params)
+/srv/www/htdocs/agc/ViciPhone/src/js/sip.js:3443:                options.data.uri_params = {};
+=== DONE ===
+
+--- EXIT: 0 ---

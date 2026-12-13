@@ -1,0 +1,183 @@
+=== KEEPALIVE SIP CARRIER GEN 3757-3900 ===
+	##### BEGIN Generate the SIP carriers for this server_ip #####
+	$stmtA = "SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,globals_string,dialplan_entry,carrier_description FROM vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') and active='Y' and protocol='SIP' order by carrier_id;";
+	$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+	$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+	$sthArows=$sthA->rows;
+	$i=0;
+	while ($sthArows > $i)
+		{
+		@aryA = $sthA->fetchrow_array;
+		$carrier_id[$i]	=			dialplan_filter_a($aryA[0]);
+		$carrier_name[$i]	=		dialplan_filter_a($aryA[1]);
+		$registration_string[$i] =	dialplan_filter_a($aryA[2]);
+		$template_id[$i] =			dialplan_filter_a($aryA[3]);
+		$account_entry[$i] =		dialplan_filter_b($aryA[4]);
+		$globals_string[$i] =		dialplan_filter_a($aryA[5]);
+		$dialplan_entry[$i] =		dialplan_filter_b($aryA[6]);
+		$carrier_description[$i] =	dialplan_filter_a($aryA[7]);
+		$i++;
+		}
+	$sthA->finish();
+
+	$i=0;
+	while ($sthArows > $i)
+		{
+		$template_contents[$i]='';
+		if ( (length($template_id[$i]) > 1) && ($template_id[$i] !~ /--NONE--/) ) 
+			{
+			$stmtA = "SELECT template_contents FROM vicidial_conf_templates where template_id='$template_id[$i]';";
+			$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+			$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+			$sthBrows=$sthA->rows;
+			if ($sthBrows > 0)
+				{
+				@aryA = $sthA->fetchrow_array;
+				$template_contents[$i]	=	"$aryA[0]";
+				}
+			$sthA->finish();
+			}
+		$ext  .= "$globals_string[$i]\n";
+
+		$sip  .= "$registration_string[$i]\n";
+
+		$Lext .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+		if (length($carrier_description[$i]) > 0) {$Lext .= "; $carrier_description[$i]\n";}
+		$Lext .= "$dialplan_entry[$i]\n";
+
+		$Lsip .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+		if (length($carrier_description[$i]) > 0) {$Lsip .= "; $carrier_description[$i]\n";}
+		$Lsip .= "$account_entry[$i]\n";
+		$Lsip .= "$template_contents[$i]\n";
+
+		$i++;
+		}
+	##### END Generate the SIP carriers for this server_ip #####
+
+
+	##### BEGIN Generate the PJSIP_WIZ carriers for this server_ip #####
+	$stmtA = "SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,globals_string,dialplan_entry,carrier_description FROM vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') and active='Y' and protocol='PJSIP_WIZ' order by carrier_id;";
+	$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+	$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+	$sthArows=$sthA->rows;
+	$i=0;
+	while ($sthArows > $i)
+		{
+		@aryA = $sthA->fetchrow_array;
+		$carrier_id[$i]	=			dialplan_filter_a($aryA[0]);
+		$carrier_name[$i]	=		dialplan_filter_a($aryA[1]);
+		$registration_string[$i] =	dialplan_filter_a($aryA[2]);
+		$template_id[$i] =			dialplan_filter_a($aryA[3]);
+		$account_entry[$i] =		dialplan_filter_b($aryA[4]);
+		$globals_string[$i] =		dialplan_filter_a($aryA[5]);
+		$dialplan_entry[$i] =		dialplan_filter_b($aryA[6]);
+		$carrier_description[$i] =	dialplan_filter_a($aryA[7]);
+		$i++;
+		}
+	$sthA->finish();
+
+	$i=0;
+	while ($sthArows > $i)
+		{
+		$template_contents[$i]='';
+		if ( (length($template_id[$i]) > 1) && ($template_id[$i] !~ /--NONE--/) ) 
+			{
+			$stmtA = "SELECT template_contents FROM vicidial_conf_templates where template_id='$template_id[$i]';";
+			$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+			$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+			$sthBrows=$sthA->rows;
+			if ($sthBrows > 0)
+				{
+				@aryA = $sthA->fetchrow_array;
+				$template_contents[$i]	=	"$aryA[0]";
+				}
+			$sthA->finish();
+			}
+		$ext  .= "$globals_string[$i]\n";
+
+		# PJSIP doesnt use registration strings
+		# Registrion is defined in the account entry
+		# $pjsip  .= "$registration_string[$i]\n";
+
+		$Lext .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+		if (length($carrier_description[$i]) > 0) {$Lext .= "; $carrier_description[$i]\n";}
+		$Lext .= "$dialplan_entry[$i]\n";
+
+		$Lpjsipw .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+		if (length($carrier_description[$i]) > 0) {$Lpjsipw .= "; $carrier_description[$i]\n";}
+		$Lpjsipw .= "$account_entry[$i]\n";
+		$Lpjsipw .= "$template_contents[$i]\n";
+
+		$i++;
+		}
+	##### END Generate the PJSIP_WIZ carriers for this server_ip #####
+	
+	##### BEGIN Generate the PJSIP carriers for this server_ip #####
+	$stmtA = "SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,globals_string,dialplan_entry,carrier_description FROM vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') and active='Y' and protocol='PJSIP' order by carrier_id;";
+	$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+	$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+	$sthArows=$sthA->rows;
+	$i=0;
+	while ($sthArows > $i)
+		{
+		@aryA = $sthA->fetchrow_array;
+		$carrier_id[$i]	=			dialplan_filter_a($aryA[0]);
+		$carrier_name[$i]	=		dialplan_filter_a($aryA[1]);
+		$registration_string[$i] =	dialplan_filter_a($aryA[2]);
+		$template_id[$i] =			dialplan_filter_a($aryA[3]);
+		$account_entry[$i] =		dialplan_filter_b($aryA[4]);
+		$globals_string[$i] =		dialplan_filter_a($aryA[5]);
+		$dialplan_entry[$i] =		dialplan_filter_b($aryA[6]);
+		$carrier_description[$i] =	dialplan_filter_a($aryA[7]);
+		$i++;
+		}
+	$sthA->finish();
+
+	$i=0;
+	while ($sthArows > $i)
+		{
+		$template_contents[$i]='';
+		if ( (length($template_id[$i]) > 1) && ($template_id[$i] !~ /--NONE--/) ) 
+			{
+			$stmtA = "SELECT template_contents FROM vicidial_conf_templates where template_id='$template_id[$i]';";
+			$sthA = $dbhA->prepare($stmtA) or die "preparing: ",$dbhA->errstr;
+			$sthA->execute or die "executing: $stmtA ", $dbhA->errstr;
+			$sthBrows=$sthA->rows;
+=== PHONES GEN REFS ===
+3007:						$stmtA = "SELECT voicemail_id,pass,email,delete_vm_after_email,voicemail_timezone,voicemail_options FROM phones where voicemail_id='$mailbox' and active='Y' order by extension limit 1;";
+3086:		$stmtA = "SELECT voicemail_id,voicemail_greeting,count(*) FROM phones where voicemail_greeting != '' and voicemail_greeting is not NULL and active='Y' group by voicemail_id order by voicemail_id limit 10000;";
+3933:	$stmtA = "SELECT extension,dialplan_number,voicemail_id,pass,template_id,conf_override,email,template_id,conf_override,outbound_cid,fullname,phone_context,phone_ring_timeout,conf_secret,delete_vm_after_email,codecs_list,codecs_with_template,voicemail_timezone,voicemail_options,voicemail_instructions,unavail_dialplan_fwd_exten,unavail_dialplan_fwd_context,conf_qualify,mohsuggest FROM phones where server_ip='$server_ip' and protocol='IAX2' and active='Y' order by extension;";
+4129:	$stmtA = "SELECT extension,dialplan_number,voicemail_id,pass,template_id,conf_override,email,template_id,conf_override,outbound_cid,fullname,phone_context,phone_ring_timeout,conf_secret,delete_vm_after_email,codecs_list,codecs_with_template,voicemail_timezone,voicemail_options,voicemail_instructions,unavail_dialplan_fwd_exten,unavail_dialplan_fwd_context,mohsuggest FROM phones where server_ip='$server_ip' and protocol='SIP' and active='Y' order by extension;";
+4317:	$stmtA = "SELECT extension,dialplan_number,voicemail_id,pass,template_id,conf_override,email,template_id,conf_override,outbound_cid,fullname,phone_context,phone_ring_timeout,conf_secret,delete_vm_after_email,codecs_list,codecs_with_template,voicemail_timezone,voicemail_options,voicemail_instructions,unavail_dialplan_fwd_exten,unavail_dialplan_fwd_context FROM phones where server_ip='$server_ip' and protocol='PJSIP' and active='Y' order by extension;";
+4538:		$stmtA = "SELECT extension,dialplan_number,fullname,server_ip FROM phones where server_ip NOT IN('$server_ip') and server_ip IN($active_server_ips) and dialplan_number NOT IN($active_dialplan_numbers'') and protocol IN('SIP','IAX2') and active='Y' order by dialplan_number,server_ip;";
+4965:					$stmtA = "SELECT dialplan_number,server_ip FROM phones where login='$option_route_value[$j]';";
+5198:		$stmtA = "SELECT distinct(voicemail_id) FROM phones where active='Y' order by voicemail_id;";
+5216:			$stmtA = "SELECT extension,pass,email,delete_vm_after_email,voicemail_timezone,voicemail_options,fullname FROM phones where active='Y' and voicemail_id='$voicemail[$i]';";
+=== FILE WRITES IN KEEPALIVE ===
+5557:	open(ext, ">/etc/asterisk/BUILDextensions-vicidial.conf") || die "can't open /etc/asterisk/BUILDextensions-vicidial.conf: $!\n";
+5558:	open(iax, ">/etc/asterisk/BUILDiax-vicidial.conf") || die "can't open /etc/asterisk/BUILDiax-vicidial.conf: $!\n";
+5559:	open(sip, ">/etc/asterisk/BUILDsip-vicidial.conf") || die "can't open /etc/asterisk/BUILDsip-vicidial.conf: $!\n";
+5560:	open(pjsip,">/etc/asterisk/BUILDpjsip-vicidial.conf") || die "can't open /etc/asterisk/BUILDpjsip-vicidial.conf: $!\n";
+5691:	if ( !-e ('/etc/asterisk/extensions-vicidial.conf'))
+5692:		{`echo -e \"; END OF FILE\n\" > /etc/asterisk/extensions-vicidial.conf`;}
+5694:	if ( !-e ('/etc/asterisk/iax-vicidial.conf'))
+5695:		{`echo -e \"; END OF FILE\n\" > /etc/asterisk/iax-vicidial.conf`;}
+5697:	if ( !-e ('/etc/asterisk/sip-vicidial.conf'))
+5698:		{`echo -e \"; END OF FILE\n\" > /etc/asterisk/sip-vicidial.conf`;}
+5700:	if ( !-e ('/etc/asterisk/pjsip-vicidial.conf'))
+5701:		{`echo -e \"; END OF FILE\n\" > /etc/asterisk/pjsip-vicidial.conf`;}
+5720:	$extCMP = compare("/etc/asterisk/BUILDextensions-vicidial.conf","/etc/asterisk/extensions-vicidial.conf");
+5721:	$iaxCMP = compare("/etc/asterisk/BUILDiax-vicidial.conf","/etc/asterisk/iax-vicidial.conf");
+5722:	$sipCMP = compare("/etc/asterisk/BUILDsip-vicidial.conf","/etc/asterisk/sip-vicidial.conf");
+5723:	$pjsipCMP = compare("/etc/asterisk/BUILDpjsip-vicidial.conf","/etc/asterisk/pjsip-vicidial.conf");
+5738:			`cp -f /etc/asterisk/BUILDextensions-vicidial.conf /etc/asterisk/extensions-vicidial.conf`;
+5753:			`cp -f /etc/asterisk/BUILDsip-vicidial.conf /etc/asterisk/sip-vicidial.conf`;
+5760:			`cp -f /etc/asterisk/BUILDiax-vicidial.conf /etc/asterisk/iax-vicidial.conf`;
+5791:			`cp -f /etc/asterisk/BUILDextensions-vicidial.conf /etc/asterisk/extensions-vicidial.conf`;
+=== LIVE SIP PEERS ===
+No such command 'sip show peers' (type 'core show help sip show' for other possible commands)
+=== LIVE DIALPLAN CHECK 020 ===
+0 results found.
+=== DONE ===
+
+--- EXIT: 0 ---

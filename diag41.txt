@@ -1,0 +1,10 @@
+Sun Dec 13 13:41:24 UTC 2026
+=== CHANNELS ===
+=== C-00000016 (bare-1909 probe call) ===
+=== PROBE LOOP ===
+13:33:59 cause=SIP 480 Temporarily Unavailable out=
+13:36:30 cause=SIP 480 Temporarily Unavailable out=
+13:39:00 cause=SIP 480 Temporarily Unavailable out=
+=== DONE ===
+
+--- EXIT: 0 ---

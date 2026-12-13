@@ -1,0 +1,220 @@
+=== KEEPALIVE REBUILD LOGIC ===
+47:# 91031-1258 - Added carrier description comments
+111:# 160306-1040 - Added option for carriers to be defined for all active asterisk servers
+123:# 170725-0017 - Added vicidial_campaign_hour_counts and vicidial_carrier_hour_counts rolling
+581:$stmtA = "SELECT active_asterisk_server,generate_vicidial_conf,rebuild_conf_files,asterisk_version,sounds_update,conf_secret,custom_dialplan_entry,auto_restart_asterisk,asterisk_temp_no_restart,gather_asterisk_output,conf_qualify,conf_engine FROM servers where server_ip='$server_ip';";
+591:	$rebuild_conf_files	=			$aryA[2];
+1832:		# roll vicidial_carrier_hour_counts
+1833:		if (!$Q) {print "\nProcessing vicidial_carrier_hour_counts table...\n";}
+1834:		$stmtA = "INSERT IGNORE INTO vicidial_carrier_hour_counts_archive SELECT * from vicidial_carrier_hour_counts where date_hour < '$today_start';";
+1838:		$event_string = "$sthArows rows inserted into vicidial_carrier_hour_counts_archive table";
+1845:			$stmtA = "DELETE FROM vicidial_carrier_hour_counts WHERE date_hour < '$yesterday_start';";
+1849:			$event_string = "$sthArows rows deleted from vicidial_carrier_hour_counts table";
+1853:			$stmtA = "optimize table vicidial_carrier_hour_counts;";
+3027:								$stmtA="UPDATE servers SET rebuild_conf_files='Y' where server_ip='$server_ip';";
+3055:								$stmtA="UPDATE servers SET rebuild_conf_files='Y' where server_ip='$server_ip';";
+3258:if ( ($active_asterisk_server =~ /Y/) && ($generate_vicidial_conf =~ /Y/) && ($rebuild_conf_files =~ /Y/) ) 
+3275:	$stmtA="UPDATE servers SET rebuild_conf_files='N' where server_ip='$server_ip';";
+3700:	##### BEGIN Generate the IAX carriers for this server_ip #####
+3701:	$stmtA = "SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,globals_string,dialplan_entry,carrier_description FROM vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') and active='Y' and protocol='IAX2' order by carrier_id;";
+3709:		$carrier_id[$i]	=			dialplan_filter_a($aryA[0]);
+3710:		$carrier_name[$i]	=		dialplan_filter_a($aryA[1]);
+3716:		$carrier_description[$i] =	dialplan_filter_a($aryA[7]);
+3742:		$Lext .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+3743:		if (length($carrier_description[$i]) > 0) {$Lext .= "; $carrier_description[$i]\n";}
+3746:		$Liax .= "; VICIDIAL Carrier: $carrier_id[$i] - $carrier_name[$i]\n";
+3747:		if (length($carrier_description[$i]) > 0) {$Liax .= "; $carrier_description[$i]\n";}
+3753:	##### END Generate the IAX carriers for this server_ip #####
+3757:	##### BEGIN Generate the SIP carriers for this server_ip #####
+3758:	$stmtA = "SELECT carrier_id,carrier_name,registration_string,template_id,account_entry,globals_string,dialplan_entry,carrier_description FROM vicidial_server_carriers where server_ip IN('$server_ip','0.0.0.0') and active='Y' and protocol='SIP' order by carrier_id;";
+3766:		$carrier_id[$i]	=			dialplan_filter_a($aryA[0]);
+3767:		$carrier_name[$i]	=		dialplan_filter_a($aryA[1]);
+=== SERVERS TABLE ===
+server_id	server_ip	generate_vicidial_conf	rebuild_conf_files	active_asterisk_server	active
+vicibox12	78.17.72.209	Y	N	Y	Y
+=== SIP.CONF 40-95 ===
+callevents=yes                  ; generate manager events when sip ua
+;alwaysauthreject = yes         ; When an incoming INVITE or REGISTER is to be rejected,
+;g726nonstandard = yes          ; If the peer negotiates G726-32 audio, use AAL2 packing
+;matchexterniplocally = yes     ; Only substitute the externip or externhost setting if it matches
+;regcontext=sipregistrations
+rtptimeout=60                   ; Terminate call if 60 seconds of no RTP or RTCP activity
+;rtpholdtimeout=300             ; Terminate call if 300 seconds of no RTP or RTCP activity
+;rtpkeepalive=<secs>            ; Send keepalives in the RTP stream to keep NAT open
+;sipdebug = yes                 ; Turn on SIP debugging by default, from
+;recordhistory=yes              ; Record SIP history by default
+;dumphistory=yes                ; Dump SIP history at end of SIP dialogue
+;allowsubscribe=no              ; Disable support for subscriptions. (Default is yes)
+;subscribecontext = default     ; Set a specific context for SUBSCRIBE requests
+notifyringing = yes             ; Notify subscriptions on RINGING state (default: no)
+notifyhold = yes                ; Notify subscriptions on HOLD state (default: no)
+limitonpeers = yes              ; Apply call limits on peers only. This will improve
+;t38pt_udptl = yes            ; Default false
+;register => 1234:password@mysipprovider.com
+;registertimeout=20             ; retry registration calls every 20 seconds (default)
+;registerattempts=10            ; Number of registration attempts before we give up
+externip = 78.17.72.209        ; Address that we're going to put in outbound SIP
+;externhost=test.test.com     ; Alternatively you can specify a domain
+;externrefresh=10               ; How often to refresh externhost if
+localnet=192.168.0.0/255.255.0.0; All RFC 1918 addresses are local networks
+localnet=10.0.0.0/255.0.0.0     ; Also RFC1918
+localnet=172.16.0.0/12          ; Another RFC1918 with CIDR notation
+localnet=169.254.0.0/255.255.0.0 ;Zero conf local network
+nat=force_rport,comedia         ; Global NAT settings  (Affects all peers and users)
+canreinvite=no          ; Asterisk by default tries to redirect the
+;directrtpsetup=yes             ; Enable the new experimental direct RTP setup. This sets up
+;rtcachefriends=yes             ; Cache realtime friends by adding them to the internal list
+;rtsavesysname=yes              ; Save systemname in realtime database at registration
+;rtupdate=yes                   ; Send registry updates to database using realtime? (yes|no)
+;rtautoclear=yes                ; Auto-Expire friends created on the fly on the same schedule
+;ignoreregexpire=yes            ; Enabling this setting has two functions:
+;domain=mydomain.tld,mydomain-incoming
+;domain=1.2.3.4                 ; Add IP address as local domain
+;allowexternaldomains=no        ; Disable INVITE and REFER to non-local domains
+;autodomain=yes                 ; Turn this on to have Asterisk add local host
+;fromdomain=mydomain.tld        ; When making outbound SIP INVITEs to
+jbenable = yes              ; Enables the use of a jitterbuffer on the receiving side of a
+jbforce = no                ; Forces the use of a jitterbuffer on the receive side of a SIP
+jbmaxsize = 100             ; Max length of the jitterbuffer in milliseconds.
+jbresyncthreshold = 1000    ; Jump in the frame timestamps over which the jitterbuffer is
+jbimpl = fixed              ; Jitterbuffer implementation, used on the receiving side of a SIP
+jblog = no                  ; Enables jitterbuffer frame logging. Defaults to "no".
+qualify=yes             ; By default, qualify all peers at 2000ms
+limitonpeer = yes       ; enable call limit on a per peer basis, different from limitonpeers
+websocket_enabled=no
+
+#include sip-vicidial.conf
+
+; register SIP account on remote machine if using SIP trunks
+; register => testSIPtrunk:test@10.10.10.16:5060
+;
+; setup account for SIP trunking:
+=== WS PORT SEARCH ===
+/etc/asterisk/http.conf:37:; Port to bind to for HTTP sessions (default is 8088)
+/etc/asterisk/http.conf:39:bindport=8088
+/etc/asterisk/http.conf:88:tlsbindaddr=0.0.0.0:8089    ; address and port to bind to - default is bindaddr and port 8089.
+=== VICIPHONE.PHP 100-220 ===
+$auth_user = "$phone_login";
+$password = "$phone_pass";
+
+// process options
+$options_array = explode("--", $options);
+
+// DEBUG options
+if ( in_array( "DEBUG" , $options_array ) ) {
+        $debug_enabled = true;
+} else {
+        // default to enabled
+        $debug_enabled = false;
+}
+
+// display restriction options
+// whether to disable the dialpad
+if ( in_array( "DIALPAD_N" , $options_array ) ) {
+	$hide_dialpad = true;
+} else {
+	// default to enabled
+	$hide_dialpad = false;
+}
+// whether to disable the dial box
+if ( in_array( "DIALBOX_N" , $options_array ) ) {
+	$hide_dialbox = true;
+} else {
+	// default to enabled
+	$hide_dialbox = false;
+}
+// whether to disable the mute button
+if ( in_array( "MUTE_N" , $options_array ) ) {
+	$hide_mute = true;
+} else {
+	// default to enabled
+	$hide_mute = false;
+}
+// whether to disable the volume buttons
+if ( in_array( "VOLUME_N" , $options_array ) ) {
+	$hide_volume = true;
+} else {
+	// default to enabled
+	$hide_volume = false;
+}
+
+// behavior options
+// whether to enable auto answer
+if ( in_array( "AUTOANSWER_Y" , $options_array ) ) {
+	$auto_answer = true;
+} else {
+	$auto_answer = false;
+}
+
+// WEBSOCKET url
+$ws_server = '';
+
+// Layout file handling
+$layout = '';
+
+// general settings
+$settings = '';
+
+// session id
+$session_id = '';
+
+foreach( $options_array as $value ) {
+	if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+		$ws_server = $value;
+		$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+	}
+
+	if ( strpos( $value, 'WEBPHONELAYOUT' ) !== false ) {
+                $layout = $value;
+                $layout = str_replace( 'WEBPHONELAYOUT', '', $layout );
+	}
+
+	if ( strpos( $value, 'SETTINGS' ) !== false ) {
+                $settings = $value;
+                $settings = str_replace( 'SETTINGS', '', $settings );
+	}
+
+	if ( strpos( $value, 'SESSION' ) !== false ) {
+                $session_id = $value;
+                $session_id = str_replace( 'SESSION', '', $session_id );
+        }
+}
+
+
+if ( $layout == '' ) {
+	# layout is blank use the default
+	$layout = 'css/default.css';
+} elseif ( preg_match('#^https?://#i', $layout) === 1 ) {
+	# layout begins with http:// or https:// so it is a link
+	# do nothing
+} elseif ( preg_match('#^css/#i', $layout) === 1 ) {
+	# layout begins with css/ 
+	if ( preg_match('#\.css$#i', $layout) === 1 ) {
+		# layout ends in .css
+		# do nothing
+	} else {
+		# append .css to the layout
+		$layout .= ".css";
+	}
+} elseif ( preg_match('#\.css$#i', $layout) === 1 ) {
+	# layout ends in .css
+	$layout = "css/" . $layout;
+} else {
+	$layout = "css/" . $layout . ".css";
+}
+# sanitize the layout to try to prevent XSS
+$layout = filter_var($layout, FILTER_SANITIZE_URL );
+
+# build the settings array
+$settings_array = explode('\n',$settings);
+foreach( $settings_array as $line ) {
+	$key = strstr( $line, ":", true );
+	$value = strstr( $line, ":" );
+	$value = preg_replace( '/:/', '', $value );
+	$value = preg_replace( '/"/', '', $value );
+
+	if ( $key == 'autoGain' ) { $auto_gain_control = $value; }
+	if ( $key == 'echoCan' ) { $echo_cancellation = $value; }
+=== DONE ===
+
+--- EXIT: 0 ---

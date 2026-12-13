@@ -1,0 +1,101 @@
+=== DATE ===
+Sun Dec 13 12:34:15 UTC 2026
+=== PHONES CID COLUMNS ===
+--------------
+select extension,cidname,cidnumber, outbound_cid from asterisk.phones where extension in ('gs103','gs104','1003','1004')
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'cidname' in 'SELECT'
+=== PHONES TABLE CID-ISH COLUMNS ===
+dialplan_number	varchar(20)	YES	MUL	NULL	
+fullname	varchar(50)	YES		NULL	
+ASTmgrUSERNAME	varchar(20)	YES		cron	
+VICIDIAL_park_on_extension	varchar(10)	YES		8301	
+VICIDIAL_park_on_filename	varchar(10)	YES		park	
+call_out_number_group	varchar(100)	YES		Zap/g2/	
+local_web_callerID_URL	varchar(255)	YES		http://www.vicidial.org/test_callerid_output.php	
+VICIDIAL_web_URL	varchar(255)	YES		http://www.vicidial.org/test_VICIDIAL_output.php	
+CallerID_popup_enabled	enum('0','1')	YES		1	
+auto_dial_next_number	enum('0','1')	YES		1	
+outbound_cid	varchar(20)	YES		NULL	
+nva_error_filename	varchar(255)	YES			
+=== ENDPOINT gs103 CID SETTINGS ===
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+ callerid                           : Client Agent 03
+ callerid_privacy                   : allowed_not_screened
+ callerid_tag                       : 
+ rpid_immediate                     : false
+ send_aoc                           : false
+ send_connected_line                : yes
+ send_diversion                     : true
+ send_history_info                  : false
+=== WIZARD gs103 SECTION ===
+[gs103]
+type=wizard
+accepts_auth=yes
+accepts_registrations=yes
+inbound_auth/username=gs103
+inbound_auth/password=Vici103!
+endpoint/callerid="Client Agent 03" <>
+endpoint/mailboxes=103
+endpoint/accountcode=gs103
+endpoint/disallow=all
+endpoint/allow=ulaw
+endpoint/allow=alaw
+inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+endpoint/context = default
+endpoint/dtmf_mode = rfc4733
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = no
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+endpoint/tos_audio = ef
+endpoint/language = en
+endpoint/ice_support = yes
+endpoint/media_encryption = dtls
+endpoint/media_use_received_transport=yes
+endpoint/dtls_verify = no
+endpoint/dtls_cert_file = /etc/apache2/ssl.crt/vicibox.crt
+endpoint/dtls_private_key = /etc/apache2/ssl.key/vicibox.key
+endpoint/dtls_setup = actpass
+endpoint/transport=transport-wss
+endpoint/rtcp_mux=yes
+[gs104]
+=== CARRIER ENDPOINT Cloak020 LIVE CID ===
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+ callerid                           : <unknown>
+ callerid_privacy                   : allowed_not_screened
+ callerid_tag                       : 
+ from_domain                        : 
+ from_user                          : 
+ mwi_from_user                      : 
+ rpid_immediate                     : false
+ send_aoc                           : false
+=== CARRIER CONF FILE Cloak020 endpoint section ===
+[Cloak020]
+type = aor
+max_contacts = 1
+contact = sip:cloak020@69.197.176.87
+qualify_frequency = 15
+13-max_contacts = 1
+29-disallow = all
+30-allow = ulaw
+37-send_rpid = yes
+41-aors = Cloak020
+=== WHAT CID DID USER CALL SEND? (12:18:48 call) ===
+[2026-12-13 12:19:08.387] VERBOSE[28551] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 12:19:08.396] VERBOSE[28551] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+=== DONE ===
+
+--- EXIT: 0 ---

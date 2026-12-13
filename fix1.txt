@@ -1,0 +1,91 @@
+=== STOCK PJSIPEXAMPLE CARRIER (reference) ===
+*************************** 1. row ***************************
+account_entry: [ExamplePJSIP]
+type = aor
+contact = sip:10.10.10.15
+qualify_frequency = 15
+maximum_expiration = 3600
+minimum_expiration = 60
+default_expiration = 120
+
+[ExamplePJSIP]
+type = identify
+endpoint = ExamplePJSIP
+match = 10.10.10.15
+
+[ExamplePJSIP]
+type = endpoint
+context = trunkinbound
+dtmf_mode = rfc4733
+disallow = all
+allow = ulaw
+rtp_symmetric = yes
+rewrite_contact = yes
+rtp_timeout = 60
+use_ptime = yes
+moh_suggest = default
+direct_media = no
+trust_id_inbound = yes
+send_rpid = yes
+inband_progress = no
+tos_audio = ef
+language = en
+aors = ExamplePJSIP
+dtmf_mode=auto
+=== APPLY FIX: CONTACT WITH USER PART + max_contacts ===
+rows_changed
+1
+=== SET REBUILD FLAG ===
+rebuild_conf_files
+Y
+=== WAITING FOR KEEPALIVE CRON (85s) ===
+=== GENERATED AOR SECTION NOW ===
+; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+; Outbound prefix 020 routed to gateway 69.197.176.87
+[Cloak020]
+type = aor
+max_contacts = 1
+contact = sip:cloak020@69.197.176.87
+qualify_frequency = 15
+maximum_expiration = 3600
+minimum_expiration = 60
+default_expiration = 120
+
+[Cloak020]
+=== FLAG AFTER REBUILD ===
+rebuild_conf_files
+N
+=== AOR SHOW NOW ===
+
+      Aor:  <Aor..............................................>  <MaxContact>
+    Contact:  <Aor/ContactUri............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+      Aor:  Cloak020                                             1
+    Contact:  Cloak020/sip:cloak020@69.197.176.87          601a7d6cee Avail       123.771
+
+      Aor:  gs103                                                1
+
+      Aor:  gs104                                                1
+
+=== TEST ORIGINATE VIA CLOAK020 (timeout 50) ===
+PJSIP Logging enabled
+PJSIP Logging disabled
+=== CHANNELS AFTER TEST ===
+=== SIP TRACE ===
+[2026-12-13 11:35:12.076] VERBOSE[2049] pbx_variables.c: Setting global variable 'CLOAK020TRK' to 'Cloak020'
+[2026-12-13 11:35:27.971] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:35:27.972] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 is now Reachable.  RTT: 127.122 msec
+[2026-12-13 11:48:33.006] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:48:33.006] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+[2026-12-13 11:48:33.069] VERBOSE[24913][C-00000001] pbx.c: Executing [0201234567891@default:2] Dial("Local/0201234567891@default-00000000;2", "PJSIP/0201234567891@Cloak020,60,To") in new stack
+[2026-12-13 11:48:33.075] VERBOSE[24913][C-00000001] app_dial.c: Called PJSIP/0201234567891@Cloak020
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_options.c: Contact Cloak020/sip:69.197.176.87 has been deleted
+[2026-12-13 11:51:05.701] VERBOSE[25264] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Unreachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_configuration.c: Endpoint Cloak020 is now Reachable
+[2026-12-13 11:51:12.968] VERBOSE[22285] res_pjsip/pjsip_options.c: Contact Cloak020/sip:cloak020@69.197.176.87 is now Reachable.  RTT: 124.134 msec
+[2026-12-13 11:51:46.234] ERROR[22285] res_pjsip.c: Endpoint 'Cloak020': Could not create dialog to invalid URI '0201234567890'.  Is endpoint registered and reachable?
+[2026-12-13 11:51:46.234] ERROR[22285] chan_pjsip.c: Failed to create outgoing session to endpoint 'Cloak020'
+=== DONE ===
+
+--- EXIT: 0 ---

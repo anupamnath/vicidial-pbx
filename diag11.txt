@@ -1,0 +1,176 @@
+=== DATE ===
+Sun Dec 13 12:22:28 UTC 2026
+=== MESSAGES: 1909 ===
+[2026-12-13 01:29:45.168] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:24960@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 3c350a6bfb8c4128a1909f0b063068db@10.165.23.233) - No matching endpoint found
+[2026-12-13 01:29:45.169] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:24960@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 3c350a6bfb8c4128a1909f0b063068db@10.165.23.233) - Failed to authenticate
+[2026-12-13 01:55:55.512] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:28170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: de4ce527fcfc4a91909b4748152e89c3@10.165.23.233) - No matching endpoint found
+[2026-12-13 01:55:55.758] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:28170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: de4ce527fcfc4a91909b4748152e89c3@10.165.23.233) - No matching endpoint found
+[2026-12-13 01:55:55.758] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:28170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: de4ce527fcfc4a91909b4748152e89c3@10.165.23.233) - Failed to authenticate
+[2026-12-13 01:55:56.025] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:28170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: de4ce527fcfc4a91909b4748152e89c3@10.165.23.233) - No matching endpoint found
+[2026-12-13 01:55:56.025] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:28170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: de4ce527fcfc4a91909b4748152e89c3@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:18:08.023] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:30950@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 75c4d1909874446b859c1cb000ed3ef2@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:18:08.325] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:30950@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 75c4d1909874446b859c1cb000ed3ef2@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:18:08.325] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:30950@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 75c4d1909874446b859c1cb000ed3ef2@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:18:08.578] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:30950@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 75c4d1909874446b859c1cb000ed3ef2@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:18:08.578] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:30950@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 75c4d1909874446b859c1cb000ed3ef2@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:19:57.603] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 09a92635355f45c5b81909fb2bb2839a@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:19:57.830] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 09a92635355f45c5b81909fb2bb2839a@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:19:57.830] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31170@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 09a92635355f45c5b81909fb2bb2839a@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:24:35.334] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 7f2d44b545ce41f188934c519096d105@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:24:35.585] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 7f2d44b545ce41f188934c519096d105@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:24:35.585] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 7f2d44b545ce41f188934c519096d105@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:24:35.798] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 7f2d44b545ce41f188934c519096d105@10.165.23.233) - No matching endpoint found
+[2026-12-13 02:24:35.799] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:31750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 7f2d44b545ce41f188934c519096d105@10.165.23.233) - Failed to authenticate
+[2026-12-13 02:32:34.267] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:32750@10.165.23.233>' failed for '152.233.51.9:60995' (callid: e98184c061b941909606c6c9daf873e0@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:00:29.662] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36230@10.165.23.233>' failed for '152.233.51.9:60995' (callid: eb9223c519094106a3fc437a5b53ef37@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:03:48.745] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36650@10.165.23.233>' failed for '152.233.51.9:60995' (callid: ab611d3765074b1c80e2f5b1909d1bc1@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:03:49.000] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36650@10.165.23.233>' failed for '152.233.51.9:60995' (callid: ab611d3765074b1c80e2f5b1909d1bc1@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:03:49.001] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36650@10.165.23.233>' failed for '152.233.51.9:60995' (callid: ab611d3765074b1c80e2f5b1909d1bc1@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:03:49.260] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36650@10.165.23.233>' failed for '152.233.51.9:60995' (callid: ab611d3765074b1c80e2f5b1909d1bc1@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:03:49.260] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:36650@10.165.23.233>' failed for '152.233.51.9:60995' (callid: ab611d3765074b1c80e2f5b1909d1bc1@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:19:22.004] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38580@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 51a5049900584d219e194d7619096650@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:19:22.288] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38580@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 51a5049900584d219e194d7619096650@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:19:22.289] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38580@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 51a5049900584d219e194d7619096650@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:21:02.675] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38790@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 0f5e141d581d4eba9319091f2222e817@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:21:02.950] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38790@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 0f5e141d581d4eba9319091f2222e817@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:21:02.950] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38790@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 0f5e141d581d4eba9319091f2222e817@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:21:03.199] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38790@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 0f5e141d581d4eba9319091f2222e817@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:21:03.199] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:38790@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 0f5e141d581d4eba9319091f2222e817@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:35:46.617] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:40570@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 1cc2aa1909054fe981b2ded0447c7e64@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:35:46.947] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:40570@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 1cc2aa1909054fe981b2ded0447c7e64@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:35:46.947] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:40570@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 1cc2aa1909054fe981b2ded0447c7e64@10.165.23.233) - Failed to authenticate
+[2026-12-13 03:35:47.232] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:40570@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 1cc2aa1909054fe981b2ded0447c7e64@10.165.23.233) - No matching endpoint found
+[2026-12-13 03:35:47.232] NOTICE[15929] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:40570@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 1cc2aa1909054fe981b2ded0447c7e64@10.165.23.233) - Failed to authenticate
+[2026-12-13 04:07:02.988] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:44470@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 091a6af88c9a44caa10644e001909bfa@10.165.23.233) - No matching endpoint found
+[2026-12-13 04:07:03.319] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:44470@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 091a6af88c9a44caa10644e001909bfa@10.165.23.233) - No matching endpoint found
+[2026-12-13 04:07:03.319] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:44470@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 091a6af88c9a44caa10644e001909bfa@10.165.23.233) - Failed to authenticate
+[2026-12-13 04:07:03.616] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:44470@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 091a6af88c9a44caa10644e001909bfa@10.165.23.233) - No matching endpoint found
+[2026-12-13 04:07:03.617] NOTICE[24384] res_pjsip/pjsip_distributor.c: Request 'INVITE' from '<sip:44470@10.165.23.233>' failed for '152.233.51.9:60995' (callid: 091a6af88c9a44caa10644e001909bfa@10.165.23.233) - Failed to authenticate
+[2026-12-13 12:18:48.651] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:2] Dial("PJSIP/gs103-00000002", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:18:48.694] VERBOSE[28489][C-00000003] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:3] Hangup("PJSIP/gs103-00000002", "") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'PJSIP/gs103-00000002'
+=== MESSAGES: gs103 (recent 40) ===
+[2026-12-13 12:17:50.820] VERBOSE[22285] res_pjsip_registrar.c: Added contact 'sip:9fijffkb@106.222.224.242:30484;transport=ws;x-ast-orig-host=192.0.2.239:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-13 12:17:50.822] VERBOSE[28378] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+[2026-12-13 12:18:48.651] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:2] Dial("PJSIP/gs103-00000002", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:3] Hangup("PJSIP/gs103-00000002", "") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'PJSIP/gs103-00000002'
+[2026-12-13 12:19:08.083] VERBOSE[28489][C-00000003] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:19:08.134] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 12:19:48.629] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] res_agi.c: <PJSIP/gs103-00000004>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:2] Dial("PJSIP/gs103-00000004", "PJSIP/0209094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:3] Hangup("PJSIP/gs103-00000004", "") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Spawn extension (default, 0209094040795, 3) exited non-zero on 'PJSIP/gs103-00000004'
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 12:19:48.824] VERBOSE[28597][C-00000004] res_agi.c: <PJSIP/gs103-00000004>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== MESSAGES: REJECTED/BUSY/403/486/404 recent ===
+[2026-12-13 08:54:02.671] VERBOSE[3486] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 08:59:07.331] VERBOSE[4048] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 08:59:07.333] VERBOSE[4048] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 09:00:43.404] NOTICE[3665] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.246:42856' (callid: 1) - No matching endpoint found
+[2026-12-13 09:02:31.812] NOTICE[3665] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.246:48651' (callid: 1) - No matching endpoint found
+[2026-12-13 09:26:00.079] NOTICE[6917] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '160.250.11.28:48616' (callid: 1) - No matching endpoint found
+[2026-12-13 09:36:37.696] NOTICE[7896] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.246:50486' (callid: 1) - No matching endpoint found
+[2026-12-13 09:41:02.404] VERBOSE[8592] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 09:42:56.486] NOTICE[8529] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '195.87.224.190:57531' (callid: 1) - No matching endpoint found
+[2026-12-13 09:48:20.336] NOTICE[8529] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '195.87.224.163:55486' (callid: 1) - No matching endpoint found
+[2026-12-13 10:03:07.486] NOTICE[10868] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.246:49211' (callid: 1) - No matching endpoint found
+[2026-12-13 10:04:49.497] NOTICE[10868] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '217.18.94.246:48686' (callid: 1) - No matching endpoint found
+[2026-12-13 10:13:52.237] NOTICE[12172] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '79.229.186.181:40411' (callid: 1) - No matching endpoint found
+[2026-12-13 10:23:12.404] NOTICE[12172] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '178.107.60.214:40670' (callid: 1) - No matching endpoint found
+[2026-12-13 10:30:03.164] VERBOSE[14047] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 10:30:03.340] VERBOSE[14047] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-13 10:30:58.063] NOTICE[13783] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '130.61.249.118:40444' (callid: 1) - No matching endpoint found
+[2026-12-13 10:32:53.032] NOTICE[13783] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '178.107.60.214:40490' (callid: 1) - No matching endpoint found
+[2026-12-13 11:46:27.486] ERROR[8630] iostream.c: SSL_shutdown() failed: error:00000001:lib(0)::reason(1), Internal SSL error
+[2026-12-13 11:46:27.486] VERBOSE[8630] res_http_websocket.c: WebSocket connection from '78.17.72.209:7922' forcefully closed due to fatal write error
+[2026-12-13 11:48:38.913] VERBOSE[24913][C-00000001] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 11:48:38.914] VERBOSE[24913][C-00000001] pbx.c: Executing [h@default:1] AGI("Local/0201234567891@default-00000000;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 11:48:38.940] VERBOSE[24913][C-00000001] res_agi.c: <Local/0201234567891@default-00000000;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 11:53:57.162] VERBOSE[25694][C-00000002] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 11:53:57.163] VERBOSE[25694][C-00000002] pbx.c: Executing [h@default:1] AGI("Local/0201234567892@default-00000001;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 11:53:57.195] VERBOSE[25694][C-00000002] res_agi.c: <Local/0201234567892@default-00000001;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 12:06:37.493] NOTICE[22285] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '185.10.240.153:54864' (callid: 1) - No matching endpoint found
+[2026-12-13 12:18:48.651] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:2] Dial("PJSIP/gs103-00000002", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:18:48.694] VERBOSE[28489][C-00000003] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:19:08.080] VERBOSE[28489][C-00000003] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:3] Hangup("PJSIP/gs103-00000002", "") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'PJSIP/gs103-00000002'
+[2026-12-13 12:19:08.083] VERBOSE[28489][C-00000003] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:19:08.134] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 12:19:48.629] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:2] Dial("PJSIP/gs103-00000004", "PJSIP/0209094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:48.654] VERBOSE[28597][C-00000004] app_dial.c: Called PJSIP/0209094040795@Cloak020
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:3] Hangup("PJSIP/gs103-00000004", "") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Spawn extension (default, 0209094040795, 3) exited non-zero on 'PJSIP/gs103-00000004'
+=== DIALPLAN MATCH: 19094040795@default ===
+There is no existence of 19094040795@default extension
+Command 'dialplan show 19094040795@default' failed.
+=== DIALPLAN MATCH: 19094040795@vicidial-auto-external ===
+There is no existence of 19094040795@vicidial-auto-external extension
+Command 'dialplan show 19094040795@vicidial-auto-external' failed.
+=== DEFAULT CONTEXT PATTERNS ===
+  '_08600XXX' =>    1. Dial(${TRUNKblind}/6${EXTEN:1},55,To)      [extensions.conf:60]
+  '_138331*.' =>    1. AGI(agi-VDAD_local_optimize.agi,${CONNECTEDLINE(name)}) [extensions.conf:477]
+  '_1383XX' =>      1. AGI(agi-VDAD_local_optimize.agi,${CONNECTEDLINE(name)}) [extensions.conf:473]
+  '_19600XXX' =>    1. Answer()                                   [extensions.conf:693]
+  '_29600XXX' =>    1. Answer()                                   [extensions.conf:645]
+  '_39600XXX' =>    1. Answer()                                   [extensions.conf:651]
+  '_49600XXX' =>    1. Answer()                                   [extensions.conf:657]
+  '_55558600XXX' => 1. MeetMeAdmin(${EXTEN:4},K)                  [extensions.conf:345]
+  '_55559600XXX' => 1. ConfKick(${EXTEN:4},all)                   [extensions.conf:689]
+  '_558600XXX' =>   1. Meetme(${EXTEN:2},Fmq)                     [extensions.conf:374]
+  '_58600XXX' =>    1. Meetme(${EXTEN:1},Fmq)                     [extensions.conf:370]
+  '_59600XXX' =>    1. Answer()                                   [extensions.conf:663]
+  '_6851XXXXX' =>   1. Answer()                                   [extensions.conf:70]
+  '_68600XXX' =>    1. Meetme(${EXTEN:1},Fmq)                     [extensions.conf:366]
+  '_69600XXX' =>    1. Answer()                                   [extensions.conf:669]
+  '_7851XXXXX' =>   1. WaitForSilence(2000,2)                     [extensions.conf:75]
+  '_78600XXX*.' =>  1. AGI(agi-VDADfixCXFER.agi)                  [extensions.conf:56]
+  '_78600XXX' =>    1. Meetme(${EXTEN:1},Fq)                      [extensions.conf:362]
+  '_79600XXX' =>    1. Answer()                                   [extensions.conf:675]
+  '_8320*.' =>      1. AGI(VD_amd.agi,${EXTEN}-----YES)           [extensions.conf:417]
+  '_8331*.' =>      1. Playback(sip-silence)                      [extensions.conf:421]
+  '_851XXXXX' =>    1. Answer()                                   [extensions.conf:65]
+  '_86000[0-4]X' => 1. Meetme(${EXTEN},q)                         [extensions.conf:352]
+  '_86000[5-9]X' => 1. Meetme(${EXTEN},F)                         [extensions.conf:356]
+  '_86009XX' =>     1. Meetme(${EXTEN},Fmq)                       [extensions.conf:378]
+  '_8600[1-2]XX' => 1. Meetme(${EXTEN},F)                         [extensions.conf:358]
+  '_8600XXX*.' =>   1. AGI(agi-VDADfixCXFER.agi)                  [extensions.conf:54]
+  '_86120XX' =>     1. ZapBarge(${EXTEN:5})                       [extensions.conf:329]
+  '_881NXXNXXXXXX' => 1. Answer()                                   [extensions.conf:120]
+  '_89600XXX' =>    1. Answer()                                   [extensions.conf:681]
+=== gs103 REGISTRATION ===
+ Endpoint:  gs103                                                Not in use    0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+      Contact:  gs103/sip:9fijffkb@106.222.224.242:30484;t 16be05331f NonQual         nan
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+  Contact:  gs103/sip:9fijffkb@106.222.224.242:30484;trans 16be05331f NonQual         nan
+=== CHANNELS ===
+=== VICIDIAL_LOG last 5 ===
+--------------
+select uniqueid,lead,user,extension,dialcallnumber,status,date,duration,hangupfrom,hangupcause from vicidial_log order by call_date desc limit 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'lead' in 'SELECT'
+=== CARRIER_LOG last 5 ===
+--------------
+select carrier_id,date,dialcallnumber,gateway,duration,hangupcause from vicidial_carrier_log order by date desc limit 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'carrier_id' in 'SELECT'
+=== DONE ===
+
+--- EXIT: 0 ---

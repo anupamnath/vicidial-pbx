@@ -1,0 +1,49 @@
+=== DATE ===
+Sun Dec 13 12:29:55 UTC 2026
+PJSIP Logging enabled
+=== B1: raw 19094040795 (11 digits, cc=1) ===
+=== B2: 0019094040795 (00 + cc) ===
+=== B3: 9094040795 (10 digits, no cc) ===
+=== B4: 0119094040795 (011 + cc) ===
+PJSIP Logging disabled
+=== SIP DUMPS (INVITEs out + responses) ===
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+SIP/2.0 100 Trying
+SIP/2.0 404 Not Found
+SIP/2.0 200 OK
+SIP/2.0 200 OK
+INVITE sip:0019094040795@69.197.176.87 SIP/2.0
+SIP/2.0 100 Trying
+SIP/2.0 404 Not Found
+SIP/2.0 200 OK
+INVITE sip:9094040795@69.197.176.87 SIP/2.0
+SIP/2.0 100 Trying
+SIP/2.0 480 Temporarily Unavailable
+SIP/2.0 200 OK
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 200 OK
+SIP/2.0 401 Unauthorized
+INVITE sip:0119094040795@69.197.176.87 SIP/2.0
+SIP/2.0 100 Trying
+SIP/2.0 480 Temporarily Unavailable
+SIP/2.0 200 OK
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+=== CALLED/HANGUP LINES ===
+[2026-12-13 11:48:38.913] VERBOSE[24913][C-00000001] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 11:53:57.162] VERBOSE[25694][C-00000002] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:19:08.080] VERBOSE[28489][C-00000003] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] app_dial.c: No one is available to answer at this time (1:0/0/0)
+[2026-12-13 12:23:47.975] VERBOSE[29135] dial.c: Called 19094040795@Cloak020
+[2026-12-13 12:23:48.224] VERBOSE[29148][C-00000006] app_dial.c: No one is available to answer at this time (1:0/0/0)
+[2026-12-13 12:24:07.121] VERBOSE[29133][C-00000005] app_dial.c: Everyone is busy/congested at this time (1:0/0/1)
+[2026-12-13 12:29:55.985] VERBOSE[29868] dial.c: Called 19094040795@Cloak020
+[2026-12-13 12:30:18.055] VERBOSE[29956] dial.c: Called 0019094040795@Cloak020
+[2026-12-13 12:30:40.089] VERBOSE[29987] dial.c: Called 9094040795@Cloak020
+[2026-12-13 12:31:02.439] VERBOSE[30031] dial.c: Called 0119094040795@Cloak020
+=== DONE ===
+
+--- EXIT: 0 ---

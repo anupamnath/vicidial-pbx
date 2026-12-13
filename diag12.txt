@@ -1,0 +1,52 @@
+=== DATE ===
+Sun Dec 13 12:23:47 UTC 2026
+PJSIP Logging enabled
+=== TEST A: 02019094040795 VIA ROUTE (waits for gateway reply) ===
+=== TEST B: RAW 19094040795 DIRECT TO Cloak020 ===
+=== TEST C: 020019094040795 (00 intl prefix variant) ===
+PJSIP Logging disabled
+=== MESSAGES TAIL (full SIP dumps) ===
+[2026-12-13 12:04:03.480] VERBOSE[26927] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-13 12:06:37.493] NOTICE[22285] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '185.10.240.153:54864' (callid: 1) - No matching endpoint found
+[2026-12-13 12:06:46.334] NOTICE[22285] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '185.10.240.153:54403' (callid: 1) - No matching endpoint found
+[2026-12-13 12:12:58.403] NOTICE[22285] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '185.10.240.153:43255' (callid: 1) - No matching endpoint found
+[2026-12-13 12:17:50.316] VERBOSE[28376] res_http_websocket.c: WebSocket connection from '106.222.224.242:30484' for protocol 'sip' accepted using version '13'
+[2026-12-13 12:17:50.820] VERBOSE[22285] res_pjsip_registrar.c: Added contact 'sip:9fijffkb@106.222.224.242:30484;transport=ws;x-ast-orig-host=192.0.2.239:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-13 12:18:48.651] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:2] Dial("PJSIP/gs103-00000002", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:18:48.694] VERBOSE[28489][C-00000003] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:3] Hangup("PJSIP/gs103-00000002", "") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'PJSIP/gs103-00000002'
+[2026-12-13 12:19:08.083] VERBOSE[28489][C-00000003] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:19:08.134] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 12:19:48.629] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:2] Dial("PJSIP/gs103-00000004", "PJSIP/0209094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:48.654] VERBOSE[28597][C-00000004] app_dial.c: Called PJSIP/0209094040795@Cloak020
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:3] Hangup("PJSIP/gs103-00000004", "") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Spawn extension (default, 0209094040795, 3) exited non-zero on 'PJSIP/gs103-00000004'
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 12:19:48.824] VERBOSE[28597][C-00000004] res_agi.c: <PJSIP/gs103-00000004>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 12:23:47.958] VERBOSE[29130] dial.c: Called 02019094040795@default
+[2026-12-13 12:23:47.971] VERBOSE[29133][C-00000005] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000002;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:23:47.975] VERBOSE[29135] dial.c: Called 19094040795@Cloak020
+[2026-12-13 12:23:48.011] VERBOSE[29133][C-00000005] res_agi.c: <Local/02019094040795@default-00000002;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:23:48.011] VERBOSE[29133][C-00000005] pbx.c: Executing [02019094040795@default:2] Dial("Local/02019094040795@default-00000002;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:23:48.014] VERBOSE[29141] dial.c: Called 020019094040795@default
+[2026-12-13 12:23:48.015] VERBOSE[29148][C-00000006] pbx.c: Executing [020019094040795@default:1] AGI("Local/020019094040795@default-00000003;2", "agi://127.0.0.1:4577/call_log") in new stack
+INVITE sip:19094040795@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj9f1fcb5b-a27f-4bf9-bf47-57913c1941b3
+To: <sip:19094040795@69.197.176.87>
+[2026-12-13 12:23:48.042] VERBOSE[29133][C-00000005] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 12:23:48.046] VERBOSE[29148][C-00000006] res_agi.c: <Local/020019094040795@default-00000003;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:23:48.047] VERBOSE[29148][C-00000006] pbx.c: Executing [020019094040795@default:2] Dial("Local/020019094040795@default-00000003;2", "PJSIP/020019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:23:48.054] VERBOSE[29148][C-00000006] app_dial.c: Called PJSIP/020019094040795@Cloak020
+=== VICIDIAL_LOG last 3 ===
+=== CARRIER_LOG last 3 ===
+--------------
+select * from vicidial_carrier_log order by date desc limit 3
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'date' in 'ORDER BY'
+=== DONE ===
+
+--- EXIT: 0 ---

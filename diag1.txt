@@ -1,0 +1,68 @@
+=== DB STATE ===
+carrier_id	protocol	server_ip	active
+OLD_IAXEXAMPLE	IAX2	10.10.10.15	N
+SIPExample	SIP	0.0.0.0	N
+PJSIPExample	PJSIP	0.0.0.0	N
+PJSIPWIZExample	PJSIP_WIZ	0.0.0.0	N
+CLOAK020	PJSIP	78.17.72.209	Y
+extension	login	pass	conf_secret	protocol	template_id	active
+gs102	gs102	test	q1rZl3LMO0JshIr	SIP		Y
+callin	callin	test	q1rZl3LMO0JshIr	EXTERNAL		Y
+gs103	gs103	Vici103!	Vici103!	PJSIP	VICIphonePJSIP	Y
+gs104	gs104	Vici104!	Vici104!	PJSIP	VICIphonePJSIP	Y
+user	full_name	user_level	user_group	phone_login	active
+6666	Admin	9	ADMIN		Y
+1001	Kane	1	Agent		Y
+1002	Jake	1	Agent		Y
+1003	Client Agent 03	1	Agent	gs103	Y
+1004	Client Agent 04	1	Agent	gs104	Y
+rebuild_conf_files
+N
+=== LIVE ENDPOINTS ===
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+        Match:  <criteria.........................>
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Match: 69.197.176.87/32
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+=== LIVE DIALPLAN 020 ===
+[ Context 'vicidial-auto-external' created by 'pbx_config' ]
+  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:174]
+                    2. Dial(PJSIP/${EXTEN}@Cloak020,60,To)        [extensions-vicidial.conf:175]
+                    3. Hangup()                                   [extensions-vicidial.conf:176]
+
+-= 1 extension (3 priorities) in 1 context. =-
+=== HOW ASTERISK RUNS ===
+inactive
+root      2043  0.0  0.0   9248  2692 ?        Ss   Dec08   5:27 SCREEN -L -S asterisk
+root      2049  2.9  2.0 1197140 81744 pts/2   S<l+ Dec08 222:20 /usr/sbin/asterisk -vvvvvvvvvvvvvvvvvvvvvgcT
+root     23978 25.8  0.0   7296  3584 ?        Ss   11:43   0:00 bash -c echo '=== DB STATE ===' mysql -ucron -p1234 asterisk -e 'select carrier_id,protocol,server_ip,active from vicidial_server_carriers where carrier_id<>'"'"'OLD_SIPEXAMPLE'"'"'; select extension,login,pass,conf_secret,protocol,template_id,active from asterisk.phones; select user,full_name,user_level,user_group,phone_login,active from vicidial_users where user not in ('"'"'VDAD'"'"','"'"'VDCL'"'"'); select rebuild_conf_files from servers;' 2>&1 echo '=== LIVE ENDPOINTS ===' asterisk -rx 'pjsip show endpoints' 2>&1 | grep -E 'Endpoint:|Match:|InAuth:|Transport:' | head -20 echo '=== LIVE DIALPLAN 020 ===' asterisk -rx 'dialplan show 0201234567890@vicidial-auto-external' 2>&1 | head -10 echo '=== HOW ASTERISK RUNS ===' systemctl is-active asterisk 2>&1; ps aux | grep -i '[a]sterisk' | head -5 echo '=== RECENT CALLS (vicidial_log) ===' mysql -ucron -p1234 asterisk -e 'select uniqueid,user,phone_code,status,call_date,connect,bridge,holdsec,talksec from vicidial_log order by call_date desc limit 10;' 2>&1 echo '=== RECENT CARRIER LOG ===' mysql -ucron -p1234 asterisk -e 'describe vicidial_carrier_log;' 2>&1 | head -20 echo '=== ASTERISK LOG TAIL ===' ls -la /var/log/asterisk/full 2>/dev/null; tail -60 /var/log/asterisk/full 2>/dev/null | grep -iv 'notify\|mwI\|message waiting' | tail -40 echo '=== DONE ===' 
+=== RECENT CALLS (vicidial_log) ===
+--------------
+select uniqueid,user,phone_code,status,call_date,connect,bridge,holdsec,talksec from vicidial_log order by call_date desc limit 10
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'connect' in 'SELECT'
+=== RECENT CARRIER LOG ===
+Field	Type	Null	Key	Default	Extra
+uniqueid	varchar(20)	NO	PRI	NULL	
+call_date	datetime	YES	MUL	NULL	
+server_ip	varchar(15)	NO		NULL	
+lead_id	int(9) unsigned	YES	MUL	NULL	
+hangup_cause	tinyint(1) unsigned	YES		0	
+dialstatus	varchar(16)	YES		NULL	
+channel	varchar(100)	YES		NULL	
+dial_time	smallint(3) unsigned	YES		0	
+answered_time	smallint(4) unsigned	YES		0	
+sip_hangup_cause	smallint(4) unsigned	YES		0	
+sip_hangup_reason	varchar(50)	YES			
+caller_code	varchar(30)	YES			
+=== ASTERISK LOG TAIL ===
+=== DONE ===
+
+--- EXIT: 0 ---

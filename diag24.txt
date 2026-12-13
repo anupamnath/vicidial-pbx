@@ -1,0 +1,30 @@
+=== DATE ===
+Sun Dec 13 12:38:29 UTC 2026
+=== CLOAK020 ROW (BEFORE) ===
+*************************** 1. row ***************************
+    carrier_id: CLOAK020
+globals_string: CLOAK020TRK=Cloak020
+dialplan_entry: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+=== UPDATE dialplan_entry: add CID fallback ===
+--------------
+UPDATE asterisk.vicidial_server_carriers SET dialplan_entry = "exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)\nexten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))\nexten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)\nexten => _020X.,n,Hangup()" WHERE carrier_id LIKE "%CLOAK%" OR carrier_name LIKE "%020%" OR carrier_name LIKE "%Cloak%"
+--------------
+
+ERROR 1064 (42000) at line 1: You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))\nexten => _020X.,n,Di...' at line 1
+=== ROW (AFTER) ===
+*************************** 1. row ***************************
+    carrier_id: CLOAK020
+dialplan_entry: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+=== SET REBUILD FLAG ===
+--------------
+update asterisk.servers set rebuild_conf_files='Y' where id='1'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'id' in 'WHERE'
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,164 @@
+=== DATE ===
+Sun Dec 13 13:11:32 UTC 2026
+=== LAST INVITEs TO GATEWAY (12:00-13:59) ===
+=== PBX TRACE for 02019094040795 (last hour) ===
+[2026-12-13 12:35:53.979] VERBOSE[30706][C-00000007] bridge_channel.c: Channel Local/02019094040795@default-00000004;2 joined 'simple_bridge' basic-bridge <410f5a9d-524a-4c57-90df-6e1bb784e6fa>
+[2026-12-13 12:39:02.594] VERBOSE[30706][C-00000007] bridge_channel.c: Channel Local/02019094040795@default-00000004;2 left 'simple_bridge' basic-bridge <410f5a9d-524a-4c57-90df-6e1bb784e6fa>
+[2026-12-13 12:39:02.595] VERBOSE[30706][C-00000007] pbx.c: Spawn extension (default, 02019094040795, 4) exited non-zero on 'Local/02019094040795@default-00000004;2'
+[2026-12-13 12:39:02.596] VERBOSE[30706][C-00000007] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000004;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----44-----ANSWER-----220-----188-----SIP 200 OK)") in new stack
+[2026-12-13 12:39:02.660] VERBOSE[30706][C-00000007] res_agi.c: <Local/02019094040795@default-00000004;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----44-----ANSWER-----220-----188-----SIP 200 OK) completed, returning 0
+[2026-12-13 12:41:02.670] VERBOSE[31572] dial.c: Called 02019094040795@default
+[2026-12-13 12:41:02.687] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:1] AGI("Local/02019094040795@default-00000005;2", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:41:02.750] VERBOSE[31574][C-00000008] res_agi.c: <Local/02019094040795@default-00000005;2>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:41:02.752] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:2] ExecIf("Local/02019094040795@default-00000005;2", "1?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 12:41:02.752] VERBOSE[31574][C-00000008] pbx.c: Executing [02019094040795@default:3] Dial("Local/02019094040795@default-00000005;2", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:41:02.755] VERBOSE[31574][C-00000008] app_dial.c: Called PJSIP/02019094040795@Cloak020
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+To: <sip:02019094040795@69.197.176.87>
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Contact: <sip:02019094040795@69.197.176.87:5060>
+[2026-12-13 12:41:05.823] VERBOSE[31574][C-00000008] app_dial.c: PJSIP/Cloak020-0000000e is making progress passing it to Local/02019094040795@default-00000005;2
+[2026-12-13 12:41:05.824] VERBOSE[31572] dial.c: Local/02019094040795@default-00000005;1 is making progress
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Contact: <sip:02019094040795@69.197.176.87:5060>
+[2026-12-13 12:41:10.859] VERBOSE[31574][C-00000008] app_dial.c: PJSIP/Cloak020-0000000e is making progress passing it to Local/02019094040795@default-00000005;2
+[2026-12-13 12:41:10.859] VERBOSE[31572] dial.c: Local/02019094040795@default-00000005;1 is making progress
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+Contact: <sip:02019094040795@69.197.176.87:5060>
+ACK sip:02019094040795@69.197.176.87:5060 SIP/2.0
+To: <sip:02019094040795@69.197.176.87>;tag=57ce0c615f4f8ac0
+[2026-12-13 12:41:14.280] VERBOSE[31574][C-00000008] app_dial.c: PJSIP/Cloak020-0000000e answered Local/02019094040795@default-00000005;2
+[2026-12-13 12:41:14.287] VERBOSE[31572] dial.c: Local/02019094040795@default-00000005;1 answered
+[2026-12-13 12:41:14.288] VERBOSE[31572] pbx.c: Launching echo() on Local/02019094040795@default-00000005;1
+[2026-12-13 12:41:14.299] VERBOSE[31574][C-00000008] bridge_channel.c: Channel Local/02019094040795@default-00000005;2 joined 'simple_bridge' basic-bridge <7c6504c2-f8e2-4506-8c96-3a4812d1006d>
+[2026-12-13 12:41:56.283] VERBOSE[31574][C-00000008] bridge_channel.c: Channel Local/02019094040795@default-00000005;2 left 'simple_bridge' basic-bridge <7c6504c2-f8e2-4506-8c96-3a4812d1006d>
+[2026-12-13 12:41:56.284] VERBOSE[31574][C-00000008] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'Local/02019094040795@default-00000005;2'
+[2026-12-13 12:41:56.286] VERBOSE[31574][C-00000008] pbx.c: Executing [h@default:1] AGI("Local/02019094040795@default-00000005;2", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----53-----42-----SIP 200 OK)") in new stack
+[2026-12-13 12:41:56.330] VERBOSE[31574][C-00000008] res_agi.c: <Local/02019094040795@default-00000005;2>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----16-----ANSWER-----53-----42-----SIP 200 OK) completed, returning 0
+[2026-12-13 13:08:56.091] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-0000000f", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:08:56.146] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-0000000f", "0?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:08:56.146] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-0000000f", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:08:56.150] VERBOSE[2262][C-00000009] app_dial.c: Called PJSIP/02019094040795@Cloak020
+[2026-12-13 13:08:56.294] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-0000000f", "") in new stack
+[2026-12-13 13:08:56.294] VERBOSE[2262][C-00000009] pbx.c: Spawn extension (default, 02019094040795, 4) exited non-zero on 'PJSIP/gs103-0000000f'
+=== GS103 LINES (12:00-13:59) ===
+[2026-12-13 12:17:50.820] VERBOSE[22285] res_pjsip_registrar.c: Added contact 'sip:9fijffkb@106.222.224.242:30484;transport=ws;x-ast-orig-host=192.0.2.239:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-13 12:17:50.822] VERBOSE[28378] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+[2026-12-13 12:18:48.651] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:18:48.691] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:2] Dial("PJSIP/gs103-00000002", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Executing [02019094040795@default:3] Hangup("PJSIP/gs103-00000002", "") in new stack
+[2026-12-13 12:19:08.081] VERBOSE[28489][C-00000003] pbx.c: Spawn extension (default, 02019094040795, 3) exited non-zero on 'PJSIP/gs103-00000002'
+[2026-12-13 12:19:08.083] VERBOSE[28489][C-00000003] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000002", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found)") in new stack
+[2026-12-13 12:19:08.134] VERBOSE[28489][C-00000003] res_agi.c: <PJSIP/gs103-00000002>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----1-----CHANUNAVAIL---------------SIP 404 Not Found) completed, returning 0
+[2026-12-13 12:19:48.629] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] res_agi.c: <PJSIP/gs103-00000004>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 12:19:48.652] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:2] Dial("PJSIP/gs103-00000004", "PJSIP/0209094040795@Cloak020,60,To") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [0209094040795@default:3] Hangup("PJSIP/gs103-00000004", "") in new stack
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Spawn extension (default, 0209094040795, 3) exited non-zero on 'PJSIP/gs103-00000004'
+[2026-12-13 12:19:48.795] VERBOSE[28597][C-00000004] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-00000004", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 12:19:48.824] VERBOSE[28597][C-00000004] res_agi.c: <PJSIP/gs103-00000004>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+[2026-12-13 13:07:22.828] VERBOSE[29143] res_pjsip_registrar.c: Removed contact 'sip:9fijffkb@106.222.224.242:30484;transport=ws;x-ast-orig-host=192.0.2.239:0' from AOR 'gs103' due to shutdown
+[2026-12-13 13:07:22.829] VERBOSE[2099] res_pjsip/pjsip_options.c: Contact gs103/sip:9fijffkb@106.222.224.242:30484;transport=ws;x-ast-orig-host=192.0.2.239:0 has been deleted
+[2026-12-13 13:07:22.829] VERBOSE[2099] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Unreachable
+[2026-12-13 13:07:24.792] VERBOSE[29143] res_pjsip_registrar.c: Added contact 'sip:enr3hk6l@106.222.224.242:1090;transport=ws;x-ast-orig-host=192.0.2.146:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-13 13:07:24.794] VERBOSE[2099] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+[2026-12-13 13:08:56.091] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:1] AGI("PJSIP/gs103-0000000f", "agi://127.0.0.1:4577/call_log") in new stack
+[2026-12-13 13:08:56.145] VERBOSE[2262][C-00000009] res_agi.c: <PJSIP/gs103-0000000f>AGI Script agi://127.0.0.1:4577/call_log completed, returning 0
+[2026-12-13 13:08:56.146] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:2] ExecIf("PJSIP/gs103-0000000f", "0?Set(CALLERID(num)=19094040795)") in new stack
+[2026-12-13 13:08:56.146] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:3] Dial("PJSIP/gs103-0000000f", "PJSIP/02019094040795@Cloak020,60,To") in new stack
+[2026-12-13 13:08:56.294] VERBOSE[2262][C-00000009] pbx.c: Executing [02019094040795@default:4] Hangup("PJSIP/gs103-0000000f", "") in new stack
+[2026-12-13 13:08:56.294] VERBOSE[2262][C-00000009] pbx.c: Spawn extension (default, 02019094040795, 4) exited non-zero on 'PJSIP/gs103-0000000f'
+[2026-12-13 13:08:56.295] VERBOSE[2262][C-00000009] pbx.c: Executing [h@default:1] AGI("PJSIP/gs103-0000000f", "agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable)") in new stack
+[2026-12-13 13:08:56.315] VERBOSE[2262][C-00000009] res_agi.c: <PJSIP/gs103-0000000f>AGI Script agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----19-----NOANSWER---------------SIP 480 Temporarily Unavailable) completed, returning 0
+=== WHERE IS 18889092? ===
+vicidial_inbound_groups	uniqueid_status_prefix
+vicidial_users	modify_dial_prefix
+nanpa_prefix_exchanges_fast	ac_prefix
+vicidial_campaigns	dial_prefix
+vicidial_campaigns	three_way_dial_prefix
+vicidial_campaigns	manual_dial_prefix
+vicidial_lists	dial_prefix
+nanpa_prefix_exchanges_master	prefix
+phones	monitor_prefix
+servers	routing_prefix
+vicidial_nanpa_prefix_codes	prefix
+=== GS103 PHONE ROW ===
+                   extension: gs103
+             dialplan_number: 103
+                voicemail_id: 103
+                    phone_ip: NULL
+                 computer_ip: NULL
+                   server_ip: 78.17.72.209
+                       login: gs103
+                        pass: Vici103!
+                      status: AGENT
+                      active: Y
+                  phone_type: NULL
+                    fullname: Client Agent 03
+                     company: NULL
+                     picture: NULL
+                    messages: 0
+                old_messages: 0
+                    protocol: PJSIP
+                   local_gmt: -5.00
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+                  login_user: NULL
+                  login_pass: NULL
+              login_campaign: NULL
+           park_on_extension: 8301
+           conf_on_extension: 8302
+  VICIDIAL_park_on_extension: 8301
+   VICIDIAL_park_on_filename: park
+              monitor_prefix: 8612
+             recording_exten: 8309
+             voicemail_exten: 8501
+        voicemail_dump_exten: 85026666666666
+                 ext_context: default
+         dtmf_send_extension: local/8500998@default
+       call_out_number_group: Zap/g2/
+              client_browser: /usr/bin/mozilla
+           install_directory: /usr/local/perl_TK
+      local_web_callerID_URL: http://www.vicidial.org/test_callerid_output.php
+            VICIDIAL_web_URL: http://www.vicidial.org/test_VICIDIAL_output.php
+    AGI_call_logging_enabled: 1
+      user_switching_enabled: 1
+        conferencing_enabled: 1
+        admin_hangup_enabled: 0
+        admin_hijack_enabled: 0
+       admin_monitor_enabled: 1
+        call_parking_enabled: 1
+       updater_check_enabled: 1
+           AFLogging_enabled: 1
+        QUEUE_ACTION_enabled: 1
+      CallerID_popup_enabled: 1
+    voicemail_button_enabled: 1
+         enable_fast_refresh: 0
+           fast_refresh_rate: 1000
+=== GS103 IN WIZARD/EXT CONF ===
+=== OUTBOUND PATTERNS IN EXT CONFS ===
+/etc/asterisk/extensions-vicidial.conf:80:exten => _X.,1,AGI(agi-NVA_recording.agi,BOTH------Y---Y---Y)
+/etc/asterisk/extensions-vicidial.conf:81:exten => _X.,n,Goto(default,${EXTEN},1)
+/etc/asterisk/extensions-vicidial.conf:174:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+/etc/asterisk/extensions-vicidial.conf:175:exten => _020X.,n,ExecIf($["${CALLERID(num)}" = ""]?Set(CALLERID(num)=19094040795))
+/etc/asterisk/extensions-vicidial.conf:176:exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+/etc/asterisk/extensions-vicidial.conf:177:exten => _020X.,n,Hangup()
+/etc/asterisk/extensions.conf:19:exten => _X.,1,AGI(agi-DID_route.agi)
+/etc/asterisk/extensions.conf:20:exten => _X.,n,Hangup()
+/etc/asterisk/extensions.conf:333:exten => _X48600XXX,1,MeetMeAdmin(${EXTEN:2},T,${EXTEN:0:1})
+/etc/asterisk/extensions.conf:334:exten => _X48600XXX,2,Hangup()
+/etc/asterisk/extensions.conf:336:exten => _X38600XXX,1,MeetMeAdmin(${EXTEN:2},t,${EXTEN:0:1})
+/etc/asterisk/extensions.conf:337:exten => _X38600XXX,2,Hangup()
+/etc/asterisk/extensions.conf:339:exten => _X28600XXX,1,MeetMeAdmin(${EXTEN:2},m,${EXTEN:0:1})
+/etc/asterisk/extensions.conf:340:exten => _X28600XXX,2,Hangup()
+/etc/asterisk/extensions.conf:342:exten => _X18600XXX,1,MeetMeAdmin(${EXTEN:2},M,${EXTEN:0:1})
+/etc/asterisk/extensions.conf:343:exten => _X18600XXX,2,Hangup()
+/etc/asterisk/extensions.conf:728:exten => _X,1,Goto(monitor,s,1)
+/etc/asterisk/extensions.conf:729:exten => _X,n,Hangup()
+=== SIP LOGGER ON (stays on for next test) ===
+PJSIP Logging enabled
+=== DONE ===
+
+--- EXIT: 0 ---

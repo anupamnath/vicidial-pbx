@@ -1,0 +1,20 @@
+Sun Dec 13 13:56:36 UTC 2026
+=== ORIGINATE (same command that connected at 12:41) ===
+G=199932
+INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+From: <sip:19094040795@78.17.72.209>;tag=62d41f63-b50a-4e93-9792-0b1dcfc1525e
+To: <sip:02019094040795@69.197.176.87>
+SIP/2.0 100 Trying
+From: <sip:19094040795@78.17.72.209>;tag=62d41f63-b50a-4e93-9792-0b1dcfc1525e
+To: <sip:02019094040795@69.197.176.87>;tag=4540c6b665939b26
+Server: VOS3000 V2.1.8.05
+SIP/2.0 480 Temporarily Unavailable
+From: <sip:19094040795@78.17.72.209>;tag=62d41f63-b50a-4e93-9792-0b1dcfc1525e
+To: <sip:02019094040795@69.197.176.87>;tag=4540c6b665939b26
+Server: VOS3000 V2.1.8.05
+From: <sip:19094040795@78.17.72.209>;tag=62d41f63-b50a-4e93-9792-0b1dcfc1525e
+To: <sip:02019094040795@69.197.176.87>;tag=4540c6b665939b26
+[2026-12-13 13:56:37.128] VERBOSE[8635][C-00000023] app_dial.c: No one is available to answer at this time (1:0/0/0)
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,23 @@
+=== DATE ===
+Sun Dec 13 12:34:55 UTC 2026
+=== ROUTE BLOCK (168-182) ===
+exten => _998009.,n,Hangup()
+; Unanswered DID forwarded calls
+exten => _99809*.,1,AGI(agi-VDAD_ALL_inbound.agi)
+exten => _99809*.,n,Hangup()
+; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+; Outbound prefix 020 routed to gateway 69.197.176.87
+exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+
+[vicidial-auto-internal]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+; Voicemail Extensions:
+exten => _85026666666666.,1,Wait(1)
+exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+=== BACKUP ===
+'/etc/asterisk/extensions-vicidial.conf' -> '/tmp/ext-vicidial.bak'
+=== DONE ===
+
+--- EXIT: 0 ---
