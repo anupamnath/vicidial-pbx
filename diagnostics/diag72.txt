@@ -1,0 +1,15 @@
+=== AGC-TEST-CONTENT ===
+astguiclient is disabled on this system
+
+=== WELCOME-PAGE ===
+200 1484
+      1 <TITLE>Welcome Screen
+=== USER-PASSWORD-HASH-COL ===
+pass	varchar(100)	NO		NULL	
+phone_pass	varchar(100)	YES		NULL	
+qc_pass	enum('0','1')	YES		0	
+force_change_password	enum('Y','N')	YES		N	
+pass_hash	varchar(500)	YES			
+=== VHOSTS ===
+
+--- EXIT: 0 ---

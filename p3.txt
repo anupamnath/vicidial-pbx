@@ -1,0 +1,19 @@
+===STATUS=== 
+## main...origin/main [ahead 1]
+ M diagnostics/REPORT.md
+ M diagnostics/run.vbs
+?? diagnostics/cmd72.txt
+?? diagnostics/diag72.txt
+?? ls.txt
+?? p3.txt
+?? pu2.txt
+?? push_out.txt
+===ADD=== 
+warning: in the working copy of 'diagnostics/REPORT.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/run.vbs', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd72.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag72.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ls.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pu2.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'push_out.txt', CRLF will be replaced by LF the next time Git touches it
+===PUSH3=== 

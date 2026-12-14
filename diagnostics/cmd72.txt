@@ -1,0 +1,9 @@
+echo '=== AGC-TEST-CONTENT ==='
+cat /tmp/agc_test.html
+echo ''
+echo '=== WELCOME-PAGE ==='
+curl -sk 'https://127.0.0.1/vicidial/welcome.php' -o /tmp/welcome.html -w '%{http_code} %{size_download}\n'
+grep -ioE '<title>[^<]*|name="(user|pass)[a-z_]*"|USERLOGIN|PASSWORD' /tmp/welcome.html | sort | uniq -c | head -12
+echo '=== USER-PASSWORD-HASH-COL ==='
+mysql -ucron -p1234 asterisk -e "show columns from vicidial_users;" | grep -iE 'password|pass'
+echo '=== VHOSTS ==='

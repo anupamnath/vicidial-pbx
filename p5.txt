@@ -1,0 +1,9 @@
+===AUTH-URL=== 
+https://x-access-token:<PAT>@github.com/anupamnath/vicidial-pbx.git
+===LSREMOTE=== 
+726f3a8aef11124f90f9ddaee615993482044816	refs/heads/main
+===PUSH5=== 
+To https://github.com/anupamnath/vicidial-pbx.git
+   726f3a8..b03e3f3  main -> main
+===LS2=== 
+fatal: expected flush after ref listing

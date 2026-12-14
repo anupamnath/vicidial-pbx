@@ -1,0 +1,12 @@
+===LSREMOTE=== 
+726f3a8aef11124f90f9ddaee615993482044816	refs/heads/main
+===STATUS=== 
+## main...origin/main [ahead 1]
+?? ls.txt
+?? pu2.txt
+?? push_out.txt
+===LOG=== 
+b03e3f3 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+726f3a8 ViciPhone custom outbound CLI feature + Round 2/3 diagnostics
+===REMOTE-URL=== 
+https://github.com/anupamnath/vicidial-pbx.git

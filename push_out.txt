@@ -1,0 +1,19 @@
+===COMMIT=== 
+[main b03e3f3] 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+ 18 files changed, 1391 insertions(+), 3 deletions(-)
+ create mode 100644 diagnostics/cmd65.txt
+ create mode 100644 diagnostics/cmd66.txt
+ create mode 100644 diagnostics/cmd67.txt
+ create mode 100644 diagnostics/cmd68.txt
+ create mode 100644 diagnostics/cmd69.txt
+ create mode 100644 diagnostics/cmd70.txt
+ create mode 100644 diagnostics/cmd71.txt
+ create mode 100644 diagnostics/diag65.txt
+ create mode 100644 diagnostics/diag66.txt
+ create mode 100644 diagnostics/diag67.txt
+ create mode 100644 diagnostics/diag68.txt
+ create mode 100644 diagnostics/diag69.txt
+ create mode 100644 diagnostics/diag70.txt
+ create mode 100644 diagnostics/diag71.txt
+ create mode 100644 diagnostics/urls_gen.txt
+===PUSH=== 

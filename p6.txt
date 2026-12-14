@@ -1,0 +1,21 @@
+===URL=== 
+https://github.com/anupamnath/vicidial-pbx.git
+===ADD=== 
+warning: in the working copy of 'p3.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ls2.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p4.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p5.txt', CRLF will be replaced by LF the next time Git touches it
+===COMMIT=== 
+[main df725de] REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence
+ 12 files changed, 112 insertions(+), 1 deletion(-)
+ create mode 100644 diagnostics/cmd72.txt
+ create mode 100644 diagnostics/diag72.txt
+ create mode 100644 ls.txt
+ create mode 100644 ls2.txt
+ create mode 100644 p3.txt
+ create mode 100644 p4.txt
+ create mode 100644 p5.txt
+ create mode 100644 p6.txt
+ create mode 100644 pu2.txt
+ create mode 100644 push_out.txt
+===PUSH6=== 

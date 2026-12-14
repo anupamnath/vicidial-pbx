@@ -1,0 +1,5 @@
+===SCRUB=== 
+scrubbed p5.txt
+scrubbed p8.txt
+remaining: NONE
+===FINDSTR=== 

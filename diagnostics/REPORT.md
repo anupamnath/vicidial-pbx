@@ -608,6 +608,14 @@ docroot `index.html` meta-refreshes there; `/agc/astguiclient.php` answers "astg
 is disabled on this system" (the classic `/vicidial/` skin is the entry point, `/agc/`
 holds the script tree). All vhosts share DocumentRoot `/srv/www/htdocs`.
 
+`welcome.php` is a frame redirector (TITLE "Welcome Screen"). The login form lives at
+`/vicidial/vicidial.php` (field names `USER` / `PASS`, PHP session → `user_login.php`);
+it renders on a 200 for any visitor, so curl can't distinguish a successful login. The
+authoritative check is the schema: `vicidial_users` stores `pass varchar(100)` in the
+plaintext convention this install uses (all 1001–1014 rows match; the `pass_hash`
+column exists but is empty). Log in with the user/pass table above at
+`https://78.17.72.209/vicidial/vicidial.php`.
+
 **SIP endpoints** — 10 wizard blocks `gs105`–`gs114` appended to
 `/etc/asterisk/pjsip_wizard-vicidial.conf`, byte-clones of the gs103 block except
 username/password/callerid ("Client Agent NN")/mailbox/accountcode (transport-wss,

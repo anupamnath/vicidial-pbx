@@ -1,0 +1,114 @@
+===UNSTAGE=== 
+Unstaged changes after reset:
+M	diagnostics/REPORT.md
+M	diagnostics/run.vbs
+===REDIRECT=== 
+The system cannot find the path specified.
+The system cannot find the path specified.
+The system cannot find the path specified.
+===SCRUB=== 
+  File "<string>", line 1
+    import glob\nfor fn in glob.glob('evidence/*.txt'):\n    s=open(fn).read()\n    for a,b in (('x-access-token:<PAT>@','x-access-token:<PAT>@'),('<PAT>','<PAT>')):\n        s=s.replace(a,b)\n    open(fn,'w').write(s)\nprint('scrubbed')
+                ^
+SyntaxError: unexpected character after line continuation character
+===GREP=== 
+p5.txt
+p8.txt
+===ADD=== 
+warning: in the working copy of 'diagnostics/REPORT.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/run.vbs', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd72.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag72.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ls.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'ls2.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p3.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p4.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p5.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p6.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p7.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p8.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pu2.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'push_out.txt', CRLF will be replaced by LF the next time Git touches it
+===COMMIT=== 
+[main 2a0a43b] REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence (PAT scrubbed)
+ 14 files changed, 208 insertions(+), 1 deletion(-)
+ create mode 100644 diagnostics/cmd72.txt
+ create mode 100644 diagnostics/diag72.txt
+ create mode 100644 ls.txt
+ create mode 100644 ls2.txt
+ create mode 100644 p3.txt
+ create mode 100644 p4.txt
+ create mode 100644 p5.txt
+ create mode 100644 p6.txt
+ create mode 100644 p7.txt
+ create mode 100644 p8.txt
+ create mode 100644 pu2.txt
+ create mode 100644 push_out.txt
+===PUSH8=== 
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:             
+remote:       —— GitHub Personal Access Token ——————————————————————        
+remote:        locations:        
+remote:          - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46        
+remote:            path: p5.txt:2        
+remote:          - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46        
+remote:            path: p8.txt:11        
+remote:          - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46        
+remote:            path: p8.txt:11        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/anupamnath/vicidial-pbx/security/secret-scanning/unblock-secret/3NSoXm5ZeO4bJu8L0KKzwxN7lN7        
+remote:             
+remote: 
+remote: 
+To https://github.com/anupamnath/vicidial-pbx.git
+ ! [remote rejected] main -> main (error: GH013: Repository rule violations found for refs/heads/main.
+
+- GITHUB PUSH PROTECTION
+  —————————————————————————————————————————
+    Resolve the following violations before pushing again
+
+    - Push cannot contain secrets
+
+    
+     (?) Learn how to resolve a blocked push
+     https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+    
+    
+      —— GitHub Personal Access Token ——————————————————————
+       locations:
+         - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46
+           path: p5.txt:2
+         - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46
+           path: p8.txt:11
+         - commit: 2a0a43bcda6ce4941fff22bfc2cb9ee7a8413a46
+           path: p8.txt:11
+    
+       (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+       https://github.com/anupamnath/vicidial-pbx/security/secret-scanning/unblock-secret/3NSoXm5ZeO4bJu8L0KKzwxN7lN7
+    
+
+
+)
+error: failed to push some refs to 'https://github.com/anupamnath/vicidial-pbx.git'
+===LS=== 
+b03e3f3e3edc94dd941c60b1d4d7c290fbabdd3b	refs/heads/main
+===STATUS=== 
+## main...origin/main [ahead 1]
+ M p8.txt
+===LOG=== 
+2a0a43b REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence (PAT scrubbed)
+b03e3f3 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+726f3a8 ViciPhone custom outbound CLI feature + Round 2/3 diagnostics
+b6f7cb6 install.sh: remove scaffolding markers

@@ -1,0 +1,61 @@
+===PUSH7=== 
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   —————————————————————————————————————————        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:             
+remote:       —— GitHub Personal Access Token ——————————————————————        
+remote:        locations:        
+remote:          - commit: df725de1ff5f8b43f800e93ad14978bfa0cad157        
+remote:            path: p5.txt:2        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/anupamnath/vicidial-pbx/security/secret-scanning/unblock-secret/3NSoXm5ZeO4bJu8L0KKzwxN7lN7        
+remote:             
+remote: 
+remote: 
+To https://github.com/anupamnath/vicidial-pbx.git
+ ! [remote rejected] main -> main (error: GH013: Repository rule violations found for refs/heads/main.
+
+- GITHUB PUSH PROTECTION
+  —————————————————————————————————————————
+    Resolve the following violations before pushing again
+
+    - Push cannot contain secrets
+
+    
+     (?) Learn how to resolve a blocked push
+     https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push
+    
+    
+      —— GitHub Personal Access Token ——————————————————————
+       locations:
+         - commit: df725de1ff5f8b43f800e93ad14978bfa0cad157
+           path: p5.txt:2
+    
+       (?) To push, remove secret from commit(s) or follow this URL to allow the secret.
+       https://github.com/anupamnath/vicidial-pbx/security/secret-scanning/unblock-secret/3NSoXm5ZeO4bJu8L0KKzwxN7lN7
+    
+
+
+)
+error: failed to push some refs to 'https://github.com/anupamnath/vicidial-pbx.git'
+===LS=== 
+b03e3f3e3edc94dd941c60b1d4d7c290fbabdd3b	refs/heads/main
+===STATUS=== 
+## main...origin/main [ahead 1]
+ M p6.txt
+?? p7.txt
+===LOG=== 
+df725de REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence
+b03e3f3 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+726f3a8 ViciPhone custom outbound CLI feature + Round 2/3 diagnostics
+b6f7cb6 install.sh: remove scaffolding markers
