@@ -1,0 +1,41 @@
+=== VICIDIAL-CAMPAIGNS ===
+=== CAMP-AGENTS-COLS ===
+Field	Type	Null	Key	Default	Extra
+user	varchar(20)	YES	MUL	NULL	
+campaign_id	varchar(20)	YES	MUL	NULL	
+campaign_rank	tinyint(1)	YES		0	
+campaign_weight	tinyint(1)	YES		0	
+calls_today	smallint(5) unsigned	YES		0	
+group_web_vars	varchar(255)	YES			
+campaign_grade	tinyint(2) unsigned	YES		1	
+hopper_calls_today	smallint(5) unsigned	YES		0	
+hopper_calls_hour	smallint(5) unsigned	YES		0	
+=== CAMP-AGENTS-ROWS ===
+=== AGENT-DIAL-CAMPAIGNS-COLS ===
+Field	Type	Null	Key	Default	Extra
+campaign_id	varchar(8)	YES	MUL	NULL	
+group_id	varchar(20)	YES		NULL	
+user	varchar(20)	YES	MUL	NULL	
+validate_time	datetime	YES		NULL	
+dial_time	datetime	YES		NULL	
+=== AGENT-DIAL-CAMPAIGNS-ROWS ===
+=== DOCROOT ===
+STO3u7V97Vl2VYMCP7UGapXXh8BYGPP0
+VERM
+agc
+chat_customer
+favicon.ico
+index.html
+robots.txt
+vicidial
+=== LOGIN-QUERY ===
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT campaign_id,name,active,direct_download,manual_preview FROM vicidial_campaigns
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'name' in 'SELECT'
+
+--- EXIT: 0 ---

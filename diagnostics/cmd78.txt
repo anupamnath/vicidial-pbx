@@ -1,0 +1,10 @@
+echo '=== CAMPAIGNS-COLS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_campaigns;" | cut -f1 | tr '\n' ' '
+echo ''
+echo '=== CAMPAIGNS-ROWS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,active FROM vicidial_campaigns;"
+echo '=== LOGIN-PAGE ==='
+ls /srv/www/htdocs/agc/ | head -20
+echo '=== CAMPAIGN-QUERY-IN-AGC ==='
+grep -rn "vicidial_campaign_agents\|vicidial_campaigns" /srv/www/htdocs/agc/vicidial.php /srv/www/htdocs/agc/ast_vicidial.php 2>/dev/null | head -20
+echo '=== DONE ==='

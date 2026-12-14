@@ -1,0 +1,18 @@
+echo '=== CREATE-CAMPAIGN ==='
+mysql -ucron -p1234 asterisk <<'EOSQL'
+INSERT INTO vicidial_campaigns
+ (campaign_id,campaign_name,campaign_description,active,campaign_recording,wrapup_seconds,use_internal_dnc,allow_closers,drop_call_seconds,drop_action)
+VALUES
+ ('9001','Manual Dial','Manual outbound dial campaign for ViciPhone agents','Y','N',5,'N','Y',0,'DISCONNECT');
+INSERT INTO vicidial_campaign_agents (user,campaign_id,campaign_rank,campaign_weight,calls_today,campaign_grade) VALUES
+ ('1001','9001',0,0,0,1),('1002','9001',0,0,0,1),('1003','9001',0,0,0,1),('1004','9001',0,0,0,1),
+ ('1005','9001',0,0,0,1),('1006','9001',0,0,0,1),('1007','9001',0,0,0,1),('1008','9001',0,0,0,1),
+ ('1009','9001',0,0,0,1),('1010','9001',0,0,0,1),('1011','9001',0,0,0,1),('1012','9001',0,0,0,1),
+ ('1013','9001',0,0,0,1),('1014','9001',0,0,0,1);
+EOSQL
+echo '=== VERIFY-CAMPAIGN ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,campaign_name,active,campaign_recording,wrapup_seconds FROM vicidial_campaigns;"
+mysql -ucron -p1234 asterisk -e "SELECT user,campaign_id,campaign_grade FROM vicidial_campaign_agents ORDER BY user;"
+echo '=== LOGIN-QUERY-SIM ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,campaign_name from vicidial_campaigns where active='Y' order by campaign_id;"
+echo '=== DONE ==='

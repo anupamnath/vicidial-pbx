@@ -1,0 +1,15 @@
+echo '=== VICIDIAL-CAMPAIGNS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,name,active,direct_download,manual_preview FROM vicidial_campaigns;"
+echo '=== CAMP-AGENTS-COLS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_campaign_agents;"
+echo '=== CAMP-AGENTS-ROWS ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_campaign_agents LIMIT 30;"
+echo '=== AGENT-DIAL-CAMPAIGNS-COLS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_agent_dial_campaigns;"
+echo '=== AGENT-DIAL-CAMPAIGNS-ROWS ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_agent_dial_campaigns LIMIT 30;"
+echo '=== DOCROOT ==='
+ls /srv/www/htdocs 2>/dev/null; ls /var/www/html 2>/dev/null
+echo '=== LOGIN-QUERY ==='
+grep -n "vicidial_campaign_agents\|vicidial_agent_dial_campaigns\|allowed_campaigns" /srv/www/htdocs/vicidial/vicidial.php 2>/dev/null | head -20
+echo '=== DONE ==='

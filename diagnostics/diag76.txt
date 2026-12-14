@@ -1,0 +1,36 @@
+=== CAMPAIGN-TABLES ===
+Tables_in_asterisk (%campaign%)
+vicidial_agent_dial_campaigns
+vicidial_campaign_agents
+vicidial_campaign_cid_areacodes
+vicidial_campaign_dnc
+vicidial_campaign_hotkeys
+vicidial_campaign_hour_counts
+vicidial_campaign_hour_counts_archive
+vicidial_campaign_server_stats
+vicidial_campaign_stats
+vicidial_campaign_stats_debug
+vicidial_campaign_statuses
+vicidial_campaigns
+vicidial_campaigns_list_mix
+=== CAMPAIGNS ===
+=== AGENTS-TABLE ===
+=== GROUP-CAMPAIGN-ALLOW ===
+user_group	group_name	allowed_campaigns
+ADMIN	VICIDIAL ADMINISTRATORS	 -ALL-CAMPAIGNS- - -
+Agent	Agent group	-ALL-CAMPAIGNS-
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT campaign_id,name,active FROM vicidial_list LIMIT 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'campaign_id' in 'SELECT'
+--------------
+SELECT * FROM agents
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.agents' doesn't exist
+
+--- EXIT: 0 ---

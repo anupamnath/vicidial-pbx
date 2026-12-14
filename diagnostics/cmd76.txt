@@ -1,0 +1,9 @@
+echo '=== CAMPAIGN-TABLES ==='
+mysql -ucron -p1234 asterisk -e "SHOW TABLES LIKE '%campaign%';"
+echo '=== CAMPAIGNS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,name,active,did FROM vicidial_campaigns;" 2>/dev/null || mysql -ucron -p1234 asterisk -e "SELECT campaign_id,name,active FROM vicidial_list LIMIT 5;"
+echo '=== AGENTS-TABLE ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM agents;"
+echo '=== GROUP-CAMPAIGN-ALLOW ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_group,group_name,allowed_campaigns FROM vicidial_user_groups;"
+echo '=== DONE ==='
