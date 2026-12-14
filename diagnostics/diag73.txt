@@ -1,0 +1,33 @@
+=== ALL-USERS ===
+=== USER-GROUPS ===
+=== PHONES-FOR-USERS ===
+extension	dialplan_number	login	pass	conf_secret	protocol	status	active	phone_type	fullname	server_ip	ext_context	codecs_list
+callin	8300	callin	test	q1rZl3LMO0JshIr	EXTERNAL	ACTIVE	Y	Dial-in agent phone	Dial-in Agent Phone	78.17.72.209	default	
+gs102	102	gs102	test	q1rZl3LMO0JshIr	SIP	ADMIN	Y	Grandstream BT 102	Test Admin Phone	78.17.72.209	default	
+gs103	103	gs103	Vici103!	Vici103!	PJSIP	AGENT	Y	NULL	Client Agent 03	78.17.72.209	default	ulaw,alaw
+gs104	104	gs104	Vici104!	Vici104!	PJSIP	AGENT	Y	NULL	Client Agent 04	78.17.72.209	default	ulaw,alaw
+gs105	105	gs105	Vici105!	Vici105!	PJSIP	AGENT	Y	NULL	Client Agent 05	78.17.72.209	default	ulaw,alaw
+gs106	106	gs106	Vici106!	Vici106!	PJSIP	AGENT	Y	NULL	Client Agent 06	78.17.72.209	default	ulaw,alaw
+gs107	107	gs107	Vici107!	Vici107!	PJSIP	AGENT	Y	NULL	Client Agent 07	78.17.72.209	default	ulaw,alaw
+gs108	108	gs108	Vici108!	Vici108!	PJSIP	AGENT	Y	NULL	Client Agent 08	78.17.72.209	default	ulaw,alaw
+gs109	109	gs109	Vici109!	Vici109!	PJSIP	AGENT	Y	NULL	Client Agent 09	78.17.72.209	default	ulaw,alaw
+gs110	110	gs110	Vici110!	Vici110!	PJSIP	AGENT	Y	NULL	Client Agent 10	78.17.72.209	default	ulaw,alaw
+gs111	111	gs111	Vici111!	Vici111!	PJSIP	AGENT	Y	NULL	Client Agent 11	78.17.72.209	default	ulaw,alaw
+gs112	112	gs112	Vici112!	Vici112!	PJSIP	AGENT	Y	NULL	Client Agent 12	78.17.72.209	default	ulaw,alaw
+gs113	113	gs113	Vici113!	Vici113!	PJSIP	AGENT	Y	NULL	Client Agent 13	78.17.72.209	default	ulaw,alaw
+gs114	114	gs114	Vici114!	Vici114!	PJSIP	AGENT	Y	NULL	Client Agent 14	78.17.72.209	default	ulaw,alaw
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT user,pass,user_group,user_level,full_name,phone_code,phone_login,phone_pass,active,force_change_password,disable_user_on,disable_user_time,email,use_hostname,in_group_call_log,allow_outbound_manual_dial FROM vicidial_users ORDER BY user
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_code' in 'SELECT'
+--------------
+SELECT user_group,agent_prompt,confirm_prompt,greeting,pass,confirm_code FROM vicidial_user_groups
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'agent_prompt' in 'SELECT'
+
+--- EXIT: 0 ---

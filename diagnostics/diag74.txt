@@ -1,0 +1,201 @@
+=== USERS-COLUMNS ===
+Field user_id user pass full_name user_level user_group phone_login phone_pass delete_users delete_user_groups delete_lists delete_campaigns delete_ingroups delete_remote_agents load_leads campaign_detail ast_admin_access ast_delete_phones delete_scripts modify_leads hotkeys_active change_agent_campaign agent_choose_ingroups closer_campaigns scheduled_callbacks agentonly_callbacks agentcall_manual vicidial_recording vicidial_transfers delete_filters alter_agent_interface_options closer_default_blended delete_call_times modify_call_times modify_users modify_campaigns modify_lists modify_scripts modify_filters modify_ingroups modify_usergroups modify_remoteagents modify_servers view_reports vicidial_recording_override alter_custdata_override qc_enabled qc_user_level qc_pass qc_finish qc_commit add_timeclock_log modify_timeclock_log delete_timeclock_log alter_custphone_override vdc_agent_api_access modify_inbound_dids delete_inbound_dids active alert_enabled download_lists agent_shift_enforcement_override manager_shift_enforcement_override shift_override_flag export_reports delete_from_dnc email user_code territory allow_alerts agent_choose_territories custom_one custom_two custom_three custom_four custom_five voicemail_id agent_call_log_view_override callcard_admin agent_choose_blended realtime_block_user_info custom_fields_modify force_change_password agent_lead_search_override modify_shifts modify_phones modify_carriers modify_labels modify_statuses modify_voicemail modify_audiostore modify_moh modify_tts preset_contact_search modify_contacts modify_same_user_level admin_hide_lead_data admin_hide_phone_data agentcall_email modify_email_accounts failed_login_count last_login_date last_ip pass_hash alter_admin_interface_options max_inbound_calls modify_custom_dialplans wrapup_seconds_override modify_languages selected_language user_choose_language ignore_group_on_search api_list_restrict api_allowed_functions lead_filter_id admin_cf_show_hidden agentcall_chat user_hide_realtime access_recordings modify_colors user_nickname user_new_lead_limit api_only_user modify_auto_reports modify_ip_lists ignore_ip_list ready_max_logout export_gdpr_leads pause_code_approval max_hopper_calls max_hopper_calls_hour mute_recordings hide_call_log_info next_dial_my_callbacks user_admin_redirect_url max_inbound_filter_enabled max_inbound_filter_statuses max_inbound_filter_ingroups max_inbound_filter_min_sec status_group_id mobile_number two_factor_override manual_dial_filter user_location download_invalid_files user_group_two failed_login_attempts_today failed_login_count_today failed_last_ip_today failed_last_type_today modify_dial_prefix inbound_credits hci_enabled modify_stamp manual_dial_lead_id modify_settings_containers 
+=== ALL-USERS ===
+*************************** 1. row ***************************
+                 user: 1001
+                 pass: kane1001
+           user_group: Agent
+           user_level: 1
+            full_name: Kane
+          phone_login: 
+           phone_pass: 
+               active: Y
+force_change_password: N
+                email: 
+*************************** 2. row ***************************
+                 user: 1002
+                 pass: jake1002
+           user_group: Agent
+           user_level: 1
+            full_name: Jake
+          phone_login: 
+           phone_pass: 
+               active: Y
+force_change_password: N
+                email: 
+*************************** 3. row ***************************
+                 user: 1003
+                 pass: agent1003
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 03
+          phone_login: gs103
+           phone_pass: Vici103!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 4. row ***************************
+                 user: 1004
+                 pass: agent1004
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 04
+          phone_login: gs104
+           phone_pass: Vici104!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 5. row ***************************
+                 user: 1005
+                 pass: agent1005
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 05
+          phone_login: NULL
+           phone_pass: Vici105!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 6. row ***************************
+                 user: 1006
+                 pass: agent1006
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 06
+          phone_login: NULL
+           phone_pass: Vici106!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 7. row ***************************
+                 user: 1007
+                 pass: agent1007
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 07
+          phone_login: NULL
+           phone_pass: Vici107!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 8. row ***************************
+                 user: 1008
+                 pass: agent1008
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 08
+          phone_login: NULL
+           phone_pass: Vici108!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 9. row ***************************
+                 user: 1009
+                 pass: agent1009
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 09
+          phone_login: NULL
+           phone_pass: Vici109!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 10. row ***************************
+                 user: 1010
+                 pass: agent1010
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 10
+          phone_login: NULL
+           phone_pass: Vici110!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 11. row ***************************
+                 user: 1011
+                 pass: agent1011
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 11
+          phone_login: NULL
+           phone_pass: Vici111!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 12. row ***************************
+                 user: 1012
+                 pass: agent1012
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 12
+          phone_login: NULL
+           phone_pass: Vici112!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 13. row ***************************
+                 user: 1013
+                 pass: agent1013
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 13
+          phone_login: NULL
+           phone_pass: Vici113!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 14. row ***************************
+                 user: 1014
+                 pass: agent1014
+           user_group: Agent
+           user_level: 1
+            full_name: Client Agent 14
+          phone_login: NULL
+           phone_pass: Vici114!
+               active: Y
+force_change_password: N
+                email: 
+*************************** 15. row ***************************
+                 user: 6666
+                 pass: mryJan389005
+           user_group: ADMIN
+           user_level: 9
+            full_name: Admin
+          phone_login: 
+           phone_pass: 
+               active: Y
+force_change_password: N
+                email: 
+*************************** 16. row ***************************
+                 user: VDAD
+                 pass: donotedit
+           user_group: ADMIN
+           user_level: 1
+            full_name: Outbound Auto Dial
+          phone_login: NULL
+           phone_pass: NULL
+               active: N
+force_change_password: N
+                email: 
+*************************** 17. row ***************************
+                 user: VDCL
+                 pass: donotedit
+           user_group: ADMIN
+           user_level: 1
+            full_name: Inbound No Agent
+          phone_login: NULL
+           phone_pass: NULL
+               active: N
+force_change_password: N
+                email: 
+=== USER-GROUPS ===
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT user_group,pass FROM vicidial_user_groups
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'pass' in 'SELECT'
+
+--- EXIT: 0 ---

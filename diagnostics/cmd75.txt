@@ -1,0 +1,17 @@
+echo '=== FIX-PHONE-LOGIN ==='
+mysql -ucron -p1234 asterisk <<'EOSQL'
+UPDATE vicidial_users SET phone_login='gs105' WHERE user='1005';
+UPDATE vicidial_users SET phone_login='gs106' WHERE user='1006';
+UPDATE vicidial_users SET phone_login='gs107' WHERE user='1007';
+UPDATE vicidial_users SET phone_login='gs108' WHERE user='1008';
+UPDATE vicidial_users SET phone_login='gs109' WHERE user='1009';
+UPDATE vicidial_users SET phone_login='gs110' WHERE user='1010';
+UPDATE vicidial_users SET phone_login='gs111' WHERE user='1011';
+UPDATE vicidial_users SET phone_login='gs112' WHERE user='1012';
+UPDATE vicidial_users SET phone_login='gs113' WHERE user='1013';
+UPDATE vicidial_users SET phone_login='gs114' WHERE user='1014';
+EOSQL
+mysql -ucron -p1234 asterisk -e "SELECT user,pass,full_name,phone_login,phone_pass FROM vicidial_users WHERE user BETWEEN '1005' AND '1014' ORDER BY user;"
+echo '=== USER-GROUPS ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_user_groups\G" | head -40
+echo '=== DONE ==='

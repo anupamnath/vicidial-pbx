@@ -1,0 +1,7 @@
+echo '=== ALL-USERS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,pass,user_group,user_level,full_name,phone_code,phone_login,phone_pass,active,force_change_password,disable_user_on,disable_user_time,email,use_hostname,in_group_call_log,allow_outbound_manual_dial FROM vicidial_users ORDER BY user\G"
+echo '=== USER-GROUPS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_group,agent_prompt,confirm_prompt,greeting,pass,confirm_code FROM vicidial_user_groups;"
+echo '=== PHONES-FOR-USERS ==='
+mysql -ucron -p1234 asterisk -e "SELECT extension,dialplan_number,login,pass,conf_secret,protocol,status,active,phone_type,fullname,server_ip,ext_context,codecs_list FROM phones ORDER BY extension;"
+echo '=== DONE ==='

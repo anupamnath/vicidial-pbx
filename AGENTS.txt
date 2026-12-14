@@ -1,0 +1,172 @@
+==============================================================================
+ VICIDIAL AGENT DETAILS — CloakShield PBX
+ Server: calling.cloakshield.info / 78.17.72.209 (openSUSE Leap 15.6)
+ VICidial 3.x, Asterisk 18 (chan_pjsip). DB: asterisk (user cron).
+ Generated: 2026-12-14 (dumped live from vicidial_users + phones)
+==============================================================================
+
+ HOW TO LOG IN
+--------------
+ Vicidialer (admin panel):  https://78.17.72.209/vicidial/vicidial.php
+                            (root index.html redirects to /vicidial/welcome.php)
+ Login: user = VICIdial user (e.g. 1005), pass = VICIdial pass (e.g. agent1005)
+ ViciPhone (web softphone): see per-agent URL below.
+ Note: passwords are stored plaintext in this install (all rows).
+
+==============================================================================
+ AGENT LOGIN ACCOUNTS (vicidial_users)
+==============================================================================
+
+ user   VICIdial pass   full name         group   level  active  SIP login  SIP pass
+ ------ --------------- ----------------- ------- ------ ------- --------- ----------
+ 1001   kane1001        Kane              Agent   1      Y       (none)    (none)
+ 1002   jake1002        Jake              Agent   1      Y       (none)    (none)
+ 1003   agent1003       Client Agent 03   Agent   1      Y       gs103     Vici103!
+ 1004   agent1004       Client Agent 04   Agent   1      Y       gs104     Vici104!
+ 1005   agent1005       Client Agent 05   Agent   1      Y       gs105     Vici105!
+ 1006   agent1006       Client Agent 06   Agent   1      Y       gs106     Vici106!
+ 1007   agent1007       Client Agent 07   Agent   1      Y       gs107     Vici107!
+ 1008   agent1008       Client Agent 08   Agent   1      Y       gs108     Vici108!
+ 1009   agent1009       Client Agent 09   Agent   1      Y       gs109     Vici109!
+ 1010   agent1010       Client Agent 10   Agent   1      Y       gs110     Vici110!
+ 1011   agent1011       Client Agent 11   Agent   1      Y       gs111     Vici111!
+ 1012   agent1012       Client Agent 12   Agent   1      Y       gs112     Vici112!
+ 1013   agent1013       Client Agent 13   Agent   1      Y       gs113     Vici113!
+ 1014   agent1014       Client Agent 14   Agent   1      Y       gs114     Vici114!
+
+ Notes:
+ - 1001 (Kane) and 1002 (Jake) are pre-existing agent logins with NO SIP
+   phone attached — they can log into the panel/campaigns but have no
+   ViciPhone softphone. (A ViciPhone row can be created for them anytime.)
+ - 1003/1004 were created 2026-12-13 with gs103/gs104.
+ - 1005-1014 were created 2026-12-14 with gs105-gs114 (phone_login
+   backfilled 2026-12-14 — it was NULL until then).
+ - force_change_password = N for all; no user has an email set.
+
+ OTHER (non-agent) ACCOUNTS IN vicidial_users
+---------------------------------------------
+ user   pass            full name             group   level  active
+ ------ --------------- --------------------- ------- ------ -------
+ 6666   mryJan389005    Admin                 ADMIN   9      Y       <- the real admin
+ VDAD   donotedit       Outbound Auto Dial    ADMIN   1      N       <- system account
+ VDCL   donotedit       Inbound No Agent      ADMIN   1      N       <- system account
+ (VDAD/VDCL are VICidial internal service accounts — do not edit.)
+
+ USER GROUPS
+------------
+ ADMIN  ("VICIDIAL ADMINISTRATORS")
+ Agent  ("Agent group")  <- all agents 1001-1014 belong here
+
+==============================================================================
+ SIP PHONES (asterisk.phones) — all PJSIP, active, context 'default'
+==============================================================================
+
+ ext    dialplan#  SIP login  SIP pass    type/status        codecs
+ ------ ---------- ---------- ----------- ------------------ ---------
+ gs103  103        gs103      Vici103!    AGENT              ulaw,alaw
+ gs104  104        gs104      Vici104!    AGENT              ulaw,alaw
+ gs105  105        gs105      Vici105!    AGENT              ulaw,alaw
+ gs106  106        gs106      Vici106!    AGENT              ulaw,alaw
+ gs107  107        gs107      Vici107!    AGENT              ulaw,alaw
+ gs108  108        gs108      Vici108!    AGENT              ulaw,alaw
+ gs109  109        gs109      Vici109!    AGENT              ulaw,alaw
+ gs110  110        gs110      Vici110!    AGENT              ulaw,alaw
+ gs111  111        gs111      Vici111!    AGENT              ulaw,alaw
+ gs112  112        gs112      Vici112!    AGENT              ulaw,alaw
+ gs113  113        gs113      Vici113!    AGENT              ulaw,alaw
+ gs114  114        gs114      Vici114!    AGENT              ulaw,alaw
+
+ (Also present, not agent users: gs102 legacy SIP admin phone, 'callin'
+  EXTERNAL dial-in phone 8300. conf_secret = pass on all gs10x-11x.)
+
+==============================================================================
+ VICIPHONE SOFTPHONE URLs (per agent)
+==============================================================================
+ Open in a browser; phone registers over SIP-over-WebSocket.
+ (Apache redirects http->https; opening by IP gives a cert warning
+  because the cert is for calling.cloakshield.info — accept, or use
+  https://calling.cloakshield.info/... in place of the IP.)
+
+ --- gs103 (agent 1003) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs104 (agent 1004) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs104&auth_user=gs104&password=Vici104%21&sip_uri=gs104%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs105 (agent 1005) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs105&auth_user=gs105&password=Vici105%21&sip_uri=gs105%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs106 (agent 1006) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDY=&phone_pass=VmljaTEwNiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs106&auth_user=gs106&password=Vici106%21&sip_uri=gs106%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs107 (agent 1007) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDc=&phone_pass=VmljaTEwNyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs107&auth_user=gs107&password=Vici107%21&sip_uri=gs107%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs108 (agent 1008) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDg=&phone_pass=VmljaTEwOCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs108&auth_user=gs108&password=Vici108%21&sip_uri=gs108%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs109 (agent 1009) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDk=&phone_pass=VmljaTEwOSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs109&auth_user=gs109&password=Vici109%21&sip_uri=gs109%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs110 (agent 1010) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTA=&phone_pass=VmljaTExMCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs110&auth_user=gs110&password=Vici110%21&sip_uri=gs110%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs111 (agent 1011) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTE=&phone_pass=VmljaTExMSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs111&auth_user=gs111&password=Vici111%21&sip_uri=gs111%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs112 (agent 1012) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTI=&phone_pass=VmljaTExMiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs112&auth_user=gs112&password=Vici112%21&sip_uri=gs112%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs113 (agent 1013) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTM=&phone_pass=VmljaTExMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs113&auth_user=gs113&password=Vici113%21&sip_uri=gs113%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ --- gs114 (agent 1014) ---
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTQ=&phone_pass=VmljaTExNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs114&auth_user=gs114&password=Vici114%21&sip_uri=gs114%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+
+ (viciphone.php = canonical base64 form used by admin-generated links;
+  vp_interpreter.php = plain-parameter form, easier to read/edit. Both render
+  the same JsSIP phone. WebSocket path must be /ws.)
+
+==============================================================================
+ MAKING A CALL FROM VICIPHONE
+==============================================================================
+ 1. Open the agent's ViciPhone URL above, give microphone permission.
+ 2. Phone registers automatically (SIP over WSS to
+    wss://calling.cloakshield.info:8089/ws, transport-wss, DTLS/ICE).
+ 3. Optional: put an 11-digit CLI in the small CLI field (a 10-digit CLI
+    is auto-prefixed with 1; it persists in the browser). Or type
+    CLI*DEST in the main field, e.g. 18889098888*02012125551212.
+ 4. Dial 020<number> and press the green dial button.
+    - The 020 prefix is REQUIRED (only _020X. matches the route to the
+      CLOAK020 carrier at 69.197.176.87 / VOS3000).
+    - Digits go out to the carrier as dialed (020 included).
+    - Carrier CLI whitelist: until CloakShield authorizes more CLIs, only
+      the provisioned DID 19094040795 connects; other CLIs get 603 Decline.
+      A CLI-less call falls back to 19094040795 automatically.
+
+==============================================================================
+ ROLLBACK / CLEANUP HELPERS
+==============================================================================
+ -- remove the 10 new agents (2026-12-14):
+ DELETE FROM vicidial_users WHERE user BETWEEN '1005' AND '1014';
+ DELETE FROM phones WHERE extension IN ('gs105','gs106','gs107','gs108',
+   'gs109','gs110','gs111','gs112','gs113','gs114');
+ cp /etc/asterisk/pjsip_wizard-vicidial.conf.bak_20261214_users \
+    /etc/asterisk/pjsip_wizard-vicidial.conf
+ asterisk -rx 'module reload res_pjsip.so'
+
+ -- remove 1003/1004 (2026-12-13): same pattern with '1003'..'1004',
+    gs103/gs104; DB backup: /root/vici-backup-2026-12-13-1131.sql
+==============================================================================

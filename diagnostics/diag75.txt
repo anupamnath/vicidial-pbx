@@ -1,0 +1,56 @@
+=== FIX-PHONE-LOGIN ===
+user	pass	full_name	phone_login	phone_pass
+1005	agent1005	Client Agent 05	gs105	Vici105!
+1006	agent1006	Client Agent 06	gs106	Vici106!
+1007	agent1007	Client Agent 07	gs107	Vici107!
+1008	agent1008	Client Agent 08	gs108	Vici108!
+1009	agent1009	Client Agent 09	gs109	Vici109!
+1010	agent1010	Client Agent 10	gs110	Vici110!
+1011	agent1011	Client Agent 11	gs111	Vici111!
+1012	agent1012	Client Agent 12	gs112	Vici112!
+1013	agent1013	Client Agent 13	gs113	Vici113!
+1014	agent1014	Client Agent 14	gs114	Vici114!
+=== USER-GROUPS ===
+*************************** 1. row ***************************
+                   user_group: ADMIN
+                   group_name: VICIDIAL ADMINISTRATORS
+            allowed_campaigns:  -ALL-CAMPAIGNS- - -
+         qc_allowed_campaigns: NULL
+    qc_allowed_inbound_groups: NULL
+                 group_shifts: NULL
+       forced_timeclock_login: N
+            shift_enforcement: OFF
+ agent_status_viewable_groups:  --ALL-GROUPS-- 
+       agent_status_view_time: N
+          agent_call_log_view: N
+      agent_xfer_consultative: Y
+     agent_xfer_dial_override: Y
+       agent_xfer_vm_transfer: Y
+    agent_xfer_blind_transfer: Y
+agent_xfer_dial_with_customer: Y
+agent_xfer_park_customer_dial: Y
+             agent_fullscreen: N
+              allowed_reports: ALL REPORTS
+        webphone_url_override: 
+  webphone_systemkey_override: 
+    webphone_dialpad_override: DISABLED
+        admin_viewable_groups:  ---ALL--- 
+    admin_viewable_call_times:  ---ALL--- 
+       allowed_custom_reports: 
+    agent_allowed_chat_groups:  --ALL-GROUPS-- 
+         agent_xfer_park_3way: Y
+                admin_ip_list: 
+                agent_ip_list: 
+                  api_ip_list: 
+              webphone_layout: 
+         allowed_queue_groups: NULL
+      reports_header_override: DISABLED
+               admin_home_url: 
+                    script_id: 
+                 modify_stamp: 2026-11-25 15:55:14
+*************************** 2. row ***************************
+                   user_group: Agent
+                   group_name: Agent group
+=== DONE ===
+
+--- EXIT: 0 ---

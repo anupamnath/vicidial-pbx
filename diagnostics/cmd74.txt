@@ -1,0 +1,8 @@
+echo '=== USERS-COLUMNS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_users;" | cut -f1 | tr '\n' ' '
+echo ''
+echo '=== ALL-USERS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,pass,user_group,user_level,full_name,phone_login,phone_pass,active,force_change_password,email FROM vicidial_users ORDER BY user\G"
+echo '=== USER-GROUPS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_group,pass FROM vicidial_user_groups;"
+echo '=== DONE ==='
