@@ -1,0 +1,30 @@
+B64 gs103: Z3MxMDM=
+B64 Vici103!: VmljaTEwMyE=
+B64 ip: NzguMTcuNzIuMjA5
+B64 ws: V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+
+== canonical viciphone.php URLs ==
+gs103 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs104 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs105 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs106 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDY=&phone_pass=VmljaTEwNiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs107 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDc=&phone_pass=VmljaTEwNyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs108 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDg=&phone_pass=VmljaTEwOCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs109 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDk=&phone_pass=VmljaTEwOSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs110 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTA=&phone_pass=VmljaTExMCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs111 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTE=&phone_pass=VmljaTExMSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs112 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTI=&phone_pass=VmljaTExMiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs113 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTM=&phone_pass=VmljaTExMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+gs114 | http://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTQ=&phone_pass=VmljaTExNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+
+== interpreter URLs (plain) ==
+gs105 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs105&auth_user=gs105&password=Vici105%21&sip_uri=gs105%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs106 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs106&auth_user=gs106&password=Vici106%21&sip_uri=gs106%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs107 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs107&auth_user=gs107&password=Vici107%21&sip_uri=gs107%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs108 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs108&auth_user=gs108&password=Vici108%21&sip_uri=gs108%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs109 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs109&auth_user=gs109&password=Vici109%21&sip_uri=gs109%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs110 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs110&auth_user=gs110&password=Vici110%21&sip_uri=gs110%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs111 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs111&auth_user=gs111&password=Vici111%21&sip_uri=gs111%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs112 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs112&auth_user=gs112&password=Vici112%21&sip_uri=gs112%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs113 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs113&auth_user=gs113&password=Vici113%21&sip_uri=gs113%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+gs114 | http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs114&auth_user=gs114&password=Vici114%21&sip_uri=gs114%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws

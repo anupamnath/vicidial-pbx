@@ -1,0 +1,17 @@
+echo '=== CURL-INTERP-HEAD ==='
+curl -sI 'http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103' | head -6
+echo '=== CURL-INTERP-BODY ==='
+curl -s 'http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | head -25
+echo '=== CURL-EXTERNAL-IP ==='
+curl -s 'http://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server)|alert\(|Warning|Fatal" | head -12
+echo '=== HTTPD-VHOSTS ==='
+httpd -S 2>&1 | head -15
+grep -rn 'VirtualHost\|DocumentRoot' /etc/apache2/ 2>/dev/null | grep -v '#\' | head -15
+echo '=== GS111-114 ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | grep -E 'Endpoint:.*gs11[1-4]'
+echo '=== PHONES-ROWS-KEYCOLS ==='
+mysql -ucron -p1234 asterisk -e "select extension,dialplan_number,voicemail_id,login,pass,protocol,is_webphone,active,phone_context,webphone_settings,user_group from phones;"
+echo '=== ADMIN-LOGIN-PAGE ==='
+ls /srv/www/htdocs/agc/index.php /srv/www/htdocs/agc/index.html 2>&1
+curl -sI 'http://127.0.0.1/agc/' | head -5
+echo '=== DONE ==='

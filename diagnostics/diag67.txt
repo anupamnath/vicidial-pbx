@@ -1,0 +1,272 @@
+=== PHONES-SCHEMA ===
+Field	Type	Null	Key	Default	Extra
+extension	varchar(100)	YES	MUL	NULL	
+dialplan_number	varchar(20)	YES	MUL	NULL	
+voicemail_id	varchar(10)	YES	MUL	NULL	
+phone_ip	varchar(15)	YES		NULL	
+computer_ip	varchar(15)	YES		NULL	
+server_ip	varchar(15)	YES	MUL	NULL	
+login	varchar(15)	YES		NULL	
+pass	varchar(100)	YES		NULL	
+status	varchar(10)	YES		NULL	
+active	enum('Y','N')	YES		NULL	
+phone_type	varchar(50)	YES		NULL	
+fullname	varchar(50)	YES		NULL	
+company	varchar(10)	YES		NULL	
+picture	varchar(19)	YES		NULL	
+messages	int(4)	YES		NULL	
+old_messages	int(4)	YES		NULL	
+protocol	enum('SIP','PJSIP','Zap','IAX2','EXTERNAL')	YES		SIP	
+local_gmt	varchar(6)	YES		-5.00	
+ASTmgrUSERNAME	varchar(20)	YES		cron	
+ASTmgrSECRET	varchar(20)	YES		1234	
+login_user	varchar(20)	YES		NULL	
+login_pass	varchar(100)	YES		NULL	
+login_campaign	varchar(10)	YES		NULL	
+park_on_extension	varchar(10)	YES		8301	
+conf_on_extension	varchar(10)	YES		8302	
+VICIDIAL_park_on_extension	varchar(10)	YES		8301	
+VICIDIAL_park_on_filename	varchar(10)	YES		park	
+monitor_prefix	varchar(10)	YES		8612	
+recording_exten	varchar(10)	YES		8309	
+voicemail_exten	varchar(10)	YES		8501	
+voicemail_dump_exten	varchar(20)	YES		85026666666666	
+ext_context	varchar(20)	YES		default	
+dtmf_send_extension	varchar(100)	YES		local/8500998@default	
+call_out_number_group	varchar(100)	YES		Zap/g2/	
+client_browser	varchar(100)	YES		/usr/bin/mozilla	
+install_directory	varchar(100)	YES		/usr/local/perl_TK	
+local_web_callerID_URL	varchar(255)	YES		http://www.vicidial.org/test_callerid_output.php	
+VICIDIAL_web_URL	varchar(255)	YES		http://www.vicidial.org/test_VICIDIAL_output.php	
+AGI_call_logging_enabled	enum('0','1')	YES		1	
+user_switching_enabled	enum('0','1')	YES		1	
+conferencing_enabled	enum('0','1')	YES		1	
+admin_hangup_enabled	enum('0','1')	YES		0	
+admin_hijack_enabled	enum('0','1')	YES		0	
+admin_monitor_enabled	enum('0','1')	YES		1	
+call_parking_enabled	enum('0','1')	YES		1	
+updater_check_enabled	enum('0','1')	YES		1	
+AFLogging_enabled	enum('0','1')	YES		1	
+QUEUE_ACTION_enabled	enum('0','1')	YES		1	
+CallerID_popup_enabled	enum('0','1')	YES		1	
+voicemail_button_enabled	enum('0','1')	YES		1	
+enable_fast_refresh	enum('0','1')	YES		0	
+fast_refresh_rate	int(5)	YES		1000	
+enable_persistant_mysql	enum('0','1')	YES		0	
+auto_dial_next_number	enum('0','1')	YES		1	
+VDstop_rec_after_each_call	enum('0','1')	YES		1	
+DBX_server	varchar(15)	YES		NULL	
+DBX_database	varchar(15)	YES		asterisk	
+DBX_user	varchar(15)	YES		cron	
+DBX_pass	varchar(15)	YES		1234	
+DBX_port	int(6)	YES		3306	
+DBY_server	varchar(15)	YES		NULL	
+DBY_database	varchar(15)	YES		asterisk	
+DBY_user	varchar(15)	YES		cron	
+DBY_pass	varchar(15)	YES		1234	
+DBY_port	int(6)	YES		3306	
+outbound_cid	varchar(20)	YES		NULL	
+enable_sipsak_messages	enum('0','1')	YES		0	
+email	varchar(255)	YES		NULL	
+template_id	varchar(15)	NO		NULL	
+conf_override	text	YES		NULL	
+phone_context	varchar(20)	YES		default	
+phone_ring_timeout	smallint(3)	YES		60	
+conf_secret	varchar(100)	YES		test	
+delete_vm_after_email	enum('N','Y')	YES		N	
+is_webphone	enum('Y','N','Y_API_LAUNCH')	YES		N	
+use_external_server_ip	enum('Y','N')	YES		N	
+codecs_list	varchar(100)	YES			
+codecs_with_template	enum('0','1')	YES		0	
+webphone_dialpad	enum('Y','N','TOGGLE','TOGGLE_OFF')	YES		Y	
+on_hook_agent	enum('Y','N')	YES		N	
+webphone_auto_answer	enum('Y','N')	YES		Y	
+voicemail_timezone	varchar(30)	YES		eastern	
+voicemail_options	varchar(255)	YES			
+user_group	varchar(20)	YES		---ALL---	
+voicemail_greeting	varchar(100)	YES			
+voicemail_dump_exten_no_inst	varchar(20)	YES		85026666666667	
+voicemail_instructions	enum('Y','N')	YES		Y	
+on_login_report	enum('Y','N')	NO		N	
+unavail_dialplan_fwd_exten	varchar(40)	YES			
+unavail_dialplan_fwd_context	varchar(100)	YES			
+nva_call_url	text	YES		NULL	
+nva_search_method	varchar(40)	YES		NONE	
+nva_error_filename	varchar(255)	YES			
+nva_new_list_id	bigint(14) unsigned	YES		995	
+nva_new_phone_code	varchar(10)	YES		1	
+nva_new_status	varchar(6)	YES		NVAINS	
+webphone_dialbox	enum('Y','N')	YES		Y	
+webphone_mute	enum('Y','N')	YES		Y	
+webphone_volume	enum('Y','N')	YES		Y	
+webphone_debug	enum('Y','N')	YES		N	
+outbound_alt_cid	varchar(20)	YES			
+conf_qualify	enum('Y','N')	YES		Y	
+webphone_layout	varchar(255)	YES			
+mohsuggest	varchar(100)	YES			
+peer_status	enum('UNKNOWN','REGISTERED','UNREGISTERED','REACHABLE','LAGGED','UNREACHABLE')	NO		UNKNOWN	
+ping_time	smallint(6)	YES		NULL	
+webphone_settings	varchar(40)	YES		VICIPHONE_SETTINGS	
+=== PHONES-ROWS ===
+*************************** 1. row ***************************
+                   extension: gs102
+             dialplan_number: 102
+                voicemail_id: 102
+                    phone_ip: 10.10.10.16
+                 computer_ip: 10.10.9.16
+                   server_ip: 78.17.72.209
+                       login: gs102
+                        pass: test
+                      status: ADMIN
+                      active: Y
+                  phone_type: Grandstream BT 102
+                    fullname: Test Admin Phone
+                     company: TEST
+                     picture: 
+                    messages: 0
+                old_messages: 0
+                    protocol: SIP
+                   local_gmt: -5.00
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+                  login_user: NULL
+                  login_pass: NULL
+              login_campaign: NULL
+           park_on_extension: 8301
+           conf_on_extension: 8302
+  VICIDIAL_park_on_extension: 8301
+   VICIDIAL_park_on_filename: park
+              monitor_prefix: 8612
+             recording_exten: 8309
+             voicemail_exten: 8501
+        voicemail_dump_exten: 85026666666666
+                 ext_context: default
+         dtmf_send_extension: local/8500998@default
+       call_out_number_group: Zap/g2/
+              client_browser: /usr/bin/mozilla
+           install_directory: /usr/local/perl_TK
+      local_web_callerID_URL: http://www.vicidial.org/test_callerid_output.php
+            VICIDIAL_web_URL: http://www.vicidial.org/test_VICIDIAL_output.php
+    AGI_call_logging_enabled: 1
+      user_switching_enabled: 1
+        conferencing_enabled: 1
+        admin_hangup_enabled: 0
+        admin_hijack_enabled: 0
+       admin_monitor_enabled: 1
+        call_parking_enabled: 1
+       updater_check_enabled: 1
+           AFLogging_enabled: 1
+        QUEUE_ACTION_enabled: 1
+      CallerID_popup_enabled: 1
+    voicemail_button_enabled: 1
+         enable_fast_refresh: 0
+           fast_refresh_rate: 1000
+     enable_persistant_mysql: 0
+       auto_dial_next_number: 1
+  VDstop_rec_after_each_call: 1
+                  DBX_server: NULL
+                DBX_database: asterisk
+                    DBX_user: cron
+                    DBX_pass: 1234
+                    DBX_port: 3306
+                  DBY_server: NULL
+                DBY_database: asterisk
+                    DBY_user: cron
+                    DBY_pass: 1234
+                    DBY_port: 3306
+                outbound_cid: NULL
+      enable_sipsak_messages: 0
+                       email: NULL
+                 template_id: 
+               conf_override: NULL
+               phone_context: default
+          phone_ring_timeout: 60
+                 conf_secret: q1rZl3LMO0JshIr
+       delete_vm_after_email: N
+                 is_webphone: N
+      use_external_server_ip: N
+                 codecs_list: 
+        codecs_with_template: 0
+            webphone_dialpad: Y
+               on_hook_agent: N
+        webphone_auto_answer: Y
+          voicemail_timezone: eastern
+           voicemail_options: 
+                  user_group: ---ALL---
+          voicemail_greeting: 
+voicemail_dump_exten_no_inst: 85026666666667
+      voicemail_instructions: Y
+             on_login_report: N
+  unavail_dialplan_fwd_exten: 
+unavail_dialplan_fwd_context: 
+                nva_call_url: NULL
+           nva_search_method: NONE
+          nva_error_filename: 
+             nva_new_list_id: 995
+          nva_new_phone_code: 1
+              nva_new_status: NVAINS
+            webphone_dialbox: Y
+               webphone_mute: Y
+             webphone_volume: Y
+=== VP-INTERP-TEST ===
+=== VP-PHP-TEST ===
+=== INSERT-USERS ===
+=== USERS-VERIFY ===
+user	pass	user_group	user_level	phone_pass
+1005	agent1005	Agent	1	Vici105!
+1006	agent1006	Agent	1	Vici106!
+1007	agent1007	Agent	1	Vici107!
+1008	agent1008	Agent	1	Vici108!
+1009	agent1009	Agent	1	Vici109!
+1010	agent1010	Agent	1	Vici110!
+1011	agent1011	Agent	1	Vici111!
+1012	agent1012	Agent	1	Vici112!
+1013	agent1013	Agent	1	Vici113!
+1014	agent1014	Agent	1	Vici114!
+=== WIZARD-BACKUP ===
+=== WIZARD-APPEND ===
+=== CONF-TAIL ===
+endpoint/media_encryption = dtls
+endpoint/media_use_received_transport=yes
+endpoint/dtls_verify = no
+endpoint/dtls_cert_file = /etc/apache2/ssl.crt/vicibox.crt
+endpoint/dtls_private_key = /etc/apache2/ssl.key/vicibox.key
+endpoint/dtls_setup = actpass
+endpoint/transport=transport-wss
+endpoint/rtcp_mux=yes
+12
+=== RELOAD ===
+Module 'res_pjsip.so' reloaded successfully.
+Module                         Description                              Use Count  Status      Support Level
+0 modules loaded
+=== ENDPOINTS ===
+ Endpoint:  gs103                                                Not in use    0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+      Contact:  gs103/sip:qhf60sak@106.222.227.209:19057;t 89997a7edb NonQual         nan
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+        Aor:  gs104                                              1
+ Endpoint:  gs105                                                Unavailable   0 of inf
+     InAuth:  gs105-iauth/gs105
+        Aor:  gs105                                              1
+ Endpoint:  gs106                                                Unavailable   0 of inf
+     InAuth:  gs106-iauth/gs106
+        Aor:  gs106                                              1
+ Endpoint:  gs107                                                Unavailable   0 of inf
+     InAuth:  gs107-iauth/gs107
+        Aor:  gs107                                              1
+ Endpoint:  gs108                                                Unavailable   0 of inf
+     InAuth:  gs108-iauth/gs108
+        Aor:  gs108                                              1
+ Endpoint:  gs109                                                Unavailable   0 of inf
+     InAuth:  gs109-iauth/gs109
+        Aor:  gs109                                              1
+ Endpoint:  gs110                                                Unavailable   0 of inf
+     InAuth:  gs110-iauth/gs110
+        Aor:  gs110                                              1
+=== ENDPOINT-COUNT ===
+37
+=== DONE ===
+
+--- EXIT: 0 ---

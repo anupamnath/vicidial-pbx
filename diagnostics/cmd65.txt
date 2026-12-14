@@ -1,0 +1,28 @@
+echo '=== PJSIP-VICIDIAL-CONF ==='
+wc -l /etc/asterisk/pjsip-vicidial.conf
+head -260 /etc/asterisk/pjsip-vicidial.conf
+echo '=== PJSIP-CONF-INCLUDES ==='
+grep -n 'vicidial\|include\|type=transport' /etc/asterisk/pjsip.conf | head -30
+echo '=== GS-IN-CONF ==='
+grep -rn 'gs1' /etc/asterisk/*.conf 2>/dev/null | head -30
+echo '=== VP-DIR ==='
+ls -la /srv/www/htdocs/agc/ViciPhone/ 2>/dev/null | head -25
+ls -la /srv/www/htdocs/agc/ViciPhone/src/ 2>/dev/null | head -25
+echo '=== VP-PHP-CRED-LOGIC ==='
+wc -l /srv/www/htdocs/agc/ViciPhone/src/viciphone.php 2>/dev/null
+grep -n 'gs1\|sip_uri\|auth_user\|password\|cid_name\|ws_server\|_GET\|_POST\|argv\|vicidial_users\|mysql' /srv/www/htdocs/agc/ViciPhone/src/viciphone.php 2>/dev/null | head -60
+echo '=== INDEX-CRED-LINES ==='
+grep -n 'sip_uri\|auth_user\|password\|cid_name\|ws_server' /srv/www/htdocs/agc/ViciPhone/src/index.html 2>/dev/null
+echo '=== GS-USER-SAMPLE ==='
+mysql -ucron -p1234 asterisk -e "select user,pass,user_group,user_level,can_make_outbound_calls,can_accept_inbound_calls from vicidial_users where user like 'gs%' order by user limit 25;"
+echo '=== USERS-COUNT ==='
+mysql -ucron -p1234 asterisk -e "select count(*) as n from vicidial_users;"
+echo '=== USERS-SAMPLE-ALL ==='
+mysql -ucron -p1234 asterisk -e "select user,pass,user_group,user_level,can_make_outbound_calls from vicidial_users order by user limit 20;"
+echo '=== USER-GROUPS ==='
+mysql -ucron -p1234 asterisk -e "select user_group from vicidial_user_groups;"
+echo '=== AGC-DIR ==='
+ls /srv/www/htdocs/agc/ | head -25
+echo '=== PORTS ==='
+ss -tlnp 2>/dev/null | grep -E '8089|5060|8088|:80 |:443 ' | head -10
+echo '=== DONE ==='

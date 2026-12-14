@@ -1,0 +1,11 @@
+echo '=== FIX-CONF-SECRET ==='
+mysql -ucron -p1234 asterisk -e "UPDATE phones SET conf_secret=pass WHERE extension IN ('gs105','gs106','gs107','gs108','gs109','gs110','gs111','gs112','gs113','gs114');"
+echo '=== VERIFY-PHONES ==='
+mysql -ucron -p1234 asterisk -e "select extension,login,pass,conf_secret,codecs_list,protocol,is_webphone,active,status,user_group from phones where extension like 'gs1%' order by extension;"
+echo '=== VERIFY-USERS ==='
+mysql -ucron -p1234 asterisk -e "select user,pass,user_group,user_level,phone_pass,force_change_password from vicidial_users where user>='1005' and user<='1014' order by user;"
+echo '=== ADMIN-ENTRY-RETRY ==='
+curl -sk 'https://127.0.0.1/agc/astguiclient.php' -o /tmp/agc_test.html -w '%{http_code} %{size_download}\n'
+grep -ioE '<title>[^<]*|name="pass|USERLOGIN|login' /tmp/agc_test.html | sort | uniq -c | head
+ls /srv/www/htdocs/vicidial/ 2>/dev/null | head -8
+echo '=== DONE ==='

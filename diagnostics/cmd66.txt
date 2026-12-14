@@ -1,0 +1,23 @@
+echo '=== WIZARD-CONF ==='
+cat /etc/asterisk/pjsip_wizard-vicidial.conf
+echo '=== INDEX.HTML ==='
+cat /srv/www/htdocs/agc/ViciPhone/src/index.html
+echo '=== VP-TPL-CRED ==='
+grep -n 'phone_login\|phone_pass\|gs1\|sip_uri\|auth_user\|password' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php | head -25
+echo '=== VP-PHP-40-180 ==='
+sed -n '40,180p' /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '=== VP-INTERPRETER ==='
+cat /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '=== VP-INT-EXAMPLE ==='
+cat /srv/www/htdocs/agc/ViciPhone/src/vp_int_example.php
+echo '=== USERS-COLS ==='
+mysql -ucron -p1234 asterisk -e "show columns from vicidial_users;" | grep -iE 'outbound|inbound|pass|level|group|^user|limit|did|name'
+echo '=== USERS-LIST ==='
+mysql -ucron -p1234 asterisk -e "select user,pass,user_group,user_level from vicidial_users order by user;"
+echo '=== SIP-TABLES ==='
+mysql -ucron -p1234 asterisk -e "show tables like '%sip%'; show tables like '%phone%'; show tables like '%station%';"
+echo '=== EXTEN-100-110-CTX ==='
+sed -n '240,280p' /etc/asterisk/extensions-vicidial.conf
+echo '=== GS-DB-LOOKUP ==='
+mysql -ucron -p1234 asterisk -e "select * from vicidial_sip_stations limit 5;" 2>&1 | head -12
+echo '=== DONE ==='

@@ -1,0 +1,41 @@
+=== VP-INTERP-HTTPS ===
+113:		var cid_name = 'gs103';
+114:		var sip_uri = 'gs103@78.17.72.209';
+115:		var auth_user = 'gs103';
+116:		var password = 'Vici103!';
+117:		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== VP-PHP-HTTPS-GS105 ===
+113:		var cid_name = 'gs105';
+114:		var sip_uri = 'gs105@78.17.72.209';
+115:		var auth_user = 'gs105';
+116:		var password = 'Vici105!';
+117:		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== DOCROOT ===
+STO3u7V97Vl2VYMCP7UGapXXh8BYGPP0
+VERM
+agc
+chat_customer
+favicon.ico
+index.html
+robots.txt
+vicidial
+=== ADMIN-ENTRY ===
+=== INSERT-PHONES ===
+=== PHONES-VERIFY ===
+extension	dialplan_number	login	pass	protocol	is_webphone	active	status
+gs102	102	gs102	test	SIP	N	Y	ADMIN
+gs103	103	gs103	Vici103!	PJSIP	N	Y	AGENT
+gs104	104	gs104	Vici104!	PJSIP	N	Y	AGENT
+gs105	105	gs105	Vici105!	PJSIP	N	Y	AGENT
+gs106	106	gs106	Vici106!	PJSIP	N	Y	AGENT
+gs107	107	gs107	Vici107!	PJSIP	N	Y	AGENT
+gs108	108	gs108	Vici108!	PJSIP	N	Y	AGENT
+gs109	109	gs109	Vici109!	PJSIP	N	Y	AGENT
+gs110	110	gs110	Vici110!	PJSIP	N	Y	AGENT
+gs111	111	gs111	Vici111!	PJSIP	N	Y	AGENT
+gs112	112	gs112	Vici112!	PJSIP	N	Y	AGENT
+gs113	113	gs113	Vici113!	PJSIP	N	Y	AGENT
+gs114	114	gs114	Vici114!	PJSIP	N	Y	AGENT
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,16 @@
+echo '=== VP-INTERP-HTTPS ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server) =|alert\(|Warning|Fatal" | head -12
+echo '=== VP-PHP-HTTPS-GS105 ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=' | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server) =|alert\(|Warning|Fatal" | head -12
+echo '=== DOCROOT ==='
+ls /srv/www/htdocs/ | head -15
+echo '=== ADMIN-ENTRY ==='
+curl -sk 'https://127.0.0.1/agc/astguiclient.php' | grep -ioE 'name=.pass|login|<title>[^<]*' | sort | uniq -c | head -10
+echo '=== INSERT-PHONES ==='
+for i in 105 106 107 108 109 110 111 112 113 114; do
+n=${i#1}
+mysql -ucron -p1234 asterisk -e "INSERT INTO phones (extension,dialplan_number,voicemail_id,server_ip,login,pass,status,active,phone_type,fullname,protocol,is_webphone,phone_context,ext_context,user_group,webphone_settings,template_id) SELECT 'gs$i','$i','$i',server_ip,'gs$i','Vici$i!',status,active,phone_type,'Client Agent $n',protocol,is_webphone,phone_context,ext_context,user_group,webphone_settings,template_id FROM phones WHERE extension='gs103';" 2>&1
+done
+echo '=== PHONES-VERIFY ==='
+mysql -ucron -p1234 asterisk -e "select extension,dialplan_number,login,pass,protocol,is_webphone,active,status from phones where extension like 'gs1%' order by extension;"
+echo '=== DONE ==='

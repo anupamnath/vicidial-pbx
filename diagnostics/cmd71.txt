@@ -1,0 +1,15 @@
+echo '=== AGC-TEST-CONTENT ==='
+cat /tmp/agc_test.html
+echo ''
+echo '=== VHOSTS ==='
+grep -rn 'VirtualHost\|DocumentRoot' /etc/apache2/vhosts.d/ /etc/apache2/conf.d/ /etc/apache2/httpd.conf 2>/dev/null | head -20
+echo '=== INDEX-HTML ==='
+head -20 /srv/www/htdocs/index.html
+echo '=== ASTGUICLIENT-HEAD ==='
+head -25 /srv/www/htdocs/agc/astguiclient.php
+echo '=== CODECS-FIX ==='
+mysql -ucron -p1234 asterisk -e "UPDATE phones SET codecs_list='ulaw,alaw' WHERE extension IN ('gs105','gs106','gs107','gs108','gs109','gs110','gs111','gs112','gs113','gs114');"
+mysql -ucron -p1234 asterisk -e "select extension,codecs_list,conf_secret from phones where extension like 'gs1%' order by extension;"
+echo '=== FINAL-ENDPOINTS ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | grep -cE 'Endpoint:  gs1'
+echo '=== DONE ==='

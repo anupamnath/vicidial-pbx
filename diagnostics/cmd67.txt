@@ -1,0 +1,74 @@
+echo '=== PHONES-SCHEMA ==='
+mysql -ucron -p1234 asterisk -e "describe phones;"
+echo '=== PHONES-ROWS ==='
+mysql -ucron -p1234 asterisk -e "select * from phones\G" 2>&1 | head -100
+echo '=== VP-INTERP-TEST ==='
+curl -s 'http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server) =|Warning|Notice|Fatal|alert\(" | head -15
+echo '=== VP-PHP-TEST ==='
+curl -s 'http://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=' | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server) =|Warning|Notice|Fatal|alert\(" | head -15
+echo '=== INSERT-USERS ==='
+mysql -ucron -p1234 asterisk -e "INSERT INTO vicidial_users (user, pass, full_name, user_level, user_group, phone_pass) VALUES ('1005','agent1005','Client Agent 05',1,'Agent','Vici105!'),('1006','agent1006','Client Agent 06',1,'Agent','Vici106!'),('1007','agent1007','Client Agent 07',1,'Agent','Vici107!'),('1008','agent1008','Client Agent 08',1,'Agent','Vici108!'),('1009','agent1009','Client Agent 09',1,'Agent','Vici109!'),('1010','agent1010','Client Agent 10',1,'Agent','Vici110!'),('1011','agent1011','Client Agent 11',1,'Agent','Vici111!'),('1012','agent1012','Client Agent 12',1,'Agent','Vici112!'),('1013','agent1013','Client Agent 13',1,'Agent','Vici113!'),('1014','agent1014','Client Agent 14',1,'Agent','Vici114!');" 2>&1
+echo '=== USERS-VERIFY ==='
+mysql -ucron -p1234 asterisk -e "select user,pass,user_group,user_level,phone_pass from vicidial_users where user>='1005' and user<='1014' order by user;"
+echo '=== WIZARD-BACKUP ==='
+cp /etc/asterisk/pjsip_wizard-vicidial.conf /etc/asterisk/pjsip_wizard-vicidial.conf.bak_20261214_users
+echo '=== WIZARD-APPEND ==='
+for i in 105 106 107 108 109 110 111 112 113 114; do
+n=${i#1}
+cat >> /etc/asterisk/pjsip_wizard-vicidial.conf <<WIZEOF
+
+[gs$i]
+type=wizard
+accepts_auth=yes
+accepts_registrations=yes
+inbound_auth/username=gs$i
+inbound_auth/password=Vici$i!
+endpoint/callerid="Client Agent $n" <>
+endpoint/mailboxes=$i
+endpoint/accountcode=gs$i
+endpoint/disallow=all
+endpoint/allow=ulaw
+endpoint/allow=alaw
+inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+
+endpoint/context = default
+endpoint/dtmf_mode = rfc4733
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = no
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+endpoint/tos_audio = ef
+endpoint/language = en
+
+endpoint/ice_support = yes
+endpoint/media_encryption = dtls
+endpoint/media_use_received_transport=yes
+endpoint/dtls_verify = no
+endpoint/dtls_cert_file = /etc/apache2/ssl.crt/vicibox.crt
+endpoint/dtls_private_key = /etc/apache2/ssl.key/vicibox.key
+endpoint/dtls_setup = actpass
+endpoint/transport=transport-wss
+endpoint/rtcp_mux=yes
+WIZEOF
+done
+echo '=== CONF-TAIL ==='
+tail -8 /etc/asterisk/pjsip_wizard-vicidial.conf
+grep -c '^\[gs' /etc/asterisk/pjsip_wizard-vicidial.conf
+echo '=== RELOAD ==='
+asterisk -rx 'module reload res_pjsip.so' 2>&1
+sleep 3
+asterisk -rx 'module show like *wizard*' 2>&1 | head -5
+echo '=== ENDPOINTS ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | grep -E 'gs1[01][0-9]' | head -25
+echo '=== ENDPOINT-COUNT ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | grep -cE 'gs1[01][0-9]'
+echo '=== DONE ==='

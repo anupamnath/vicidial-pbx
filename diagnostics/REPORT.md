@@ -577,3 +577,88 @@ the `?v=20261213b` cache-bust was applied to `vp_template.php` (JS ref; CSS link
 template differs in form — CSS is served fresh once the JS-tag cache-bust forces a page
 reload, and Ctrl+F5 covers it). `pjsip set logger` is still ON — turn off with
 `asterisk -rx 'pjsip set logger off'` when done diagnosing (484 MB messages log).
+
+---
+
+## 9. Ten new ViciPhone users + GitHub push (2026-12-14)
+
+### Created
+
+**VICidial admin users** — `vicidial_users`, group `Agent`, `user_level` 1, plaintext `pass`
+(matches the existing 1001–1004 convention; this schema has **no** `can_make_outbound_calls`
+column — outbound is not gated per-user):
+
+| user | admin pass | full_name | SIP login | SIP password |
+|---|---|---|---|---|
+| 1005 | agent1005 | Client Agent 05 | gs105 | Vici105! |
+| 1006 | agent1006 | Client Agent 06 | gs106 | Vici106! |
+| 1007 | agent1007 | Client Agent 07 | gs107 | Vici107! |
+| 1008 | agent1008 | Client Agent 08 | gs108 | Vici108! |
+| 1009 | agent1009 | Client Agent 09 | gs109 | Vici109! |
+| 1010 | agent1010 | Client Agent 10 | gs110 | Vici110! |
+| 1011 | agent1011 | Client Agent 11 | gs111 | Vici111! |
+| 1012 | agent1012 | Client Agent 12 | gs112 | Vici112! |
+| 1013 | agent1013 | Client Agent 13 | gs113 | Vici113! |
+| 1014 | agent1014 | Client Agent 14 | gs114 | Vici114! |
+
+`vicidial_users.phone_pass` set to each user's SIP password; `force_change_password=N`.
+
+**Admin login (the "VICIdialer"):** `https://78.17.72.209/vicidial/welcome.php` — the
+docroot `index.html` meta-refreshes there; `/agc/astguiclient.php` answers "astguiclient
+is disabled on this system" (the classic `/vicidial/` skin is the entry point, `/agc/`
+holds the script tree). All vhosts share DocumentRoot `/srv/www/htdocs`.
+
+**SIP endpoints** — 10 wizard blocks `gs105`–`gs114` appended to
+`/etc/asterisk/pjsip_wizard-vicidial.conf`, byte-clones of the gs103 block except
+username/password/callerid ("Client Agent NN")/mailbox/accountcode (transport-wss,
+ICE+DTLS, ulaw+alaw, context `default`). Backup:
+`pjsip_wizard-vicidial.conf.bak_20261214_users`. `module reload res_pjsip.so` →
+all 12 gs endpoints live in `pjsip show endpoints` (gs103 kept its live registration
+through the reload).
+
+**`phones` rows** — `INSERT … SELECT` clones of the gs103 row (PJSIP, status AGENT,
+active Y, `---ALL---`), then two sync fixes:
+- `conf_secret = pass` — the wizard generator takes the registration password from
+  **conf_secret** (§5 gotcha); fresh inserts would otherwise default to `test`.
+- `codecs_list = 'ulaw,alaw'` — matches Fix 3 (§6). The manual wizard blocks already
+  hard-code ulaw+alaw; this keeps a future regeneration consistent.
+
+### Phone URLs (verified rendering over HTTPS, 2026-12-14)
+
+Apache 302-redirects http→https, so use **https** (cert is for
+calling.cloakshield.info — opening by IP shows a browser warning).
+
+- Canonical (same shape as admin-generated links, base64 params):
+  `https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=<b64 user>&phone_pass=<b64 pass>&server_ip=<b64 78.17.72.209>&codecs=&options=<b64 WEBSOCKETURL…>`
+  — ready-made per-user URLs in `diagnostics/urls_gen.txt`.
+- Simple (plain params, no base64, no https-referer check):
+  `https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs105&auth_user=gs105&password=Vici105%21&sip_uri=gs105%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws`
+
+curl-verified both entry points render
+`var auth_user='gs105'; var password='Vici105!'; var ws_server='wss://calling.cloakshield.info:8089/ws'`.
+
+### Placing a call
+
+Open the user's ViciPhone URL → **register** → put an 11-digit CLI in the CLI field
+(§8) → dial `020<number>` (the `020` prefix is required — §7). The gateway CLI
+whitelist (§8 Round 3) still applies: only the provisioned DID connects until
+CloakShield authorizes more CLIs.
+
+### Notes
+
+- No inbound direct-dial extensions were added for 105–114 (outbound was the ask).
+  A future `rebuild_conf_files='Y'` would generate them from the `phones` rows — but
+  would also drop the VP-CLI block (§8 gotcha 4).
+- Rollback:
+  `DELETE FROM vicidial_users WHERE user BETWEEN '1005' AND '1014';`
+  `DELETE FROM phones WHERE extension IN ('gs105','gs106','gs107','gs108','gs109','gs110','gs111','gs112','gs113','gs114');`
+  restore `pjsip_wizard-vicidial.conf.bak_20261214_users`, `module reload res_pjsip.so`.
+
+### GitHub push
+
+The previously blocked `git push origin main` completed once the GCM sign-in finished —
+remote `main` = `726f3a8` (verified via `git ls-remote origin main`; `git status` in
+sync). The PAT supplied on 2026-12-14 turned out to be unnecessary (GCM cache held
+valid credentials); `git credential approve` through a cmd `echo` pipe fails stdin
+parsing ("invalid credential line") — not needed. This round's captures
+(`cmd65`–`cmd71`, `diag65`–`diag71`, `urls_gen.txt`) ship with this section.

@@ -1,0 +1,41 @@
+=== FIX-CONF-SECRET ===
+=== VERIFY-PHONES ===
+extension	login	pass	conf_secret	codecs_list	protocol	is_webphone	active	status	user_group
+gs102	gs102	test	q1rZl3LMO0JshIr		SIP	N	Y	ADMIN	---ALL---
+gs103	gs103	Vici103!	Vici103!	ulaw,alaw	PJSIP	N	Y	AGENT	---ALL---
+gs104	gs104	Vici104!	Vici104!	ulaw,alaw	PJSIP	N	Y	AGENT	---ALL---
+gs105	gs105	Vici105!	Vici105!		PJSIP	N	Y	AGENT	---ALL---
+gs106	gs106	Vici106!	Vici106!		PJSIP	N	Y	AGENT	---ALL---
+gs107	gs107	Vici107!	Vici107!		PJSIP	N	Y	AGENT	---ALL---
+gs108	gs108	Vici108!	Vici108!		PJSIP	N	Y	AGENT	---ALL---
+gs109	gs109	Vici109!	Vici109!		PJSIP	N	Y	AGENT	---ALL---
+gs110	gs110	Vici110!	Vici110!		PJSIP	N	Y	AGENT	---ALL---
+gs111	gs111	Vici111!	Vici111!		PJSIP	N	Y	AGENT	---ALL---
+gs112	gs112	Vici112!	Vici112!		PJSIP	N	Y	AGENT	---ALL---
+gs113	gs113	Vici113!	Vici113!		PJSIP	N	Y	AGENT	---ALL---
+gs114	gs114	Vici114!	Vici114!		PJSIP	N	Y	AGENT	---ALL---
+=== VERIFY-USERS ===
+user	pass	user_group	user_level	phone_pass	force_change_password
+1005	agent1005	Agent	1	Vici105!	N
+1006	agent1006	Agent	1	Vici106!	N
+1007	agent1007	Agent	1	Vici107!	N
+1008	agent1008	Agent	1	Vici108!	N
+1009	agent1009	Agent	1	Vici109!	N
+1010	agent1010	Agent	1	Vici110!	N
+1011	agent1011	Agent	1	Vici111!	N
+1012	agent1012	Agent	1	Vici112!	N
+1013	agent1013	Agent	1	Vici113!	N
+1014	agent1014	Agent	1	Vici114!	N
+=== ADMIN-ENTRY-RETRY ===
+200 40
+AST_3way_press_log_report.php
+AST_AMD_log_report.php
+AST_API_log_report.php
+AST_CLOSER_service_level.php
+AST_CLOSERstats.php
+AST_CLOSERstats_v2.php
+AST_CLOSERsummary_hourly.php
+AST_CMstats.php
+=== DONE ===
+
+--- EXIT: 0 ---

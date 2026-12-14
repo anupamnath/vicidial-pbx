@@ -1,0 +1,74 @@
+=== AGC-TEST-CONTENT ===
+astguiclient is disabled on this system
+
+=== VHOSTS ===
+/etc/apache2/vhosts.d/0000-default-ssl.conf.old:1:<VirtualHost _default_:443>
+/etc/apache2/vhosts.d/0000-default-ssl.conf.old:4:	DocumentRoot /srv/www/htdocs
+/etc/apache2/vhosts.d/0000-default-ssl.conf.old:48:</VirtualHost>
+/etc/apache2/vhosts.d/0000-default.conf:1:<VirtualHost _default_:80>
+/etc/apache2/vhosts.d/0000-default.conf:4:	DocumentRoot /srv/www/htdocs
+/etc/apache2/vhosts.d/0000-default.conf:42:</VirtualHost>
+/etc/apache2/vhosts.d/vhost-ssl.template:1:# Template for a VirtualHost with SSL
+/etc/apache2/vhosts.d/vhost-ssl.template:25:<VirtualHost _default_:443>
+/etc/apache2/vhosts.d/vhost-ssl.template:28:	DocumentRoot "/srv/www/htdocs"
+/etc/apache2/vhosts.d/vhost-ssl.template:52:</VirtualHost>
+/etc/apache2/vhosts.d/0000-default.conf.old:1:<VirtualHost _default_:80>
+/etc/apache2/vhosts.d/0000-default.conf.old:4:	DocumentRoot /srv/www/htdocs
+/etc/apache2/vhosts.d/0000-default.conf.old:42:</VirtualHost>
+/etc/apache2/vhosts.d/dynportal.conf:1:<VirtualHost _default_:81>
+/etc/apache2/vhosts.d/dynportal.conf:7:	DocumentRoot /srv/www/vhosts/dynportal
+/etc/apache2/vhosts.d/dynportal.conf:54:</VirtualHost>
+/etc/apache2/vhosts.d/0000-default-ssl.conf:1:<VirtualHost _default_:443>
+/etc/apache2/vhosts.d/0000-default-ssl.conf:4:	DocumentRoot /srv/www/htdocs
+/etc/apache2/vhosts.d/0000-default-ssl.conf:48:</VirtualHost>
+/etc/apache2/vhosts.d/dynportal-ssl.conf:1:<VirtualHost _default_:446>
+=== INDEX-HTML ===
+<META HTTP-EQUIV=REFRESH CONTENT="1; URL=/vicidial/welcome.php">
+Please Hold while I redirect you!
+
+=== ASTGUICLIENT-HEAD ===
+<?php
+# astguiclient.php - the web-based version of the astGUIclient client application
+# 
+# Copyright (C) 2026  Matt Florell <vicidial@gmail.com>    LICENSE: AGPLv2
+#
+# make sure you have added a user to the vicidial_users MySQL table with at least
+# user_level 1 or greater to access this page. Also you need to have the login
+# and pass of a phone listed in the asterisk.phones table. The page grabs the 
+# server info and other details from this login and pass
+#
+# Other scripts that this application depends on:
+# - active_list_refresh.php: displays active/live channels and phones
+# - manager_send.php: sends Actions to be executed on Asterisk servers
+# - live_exten_check.php: checks to see if user's phone is on a live call
+# - call_log_display.php: retrieves log of inbound and outbound calls
+# - voicemail_check.php: retrieves counts of new and old messages
+# - inbound_popup.php: opens upon live_inbound call coming in
+# - conf_exten_check.php: checks to see if and calls are in a specific conf
+# - park_calls_display.php: retrieves list of parked calls
+# - vdc_db_query.php: Changes values in the DB for non-calling records
+#
+# CHANGES
+# 50215-1356 - Proof-of-concept test of XMLHttpRequest for astGUIclient web
+# 50323-1411 - First build version display-only
+# 50331-1040 - Second-build, added phone login and hangup/hijack display
+=== CODECS-FIX ===
+extension	codecs_list	conf_secret
+gs102		q1rZl3LMO0JshIr
+gs103	ulaw,alaw	Vici103!
+gs104	ulaw,alaw	Vici104!
+gs105	ulaw,alaw	Vici105!
+gs106	ulaw,alaw	Vici106!
+gs107	ulaw,alaw	Vici107!
+gs108	ulaw,alaw	Vici108!
+gs109	ulaw,alaw	Vici109!
+gs110	ulaw,alaw	Vici110!
+gs111	ulaw,alaw	Vici111!
+gs112	ulaw,alaw	Vici112!
+gs113	ulaw,alaw	Vici113!
+gs114	ulaw,alaw	Vici114!
+=== FINAL-ENDPOINTS ===
+12
+=== DONE ===
+
+--- EXIT: 0 ---

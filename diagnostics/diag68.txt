@@ -1,0 +1,44 @@
+=== CURL-INTERP-HEAD ===
+HTTP/1.1 302 Found
+Date: Mon, 14 Dec 2026 11:56:28 GMT
+Server: Apache
+Location: https://127.0.0.1//agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103
+Content-Type: text/html; charset=iso-8859-1
+
+=== CURL-INTERP-BODY ===
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html><head>
+<title>302 Found</title>
+</head><body>
+<h1>Found</h1>
+<p>The document has moved <a href="https://127.0.0.1//agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&amp;auth_user=gs103&amp;password=Vici103%21&amp;sip_uri=gs103%4078.17.72.209&amp;ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws">here</a>.</p>
+</body></html>
+=== CURL-EXTERNAL-IP ===
+=== HTTPD-VHOSTS ===
+AH00526: Syntax error on line 5 of /etc/apache2/conf.d/audiostore.conf:
+Invalid command 'php_admin_value', perhaps misspelled or defined by a module not included in the server configuration
+=== GS111-114 ===
+ Endpoint:  gs111                                                Unavailable   0 of inf
+ Endpoint:  gs112                                                Unavailable   0 of inf
+ Endpoint:  gs113                                                Unavailable   0 of inf
+ Endpoint:  gs114                                                Unavailable   0 of inf
+=== PHONES-ROWS-KEYCOLS ===
+extension	dialplan_number	voicemail_id	login	pass	protocol	is_webphone	active	phone_context	webphone_settings	user_group
+gs102	102	102	gs102	test	SIP	N	Y	default	VICIPHONE_SETTINGS	---ALL---
+callin	8300	8300	callin	test	EXTERNAL	N	Y	default	VICIPHONE_SETTINGS	---ALL---
+gs103	103	103	gs103	Vici103!	PJSIP	N	Y	default	VICIPHONE_SETTINGS	---ALL---
+gs104	104	104	gs104	Vici104!	PJSIP	N	Y	default	VICIPHONE_SETTINGS	---ALL---
+=== ADMIN-LOGIN-PAGE ===
+ls: cannot access '/srv/www/htdocs/agc/index.php': No such file or directory
+ls: cannot access '/srv/www/htdocs/agc/index.html': No such file or directory
+HTTP/1.1 302 Found
+Date: Mon, 14 Dec 2026 11:56:29 GMT
+Server: Apache
+Location: https://127.0.0.1//agc/
+Content-Type: text/html; charset=iso-8859-1
+=== DONE ===
+
+--- STDERR ---
+grep: Trailing backslash
+
+--- EXIT: 0 ---
