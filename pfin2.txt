@@ -1,0 +1,11 @@
+===URL=== 
+https://github.com/anupamnath/vicidial-pbx.git
+===ADD=== 
+warning: in the working copy of 'p9.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pfinal.txt', CRLF will be replaced by LF the next time Git touches it
+===COMMIT=== 
+[main 9b3bb4f] Final push evidence + clean remote URL (PAT out of git config)
+ 3 files changed, 48 insertions(+)
+ create mode 100644 pfin2.txt
+ create mode 100644 pfinal.txt
+===PUSHF=== 

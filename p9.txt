@@ -3,3 +3,38 @@ scrubbed p5.txt
 scrubbed p8.txt
 remaining: NONE
 ===FINDSTR=== 
+===AMEND=== 
+warning: in the working copy of 'p5.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p8.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'p9.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'scrub.py', CRLF will be replaced by LF the next time Git touches it
+[main 8608330] REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence (PAT scrubbed)
+ Date: Mon Dec 14 17:34:25 2026 +0530
+ 16 files changed, 328 insertions(+), 1 deletion(-)
+ create mode 100644 diagnostics/cmd72.txt
+ create mode 100644 diagnostics/diag72.txt
+ create mode 100644 ls.txt
+ create mode 100644 ls2.txt
+ create mode 100644 p3.txt
+ create mode 100644 p4.txt
+ create mode 100644 p5.txt
+ create mode 100644 p6.txt
+ create mode 100644 p7.txt
+ create mode 100644 p8.txt
+ create mode 100644 p9.txt
+ create mode 100644 pu2.txt
+ create mode 100644 push_out.txt
+ create mode 100644 scrub.py
+===PUSH9=== 
+To https://github.com/anupamnath/vicidial-pbx.git
+   b03e3f3..8608330  main -> main
+===LS=== 
+8608330458cab11642b994624d712ba03784bda2	refs/heads/main
+===STATUS=== 
+## main...origin/main
+ M p9.txt
+===LOG=== 
+8608330 REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence (PAT scrubbed)
+b03e3f3 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+726f3a8 ViciPhone custom outbound CLI feature + Round 2/3 diagnostics
+b6f7cb6 install.sh: remove scaffolding markers
