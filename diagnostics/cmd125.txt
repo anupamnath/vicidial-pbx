@@ -1,0 +1,19 @@
+cd /tmp && rm -f s16.html auth_entries.txt
+echo '=== PHP-1833-1885 ==='
+sed -n '1833,1885p' /srv/www/htdocs/agc/vicidial.php
+echo '=== USER-AUTHORIZE-FIND ==='
+grep -n 'function user_authorization' /srv/www/htdocs/agc/vicidial.php /srv/www/htdocs/agc/*.php 2>/dev/null | head -3
+echo '=== FRESH-LOGIN-DB ==='
+rm -f cj9
+curl -sk -c cj9 'https://78.17.72.209/agc/vicidial.php' -o /dev/null -w 'g1=%{size_download}\n'
+curl -sk -b cj9 -c cj9 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103&VD_login=1003&VD_pass=agent1003&VD_campaign=9001&DB=1&JS_browser_height=800&JS_browser_width=1200&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s16.html -w 'g2=%{size_download}\n'
+grep -c '<title>' s16.html
+grep -oE '<title>[^<]*' s16.html | head -5
+echo '--- comments with DB traces ---'
+grep -oE '<!--[^>]{3,200}-->' s16.html | head -60
+echo '--- query/echo lines ---'
+grep -n '|' s16.html | grep -iE 'stmt|query|SELECT|INSERT|UPDATE|auth' | head -30
+echo '=== AUTH-ENTRIES-FILE ==='
+ls -la /srv/www/htdocs/agc/vicidial_auth_entries.txt 2>&1
+cat /srv/www/htdocs/agc/vicidial_auth_entries.txt 2>&1 | tail -5
+echo '=== DONE ==='

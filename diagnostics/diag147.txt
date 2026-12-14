@@ -1,0 +1,31 @@
+=== LISTS-COLS ===
+
+=== LIST-998-ROW ===
+=== HOPPER-COLS ===
+
+=== MGR-COLS ===
+
+=== DIAL-LOG-COUNT ===
+=== USERLOG ===
+
+--- STDERR ---
+bash: $M: command not found
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ backslash not last character on line
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ syntax error
+bash: $M: command not found
+bash: $M: command not found
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ backslash not last character on line
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ syntax error
+bash: $M: command not found
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ backslash not last character on line
+awk: cmd. line:1: {print \$1}
+awk: cmd. line:1:        ^ syntax error
+bash: $M: command not found
+bash: $M: command not found
+
+--- EXIT: 127 ---

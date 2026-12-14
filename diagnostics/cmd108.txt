@@ -1,0 +1,14 @@
+cd /tmp
+echo '=== PHP-SIM ==='
+php -r '$p="Vici103!"; preg_match("/[^-_0-9a-zA-Z]/",$p,$m); echo "nonlatin_strip=","[".preg_replace("/[^-_0-9a-zA-Z]/","",$p)."]\n"; echo "latin_strip=","[".preg_replace("/[^-\.\+\/\=_0-9a-zA-Z]/","",$p)."]\n"; echo "strlen=".strlen($p)."\n";'
+echo '=== SS-COLUMNS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM system_settings;" | awk '{print $1}' | head -50
+echo '=== SS-KEY-VALUES ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM system_settings\G" 2>&1 | grep -iE 'pass_hash|non_latin|phone|login|sipsak|webphone' | head -20
+echo '=== USER-PHONE-PASS-1003 ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,phone_login,phone_pass FROM vicidial_users WHERE user IN ('1003','1004','1005');"
+echo '=== USERLOG-1003 ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,event,campaign_id,event_date,extension,phone_login FROM vicidial_user_log WHERE user='1003' ORDER BY event_date DESC LIMIT 10;"
+echo '=== USERLOG-COLUMNS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_user_log;" | awk '{print $1}' | head -20
+echo '=== DONE ==='

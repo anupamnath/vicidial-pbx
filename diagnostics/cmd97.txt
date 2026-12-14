@@ -1,0 +1,14 @@
+cd /tmp && rm -f cj2 s5.html
+echo '=== EMPTY-CREDS-XHR ==='
+curl -sk -b cj -e 'https://78.17.72.209/agc/vdc_db_query.php' -d 'user=&pass=&ACTION=LogiNCamPaigns&format=html' 'https://78.17.72.209/agc/vdc_db_query.php' -w '\nsize=%{size_download}\n' | head -8
+echo '=== FULL-LOGIN-POST ==='
+curl -sk -c cj2 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103!&VD_login=1003&VD_pass=agent1003&VD_campaign=9001&DB=0&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s5.html -w 'size=%{size_download} code=%{http_code}\n'
+grep -oE '<title>[^<]*' s5.html | head -3
+echo '--- agent-screen markers ---'
+grep -c 'SendManualDial\|manager_send\|vicidial_form' s5.html
+grep -oE 'Dial Manually|manual_dial|VD_live_call' s5.html | sort | uniq -c | head -8
+echo '--- errors ---'
+grep -oiE '(error|invalid|denied|failed)[^<]{0,80}' s5.html | head -8
+echo '=== MANAGER-QUEUE-AFTER-LOGIN ==='
+mysql -ucron -p1234 asterisk -e "SELECT status,COUNT(*) cnt FROM vicidial_manager GROUP BY status;"
+echo '=== DONE ==='

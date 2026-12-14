@@ -1,0 +1,55 @@
+=== GS103 CONTACT ===
+  Contact:  gs103/sip:6tgahso0@106.222.227.209:11939;trans 855c154440 NonQual         nan
+=== LAST INVITE LINES ===
+2560336:INVITE sip:33bojtis@106.222.227.209:16609;transport=ws SIP/2.0
+2560947:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2560991:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2561405:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2561449:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2563220:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+=== TAIL 40 ===
+
+
+[2026-12-14 16:28:13.601] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.72:53078' (callid: 1) - No matching endpoint found
+[2026-12-14 16:28:13.601] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:45.122.220.72:53078 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=53078;received=45.122.220.72;branch=3
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=3
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265693/4c12fbfc86cbb73d073dc3918f56c417",opaque="571f0e933c9068cb",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:28:16.801] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-14 16:28:16.802] VERBOSE[26090] asterisk.c: Remote UNIX connection disconnected
+[2026-12-14 16:28:17.284] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:103.232.123.140:59598 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=f
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:28:17.284] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.123.140:59598' (callid: 1) - No matching endpoint found
+[2026-12-14 16:28:17.284] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (356 bytes) to UDP:103.232.123.140:59598 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=59598;received=103.232.123.140;branch=f
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=f
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265697/880bd6cf1bf7c3eb1a3416a1f026c62e",opaque="2d4c19d134eb278d",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+=== 8089 ===
+LISTEN 0      10           0.0.0.0:8089       0.0.0.0:*    users:(("asterisk",pid=2049,fd=8))                                                                                                                                                                                                                                                                                                                                               
+=== DONE ===
+
+--- EXIT: 0 ---

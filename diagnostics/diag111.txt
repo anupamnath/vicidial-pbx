@@ -1,0 +1,47 @@
+=== CAMPAIGN-AGENT-ROW ===
+*************************** 1. row ***************************
+              user: 1003
+       campaign_id: 9001
+     campaign_rank: 0
+   campaign_weight: 0
+       calls_today: 0
+    group_web_vars: 
+    campaign_grade: 1
+hopper_calls_today: 0
+ hopper_calls_hour: 0
+=== CAMPAIGN-AGENT-COLS ===
+Field
+user
+campaign_id
+campaign_rank
+campaign_weight
+calls_today
+group_web_vars
+campaign_grade
+hopper_calls_today
+hopper_calls_hour
+=== ALL-CAMPS ===
+campaign_id	campaign_name	dial_method	active
+9001	Manual Dial	MANUAL	Y
+=== CAMPS-ASSIGNED-1003 ===
+campaign_id	user
+9001	1003
+=== XHR-LOGINCAM-1003 ===
+<select size=1 name=VD_campaign id=VD_campaign>
+<option value="">-- PLEASE SELECT A CAMPAIGN --</option>
+<option value="9001">9001 - Manual Dial</option>
+</select>
+
+=== ALLOWED-CAMPAIGNS-USER-COL ===
+--------------
+SELECT user,allowed_campaigns FROM vicidial_users WHERE user='1003'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'allowed_campaigns' in 'SELECT'
+=== PHONE-VALIDATION-COUNT-AREA ===
+4460:	$authphone=0;
+4473:	$authphone=$row[0];
+4474:	if (!$authphone)
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,14 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+PP='Vici103!'
+echo '=== EXACT-PHONE-AUTH-COUNT ==='
+$M -e "SELECT count(*) ok FROM phones,servers where login='gs103' and pass='$PP' and phones.active='Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';"
+echo '=== SERVERS-FULL ==='
+$M -e "select * from servers\G"
+echo '=== PHP-4415-4545 ==='
+sed -n '4415,4545p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-4545-4620 ==='
+sed -n '4545,4620p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-5440-5500 ==='
+sed -n '5440,5500p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

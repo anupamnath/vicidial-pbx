@@ -1,0 +1,6 @@
+cd /tmp
+echo '=== PHP-2660-2820 ==='
+sed -n '2660,2820p' /srv/www/htdocs/agc/vicidial.php | grep -vE '^\s*$' | head -100
+echo '=== PHP-2930-3100 ==='
+sed -n '2930,3100p' /srv/www/htdocs/agc/vicidial.php | grep -vE '^\s*$' | head -100
+echo '=== DONE ==='

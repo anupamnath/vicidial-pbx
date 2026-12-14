@@ -1,0 +1,35 @@
+=== UPDATE-PHONES ===
+--- verify phones ---
+login	pass	conf_secret
+gs102	test	q1rZl3LMO0JshIr
+gs103	Vici103	Vici103
+gs104	Vici104	Vici104
+gs105	Vici105	Vici105
+gs106	Vici106	Vici106
+gs107	Vici107	Vici107
+gs108	Vici108	Vici108
+gs109	Vici109	Vici109
+gs110	Vici110	Vici110
+gs111	Vici111	Vici111
+gs112	Vici112	Vici112
+gs113	Vici113	Vici113
+gs114	Vici114	Vici114
+=== UPDATE-USERLOG ===
+c
+0
+=== COUNT-CHECK ===
+ok
+1
+=== RE-TEST-PHONE-LOGIN ===
+g1=6325
+g2=6760
+<title>Agent web client: Campaign Login
+g3=6756
+<title>Agent web client
+0
+=== MGR-QUEUE ===
+=== LIVE-AGENTS ===
+=== USER-DIAL-LOG ===
+=== DONE ===
+
+--- EXIT: 0 ---

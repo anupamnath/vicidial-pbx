@@ -1,0 +1,89 @@
+=== CAMPAIGN-SETTINGS ===
+=== SIPSAK-CONF ===
+5111:				$SIPSAK_prefix = 'LIN-';
+5113:				passthru("/usr/local/bin/sipsak -M -O desktop -B \"$SIPSAK_prefix$VD_campaign\" -r 5060 -s sip:$extension@$phone_ip > /dev/null");
+5114:				$SIqueryCID = "$SIPSAK_prefix$VD_campaign$DS$CIDdate";
+=== SIPSAK-BIN ===
+/usr/bin/sipsak
+=== LOGIN-FAIL-PHP-CODE ===
+				$row=mysqli_fetch_row($rslt);
+				$enable_queuemetrics_logging =		$row[0];
+				$queuemetrics_server_ip	=			$row[1];
+				$queuemetrics_dbname =				$row[2];
+				$queuemetrics_login	=				$row[3];
+				$queuemetrics_pass =				$row[4];
+				$queuemetrics_log_id =				$row[5];
+				$vicidial_agent_disable =			$row[6];
+				$allow_sipsak_messages =			$row[7];
+				$queuemetrics_loginout =			$row[8];
+				$queuemetrics_addmember_enabled =	$row[9];
+				$queuemetrics_pe_phone_append =		$row[10];
+				$queuemetrics_pause_type =			$row[11];
+				}
+			##### END QUEUEMETRICS LOGGING LOOKUP #####
+			###########################################
+
+			if ( ($enable_sipsak_messages > 0) and ($allow_sipsak_messages > 0) and (preg_match("/SIP/i",$protocol)) )
+				{
+				$extension = preg_replace("/\'|\"|\\\\|<|>|;/","",$extension);
+				$phone_ip = preg_replace("/\'|\"|\\\\|<|>|;/","",$phone_ip);
+				$SIPSAK_prefix = 'LIN-';
+				echo "<!-- sending login sipsak message: $SIPSAK_prefix$VD_campaign -->\n";
+				passthru("/usr/local/bin/sipsak -M -O desktop -B \"$SIPSAK_prefix$VD_campaign\" -r 5060 -s sip:$extension@$phone_ip > /dev/null");
+				$SIqueryCID = "$SIPSAK_prefix$VD_campaign$DS$CIDdate";
+				}
+
+			if ($SSlogin_kickall > 0)
+				{
+				$local_DEF = 'Local/5555';
+				$local_AMP = '@';
+				$kick_local_channel = "$local_DEF$session_id$local_AMP$ext_context";
+				$queryCID = "ULKA3459$StarTtime";
+
+				$login_kickall_stmt="INSERT INTO vicidial_manager values('','','$NOW_TIME','NEW','N','$server_ip','','Originate','$queryCID','Channel: $kick_local_channel','Context: $ext_context','Exten: 8300','Priority: 1','Callerid: $queryCID','','','','$VD_login','$phone_login');";
+				if ($DB) {echo "$login_kickall_stmt\n";}
+				$rslt=mysql_to_mysqli($login_kickall_stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01102',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$affected_rows = mysqli_affected_rows($link);
+				echo "<!-- kickall command issued: $session_id from phone: $phone_login -->\n";
+
+				sleep(2);
+				}
+
+			$WebPhonEurl='';
+			$webphone_content='';
+			$TEMP_SIP_user_DiaL = $SIP_user_DiaL;
+			if ($on_hook_agent == 'Y')
+				{$TEMP_SIP_user_DiaL = 'Local/8300@default';}
+			### insert a NEW record to the vicidial_manager table to be processed
+			$session_prepend = '';
+			if ( $conf_engine == 'CONFBRIDGE' ) { $session_prepend = 2; }
+			$agent_login_data="||$NOW_TIME|NEW|N|$server_ip||Originate|$SIqueryCID|Channel: $SIP_user_DiaL|Context: $login_context|Exten: $session_prepend$session_id|Priority: 1|Callerid: \"$SIqueryCID\" <$campaign_cid>|||||";
+			$agent_login_stmt="INSERT INTO vicidial_manager values('','','$NOW_TIME','NEW','N','$server_ip','','Originate','$SIqueryCID','Channel: $TEMP_SIP_user_DiaL','Context: $login_context','Exten: $session_prepend$session_id','Priority: 1','Callerid: \"$SIqueryCID\" <$campaign_cid>','','','','','');";
+
+			### log outbound call in the vicidial_user_dial_log
+			$stmt = "INSERT INTO vicidial_user_dial_log SET caller_code='$SIqueryCID',user='$VD_login',call_date='$NOW_TIME',call_type='APL',notes='$session_id $login_context $TEMP_SIP_user_DiaL';";
+			if ($DB) {echo "$stmt\n";}
+			$rslt=mysql_to_mysqli($stmt, $link);
+
+			if ( ($is_webphone != 'Y') and ($is_webphone != 'Y_API_LAUNCH') )
+				{
+				if ($DB) {echo "$agent_login_stmt\n";}
+				$rslt=mysql_to_mysqli($agent_login_stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01041',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$affected_rows = mysqli_affected_rows($link);
+				echo "<!-- call placed to session_id: $session_id from phone: $SIP_user $SIP_user_DiaL -->\n";
+				}
+			else
+				{
+				### build Iframe variable content for webphone here
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT campaign_id,dial_method,manual_dial_override,manual_dial_prefix,manual_preview_dial,api_manual_dial,manual_dial_list_id,dial_prefix,server_ip,campaign_cid FROM vicidial_campaigns WHERE campaign_id='9001'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'server_ip' in 'SELECT'
+
+--- EXIT: 0 ---

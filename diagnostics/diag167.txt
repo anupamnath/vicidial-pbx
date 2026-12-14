@@ -1,0 +1,97 @@
+=== 1. JS DIR ===
+total 1040
+drwxr-xr-x 2 wwwrun www   4096 Dec 13 16:47 .
+drwxr-xr-x 7 wwwrun www   4096 Nov 25 17:53 ..
+-rwxr-xr-x 1 wwwrun www 981295 Nov 25 17:53 sip.js
+-rwxr-xr-x 1 wwwrun www  36419 Dec 13 17:29 vici_phone.js
+-rwxr-xr-x 1 wwwrun www  35608 Dec 13 16:47 vici_phone.js.bak_20261213_cli
+=== 2. LIVE FILE: INVITE PRESENT? ===
+=== 3. MARKERS ===
+33:// AGC CLI outbound: user-settable outbound caller ID (chosen on the phone)
+362:			//incall = true;
+426:		const inviteOptions = {
+442:					handleInviteTrying(response);
+457:		// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
+480:		incall = true;
+496:		incall = true;
+563:function handleInviteTrying(response) {
+586:	incall = true;
+984:			//incall = true;
+=== 4. PATCH ===
+onError added: 1
+PATCHED /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+BUMPED cache-buster in vp_template.php
+=== 5. VERIFY ===
+33:// AGC CLI outbound: user-settable outbound caller ID (chosen on the phone)
+444:				onError: (e) => {
+446:					uiElements.reg_status.value = 'REQ ERR: ' + ((e && e.body) || String(e));
+461:				mySession.invite(inviteOptions).catch(function(e) {
+463:			uiElements.reg_status.value = 'CALL ERR: ' + ((e && e.name) || '') + ' ' + ((e && e.message) || String(e));
+466:// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
+109:		<!-- variables to pass vici_phone.js -->
+169:		<script  type="text/javascript" src="js/vici_phone.js?v=20261214a"></script>
+=== 6. PATCHED REGION ===
+				},
+				onTrying: (response) => {
+					handleInviteTrying(response);
+				},
+				onError: (e) => {
+					console.error('REQUEST ERROR', e);
+					uiElements.reg_status.value = 'REQ ERR: ' + ((e && e.body) || String(e));
+				}
+			},
+			sessionDescriptionHandlerOptions: {
+				constraints: {
+					audio: {
+						autoGainControl: auto_gain,
+						echoCancellation: echo_can,
+						noiseSuppression: noise_sup,
+					},
+					video: false
+				}
+			}
+		};
+
+				mySession.invite(inviteOptions).catch(function(e) {
+			console.error('INVITE ERROR', e);
+			uiElements.reg_status.value = 'CALL ERR: ' + ((e && e.name) || '') + ' ' + ((e && e.message) || String(e));
+		});
+
+// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
+		var vp_dig_raw = uiElements.digits.value || '';
+		if ( vp_dig_raw.indexOf( '*' ) > 0 ) {
+			var vp_split = vp_dig_raw.split( '*' );
+			if ( uiElements.cli ) { uiElements.cli.value = vp_split[ 0 ]; }
+			uiElements.digits.value = vp_split.slice( 1 ).join( '' );
+		}
+
+		// CLI handling -- AGC custom
+		var vp_cli_num = '';
+		var vp_cli_raw = '';
+		if ( uiElements.cli ) { vp_cli_raw = uiElements.cli.value || ''; }
+		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
+		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
+		var vp_target = uiElements.digits.value;
+		if ( vp_cli_num.length == 11 ) {
+			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
+			myCli = vp_cli_num;
+			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+			debugOut( 'Sending with CLI ' + vp_cli_num );
+		}
+		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
+
+		incall = true;
+		uiElements.reg_status.value = lang.attempting + ' - ' + uiElements.digits.value;
+
+		caller = uiElements.digits.value;
+
+		uiElements.digits.value = '';
+	}
+
+	return true;
+}
+
+// called when we get a 2XX message for our outgoing call
+=== DONE167 ===
+
+--- EXIT: 0 ---

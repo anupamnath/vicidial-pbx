@@ -1,0 +1,9 @@
+echo '=== CONTACTS ==='
+timeout 15 asterisk -rx "pjsip show contacts" 2>/dev/null | grep -iE 'gs10|Found'
+echo '=== ESTAB 8089 ==='
+ss -tnp state established '( sport = :8089 )' 2>/dev/null
+echo '=== LAST GS103 AUTH LINES ==='
+timeout 40 grep -n 'username="gs103"' /var/log/asterisk/messages | tail -4
+echo '=== GS103 REGISTER 200 OK CHECK ==='
+timeout 40 grep -nE 'SIP/2.0 200 OK' /var/log/asterisk/messages | tail -4
+echo '=== DONE ==='

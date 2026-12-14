@@ -1,0 +1,9 @@
+echo '=== VICIDIAL-AUTO-CONTEXT ==='
+sed -n '254,295p' /etc/asterisk/extensions-vicidial.conf
+echo '=== INCLUDES-IN-EXT-CONF ==='
+grep -n 'include' /etc/asterisk/extensions.conf | head -25
+echo '=== AGI-PORT ==='
+ss -ltnp | grep -E '4577' ; ss -ltn | grep 4577
+echo '=== AGI-PROCS ==='
+ps aux | grep -iE 'agi' | grep -v grep | head -10
+echo '=== DONE ==='

@@ -1,0 +1,227 @@
+=== PHP-2200-2290 ===
+					$affected_rows = mysqli_affected_rows($link);
+					if ($DB) {echo "$affected_rows|$stmt\n";}
+
+					# invalidate all older auth_code entries
+					if ($affected_rows > 0)
+						{
+						$stmt="UPDATE vicidial_two_factor_auth SET auth_stage='6' where user='$VD_login' and auth_stage!='6' and auth_code!='$NEWauth_code';";
+						$rslt=mysql_to_mysqli($stmt, $link);
+						$affected_rows = mysqli_affected_rows($link);
+						if ($DB) {echo "$affected_rows|$stmt\n";}
+						}
+
+					### Send auth code by EMAIL
+					if ($stage == 'EMAIL')
+						{
+						$email_message = preg_replace('/--A--auth_code--B--/i',"$NEWauth_code",$email_message);
+					
+						// To send HTML mail, the Content-type header must be set
+						$headers  = 'MIME-Version: 1.0' . "\r\n";
+						$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n";
+				 
+						// Create email headers
+						$headers .= 'From: ' . $email_from . "\r\n" . 'Reply-To: ' . $email_from . "\r\n" . 'X-Mailer: PHP/' . phpversion();
+
+						$body = "<html><body>" . $email_message . "</body></html>";
+					
+						$success = mail($LOGemail, $email_subject, $body, $headers );
+						if ($success)
+							{
+							$stmt = "INSERT INTO vicidial_agent_function_log set agent_log_id='0',user='$VD_login',function='2FA_send',event_time=NOW(),campaign_id='-ADMIN-',user_group='$LOGuser_group',lead_id='0',uniqueid='SUCCESS',caller_code='$ip',stage='$stage',comments='EMAIL: $LOGemail';";
+
+							echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREemail<br></FONT>\n";
+							}
+						else
+							{
+							$stmt = "INSERT INTO vicidial_agent_function_log set agent_log_id='0',user='$VD_login',function='2FA_send',event_time=NOW(),campaign_id='-ADMIN-',user_group='$LOGuser_group',lead_id='0',uniqueid='ERROR',caller_code='$ip',stage='$stage',comments='EMAIL: $LOGemail';";
+
+							$error_msg = error_get_last()['message'];
+							echo "$error_msg";
+							}
+
+						### LOG INSERTION Admin Log Table ###
+						if ($DB) {echo "|$stmt|\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+						}
+
+					### Send auth code by PHONE
+					if ($stage == 'PHONE')
+						{
+						$context_2FA = '2FA_say_auth_code';
+						if (strlen($phone_message_override) > 0) {$context_2FA = $phone_message_override;}
+						if (strlen($ext_context) < 1) {$ext_context='default';}
+						$local_DEF = 'Local/';
+						$local_AMP = '@';
+						$Local_dial_timeout = '60000';
+						$Ndialstring = "$phone_prefix$LOGmobile_number";
+						$VMvariable = "Variable: access_code=$NEWauth_code";
+						### insert a NEW record to the vicidial_manager table to be processed
+						$stmtB = "INSERT INTO vicidial_manager(uniqueid,entry_date,status,response,server_ip,channel,action,callerid,cmd_line_b,cmd_line_c,cmd_line_d,cmd_line_e,cmd_line_f,cmd_line_g,cmd_line_h,cmd_line_i,cmd_line_j,cmd_line_k) values('',NOW(),'NEW','N','$phone_server_ip','','Originate','$VqueryCID','Exten: s','Context: $context_2FA','Channel: $local_DEF$Ndialstring$local_AMP$ext_context','Priority: 1','Callerid: $phone_cid_number','Timeout: $Local_dial_timeout','$VMvariable','','','')";
+						$rslt=mysql_to_mysqli($stmtB, $link);
+
+						$stmt = "INSERT INTO vicidial_agent_function_log set agent_log_id='0',user='$VD_login',function='2FA_send',event_time=NOW(),campaign_id='-ADMIN-',user_group='$LOGuser_group',lead_id='0',uniqueid='SUCCESS',caller_code='$ip',stage='$stage',comments='PHONE: $LOGmobile_number';";
+						if ($DB) {echo "|$stmt|\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+
+						echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number<br></FONT>\n";
+						}
+
+					### Send auth code by SMS
+					if ($stage == 'SMS')
+						{
+						$sms_url = preg_replace('/--A--auth_code--B--/i',"$NEWauth_code",$sms_url);
+						$sms_url = preg_replace('/--A--mobile_number--B--/i',"$LOGmobile_number",$sms_url);
+
+						### insert a new url log entry
+						$SQL_log = "$sms_url";
+						$SQL_log = preg_replace('/;/','',$SQL_log);
+						$SQL_log = addslashes($SQL_log);
+						$stmt = "INSERT INTO vicidial_url_log SET uniqueid='2FA',url_date=NOW(),url_type='2FA_SMS',url='$SQL_log',url_response='';";
+					#	if ($DB) {echo "$stmt\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+						$affected_rows = mysqli_affected_rows($link);
+						$url_id = mysqli_insert_id($link);
+
+						$URLstart_sec = date("U");
+
+						### grab the call_start_url ###
+					#	if ($DB > 0) {echo "$sms_url<BR>\n";}
+						$SCUfile = file("$sms_url");
+						if ( !($SCUfile) )
+							{
+=== PHP-2440-2560 ===
+						$displayed_2FA=0;
+						if ( (preg_match("/YES/i",$email_auth)) and (strlen($LOGemail) > 3) )
+							{
+							echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('EMAIL');\"";} echo ">\n";
+							echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('EMAIL');\"><img src=\"images/icon_email.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+							echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('EMAIL');\"><SPAN $subhead_font> "._QXZ("Email you an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Send an email to").": </font><font face=\"Courier\" size=2>$OBSCUREemail</font></TD>\n";
+							echo "</TR>\n";
+							$displayed_2FA++;
+							}
+						if ( (preg_match("/YES/i",$phone_auth)) and (strlen($LOGmobile_number) > 1) )
+							{
+							echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('PHONE');\"";} echo ">\n";
+							echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('PHONE');\"><img src=\"images/icon_black_inbound.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+							echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('PHONE');\"><SPAN $subhead_font> "._QXZ("Call you and play an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Place a phone call to").": </font><font face=\"Courier\" size=2>$OBSCUREmobile_number</font></TD>\n";
+							echo "</TR>\n";
+							$displayed_2FA++;
+							}
+						if ( (preg_match("/YES/i",$sms_auth)) and (strlen($LOGmobile_number) > 1) )
+							{
+							echo "<TR CLASS=\"adminmenu_style_selected\""; if ($SSadmin_row_click > 0) {echo " onclick=\"send_2FA('SMS');\"";} echo ">\n";
+							echo "<TD WIDTH=50 ALIGN=CENTER><a href=\"#\" onclick=\"send_2FA('SMS');\"><img src=\"images/icon_chat.png\" border=0 width=42 height=42 valign=middle> </a></TD>\n";
+							echo "<TD WIDTH=350><a href=\"#\" STYLE=\"text-decoration:none;\" onclick=\"send_2FA('SMS');\"><SPAN $subhead_font> "._QXZ("Text-Message you an auth code")." </SPAN></a><font face=\"Arial,Helvetica\" size=2><br> "._QXZ("Send a message to").": </font><font face=\"Courier\" size=2>$OBSCUREmobile_number</font></TD>\n";
+							echo "</TR>\n";
+							$displayed_2FA++;
+							}
+						if ($displayed_2FA < 1)
+							{
+							echo _QXZ("Your User account is not configured for Two-Factor-Authentication. Please contact your system administrator").".\n";
+							exit;
+							}
+						echo "</TABLE><br> &nbsp;\n";
+						echo "</td></tr>\n";
+						#echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><input style='background-color:#$SSbutton_color' type=submit name=SUBMIT value='"._QXZ("SUBMIT")."'></td></tr>\n";
+						echo "</TABLE></center></form>\n";
+						exit;
+						}
+					}
+				##### END choose how to send out AUTH CODE page #####
+				}
+			if ($VUforce_change_password == 'Y')
+				{
+				echo "<script  type=\"text/javascript\">\n";
+				echo "function pwdChanged(pwd_field_str, pwd_len_field) \n";
+				echo "	{\n";
+				echo "	var pwd_field = document.getElementById(pwd_field_str);\n";
+				echo "	var pwd_field_value = pwd_field.value;\n";
+				echo "	var pwd_len = pwd_field_value.length\n";
+				echo "	if (pwd_len < $SSrequire_password_length)\n";
+				echo "		{document.getElementById(pwd_len_field).innerHTML = \"<font color=red><b>\" + pwd_len + \" "._QXZ("characters")."</b></font>\";}\n";
+				echo "	else\n";
+				echo "		{document.getElementById(pwd_len_field).innerHTML = \"<font color=black><b>\" + pwd_len + \" "._QXZ("characters")."</b></font>\";}\n";
+				echo "	}\n";
+				echo "</script>\n";
+				if ($DB > 0)
+					{$DBoutput = "<!-- 1: $new_pass1   2: $new_pass2   set: $set_pass -->\n";}
+				$set_pass_message = _QXZ("You are required to change your password. Please enter a new password below");
+				if ($set_pass == '1')
+					{
+					$set_pass=2;
+					if ($new_pass1 != $new_pass2)
+						{
+						$set_pass_message = _QXZ("You must confirm your new password by typing it in twice");
+						$set_pass=1;
+						}
+					if (strlen($new_pass1) < $SSrequire_password_length)
+						{
+						$set_pass_message = _QXZ("Your password is not long enough").', '.$SSrequire_password_length.' '._QXZ("characters minimum");
+						$set_pass=1;
+						}
+					if ($set_pass == '2')
+=== PHP-2560-2660 ===
+						echo "$DBoutput";
+						echo "</tr></table>\n";
+						echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$PHP_SELF\" method=\"post\" $LOGINformSUBtrigger>\n";
+						echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+						echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+						echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+						echo "<input type=\"hidden\" name=\"relogin\" value=\"YES\" />\n";
+						echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+						echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_pass\" value=\"\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+						# echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+						echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"READONLY_PHONE\" />\n";
+						echo "<br /><br /><br /><center><table width=\"660px\" cellpadding=\"3\" cellspacing=\"0\" bgcolor=\"#$SSframe_background\"><tr bgcolor=\"white\">";
+						echo "<td align=\"left\" valign=\"bottom\" bgcolor=\"#$SSmenu_background\" width=\"170\"><img src=\"$selected_logo\" border=\"0\" height=\"45\" width=\"170\" alt=\"Agent Screen\" /></td>";
+						echo "<td align=\"center\" valign=\"middle\" bgcolor=\"#$SSmenu_background\"> <font class=\"sh_text_white\">"._QXZ("Password has been changed successfully")."</font> </td>";
+						echo "</tr>\n";
+						if ($login_submit_once > 0)
+							{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("CLICK HERE TO LOG IN")."\" onclick=\"login_click()\"> &nbsp; \n";}
+						else
+							{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("CLICK HERE TO LOG IN")."\" /> &nbsp; \n";}
+						echo "<span id=\"LogiNReseT\"></span></td></tr>\n";
+						echo "<tr><td align=\"left\" colspan=\"2\"><font class=\"body_tiny\"><br />"._QXZ("VERSION:")." $version &nbsp; &nbsp; &nbsp; "._QXZ("BUILD:")." $build</font></td></tr>\n";
+						echo "</table>\n";
+						echo "</form>\n\n";
+						echo "\n\n";
+						echo "$LoginLoadingBox";
+						echo "</center>\n";
+						echo "$INSERT_before_body_close";
+						echo "</body>\n\n";
+						echo "</html>\n\n";
+						exit;
+						}
+					}
+				if ( ($set_pass == '0') or (strlen($set_pass) < 1) )
+					{
+					$set_pass=1;
+					}
+				echo "<title>"._QXZ("Agent web client: Change Password")."</title>\n";
+				echo "</head>\n";
+				echo "<body onresize=\"browser_dimensions();\" onload=\"browser_dimensions();\">\n";
+				if ($hide_timeclock_link < 1)
+					{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a><br /><br />\n";}
+				echo "<table width=\"100%\"><tr><td></td>\n";
+				echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+				echo "$DBoutput";
+				echo "</tr></table>\n";
+				echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$PHP_SELF\" method=\"post\" $LOGINformSUBtrigger>\n";
+				echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+				echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+				echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+				echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+				echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+				echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+=== DONE ===
+
+--- EXIT: 0 ---

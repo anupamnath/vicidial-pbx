@@ -1,0 +1,11 @@
+echo '=== REGISTRATIONS ==='
+asterisk -rx 'pjsip show endpoints' | grep -E 'Endpoint:.<(gs10|gs11)' -A1 | grep -E 'Endpoint|Contact' | head -40
+echo '=== ACTIVE-CHANNELS ==='
+asterisk -rx 'core show channels' | head -20
+echo '=== LOGS-SIZE ==='
+ls -la /var/log/asterisk/messages /var/log/asterisk/full 2>/dev/null
+echo '=== RECENT-CALL-LINES ==='
+tail -c 400000 /var/log/asterisk/messages | grep -E 'gs10[0-9]|gs11[0-4]|9001|020[0-9]|Channel|Dial|FAILURE|Hangup|ERROR' | tail -60
+echo '=== VDAC-DAEMONS ==='
+ps aux | grep -E 'vdad|vdl|vcbc|vipl' | grep -v grep
+echo '=== DONE ==='

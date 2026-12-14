@@ -1,0 +1,96 @@
+=== 1. ACCESS LOG: cli= PARAMS ===
+=== 2. FILES REFERENCING VICIPHONE ===
+=== 3. cli= IN VICIDIAL PHP ===
+=== 4. base64_encode IN VICIDIAL PHP ===
+/srv/www/htdocs/vicidial/admin_listloader_fifth_gen.php:1745:												$A_field_value[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/admin_listloader_fifth_gen.php:2402:												$field_value = base64_encode($field_value);
+/srv/www/htdocs/vicidial/admin_listloader_fourth_gen.php:1359:												$A_field_value[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/admin_listloader_fourth_gen.php:2517:												$field_value = base64_encode($field_value);
+/srv/www/htdocs/vicidial/admin_listloader_sixth_gen.php:1347:									$A_field_value[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/admin_listloader_sixth_gen.php:1469:											$field_value = base64_encode($field_value);
+/srv/www/htdocs/vicidial/non_agent_api.php:18249:												$A_field_valueSQL[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/non_agent_api.php:19349:														$A_field_valueSQL[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/non_agent_api.php:19583:																$A_field_valueSQL[$o] = base64_encode($A_field_value[$o]);
+/srv/www/htdocs/vicidial/realtime_report.php:1434:			$b64_phone_login =		base64_encode($extension);
+/srv/www/htdocs/vicidial/realtime_report.php:1435:			$b64_phone_pass =		base64_encode($conf_secret);
+/srv/www/htdocs/vicidial/realtime_report.php:1436:			$b64_session_name =		base64_encode($session_name);
+/srv/www/htdocs/vicidial/realtime_report.php:1437:			$b64_server_ip =		base64_encode($webphone_server_ip);
+/srv/www/htdocs/vicidial/realtime_report.php:1438:			$b64_callerid =			base64_encode($outbound_cid);
+/srv/www/htdocs/vicidial/realtime_report.php:1439:			$b64_protocol =			base64_encode($protocol);
+=== 5. cli IN ViciPhone PHP/TEMPLATE ===
+/srv/www/htdocs/agc/ViciPhone/src/vp_template.php:58:						<input type="text" name="cli" value="" id="cli" placeholder="CLI" maxlength="16"/>
+/srv/www/htdocs/agc/ViciPhone/src/vp_template.php:59:						<button class="button" id="cli_set">CLI</button>
+=== 6. AGC DIRS ===
+DQ_dispo.php
+Evaluator.php
+SCRIPT_busy_button.php
+SCRIPT_multirecording.php
+SCRIPT_multirecording_AJAX.php
+SCRIPT_virido_crm_call.php
+ViciPhone
+abandon_check_queue.php
+active_list_refresh.php
+agc_agent_manager_chat_interface.php
+agentCORS.php
+alt_display.php
+api.php
+astguiclient.php
+astguiclient_auth_entries.txt
+attachments
+audit_comments.php
+bp.pl
+calendar.css
+calendar_db.js
+call_log_display.php
+chat_db_query.php
+conf_exten_check.php
+confetti.php
+css
+dbconnect.php
+dbconnect_mysqli.php
+deactivate_lead.php
+dispo_add_FPG.php
+dispo_change_status.php
+dispo_list_quota.php
+dispo_move_list.php
+dispo_move_list_SC.php
+dispo_reset_lead.php
+dispo_send_email.php
+functions.php
+images
+inbound_popup.php
+ip.php
+launch.php
+live_exten_check.php
+manager_send.php
+options-example.php
+park_calls_display.php
+phone_only.php
+project_auth_entries.txt
+robots.txt
+simpletreemenu.js
+sounds
+sse.php
+timeclock.php
+update_cf_ivr.php
+vdc_call_url_test.php
+vdc_chat_display.php
+vdc_db_query.php
+vdc_email_display.php
+vdc_form_display.php
+vdc_script_display.php
+vdc_script_dispo_example.php
+vdc_script_notes.php
+vdc_soundboard_display.php
+vicidial-grey.php
+vicidial.php
+vicidial_auth_entries.txt
+vicidial_chat_agent.js
+vicidial_redirect.php
+voicemail_check.php
+webphone
+wt_main.js
+wt_timer.js
+=== DONE168 ===
+
+--- EXIT: 0 ---

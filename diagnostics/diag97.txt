@@ -1,0 +1,18 @@
+=== EMPTY-CREDS-XHR ===
+<select size=1 name=VD_campaign id=VD_campaign>
+<option value="">-- ERROR Invalid Username or Password --</option>
+</select>
+
+size=125
+=== FULL-LOGIN-POST ===
+size=6801 code=200
+<title>Agent web client: Phone Login Error
+--- agent-screen markers ---
+6
+--- errors ---
+Error
+Error
+=== MANAGER-QUEUE-AFTER-LOGIN ===
+=== DONE ===
+
+--- EXIT: 0 ---

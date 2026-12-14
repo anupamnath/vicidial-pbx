@@ -1,0 +1,29 @@
+=== FULL-AGENT-LOGIN ===
+g1=6325
+g2=6760
+g3=6807
+<title>Agent web client: Phone Login Error
+--- agent markers ---
+0
+--- error/notice ---
+<!-- VERSION: 2.14-730c     BUILD: 261120-1859 -->
+<!-- BROWSER: 770 x 500     1200 x 800 -->
+<!-- 0 - leads left to call in hopper -->
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+Error
+Error
+=== USER-DIAL-LOG-AFTER ===
+=== MGR-QUEUE-AFTER ===
+--------------
+SELECT user,conf_exten,extension,status,session_id FROM vicidial_live_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'session_id' in 'SELECT'
+=== AST-CORE-LOG-1214 ===
+0
+=== DONE ===
+
+--- STDERR ---
+tail: cannot open '/var/log/asterisk/full' for reading: No such file or directory
+
+--- EXIT: 0 ---

@@ -1,0 +1,8 @@
+echo '===B64JS==='
+base64 /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo '===B64TPL==='
+base64 /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '===SIZES==='
+md5sum /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+wc -c /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '===DONE180==='

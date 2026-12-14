@@ -1,0 +1,99 @@
+=== FIND-DAEMONS ===
+=== SYSCONFIG ===
+## Path:    Network/Telephony/vicidial
+## Description: ViciDial startup options
+## Type:    string
+## Default: ""
+#
+#  Location of the vicidial configuration file
+#
+VICIDIAL_CONF="/etc/astguiclient.conf"
+
+## Type:    string
+## Default: ""
+#
+#  Extra DAHDI modules to load, like voicesync, wct4xxp, etc
+#
+DAHDI_EXTRA=""
+
+## Type:    integer
+## Default: 15
+#
+#  How long to sleep between checks for network and other things to stabilize
+=== VICIDIAL-STATUS ===
+Checking status for ViciDial Telephony Server...    Asterisk has been up for System uptime: 1 day, 15 hours, 27 minutes, 53 seconds
+   Asterisk running on PID 2049
+   Asterisk Screen running on PID 2043
+   Astshell Screen running on PID 2036
+
+=== CLOAK020-EP ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Aor:  Cloak020                                           1
+      Contact:  Cloak020/sip:cloak020@69.197.176.87        601a7d6cee Avail       131.653
+   Identify:  Cloak020/Cloak020
+        Match: 69.197.176.87/32
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ accept_multiple_sdp_answers        : false
+ accountcode                        : 
+ acl                                : 
+ aggregate_mwi                      : true
+ allow                              : (ulaw)
+ allow_overlap                      : true
+ allow_subscribe                    : true
+ allow_transfer                     : true
+=== MGR-COUNT ===
+total
+0
+=== LIVE-TEST-ORIGINATE ===
+NOTE: gs103 softphone should RING now - pick up if it rings!
+=== CHANNELS-AFTER ===
+Channel                                                          Location                         State   Application(Data)             
+PJSIP/gs103-00000063                                             s@default:1                      Ringing AppDial2((Outgoing Line))     
+1 active channel
+0 active calls
+81 calls processed
+=== LOG-AFTER ===
+From: <sip:Cloak020@78.17.72.209>;tag=58d5e3ac-2dd3-4c12-826d-7079df4084fc
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=58d5e3ac-2dd3-4c12-826d-7079df4084fc
+From: <sip:Cloak020@78.17.72.209>;tag=4179a366-ae31-4204-a06d-38488a6cbfb4
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=4179a366-ae31-4204-a06d-38488a6cbfb4
+From: <sip:Cloak020@78.17.72.209>;tag=c8b67cde-1f7e-4e76-b615-d9c63c07dd10
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=c8b67cde-1f7e-4e76-b615-d9c63c07dd10
+From: <sip:Cloak020@78.17.72.209>;tag=2b59b40b-b511-461d-99d6-33411bbdc83f
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=2b59b40b-b511-461d-99d6-33411bbdc83f
+From: <sip:Cloak020@78.17.72.209>;tag=60e13ed7-ad3c-4f94-b839-098ea66a2bbc
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=60e13ed7-ad3c-4f94-b839-098ea66a2bbc
+From: <sip:Cloak020@78.17.72.209>;tag=918438df-1191-4b86-82a7-11ef78c49033
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=918438df-1191-4b86-82a7-11ef78c49033
+From: <sip:Cloak020@78.17.72.209>;tag=ed0c3247-32ca-4c27-b8df-05f2d0febb65
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=ed0c3247-32ca-4c27-b8df-05f2d0febb65
+From: <sip:Cloak020@78.17.72.209>;tag=72a8e660-2831-430f-80e7-ae95c0fd4c22
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=72a8e660-2831-430f-80e7-ae95c0fd4c22
+[2026-12-14 15:28:14.262] VERBOSE[16320] dial.c: PJSIP/gs103-00000063 is ringing
+=== DONE ===
+
+--- EXIT: 0 ---

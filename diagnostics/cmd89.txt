@@ -1,0 +1,10 @@
+echo '=== POSTS-TODAY ==='
+grep -h 'POST' /var/log/apache2/access_log 2>/dev/null | grep '14/Dec/2026' | tail -25
+echo '=== XHR-TARGET-IN-VICIDIAL ==='
+sed -n '8215,8240p' /srv/www/htdocs/agc/vicidial.php
+grep -n 'xmlhttp.open\|XMLHttpRequest' /srv/www/htdocs/agc/vicidial.php | head -8
+echo '=== ASTGUICLIENT-CONF ==='
+head -45 /etc/astguiclient.conf
+echo '=== TEST-CALL-LOGGED ==='
+mysql -ucron -p1234 asterisk -e "SELECT uniqueid,date_started,hangup_cause,dialstatus,sec_seconds,user,dialed_extension,campaign_id FROM vicidial_log ORDER BY call_date DESC LIMIT 3\G" 2>&1 | head -30
+echo '=== DONE ==='

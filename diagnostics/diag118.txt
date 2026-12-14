@@ -1,0 +1,212 @@
+=== PHP-AUTH-CHAIN-3150-3260 ===
+3:						if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+11:						if ($CBstatuses[$i] == 'Y')
+13:						if ($SELstatuses[$i] == 'Y')
+15:						if ($SALEstatuses[$i] == 'Y')
+23:				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VD_campaign' order by status limit 500;";
+24:				$rslt=mysql_to_mysqli($stmt, $link);
+25:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01011',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+26:				if ($DB) {echo "$stmt\n";}
+39:					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+47:					if ($CBstatuses[$i] == 'Y')
+49:					if ($SELstatuses[$i] == 'Y')
+51:					if ($SALEstatuses[$i] == 'Y')
+77:				$stmt="SELECT hotkey,status,status_name FROM vicidial_campaign_hotkeys WHERE selectable='Y' and status != 'NEW' and campaign_id='$VD_campaign' order by hotkey limit 9;";
+78:				$rslt=mysql_to_mysqli($stmt, $link);
+79:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01012',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+80:				if ($DB) {echo "$stmt\n";}
+95:					if ($w < 3)
+97:					if ( ($w >= 3) and ($w < 6) )
+99:					if ($w >= 6)
+108:				$stmt="SELECT park_ext,park_file_name,web_form_address,allow_closers,auto_dial_level,dial_timeout,dial_prefix,campaign_cid,campaign_vdad_exten,campaign_rec_exten,campaign_recording,campaign_rec_filename,campaign_script,get_call_launch,am_message_exten,xferconf_a_dtmf,xferconf_a_number,xferconf_b_dtmf,xferconf_b_number,alt_number_dialing,scheduled_callbacks,wrapup_seconds,wrapup_message,closer_campaigns,use_internal_dnc,allcalls_delay,omit_phone_code,agent_pause_codes_active,no_hopper_leads_logins,campaign_allow_inbound,manual_dial_list_id,default_xfer_group,xfer_groups,disable_alter_custphone,display_queue_count,manual_dial_filter,agent_clipboard_copy,use_campaign_dnc,three_way_call_cid,dial_method,three_way_dial_prefix,web_form_target,vtiger_screen_login,agent_allow_group_alias,default_group_alias,quick_transfer_button,prepopulate_transfer_preset,view_calls_in_queue,view_calls_in_queue_launch,call_requeue_button,pause_after_each_call,no_hopper_dialing,agent_dial_owner_only,agent_display_dialable_leads,web_form_address_two,agent_select_territories,crm_popup_login,crm_login_address,timer_action,timer_action_message,timer_action_seconds,start_call_url,dispo_call_url,xferconf_c_number,xferconf_d_number,xferconf_e_number,use_custom_cid,scheduled_callbacks_alert,scheduled_callbacks_count,manual_dial_override,blind_monitor_warning,blind_monitor_message,blind_monitor_filename,timer_action_destination,enable_xfer_presets,hide_xfer_number_to_dial,manual_dial_prefix,customer_3way_hangup_logging,customer_3way_hangup_seconds,customer_3way_hangup_action,ivr_park_call,manual_preview_dial,api_manual_dial,manual_dial_call_time_check,my_callback_option,per_call_notes,agent_lead_search,agent_lead_search_method,queuemetrics_phone_environment,auto_pause_precall,auto_pause_precall_code,auto_resume_precall,manual_dial_cid,custom_3way_button_transfer,callback_days_limit,disable_dispo_screen,disable_dispo_status,screen_labels,status_display_fields,pllb_grouping,pllb_grouping_limit,in_group_dial,in_group_dial_select,pause_after_next_call,owner_populate,manual_dial_lead_id,dead_max,dispo_max,pause_max,dead_max_dispo,dispo_max_dispo,max_inbound_calls,manual_dial_search_checkbox,hide_call_log_info,timer_alt_seconds,wrapup_bypass,wrapup_after_hotkey,callback_active_limit,callback_active_limit_override,comments_all_tabs,comments_dispo_screen,comments_callback_screen,qc_comment_history,show_previous_callback,clear_script,manual_dial_search_filter,web_form_address_three,manual_dial_override_field,status_display_ingroup,customer_gone_seconds,agent_display_fields,manual_dial_timeout,manual_auto_next,manual_auto_show,allow_required_fields,dead_to_dispo,agent_xfer_validation,ready_max_logout,callback_display_days,three_way_record_stop,hangup_xfer_record_start,max_inbound_calls_outcome,manual_auto_next_options,agent_screen_time_display,pause_max_dispo,script_top_dispo,routing_initiated_recordings,dead_trigger_seconds,dead_trigger_action,dead_trigger_repeat,dead_trigger_filename,scheduled_callbacks_force_dial,callback_hours_block,callback_display_days,scheduled_callbacks_timezones_container,three_way_volume_buttons,manual_dial_validation,mute_recordings,leave_vm_no_dispo,leave_vm_message_group_id,campaign_script_two,browser_alert_sound,browser_alert_volume,three_way_record_stop_exception,pause_max_exceptions,transfer_button_launch,leave_3way_start_recording,leave_3way_start_recording_exception,calls_waiting_vl_one,calls_waiting_vl_two,in_man_dial_next_ready_seconds,in_man_dial_next_ready_seconds_override,transfer_no_dispo,local_call_time,pause_max_url,agent_hide_hangup,ig_xfer_list_sort,script_tab_frame_size,user_group_script,agent_hangup_route,agent_hangup_value,agent_hangup_ig_override,show_confetti,custom_one,custom_two,custom_three,custom_four,custom_five,allow_chats,dead_stop_recording,force_per_call_notes,state_descriptions,script_tab_height,leave_3way_stop_recording,manual_minimum_ring_seconds,manual_minimum_attempt_seconds,manual_minimum_answer_seconds,sip_event_logging,stereo_recording,stereo_recording_agent,recording_dtmf_muting,hangup_again_link FROM vicidial_campaigns where campaign_id = '$VD_campaign';";
+109:				$rslt=mysql_to_mysqli($stmt, $link);
+110:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01013',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+111:				if ($DB) {echo "$stmt\n";}
+=== PHP-LOGIN-BRANCH-AREA ===
+=== PHP-4150-4230 ===
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01015',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$closer_ct = mysqli_num_rows($rslt);
+					$VARphonegroupsURL='';
+					while ($INgrpCT < $closer_ct)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$closer_groups[$INgrpCT] =$row[0];
+						$closer_group_handling[$INgrpCT] =$row[1]; // PHONE OR EMAIL OR CHAT - this is important
+						$VARingroups = "$VARingroups'$closer_groups[$INgrpCT]',";
+						$VARingroup_handlers = "$VARingroup_handlers'$closer_group_handling[$INgrpCT]',";
+						if ($row[1]=="EMAIL") // Make a list of ingroups for email handling groups, chat handling groups and one for phones, so there is no overlap
+							{
+							$VARemailgroups = "$VARemailgroups'$closer_groups[$INgrpCT]',";
+							$VARemailgroupsURL = $VARemailgroupsURL."&email_group_ids[]=$closer_groups[$INgrpCT]";
+							$EMAILgrpCT++;
+							} 
+						else if ($row[1]=="CHAT") 
+							{
+							$VARchatgroups = "$VARchatgroups'$closer_groups[$INgrpCT]',";
+							$VARchatgroupsURL = $VARchatgroupsURL."&chat_group_ids[]=$closer_groups[$INgrpCT]";
+							$CHATgrpCT++;
+							}
+						else 
+							{
+							$VARphonegroups = "$VARphonegroups'$closer_groups[$INgrpCT]',";
+							$VARphonegroupsURL = $VARphonegroupsURL."&phone_group_ids[]=$closer_groups[$INgrpCT]";
+							$PHONEgrpCT++;
+							}
+						$INgrpCT++;
+						}
+					$VARingroups = substr("$VARingroups", 0, -1); 
+					$VARingroup_handlers = substr("$VARingroup_handlers", 0, -1); 
+					$VARphonegroups = substr("$VARphonegroups", 0, -1); 
+					$VARemailgroups = substr("$VARemailgroups", 0, -1); 
+					$VARchatgroups = substr("$VARchatgroups", 0, -1); 
+					}
+				else
+					{$closer_campaigns = "''";}
+
+				$in_group_dial_display=0;
+				if ($in_group_dial != 'DISABLED')
+					{
+					$in_group_dial_display=1;
+
+					if ($in_group_dial_select == 'CAMPAIGN_SELECTED')
+						{
+						$stmt="select group_id from vicidial_inbound_groups where active = 'Y' and group_id IN($closer_campaigns) and group_id NOT IN($VD_hit_limit_ingroups) order by group_id limit 800;";
+						$rslt=mysql_to_mysqli($stmt, $link);
+							if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01076',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						if ($DB) {echo "$stmt\n";}
+						$dialcloser_ct = mysqli_num_rows($rslt);
+						while ($dialINgrpCT < $dialcloser_ct)
+							{
+							$row=mysqli_fetch_row($rslt);
+							$dial_closer_groups[$dialINgrpCT] =$row[0];
+							$VARdialingroups = "$VARdialingroups'$dial_closer_groups[$dialINgrpCT]',";
+							$dialINgrpCT++;
+							}
+						$VARdialingroups = substr("$VARdialingroups", 0, -1); 
+						}
+					if ($in_group_dial_select == 'ALL_USER_GROUP')
+						{
+						$stmt="select group_id from vicidial_inbound_groups where active = 'Y' and user_group IN('---ALL---','$VU_user_group') and group_id NOT IN($VD_hit_limit_ingroups) order by group_id limit 800;";
+						$rslt=mysql_to_mysqli($stmt, $link);
+							if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01077',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						if ($DB) {echo "$stmt\n";}
+						$dialcloser_ct = mysqli_num_rows($rslt);
+						while ($dialINgrpCT < $dialcloser_ct)
+							{
+							$row=mysqli_fetch_row($rslt);
+							$dial_closer_groups[$dialINgrpCT] =$row[0];
+							$VARdialingroups = "$VARdialingroups'$dial_closer_groups[$dialINgrpCT]',";
+							$dialINgrpCT++;
+							}
+						$VARdialingroups = substr("$VARdialingroups", 0, -1); 
+						}
+					}
+
+
+				##### gather territory listings for this agent if select territories is enabled
+=== PHP-4230-4330 ===
+				##### gather territory listings for this agent if select territories is enabled
+				$VARterritories='';
+				if ($agent_select_territories > 0)
+					{
+					$stmt="SELECT territory from vicidial_user_territories where user='$VD_login';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01062',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$territory_ct = mysqli_num_rows($rslt);
+					while ($territoryCT < $territory_ct)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$territories[$territoryCT] =$row[0];
+						$VARterritories = "$VARterritories'$territories[$territoryCT]',";
+						$territoryCT++;
+						}
+					$VARterritories = substr("$VARterritories", 0, -1); 
+					echo "<!-- $territory_ct  $territoryCT |$stmt| -->\n";
+					}
+
+				##### grab the allowable inbound groups to choose from for transfer options
+				$xfer_groups = preg_replace("/^ | -$/","",$xfer_groups);
+				$xfer_groups = preg_replace("/ /","','",$xfer_groups);
+				$xfer_groups = "'$xfer_groups'";
+				$VARxfergroups="''";
+				if ($allow_closers == 'Y')
+					{
+					$xfer_list_sortSQL = 'order by group_id';
+					if ($ig_xfer_list_sort == 'GROUP_ID_UP')		{$xfer_list_sortSQL = 'order by group_id';}
+					if ($ig_xfer_list_sort == 'GROUP_ID_DOWN')		{$xfer_list_sortSQL = 'order by group_id desc';}
+					if ($ig_xfer_list_sort == 'GROUP_NAME_UP')		{$xfer_list_sortSQL = 'order by group_name';}
+					if ($ig_xfer_list_sort == 'GROUP_NAME_DOWN')	{$xfer_list_sortSQL = 'order by group_name desc';}
+					if ($ig_xfer_list_sort == 'PRIORITY_UP')		{$xfer_list_sortSQL = 'order by queue_priority';}
+					if ($ig_xfer_list_sort == 'PRIORITY_DOWN')		{$xfer_list_sortSQL = 'order by queue_priority desc';}
+					$VARxfergroups='';
+					$stmt="SELECT group_id,group_name,xfer_talk_minimum,xfer_talk_minimum_sec from vicidial_inbound_groups where active = 'Y' and group_id IN($xfer_groups) $xfer_list_sortSQL limit 800;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01016',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$xfer_ct = mysqli_num_rows($rslt);
+					$XFgrpCT=0;
+					while ($XFgrpCT < $xfer_ct)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$temp_xfer_talk_minimum =		$row[2];
+						$temp_xfer_talk_minimum_sec =	$row[3];
+						if (!preg_match("/ENABLED/",$temp_xfer_talk_minimum))
+							{$temp_xfer_talk_minimum_sec=0;}
+						$VARxfergroups = "$VARxfergroups'$row[0]',";
+						$VARxfergroupsnames = "$VARxfergroupsnames'$row[1]',";
+						$VARxfergroupstalkminsec = "$VARxfergroupstalkminsec'$temp_xfer_talk_minimum_sec',";
+						if ($row[0] == "$default_xfer_group") {$default_xfer_group_name = $row[1];}
+						$XFgrpCT++;
+						}
+					$VARxfergroups = substr("$VARxfergroups", 0, -1); 
+					$VARxfergroupsnames = substr("$VARxfergroupsnames", 0, -1); 
+					$VARxfergroupstalkminsec = substr("$VARxfergroupstalkminsec", 0, -1); 
+					}
+
+				if (preg_match('/Y/',$agent_allow_group_alias))
+					{
+					##### grab the active group aliases
+					$stmt="SELECT group_alias_id,group_alias_name,caller_id_number FROM groups_alias WHERE active='Y' $LOGadmin_viewable_groupsSQL order by group_alias_id limit 1000;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01054',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$VD_group_aliases = mysqli_num_rows($rslt);
+					$j=0;
+					while ($j < $VD_group_aliases)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$group_alias_id[$i] =	$row[0];
+						$group_alias_name[$i] = $row[1];
+						$caller_id_number[$i] = $row[2];
+						$VARgroup_alias_ids = "$VARgroup_alias_ids'$group_alias_id[$i]',";
+						$VARgroup_alias_names = "$VARgroup_alias_names'$group_alias_name[$i]',";
+						$VARcaller_id_numbers = "$VARcaller_id_numbers'$caller_id_number[$i]',";
+						$i++;
+						$j++;
+						}
+					$VD_group_aliases_ct = ($VD_group_aliases_ct+$VD_group_aliases);
+					$VARgroup_alias_ids = substr("$VARgroup_alias_ids", 0, -1); 
+					$VARgroup_alias_names = substr("$VARgroup_alias_names", 0, -1); 
+					$VARcaller_id_numbers = substr("$VARcaller_id_numbers", 0, -1); 
+					}
+
+				##### grab the number of leads in the hopper for this campaign
+				$stmt="SELECT count(*) FROM vicidial_hopper where campaign_id = '$VD_campaign' and status='READY';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01017',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$row=mysqli_fetch_row($rslt);
+				$campaign_leads_to_call = $row[0];
+				echo "<!-- $campaign_leads_to_call - leads left to call in hopper -->\n";
+				}
+			else
+				{
+				$VDloginDISPLAY=1;
+                $VDdisplayMESSAGE = _QXZ("Campaign not active, please try again")."<br />";
+				}
+			}
+=== DONE ===
+
+--- EXIT: 0 ---

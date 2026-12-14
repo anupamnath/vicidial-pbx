@@ -1,0 +1,9 @@
+echo '=== GS103 CONTACT ==='
+timeout 20 asterisk -rx "pjsip show contacts" 2>/dev/null | grep -iE 'gs10'
+echo '=== LAST INVITE LINES ==='
+timeout 30 grep -n 'INVITE sip' /var/log/asterisk/messages | tail -6
+echo '=== TAIL 40 ==='
+timeout 15 tail -40 /var/log/asterisk/messages
+echo '=== 8089 ==='
+ss -ltnp | grep 8089
+echo '=== DONE ==='

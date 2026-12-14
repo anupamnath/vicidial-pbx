@@ -1,0 +1,7 @@
+echo '=== CHANNELS NOW ==='
+timeout 15 asterisk -rx "core show channels concise" 2>/dev/null
+echo '=== LAST 4 INVITE LINES ==='
+timeout 30 grep -n 'INVITE sip' /var/log/asterisk/messages | tail -4
+echo '=== FILTERED TAIL (call flow) ==='
+tail -600 /var/log/asterisk/messages | grep -E 'INVITE|SIP/2.0 [0-9]|Dial|ungup|Cause|gs103|Cloak020|riginat|AGI|ringing' | grep -v 'OPTIONS' | tail -50
+echo '=== DONE ==='

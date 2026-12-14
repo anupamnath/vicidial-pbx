@@ -1,0 +1,37 @@
+=== FIX: pjsip wizard conf Vici1xx! -> Vici1xx ===
+19:inbound_auth/password=Vici103
+61:inbound_auth/password=Vici104
+106:inbound_auth/password=Vici105
+148:inbound_auth/password=Vici106
+190:inbound_auth/password=Vici107
+232:inbound_auth/password=Vici108
+274:inbound_auth/password=Vici109
+316:inbound_auth/password=Vici110
+358:inbound_auth/password=Vici111
+400:inbound_auth/password=Vici112
+442:inbound_auth/password=Vici113
+484:inbound_auth/password=Vici114
+=== RELOAD ===
+Module 'res_pjsip.so' reloaded successfully.
+=== CONTACTS ===
+  Contact:  gs103/sip:guevsl0v@106.222.227.209:16858;trans 2d456b2a24 NonQual         nan
+=== VICIPHONE-URL-PASSWORD (should be Vici103) ===
+http=200
+=== FINAL-LOGIN-VERIFY ===
+agent-stage http=200 size=976048
+<title>Agent web client</title>
+SendManualDial => 12
+NeWManuaLDiaLBox => 11
+no leads in the hopper => 0
+Phone Login Error => 0
+Logout => 73
+=== STATE ===
+user	campaign_id	status	conf_exten	extension
+1003	9001	PAUSED	8600051	PJSIP/gs103
+user_log_id	user	event	campaign_id	event_date
+7	1003	LOGIN	9001	2026-12-14 16:03:03
+6	1003	LOGIN	9001	2026-12-14 16:00:08
+5	1003	LOGIN	9001	2026-12-14 16:00:08
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,57 @@
+=== FIX-HOPPER-LEAD_ID ===
+Field	Type	Null	Key	Default	Extra
+list_id	bigint(14) unsigned	NO	PRI	NULL	
+list_name	varchar(30)	YES		NULL	
+campaign_id	varchar(8)	YES		NULL	
+active	enum('Y','N')	YES		NULL	
+list_description	varchar(255)	YES		NULL	
+list_changedate	datetime	YES		NULL	
+list_lastcalldate	datetime	YES		NULL	
+list_entry_id=
+hopper_id	lead_id	campaign_id	status	list_id
+1	0	9001	READY	998
+=== LOGOUT-STALE-AGENT ===
+=== RELOGIN ===
+agent-stage http=200
+-- f2 size: 976048
+<title>Agent web client</title>
+SendManualDial => 12
+NeWManuaLDiaLBox => 11
+no leads in the hopper => 0
+Sorry => 0
+Logout => 73
+=== SIMULATE MANUAL DIAL (agent_call) ===
+conf hint: conf_exten = session_id;
+http=302
+-- g1 size: 259
+<title>302 Found</title>
+=== MANAGER-QUEUE ===
+--------------
+SELECT uniqueid,action,carrier,cid_num,dest,dial_number,status,created,modified FROM vicidial_manager ORDER BY created DESC LIMIT 8
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'carrier' in 'SELECT'
+=== ASTERISK-ORIGIMATE ===
+cdr-csv
+cdr-custom
+cel-custom
+messages
+messages.2026-11-25---160537.xz
+messages.2026-11-25---163510.xz
+messages.2026-11-25---173035.xz
+messages.2026-12-08---053208.xz
+queue_log
+queue_log.xz
+=== LIVE-AGENTS-FINAL ===
+user	campaign_id	status	conf_exten	extension
+1003	9001	PAUSED	8600051	PJSIP/gs103
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT list_entry_id FROM vicidial_lists WHERE list_id='998' LIMIT 1
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'list_entry_id' in 'SELECT'
+
+--- EXIT: 0 ---

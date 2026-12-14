@@ -1,0 +1,25 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== PS-SANITY ==='
+ps -ef | head -5
+echo '=== CRON-DAEMONS ==='
+ps -ef | grep -iE 'sendcron|listencron|updater|hopper|auto_dial' | grep -v grep
+echo '=== INIT-STATUS ==='
+for s in vicidial_sendcron vicidial_listencron vicidial_server_updater asterisk httpd mysql; do
+  printf '%s: ' "$s"; /etc/init.d/$s status 2>&1 | head -1
+done
+echo '=== ALIGN-PJSIP-PASS ==='
+grep -rn 'Vici103' /etc/asterisk/pjsip.conf /etc/asterisk/pjsip_custom_endpoints.conf /etc/asterisk/sip.conf 2>/dev/null | head -10
+sed -i 's/inbound_auth\/password=Vici103!/inbound_auth\/password=Vici103/g; s/inbound_auth\/password=Vici104!/inbound_auth\/password=Vici104/g; s/inbound_auth\/password=Vici105!/inbound_auth\/password=Vici105/g' /etc/asterisk/pjsip.conf /etc/asterisk/pjsip_custom_endpoints.conf 2>/dev/null
+grep -rn 'inbound_auth/password=Vici' /etc/asterisk/*.conf 2>/dev/null | head -14
+echo '=== RELOAD-PJSIP ==='
+asterisk -rx "module reload res_pjsip.so" 2>&1 | head -3
+echo '=== VICIPHONE-URL-CHECK ==='
+curl -s -k "http://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5" -o /dev/null -w "http=%{http_code}\n"
+echo '=== FINAL-STATE ==='
+$M -e "SELECT login,pass,active,server_ip FROM phones WHERE login='gs103';"
+$M -e "SELECT user,phone_login,phone_pass,agentcall_manual FROM vicidial_users WHERE user='1003';"
+$M -e "SELECT campaign_id,no_hopper_leads_logins,manual_dial_override,manual_dial_list_id,dial_prefix FROM vicidial_campaigns WHERE campaign_id='9001';"
+$M -e "SELECT hopper_id,lead_id,campaign_id,status,list_id FROM vicidial_hopper;"
+$M -e "SELECT user,campaign_id,status,conf_exten,extension FROM vicidial_live_agents;"
+echo '=== DONE ==='

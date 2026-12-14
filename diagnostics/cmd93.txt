@@ -1,0 +1,12 @@
+cd /tmp
+echo '=== INPUTS ==='
+grep -oE '<input[^>]*>' s1.html | head -25
+echo '=== LOGIN-SUBMIT-FN ==='
+grep -n -B2 -A25 'function login_submit' s1.html | head -60
+echo '=== SELECTS ==='
+grep -oE '<select[^>]*>' s1.html | head -5
+echo '=== HIDDEN-VALUES ==='
+grep -oE 'LOGINvar[A-Z]+"[^>]*value="[^"]*"' s1.html | head -10
+echo '=== SCRIPT-SRC ==='
+grep -oE '<script[^>]*src="[^"]*"' s1.html | head -10
+echo '=== DONE ==='

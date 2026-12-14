@@ -1,0 +1,82 @@
+=== PHP-1833-1885 ===
+	if ( (strlen($VD_login)<2) or (strlen($VD_pass)<2) or (strlen($VD_campaign)<2) )
+		{
+		$VDloginDISPLAY=1;
+		}
+	else
+		{
+		$auth=0;
+		$auth_message = user_authorization($VD_login,$VD_pass,'',1,0,1,0,'vicidial');
+		if (preg_match("/^GOOD/",$auth_message))
+			{
+			$auth=1;
+			$pass_hash = preg_replace("/GOOD\|/",'',$auth_message);
+			}
+		# case-sensitive check for user
+		if($auth>0)
+			{
+			if ($VD_login != "$VUuser") 
+				{
+				$auth=0;
+				$auth_message='ERRCASE';
+				}
+			}
+		# check for campaign max agents
+		if($auth>0)
+			{
+			if ($SSmax_logged_in_agents > 0) 
+				{
+				$stmt="SELECT max_logged_in_agents from vicidial_campaigns where campaign_id='$VD_campaign' $LOGallowed_campaignsSQL;";
+				if ($non_latin > 0) {$rslt=mysql_to_mysqli("SET NAMES 'UTF8'", $link);}
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01099',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$camps_to_print = mysqli_num_rows($rslt);
+				if ($camps_to_print > 0) 
+					{
+					$max_logged_in_agents=999999999;
+					$rowx=mysqli_fetch_row($rslt);
+					$rowx[0]=preg_replace("/[^0-9]/","",$rowx[0]);
+					if (strlen($rowx[0]) > 0)
+						{$max_logged_in_agents = $rowx[0];}
+
+					$stmt = "SELECT count(*) FROM vicidial_live_agents where campaign_id='$VD_campaign' and user!='$VD_login';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01100',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$mvla_ct = mysqli_num_rows($rslt);
+					if ($mvla_ct > 0)
+						{
+						$rowx=mysqli_fetch_row($rslt);
+						$vla_camp_agents =	$rowx[0];
+						}
+
+					if ( ($max_logged_in_agents <= $vla_camp_agents) and ($max_logged_in_agents > 0) )
+						{
+=== USER-AUTHORIZE-FIND ===
+/srv/www/htdocs/agc/functions.php:85:function user_authorization($user,$pass,$user_option,$user_update,$bcrypt,$return_hash,$api_call,$source, $DB=0)
+=== FRESH-LOGIN-DB ===
+g1=6325
+g2=6756
+2
+<title>Agent web client
+<title>Agent web client: Campaign Login
+--- comments with DB traces ---
+<!-- VERSION: 2.14-730c     BUILD: 261120-1859 -->
+<!-- BROWSER: 770 x 500     1200 x 800 -->
+<!-- 0 - leads left to call in hopper -->
+<!-- server query: |SELECT count(*) from phones,servers where login='gs103' and pass='Vici103' and phones.active = 'Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';| -->
+<!-- ASTERISK 13 VOLUME CONTROLS DISABLED:  |18.26.1-vici(18)|1|0| -->
+<!-- CAMPAIGN DEFAULT PARKING: |8301|park| -->
+<!-- CAMPAIGN DEFAULT WEB FORM:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN DEFAULT WEB FORM 2:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN DEFAULT WEB FORM 3:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN ALLOWS CLOSERS:    |1| -->
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+--- query/echo lines ---
+112:<!-- server query: |SELECT count(*) from phones,servers where login='gs103' and pass='Vici103' and phones.active = 'Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';| -->
+=== AUTH-ENTRIES-FILE ===
+-rwxrwxrwx 1 root root 56 Dec 14 15:46 /srv/www/htdocs/agc/vicidial_auth_entries.txt
+vdweb|GOOD|Mon, 14 Dec 2026 15:46:20 +0000|curl/8.14.1|
+=== DONE ===
+
+--- EXIT: 0 ---

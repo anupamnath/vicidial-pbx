@@ -1,0 +1,27 @@
+=== MANAGER-QUEUE ===
+=== VICIDIAL-SERVICE ===
+# /usr/lib/systemd/system/vicidial.service
+[Unit]
+Description=ViciDial Telephony Server
+Documentation=https://www.vicidial.org
+Wants=nss-lookup.target
+Wants=network-online.target
+# MariaDB is only ORDERED before ViciDial, never pulled in: when the local
+# database is enabled it starts first; when it is not, starting ViciDial no
+# longer starts it as a side effect.
+After=network-online.target nss-lookup.target mariadb.service
+Requires=network.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/sysconfig/vicidial
+ExecStart=/usr/bin/vicidial start
+ExecStop=/usr/bin/vicidial stop
+ExecReload=/usr/bin/vicidial reload
+TimeoutStartSec=300
+=== DAEMON-BINARIES ===
+=== ASTGUICLIENT-CONF ===
+=== DONE ===
+
+--- EXIT: 0 ---

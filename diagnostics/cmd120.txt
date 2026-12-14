@@ -1,0 +1,16 @@
+cd /tmp
+echo '=== PHP-1012-1016-CONTEXT ==='
+sed -n '1012,1017p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3845-3860 ==='
+sed -n '3845,3860p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-2350-2360 ==='
+sed -n '2350,2360p' /srv/www/htdocs/agc/vicidial.php
+echo '=== AGENTCALL-MANUAL-FIND ==='
+grep -n 'agentcall_manual' /srv/www/htdocs/agc/vicidial.php | head -20
+echo '=== PHP-2820-2870 ==='
+sed -n '2820,2870p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3590-3640 ==='
+sed -n '3590,3640p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3720-3770 ==='
+sed -n '3720,3770p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

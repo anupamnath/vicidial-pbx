@@ -1,0 +1,11 @@
+cd /tmp
+echo '=== CAMPAIGN-SETTINGS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,dial_method,manual_dial_override,manual_dial_prefix,manual_preview_dial,api_manual_dial,manual_dial_list_id,dial_prefix,server_ip,campaign_cid FROM vicidial_campaigns WHERE campaign_id='9001'\G"
+echo '=== SIPSAK-CONF ==='
+grep -inE 'sipsak|phone_login_prefix|SIPSAK' /etc/astguiclient.conf 2>/dev/null
+grep -rn 'SIPSAK_prefix' /srv/www/htdocs/agc/vicidial.php 2>/dev/null | grep -v 'echo\|sending' | head -8
+echo '=== SIPSAK-BIN ==='
+which sipsak 2>&1
+echo '=== LOGIN-FAIL-PHP-CODE ==='
+sed -n '5090,5160p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

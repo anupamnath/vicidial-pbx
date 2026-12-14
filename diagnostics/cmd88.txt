@@ -1,0 +1,14 @@
+echo '=== TEST-CHANNEL-LIFECYCLE ==='
+grep -a 'gs103-00000063' /var/log/asterisk/messages | grep -a 'pbx\|Dial\|Answer\|Hangup\|ringing\|CHANS' | tail -20
+echo '=== CHANNELS-NOW ==='
+asterisk -rx 'core show channels' | head -8
+echo '=== ASTGUICLIENT-CONF ==='
+ls -la /etc/astguiclient.conf 2>/dev/null
+grep -E 'SERVER_IP|PHONE_EXTEN|LISTEN_IP|VDAD' /etc/astguiclient.conf 2>/dev/null | head -8
+echo '=== VICIDIAL-SCRIPT-DAEMONS ==='
+grep -nE 'vdad|vdlaf|viplaf|vmplaf' /usr/bin/vicidial 2>/dev/null | head -15
+ls /usr/share/astguiclient/ 2>/dev/null | grep -iE 'vdad|vdlaf|viplaf|vmplaf' | head -10
+echo '=== APACHE-TODAY-USERIP ==='
+ls /var/log/apache2/ 2>/dev/null | head; ls /var/log/httpd/ 2>/dev/null | head
+grep -h '106.222.227.209' /var/log/apache2/access_log /var/log/httpd/access_log 2>/dev/null | grep '14/Dec/2026:1[3-6]' | grep -E 'POST|vicidial.php|agc' | tail -30
+echo '=== DONE ==='

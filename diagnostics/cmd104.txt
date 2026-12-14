@@ -1,0 +1,14 @@
+cd /tmp
+echo '=== PHONE-QUERY-CODE ==='
+grep -n 'active_agent_login_server\|count(\*) from phones' /srv/www/htdocs/agc/vicidial.php | head -10
+echo '=== PHP-CHECK-SIMULATED ==='
+mysql -ucron -p1234 asterisk -e "SELECT count(*) as login_ok FROM phones,servers where login='gs103' and pass='Vici103' and phones.active = 'Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';"
+echo '--- with real pass ---'
+mysql -ucron -p1234 asterisk -e "SELECT count(*) as login_ok FROM phones,servers where login='gs103' and pass='Vici103!' and phones.active='Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';"
+echo '=== PHONE-ROW-FULL ==='
+mysql -ucron -p1234 asterisk -e "SELECT login,pass,active,server_ip,phone_id FROM phones WHERE login='gs103';"
+echo '=== SERVERS-ROW ==='
+mysql -ucron -p1234 asterisk -e "SELECT server_ip,active_agent_login_server,active_agent_phone,active_phone_port FROM servers;"
+echo '=== LOGIN-VALIDATE-CODE-1600-1700 ==='
+sed -n '1600,1700p' /srv/www/htdocs/agc/vicidial.php | grep -n 'phone\|pass\|login' | head -30
+echo '=== DONE ==='

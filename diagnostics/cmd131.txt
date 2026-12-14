@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== PHP-3036-3060 ==='
+sed -n '3036,3060p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-2140-2158 ==='
+sed -n '2140,2158p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-2530-2545 ==='
+sed -n '2530,2545p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

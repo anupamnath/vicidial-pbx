@@ -1,0 +1,10 @@
+cd /tmp
+echo '=== PHP-AUTH-CHAIN-3150-3260 ==='
+sed -n '3150,3260p' /srv/www/htdocs/agc/vicidial.php | grep -n 'auth\|stmt\|if \|else' | head -60
+echo '=== PHP-LOGIN-BRANCH-AREA ==='
+awk 'NR>=3300 && NR<=3480 && (/authphone/ || /authuser/ || /no_hopper_leads_logins/ || /agentcall/)' /srv/www/htdocs/agc/vicidial.php | head -30
+echo '=== PHP-4150-4230 ==='
+sed -n '4150,4230p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-4230-4330 ==='
+sed -n '4230,4330p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

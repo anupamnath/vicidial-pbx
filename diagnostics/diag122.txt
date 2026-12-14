@@ -1,0 +1,234 @@
+=== PHP-3250-3345 ===
+					$w++;
+					}
+				$HKhotkeys = substr("$HKhotkeys", 0, -1); 
+				$HKstatuses = substr("$HKstatuses", 0, -1); 
+				$HKstatusnames = substr("$HKstatusnames", 0, -1); 
+
+				##### grab the campaign settings
+				$stmt="SELECT park_ext,park_file_name,web_form_address,allow_closers,auto_dial_level,dial_timeout,dial_prefix,campaign_cid,campaign_vdad_exten,campaign_rec_exten,campaign_recording,campaign_rec_filename,campaign_script,get_call_launch,am_message_exten,xferconf_a_dtmf,xferconf_a_number,xferconf_b_dtmf,xferconf_b_number,alt_number_dialing,scheduled_callbacks,wrapup_seconds,wrapup_message,closer_campaigns,use_internal_dnc,allcalls_delay,omit_phone_code,agent_pause_codes_active,no_hopper_leads_logins,campaign_allow_inbound,manual_dial_list_id,default_xfer_group,xfer_groups,disable_alter_custphone,display_queue_count,manual_dial_filter,agent_clipboard_copy,use_campaign_dnc,three_way_call_cid,dial_method,three_way_dial_prefix,web_form_target,vtiger_screen_login,agent_allow_group_alias,default_group_alias,quick_transfer_button,prepopulate_transfer_preset,view_calls_in_queue,view_calls_in_queue_launch,call_requeue_button,pause_after_each_call,no_hopper_dialing,agent_dial_owner_only,agent_display_dialable_leads,web_form_address_two,agent_select_territories,crm_popup_login,crm_login_address,timer_action,timer_action_message,timer_action_seconds,start_call_url,dispo_call_url,xferconf_c_number,xferconf_d_number,xferconf_e_number,use_custom_cid,scheduled_callbacks_alert,scheduled_callbacks_count,manual_dial_override,blind_monitor_warning,blind_monitor_message,blind_monitor_filename,timer_action_destination,enable_xfer_presets,hide_xfer_number_to_dial,manual_dial_prefix,customer_3way_hangup_logging,customer_3way_hangup_seconds,customer_3way_hangup_action,ivr_park_call,manual_preview_dial,api_manual_dial,manual_dial_call_time_check,my_callback_option,per_call_notes,agent_lead_search,agent_lead_search_method,queuemetrics_phone_environment,auto_pause_precall,auto_pause_precall_code,auto_resume_precall,manual_dial_cid,custom_3way_button_transfer,callback_days_limit,disable_dispo_screen,disable_dispo_status,screen_labels,status_display_fields,pllb_grouping,pllb_grouping_limit,in_group_dial,in_group_dial_select,pause_after_next_call,owner_populate,manual_dial_lead_id,dead_max,dispo_max,pause_max,dead_max_dispo,dispo_max_dispo,max_inbound_calls,manual_dial_search_checkbox,hide_call_log_info,timer_alt_seconds,wrapup_bypass,wrapup_after_hotkey,callback_active_limit,callback_active_limit_override,comments_all_tabs,comments_dispo_screen,comments_callback_screen,qc_comment_history,show_previous_callback,clear_script,manual_dial_search_filter,web_form_address_three,manual_dial_override_field,status_display_ingroup,customer_gone_seconds,agent_display_fields,manual_dial_timeout,manual_auto_next,manual_auto_show,allow_required_fields,dead_to_dispo,agent_xfer_validation,ready_max_logout,callback_display_days,three_way_record_stop,hangup_xfer_record_start,max_inbound_calls_outcome,manual_auto_next_options,agent_screen_time_display,pause_max_dispo,script_top_dispo,routing_initiated_recordings,dead_trigger_seconds,dead_trigger_action,dead_trigger_repeat,dead_trigger_filename,scheduled_callbacks_force_dial,callback_hours_block,callback_display_days,scheduled_callbacks_timezones_container,three_way_volume_buttons,manual_dial_validation,mute_recordings,leave_vm_no_dispo,leave_vm_message_group_id,campaign_script_two,browser_alert_sound,browser_alert_volume,three_way_record_stop_exception,pause_max_exceptions,transfer_button_launch,leave_3way_start_recording,leave_3way_start_recording_exception,calls_waiting_vl_one,calls_waiting_vl_two,in_man_dial_next_ready_seconds,in_man_dial_next_ready_seconds_override,transfer_no_dispo,local_call_time,pause_max_url,agent_hide_hangup,ig_xfer_list_sort,script_tab_frame_size,user_group_script,agent_hangup_route,agent_hangup_value,agent_hangup_ig_override,show_confetti,custom_one,custom_two,custom_three,custom_four,custom_five,allow_chats,dead_stop_recording,force_per_call_notes,state_descriptions,script_tab_height,leave_3way_stop_recording,manual_minimum_ring_seconds,manual_minimum_attempt_seconds,manual_minimum_answer_seconds,sip_event_logging,stereo_recording,stereo_recording_agent,recording_dtmf_muting,hangup_again_link FROM vicidial_campaigns where campaign_id = '$VD_campaign';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01013',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$row=mysqli_fetch_row($rslt);
+				$park_ext =					$row[0];
+				$park_file_name =			$row[1];
+				$web_form_address =			stripslashes($row[2]);
+				$allow_closers =			$row[3];
+				$auto_dial_level =			$row[4];
+				$dial_timeout =				$row[5];
+				$dial_prefix =				$row[6];
+				$campaign_cid =				$row[7];
+				$campaign_vdad_exten =		$row[8];
+				$campaign_rec_exten =		$row[9];
+				$campaign_recording =		$row[10];
+				$campaign_rec_filename =	$row[11];
+				$campaign_script =			$row[12];
+				$get_call_launch =			$row[13];
+				$campaign_am_message_exten = '8320';
+				$xferconf_a_dtmf =			$row[15];
+				$xferconf_a_number =		$row[16];
+				$xferconf_b_dtmf =			$row[17];
+				$xferconf_b_number =		$row[18];
+				$alt_number_dialing =		$row[19];
+				$VC_scheduled_callbacks =	$row[20];
+				$wrapup_seconds =			$row[21];
+				$wrapup_message =			$row[22];
+				$closer_campaigns =			$row[23];
+				$use_internal_dnc =			$row[24];
+				$allcalls_delay =			$row[25];
+				$omit_phone_code =			$row[26];
+				$agent_pause_codes_active =	$row[27];
+				$no_hopper_leads_logins =	$row[28];
+				$campaign_allow_inbound =	$row[29];
+				$manual_dial_list_id =		$row[30];
+				$default_xfer_group =		$row[31];
+				$xfer_groups =				$row[32];
+				$disable_alter_custphone =	$row[33];
+				$display_queue_count =		$row[34];
+				$manual_dial_filter =		$row[35];
+				$CopY_tO_ClipboarD =		$row[36];
+				$use_campaign_dnc =			$row[37];
+				$three_way_call_cid =		$row[38];
+				$dial_method =				$row[39];
+				$three_way_dial_prefix =	$row[40];
+				$web_form_target =			$row[41];
+				$vtiger_screen_login =		$row[42];
+				$agent_allow_group_alias =	$row[43];
+				$default_group_alias =		$row[44];
+				$quick_transfer_button =	$row[45];
+				$prepopulate_transfer_preset = $row[46];
+				$view_calls_in_queue =		$row[47];
+				$view_calls_in_queue_launch = $row[48];
+				$call_requeue_button =		$row[49];
+				$pause_after_each_call =	$row[50];
+				$no_hopper_dialing =		$row[51];
+				$agent_dial_owner_only =	$row[52];
+				$agent_display_dialable_leads = $row[53];
+				$web_form_address_two =		$row[54];
+				$agent_select_territories = $row[55];
+				$crm_popup_login =			$row[56];
+				$crm_login_address =		$row[57];
+				$timer_action =				$row[58];
+				$timer_action_message =		$row[59];
+				$timer_action_seconds =		$row[60];
+				$start_call_url =			$row[61];
+				$dispo_call_url =			$row[62];
+				$xferconf_c_number =		$row[63];
+				$xferconf_d_number =		$row[64];
+				$xferconf_e_number =		$row[65];
+				$use_custom_cid =			$row[66];
+				$scheduled_callbacks_alert = $row[67];
+				$scheduled_callbacks_count = $row[68];
+				$manual_dial_override =		$row[69];
+				$blind_monitor_warning =	$row[70];
+				$blind_monitor_message =	$row[71];
+				$blind_monitor_filename =	$row[72];
+				$timer_action_destination =	$row[73];
+				$enable_xfer_presets =		$row[74];
+				$hide_xfer_number_to_dial =	$row[75];
+				$manual_dial_prefix =		$row[76];
+				$customer_3way_hangup_logging =	$row[77];
+				$customer_3way_hangup_seconds =	$row[78];
+				$customer_3way_hangup_action =	$row[79];
+				$ivr_park_call =			$row[80];
+				$manual_preview_dial =		$row[81];
+				$api_manual_dial =			$row[82];
+				$manual_dial_call_time_check = $row[83];
+=== PHP-3345-3445 ===
+				$manual_dial_call_time_check = $row[83];
+				$my_callback_option =		$row[84];
+				$per_call_notes = 			$row[85];
+				$agent_lead_search =		$row[86];
+				$agent_lead_search_method = $row[87];
+				$qm_phone_environment =		$row[88];
+				$auto_pause_precall =		$row[89];
+				$auto_pause_precall_code =	$row[90];
+				$auto_resume_precall =		$row[91];
+				$manual_dial_cid =			$row[92];
+				$custom_3way_button_transfer =	$row[93];
+				$callback_days_limit =		$row[94];
+				$disable_dispo_screen =		$row[95];
+				$disable_dispo_status =		$row[96];
+				$screen_labels =			$row[97];
+				$status_display_fields =	$row[98];
+				$pllb_grouping =			$row[99];
+				$pllb_grouping_limit =		$row[100];
+				$in_group_dial =			$row[101];
+				$in_group_dial_select =		$row[102];
+				$pause_after_next_call =	$row[103];
+				$owner_populate =			$row[104];
+				$manual_dial_lead_id =		$row[105];
+				$dead_max =					$row[106];
+				$dispo_max =				$row[107];
+				$pause_max =				$row[108];
+				$dead_max_dispo =			$row[109];
+				$dispo_max_dispo =			$row[110];
+				$CP_max_inbound_calls =		$row[111];
+				$manual_dial_search_checkbox =	$row[112];
+				$hide_call_log_info =		$row[113];
+				$timer_alt_seconds =		$row[114];
+				$wrapup_bypass =			$row[115];
+				$wrapup_after_hotkey =		$row[116];
+				$callback_active_limit =	$row[117];
+				$callback_active_limit_override = $row[118];
+				$comments_all_tabs =		$row[119];
+				$comments_dispo_screen =	$row[120];
+				$comments_callback_screen =	$row[121];
+				$qc_comment_history =		$row[122];
+				$show_previous_callback =	$row[123];
+				$clear_script =				$row[124];
+				$manual_dial_search_filter =$row[125];
+				$web_form_address_three =	$row[126];
+				$manual_dial_override_field=$row[127];
+				$status_display_ingroup =	$row[128];
+				$customer_gone_seconds =	$row[129];
+				$agent_display_fields =		$row[130];
+				$manual_dial_timeout =		$row[131];
+				$manual_auto_next =			$row[132];
+				$manual_auto_show =			$row[133];
+				$allow_required_fields =	$row[134];
+				$dead_to_dispo =			$row[135];
+				$agent_xfer_validation =	$row[136];
+				$ready_max_logout =			$row[137];
+				$callback_display_days =	$row[138];
+				$three_way_record_stop =	$row[139];
+				$hangup_xfer_record_start =	$row[140];
+				$max_inbound_calls_outcome= $row[141];
+				$manual_auto_next_options = $row[142];
+				$agent_screen_time_display= $row[143];
+				$pause_max_dispo =			$row[144];
+				$script_top_dispo =			$row[145];
+				$routing_initiated_recording=$row[146];
+				$dead_trigger_seconds =		$row[147];
+				$dead_trigger_action =		$row[148];
+				$dead_trigger_repeat =		$row[149];
+				$dead_trigger_filename =	$row[150];
+				$scheduled_callbacks_force_dial = $row[151];
+				$callback_hours_block =		$row[152];
+				$callback_display_days =	$row[153];
+				$scheduled_callbacks_timezones_container = $row[154];
+				$three_way_volume_buttons = $row[155];
+				$manual_dial_validation =	$row[156];
+				$mute_recordings =			$row[157];
+				$leave_vm_no_dispo =		$row[158];
+				$leave_vm_message_group_id = $row[159];
+				$campaign_script_two =		$row[160];
+				$browser_alert_sound =		$row[161];
+				$browser_alert_volume =		$row[162];
+				$three_way_record_stop_exception = $row[163];
+				$pause_max_exceptions =		$row[164];
+				$transfer_button_launch =	$row[165];
+				$leave_3way_start_recording = $row[166];
+				$leave_3way_start_recording_exception = $row[167];
+				$calls_waiting_vl_one = $row[168];
+				$calls_waiting_vl_two = $row[169];
+				$in_man_dial_next_ready_seconds = $row[170];
+				$in_man_dial_next_ready_seconds_override = $row[171];
+				$transfer_no_dispo =		$row[172];
+				$local_call_time =			$row[173];
+				$pause_max_url =			$row[174];
+				$agent_hide_hangup =		$row[175];
+				$ig_xfer_list_sort =		$row[176];
+				$script_tab_frame_size =	$row[177];
+				$user_group_script =		$row[178];
+				$agent_hangup_route =		$row[179];
+				$agent_hangup_value =		$row[180];
+				$agent_hangup_ig_override =	$row[181];
+				$show_confetti =			$row[182];
+				$camp_custom_one =			$row[183];
+=== PHP-3445-3590-CONDENSED ===
+49:				if ( (!preg_match("/DISABLED/",$VU_manual_dial_lead_id)) and (strlen($VU_manual_dial_lead_id) > 0) )
+51:					echo "<!-- manual_dial_lead_id user override: |$manual_dial_lead_id($VU_manual_dial_lead_id)| -->\n";
+55:				if ($SSstereo_recording < 1) {$stereo_recording='DISABLED';   $stereo_recording_agent='NEVER';}
+57:				if ( ($manual_minimum_ring_seconds > 0) and ($SSsip_event_logging < 1) )
+59:					echo "<!-- manual_minimum_ring_seconds DISABLED: |$manual_minimum_ring_seconds($SSsip_event_logging)| -->\n";
+62:				if ( ($manual_dial_timeout < 1) or (strlen($manual_dial_timeout) < 1) )
+64:				if ($manual_dial_timeout > 0)
+66:					if ($manual_minimum_ring_seconds >= $manual_dial_timeout)
+69:						echo "<!-- manual_minimum_ring_seconds OVERRIDE: |$manual_minimum_ring_seconds($manual_dial_timeout)| -->\n";
+71:					if ($manual_minimum_attempt_seconds >= $manual_dial_timeout)
+74:						echo "<!-- manual_minimum_attempt_seconds OVERRIDE: |$manual_minimum_attempt_seconds($manual_dial_timeout)| -->\n";
+79:				if ( ($state_descriptions != '---DISABLED---') and (strlen($state_descriptions) > 0) )
+81:					$stmt="SELECT container_entry FROM vicidial_settings_containers WHERE container_id='$state_descriptions';";
+83:							if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01107',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+84:					if ($DB) {echo "$stmt\n";}
+86:					if ($stde_ct > 0)
+95:				if ($hangup_again_link == 'ENABLED')
+99:				if ($force_per_call_notes != 'DISABLED')
+102:					if (preg_match("/CHARACTERS/",$force_per_call_notes))
+110:				if ( (strlen($UGscript_id) > 0) and ($user_group_script == 'ENABLED') )
+112:					echo "<!-- SCRIPT USER GROUP OVERRIDE: |$campaign_script|$user_group_script($UGscript_id)| -->\n";
+117:				$stmt="SELECT script_name,script_color FROM vicidial_scripts WHERE script_id='$campaign_script';";
+119:						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01101',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+120:				if ($DB) {echo "$stmt\n";}
+122:				if ($script_ct > 0)
+126:					if (strlen($row[1]) > 0)
+131:				if ( ($agent_hide_hangup == 'Y') and ($SSagent_hide_hangup > 0) )
+134:				if ( (strlen($VU_manual_dial_filter) > 0) and ($VU_manual_dial_filter != 'DISABLED') )
+136:					echo "<!-- MANUAL DIAL FILTER USER OVERRIDE: |$manual_dial_filter($VU_manual_dial_filter)| -->\n";
+140:				if ($dial_method != 'INBOUND_MAN') {$in_man_dial_next_ready_seconds=0;}
+143:				if ( (strlen($leave_3way_start_recording_exception) > 1) and ($leave_3way_start_recording_exception != 'DISABLED') )
+=== DONE ===
+
+--- EXIT: 0 ---

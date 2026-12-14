@@ -1,0 +1,96 @@
+=== 1. PATCH: MOVE INVITER + INVITE TO AFTER CLI BLOCK ===
+MOVED ok. inviter block len: 0 invite len: 211
+template bump: True
+=== 2. VERIFY: ORDER OF OPERATIONS ===
+370:			//incall = true;
+412:			//incall = true;
+451:		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+525:		var vp_target = uiElements.digits.value;
+529:			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+532:		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
+534:		// VP-MOVE-DONE: session created + invite fired AFTER CLI applied
+536:				mySession.invite(inviteOptions).catch(function(e) {
+543:		incall = true;
+559:		incall = true;
+649:	incall = true;
+1047:			//incall = true;
+=== 3. THE PATCHED REGION ===
+}
+
+
+// function called to place an outbound call
+function dialNumber() {
+	// check if currently in a call
+	if ( incall ) {
+		debugOut( 'Already in a call' );
+	} else {
+		myCallUri = SIP.UserAgent.makeURI( 'sip:' + uiElements.digits.value + '@' + mySipServer );
+
+		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+
+		// Setup session state change handler
+		mySession.stateChange.addListener((state) => {
+			switch (state) {
+				case SIP.SessionState.Initial:
+					handleSessionInitial();
+					break;
+				case SIP.SessionState.Establishing:
+					handleSessionEstablishing();
+					break;
+				case SIP.SessionState.Established:
+					handleSessionEstablished();
+					break;
+				case SIP.SessionState.Terminating:
+				case SIP.SessionState.Terminated:
+					handleSessionTerminated();
+					break;
+				default:
+					debugOut("Unknown session state.");
+			}
+		});
+
+		debugOut( 'Audio Settings: autoGainControl=' + auto_gain + ' echoCancellation=' + echo_can + ' noiseSuppression=' + noise_sup );
+		// Options including delegate to capture response messages
+		const inviteOptions = {
+			requestDelegate: {
+				onAccept: (response) => {
+					handleInviteAccept(response);
+				}
+				,
+				onProgress: (response) => {
+					handleInviteProgress(response);
+				},
+				onRedirect: (response) => {
+					handleInviteRedirect(response);
+				},
+				onReject: (response) => {
+					handleInviteReject(response);
+				},
+				onTrying: (response) => {
+					handleInviteTrying(response);
+				},
+				onError: (e) => {
+					console.error('REQUEST ERROR', e);
+					uiElements.reg_status.value = 'REQ ERR: ' + ((e && e.body) || String(e));
+				}
+			},
+			sessionDescriptionHandlerOptions: {
+				constraints: {
+=== 4. VP_INTERPRETER: WHAT IS IT? ===
+-rwxr-xr-x 1 wwwrun www  1291 Dec 14 17:22 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+-rwxr-xr-x 1 root   root 1291 Dec 14 17:22 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php.bak176
+44 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+32:	require_once('vp_template.php');
+=== 5. VP-CLI EVIDENCE IN ASTERISK MESSAGES ===
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=dfe56a2c-8ee6-4e58-807a-b1b6f7e39c5a
+From: <sip:Cloak020@78.17.72.209>;tag=c2daa37a-bbab-4457-92a0-6b0a24e15cd5
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=c2daa37a-bbab-4457-92a0-6b0a24e15cd5
+From: <sip:Cloak020@78.17.72.209>;tag=5bc6e3d6-f6c5-43c8-ac70-1ab4b1679349
+Contact: <sip:Cloak020@78.17.72.209:5060>
+From: <sip:Cloak020@78.17.72.209>;tag=5bc6e3d6-f6c5-43c8-ac70-1ab4b1679349
+=== 6. CDR TAIL ===
+=== 7. DONE177 ===
+
+--- EXIT: 0 ---

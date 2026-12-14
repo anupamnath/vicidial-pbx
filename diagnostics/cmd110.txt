@@ -1,0 +1,25 @@
+cd /tmp
+echo '=== PAGE-OUTLINE ==='
+grep -oE '<title>[^<]*' s13.html
+grep -c 'manager_send' s13.html
+grep -oE 'SendManualDial|DialWithCustomer|xfernumber|VD_live_call' s13.html | sort | uniq -c
+grep -oE '<iframe[^>]*>' s13.html | head -5
+echo '=== BODY-TEXT ==='
+sed 's/<[^>]*>/ /g' s13.html | tr -s ' \n' ' \n' | grep -v '^\s*$' | head -30
+echo '=== HIDDEN-VARS ==='
+grep -oE 'name="(VD_login|VD_pass|VD_campaign|phone_login|phone_pass|conf_exten|ext_context|extension)"[^>]*value="[^"]*"' s13.html | head -12
+echo '=== VICIDIAL-USER-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_log_id,user,event,campaign_id,event_date,extension,phone_login FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 10;"
+echo '=== USERLOG-DATA-DETAIL ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_log_id,user,event,LEFT(data,80) d FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 10;"
+echo '=== USER-DIAL-LOG-ALL ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_user_dial_log\G" 2>&1 | head -30
+echo '=== MGR-QUEUE ==='
+mysql -ucron -p1234 asterisk -e "SELECT uniqueid,action,status FROM vicidial_manager;" 2>&1 | head -10
+echo '=== AST-MSGS-RECENT ==='
+tail -c 300000 /var/log/asterisk/messages | grep -aE 'gs103|Originate|LOGIN|conference' | tail -15
+echo '=== LIVE-AGENTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,conf_exten,extension,status,campaign_id FROM vicidial_live_agents;"
+echo '=== CONFBRIDGE ==='
+mysql -ucron -p1234 asterisk -e "SELECT conf_exten FROM vicidial_conferences ORDER BY conf_exten DESC LIMIT 5;" 2>&1 | head -8
+echo '=== DONE ==='

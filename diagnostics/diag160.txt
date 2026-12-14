@@ -1,0 +1,54 @@
+=== CONTACT DETAIL ===
+=== ESTAB CONNS ON 8089 ===
+Recv-Q Send-Q Local Address:Port    Peer Address:Port Process                             
+0      0       78.17.72.209:8089 106.222.227.209:11939 users:(("asterisk",pid=2049,fd=25))
+=== ECHO TEST ORIGINATE (phone should ring) ===
+  There are two ways to use this command. A call can be originated between a
+channel and a specific application, or between a channel and an extension in
+the dialplan. This is similar to call files or the manager originate action.
+Calls originated with this command are given a timeout of 30 seconds.
+
+Usage1: channel originate <tech/data> application <appname> [appdata]
+  This will originate a call between the specified channel tech/data and the
+given application. Arguments to the application are optional. If the given
+arguments to the application include spaces, all of the arguments to the
+application need to be placed in quotation marks.
+
+Usage2: channel originate <tech/data> extension [exten@][context]
+  This will originate a call between the specified channel tech/data and the
+given extension. If no context is specified, the 'default' context will be
+used. If no extension is given, the 's' extension will be used.
+=== CHANNELS AFTER 6s ===
+Channel                                                          Location                         State   Application(Data)             
+0 active channels
+0 active calls
+83 calls processed
+=== NEW LOG TAIL (echo test trace) ===
+[2026-12-14 16:29:12.845] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP request (422 bytes) to UDP:69.197.176.87:5060 --->
+OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj2945fe3a-90f2-44e0-b648-7feb5847074a
+From: <sip:Cloak020@78.17.72.209>;tag=a38aa94a-4e8f-4642-b264-d4c7b50b741e
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+Call-ID: 9a4e77a9-df3e-4020-bf07-b90d9519f328
+CSeq: 54444 OPTIONS
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:29:12.986] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj2945fe3a-90f2-44e0-b648-7feb5847074a
+From: <sip:Cloak020@78.17.72.209>;tag=a38aa94a-4e8f-4642-b264-d4c7b50b741e
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 9a4e77a9-df3e-4020-bf07-b90d9519f328
+CSeq: 54444 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:29:13.151] VERBOSE[8600] asterisk.c: Remote UNIX connection
+[2026-12-14 16:29:13.151] VERBOSE[26236] asterisk.c: Remote UNIX connection disconnected
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,37 @@
+=== STEP1-GET-LOGINPAGE ===
+size=6325 code=200
+<form name="vicidial_form" id="vicidial_form" action="https://78.17.72.209/agc/vicidial.php" method="post" onsubmit="login_submit()">
+name="DB"
+name="JS_browser_height"
+name="JS_browser_width"
+name="LOGINvarFIVE"
+name="LOGINvarFOUR"
+name="LOGINvarONE"
+name="LOGINvarTHREE"
+name="LOGINvarTWO"
+name="hide_relogin_fields"
+name="login_sub"
+name="phone_login"
+name="phone_pass"
+name="vicidial_form"
+=== STEP2-POST-CREDS ===
+size=6325 code=200
+<title>Agent web client:  Phone Login
+name="DB"
+name="JS_browser_height"
+name="JS_browser_width"
+name="LOGINvarFIVE"
+name="LOGINvarFOUR"
+name="LOGINvarONE"
+name="LOGINvarTHREE"
+name="LOGINvarTWO"
+name="hide_relogin_fields"
+name="login_sub"
+name="phone_login"
+name="phone_pass"
+name="vicidial_form"
+=== STEP2-CAMPAIGN-OPTIONS ===
+coded; charset=UTF-8');
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,44 @@
+=== PHONE-ROW ===
+=== HEX-PASS ===
+HEX(pass)
+56696369313033
+=== ALL-PHONES ===
+=== FIX: strip ! from agent phone passes ===
+extension	login	pass
+gs102	gs102	test
+gs103	gs103	Vici103
+gs104	gs104	Vici104
+gs105	gs105	Vici105
+gs106	gs106	Vici106
+gs107	gs107	Vici107
+gs108	gs108	Vici108
+gs109	gs109	Vici109
+=== ALIGN vicidial_users.phone_pass ===
+user	phone_login	phone_pass
+1003	gs103	Vici103
+1004	gs104	Vici104
+1005	gs105	Vici105
+=== RE-CHECK AUTH QUERIES ===
+vicidialphp_ok
+1
+phoneonly_ok
+1
+=== SIPCONF ===
+[global]
+[transport-udp]
+[transport-wss]
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT extension,dialplan_number,login,pass,LENGTH(pass) plen,active,active_agent_login_server,active_phone_port,protocol,status,is_webphone,server_ip FROM phones WHERE login='gs103'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'active_agent_login_server' in 'SELECT'
+--------------
+SELECT extension,dialplan_number,login,pass,active,active_agent_login_server,server_ip FROM phones ORDER BY login
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'active_agent_login_server' in 'SELECT'
+
+--- EXIT: 0 ---

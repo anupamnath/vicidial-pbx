@@ -1,0 +1,47 @@
+=== PS-SANITY ===
+UID        PID  PPID  C STIME TTY          TIME CMD
+root         1     0  0 Dec08 ?        00:24:05 /usr/lib/systemd/systemd --switched-root --system --deserialize=39
+root         2     0  0 Dec08 ?        00:00:00 [kthreadd]
+root         3     2  0 Dec08 ?        00:00:00 [rcu_gp]
+root         4     2  0 Dec08 ?        00:00:00 [rcu_par_gp]
+=== CRON-DAEMONS ===
+root      1954     1  0 Dec08 ?        00:01:16 /usr/bin/SCREEN -d -m -S ASTVDadFILL /usr/share/astguiclient/AST_VDauto_dial_FILL.pl --debug
+root      1955  1954  0 Dec08 pts/7    00:10:58 /usr/bin/perl /usr/share/astguiclient/AST_VDauto_dial_FILL.pl --debug
+root      8766     1  0 Dec13 ?        00:00:35 /usr/bin/SCREEN -d -m -S ASTVDauto /usr/share/astguiclient/AST_VDauto_dial.pl
+root      8767  8766  0 Dec13 pts/5    00:08:39 /usr/bin/perl /usr/share/astguiclient/AST_VDauto_dial.pl
+=== INIT-STATUS ===
+vicidial_sendcron: bash: line 8: /etc/init.d/vicidial_sendcron: No such file or directory
+vicidial_listencron: bash: line 8: /etc/init.d/vicidial_listencron: No such file or directory
+vicidial_server_updater: bash: line 8: /etc/init.d/vicidial_server_updater: No such file or directory
+asterisk: bash: line 8: /etc/init.d/asterisk: No such file or directory
+httpd: bash: line 8: /etc/init.d/httpd: No such file or directory
+mysql: bash: line 8: /etc/init.d/mysql: No such file or directory
+=== ALIGN-PJSIP-PASS ===
+/etc/asterisk/pjsip_wizard-vicidial.conf:19:inbound_auth/password=Vici103!
+/etc/asterisk/pjsip_wizard-vicidial.conf:61:inbound_auth/password=Vici104!
+/etc/asterisk/pjsip_wizard-vicidial.conf:106:inbound_auth/password=Vici105!
+/etc/asterisk/pjsip_wizard-vicidial.conf:148:inbound_auth/password=Vici106!
+/etc/asterisk/pjsip_wizard-vicidial.conf:190:inbound_auth/password=Vici107!
+/etc/asterisk/pjsip_wizard-vicidial.conf:232:inbound_auth/password=Vici108!
+/etc/asterisk/pjsip_wizard-vicidial.conf:274:inbound_auth/password=Vici109!
+/etc/asterisk/pjsip_wizard-vicidial.conf:316:inbound_auth/password=Vici110!
+/etc/asterisk/pjsip_wizard-vicidial.conf:358:inbound_auth/password=Vici111!
+/etc/asterisk/pjsip_wizard-vicidial.conf:400:inbound_auth/password=Vici112!
+/etc/asterisk/pjsip_wizard-vicidial.conf:442:inbound_auth/password=Vici113!
+/etc/asterisk/pjsip_wizard-vicidial.conf:484:inbound_auth/password=Vici114!
+=== RELOAD-PJSIP ===
+Module 'res_pjsip.so' reloaded successfully.
+=== VICIPHONE-URL-CHECK ===
+http=302
+=== FINAL-STATE ===
+login	pass	active	server_ip
+gs103	Vici103	Y	78.17.72.209
+user	phone_login	phone_pass	agentcall_manual
+1003	gs103	Vici103	1
+campaign_id	no_hopper_leads_logins	manual_dial_override	manual_dial_list_id	dial_prefix
+9001	Y	ALLOW_ALL	998	9
+user	campaign_id	status	conf_exten	extension
+1003	9001	PAUSED	8600051	PJSIP/gs103
+=== DONE ===
+
+--- EXIT: 0 ---

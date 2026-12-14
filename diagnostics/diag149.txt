@@ -1,0 +1,163 @@
+=== FIX-HOPPER+LIST ===
+list_id	list_name	campaign_id	active
+998	Default Manual list	9001	Y
+=== FRESH-LOGIN ===
+login http=200 size=976048
+<title>Agent web client</title>
+-- SendManualDial markers: 12
+session hint: session_id: 8600051
+session_id = '8600051
+session_id + "&ext
+var session_id = '8600051';
+LOGINvarONE='';
+LOGINvarONE=" + LOGINvarONE + "&LOGINvarTWO=" + LOGINvarTWO + "&LOGINvarTHREE=" + LOGINvarTHREE + "&LOGINvarFOUR=" + LOGINvarFOUR + "&LOGINvarFIVE=" + LOGINvarFIVE + "&hide_relogin_fields=" + hide_relogin_fields + "\" onclick=\"needToConfirmExit = false;\">CLICK HERE TO LOG IN AGAIN<
+=== MANUAL-DIAL POST (follow) ===
+dial http=200 size=976048
+<title>Agent web client</title>
+Error','False Answer Auto Hangup','Fax Auto Hangup','Generic Voicemail Message','Lead
+dialingroups = new Array();
+dialINgroupCOUNT = '0';
+dialing = '0';
+dialing = '0';
+dialing = 'N';
+dialing = '0';
+error=0;
+=== WAIT+MANAGER ===
+*************************** 1. row ***************************
+    man_id: 6
+  uniqueid: 1797264008.237
+entry_date: 2026-12-14 16:00:08
+    status: UPDATED
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-0000006a
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141600088600051" <0000000000>
+*************************** 2. row ***************************
+    man_id: 5
+  uniqueid: 1797264008.237
+entry_date: 2026-12-14 16:00:08
+    status: UPDATED
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-0000006a
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141600088600051" <0000000000>
+*************************** 3. row ***************************
+    man_id: 4
+  uniqueid: 1797263977.235
+entry_date: 2026-12-14 15:59:36
+    status: DEAD
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-00000068
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141559368600051" <0000000000>
+*************************** 4. row ***************************
+    man_id: 3
+  uniqueid: 1797263977.235
+entry_date: 2026-12-14 15:59:36
+    status: DEAD
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-00000068
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141559368600051" <0000000000>
+*************************** 5. row ***************************
+    man_id: 2
+  uniqueid: 1797263926.233
+entry_date: 2026-12-14 15:58:46
+    status: DEAD
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-00000066
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141558468600051" <0000000000>
+*************************** 6. row ***************************
+    man_id: 1
+  uniqueid: 1797263898.231
+entry_date: 2026-12-14 15:58:17
+    status: DEAD
+  response: N
+ server_ip: 78.17.72.209
+   channel: PJSIP/gs103-00000065
+    action: Originate
+cmd_line_b: Channel: PJSIP/gs103
+cmd_line_c: Context: default
+cmd_line_d: Exten: 8600051
+cmd_line_e: Priority: 1
+cmd_line_f: Callerid: "S2612141558178600051" <0000000000>
+=== DIAL-LOG ===
+*************************** 1. row ***************************
+caller_code: S2612141600088600051
+       user: 1003
+  call_date: 2026-12-14 16:00:08
+  call_type: APL
+      notes: 8600051 default PJSIP/gs103
+*************************** 2. row ***************************
+caller_code: S2612141600088600051
+       user: 1003
+  call_date: 2026-12-14 16:00:08
+  call_type: APL
+      notes: 8600051 default PJSIP/gs103
+*************************** 3. row ***************************
+caller_code: S2612141559368600051
+       user: 1003
+  call_date: 2026-12-14 15:59:36
+  call_type: APL
+      notes: 8600051 default PJSIP/gs103
+*************************** 4. row ***************************
+caller_code: S2612141559368600051
+       user: 1003
+  call_date: 2026-12-14 15:59:36
+  call_type: APL
+      notes: 8600051 default PJSIP/gs103
+=== LIVE-AGENTS ===
+*************************** 1. row ***************************
+          user: 1003
+   campaign_id: 9001
+        status: PAUSED
+    conf_exten: 8600051
+      uniqueid: 
+      callerid: 
+       channel: 
+last_call_time: 2026-12-14 16:00:08
+=== ASTERISK LOG TAIL ===
+From: "S2612141600088600051" <sip:0000000000@calling>;tag=d25dee59-2753-4245-a32d-362735639fc0
+To: <sip:guevsl0v@106.222.227.209>;tag=2toaar94ci
+Contact: <sip:guevsl0v@192.0.2.225;transport=wss>
+[2026-12-14 16:00:09.672] VERBOSE[22513] dial.c: PJSIP/gs103-0000006a is ringing
+[2026-12-14 16:00:10.979] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:45.122.222.35:44576 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=0
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+[2026-12-14 16:00:10.979] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.35:44576' (callid: 1) - No matching endpoint found
+[2026-12-14 16:00:10.980] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:45.122.222.35:44576 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=44576;received=45.122.222.35;branch=0
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=0
+=== DONE ===
+
+--- EXIT: 0 ---

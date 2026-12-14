@@ -1,0 +1,15 @@
+echo '=== MANAGER-SEND-PHP ==='
+ls -la /srv/www/htdocs/agc/manager_send.php 2>&1
+grep -c 'manager_send' /var/log/apache2/access_log 2>/dev/null
+grep 'manager_send' /var/log/apache2/access_log 2>/dev/null | tail -5
+echo '=== KEEPALIVE-CONF ==='
+sed -n '107,140p' /etc/astguiclient.conf
+echo '=== DAEMON-PROCS ==='
+ps aux | grep -iE 'VDauto_dial|AST_update|send_listen|VDadapt|VDremote' | grep -v grep
+echo '=== ASTGUICLIENT-DIRS ==='
+ls /usr/share/astguiclient/ 2>/dev/null | grep -iE 'VDauto|AST_update|listen|adapt' | head -10
+echo '=== VICIDIAL-LOG-TESTCALL ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_log ORDER BY call_date DESC LIMIT 1\G" 2>&1 | head -35
+echo '=== MGR-NOW ==='
+mysql -ucron -p1234 asterisk -e "SELECT COUNT(*) FROM vicidial_manager;"
+echo '=== DONE ==='

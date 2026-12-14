@@ -1,0 +1,91 @@
+=== STRIP-BRANCH ===
+if ($DB) {echo "|$stmt|\n";}
+$rslt=mysql_to_mysqli($stmt, $link);
+	if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01081',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+$sl_ct = mysqli_num_rows($rslt);
+if ($sl_ct > 0)
+	{
+	$row=mysqli_fetch_row($rslt);
+	$VUuser =					$row[0];
+	$VUselected_language =		$row[1];
+	$VUforce_change_password =	$row[2];
+	}
+##### END SETTINGS LOOKUP #####
+###########################################
+
+$VD_pass=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_pass);
+$VD_language = preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_language);
+$set_pass=preg_replace("/[^0-9]/","",$set_pass);
+$new_pass1=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$new_pass1);
+$new_pass2=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$new_pass2);
+$JS_browser_width=preg_replace("/[^0-9]/","",$JS_browser_width);
+$JS_browser_height=preg_replace("/[^0-9]/","",$JS_browser_height);
+# $relogin=preg_replace("/[^0-9a-zA-Z]/","",$relogin);
+$MGR_override=preg_replace("/[^0-9]/","",$MGR_override);
+
+if ($non_latin < 1)
+	{
+	$VD_login=preg_replace("/[^-_0-9a-zA-Z]/","",$VD_login);
+	$VD_pass=preg_replace("/[^-\.\+\/\=_0-9a-zA-Z]/","",$VD_pass);
+	$new_pass1=preg_replace("/[^-_0-9a-zA-Z]/","",$new_pass1);
+	$new_pass2=preg_replace("/[^-_0-9a-zA-Z]/","",$new_pass2);
+	$phone_login=preg_replace("/[^\,0-9a-zA-Z]/","",$phone_login);
+	$phone_pass=preg_replace("/[^-_0-9a-zA-Z]/","",$phone_pass);
+	$VD_campaign = preg_replace("/[^-_0-9a-zA-Z]/","",$VD_campaign);
+	$admin_test = preg_replace("/[^0-9a-zA-Z]/","",$admin_test);
+	$LOGINvarONE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarONE);
+	$LOGINvarTWO=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarTWO);
+	$LOGINvarTHREE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarTHREE);
+	$LOGINvarFOUR=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarFOUR);
+	$LOGINvarFIVE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarFIVE);
+	$hide_relogin_fields=preg_replace("/[^-_0-9a-zA-Z]/","",$hide_relogin_fields);
+	$stage = preg_replace('/[^-_0-9a-zA-Z]/','',$stage);
+	$rank = preg_replace('/[^-_0-9a-zA-Z]/','',$rank);
+	$relogin=preg_replace("/[^0-9a-zA-Z]/","",$relogin);
+	}
+else
+	{
+	$VD_login = preg_replace('/[^-_0-9\p{L}]/u','',$VD_login);
+	$VD_pass = preg_replace('/[^-\.\+\/\=_0-9\p{L}]/u','',$VD_pass);
+	$new_pass1=preg_replace("/[^-_0-9\p{L}]/u","",$new_pass1);
+	$new_pass2=preg_replace("/[^-_0-9\p{L}]/u","",$new_pass2);
+	$phone_login=preg_replace("/[^\,0-9\p{L}]/u","",$phone_login);
+	$phone_pass=preg_replace("/[^-_0-9\p{L}]/u","",$phone_pass);
+	$VD_campaign = preg_replace("/[^-_0-9\p{L}]/u","",$VD_campaign);
+	$admin_test = preg_replace("/[^0-9\p{L}]/u","",$admin_test);
+	$LOGINvarONE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarONE);
+	$LOGINvarTWO=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarTWO);
+	$LOGINvarTHREE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarTHREE);
+	$LOGINvarFOUR=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarFOUR);
+	$LOGINvarFIVE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarFIVE);
+	$hide_relogin_fields=preg_replace("/[^-_0-9\p{L}]/u","",$hide_relogin_fields);
+	$stage = preg_replace('/[^-_0-9\p{L}]/u','',$stage);
+	$rank = preg_replace('/[^-_0-9\p{L}]/u','',$rank);
+	$relogin=preg_replace("/[^0-9\p{L}]/u","",$relogin);
+	}
+
+if ($force_logout)
+=== EXACT-COUNT ===
+count(*)
+0
+=== PHONE-ROW-RECHECK ===
+login	pass	active	server_ip	extension
+gs103	Vici103!	Y	78.17.72.209	gs103
+=== PHP-LIBRARY ===
+PHP 8.2.30 (cli) (built: Jan  7 2026 12:00:00) (NTS)
+Copyright (c) The PHP Group
+=== USERLOG-1003-LOGIN ===
+--------------
+SELECT user,event,campaign_id,event_date,phone_login,data FROM vicidial_user_log WHERE user='1003' ORDER BY event_id DESC LIMIT 8
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'event_id' in 'ORDER BY'
+=== USERLOG-EVENTS-TODAY ===
+--------------
+SELECT user,event,event_date,LEFT(data,60) d FROM vicidial_user_log WHERE event_date > '2026-12-14 00:00:00' ORDER BY event_id DESC LIMIT 20
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'event_id' in 'ORDER BY'
+=== DONE ===
+
+--- EXIT: 0 ---

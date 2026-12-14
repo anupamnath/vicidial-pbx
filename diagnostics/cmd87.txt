@@ -1,0 +1,19 @@
+echo '=== FIND-DAEMONS ==='
+find /usr -maxdepth 4 \( -name 'vdady*' -o -name 'vdlaf*' -o -name 'astguiclient.conf' \) 2>/dev/null | head -10
+echo '=== SYSCONFIG ==='
+cat /etc/sysconfig/vicidial 2>/dev/null | head -20
+echo '=== VICIDIAL-STATUS ==='
+/usr/bin/vicidial status 2>&1 | head -20
+echo '=== CLOAK020-EP ==='
+asterisk -rx 'pjsip show endpoint Cloak020' | head -30
+echo '=== MGR-COUNT ==='
+mysql -ucron -p1234 asterisk -e "SELECT COUNT(*) AS total FROM vicidial_manager;"
+echo '=== LIVE-TEST-ORIGINATE ==='
+echo 'NOTE: gs103 softphone should RING now - pick up if it rings!'
+asterisk -rx "channel originate PJSIP/gs103 extension 02013479519529 context default timeout 45" 2>&1
+sleep 9
+echo '=== CHANNELS-AFTER ==='
+asterisk -rx 'core show channels' | head -10
+echo '=== LOG-AFTER ==='
+tail -c 150000 /var/log/asterisk/messages | grep -a 'gs103-00\|02013479519529\|Cloak020\|Dial\|call_log' | tail -25
+echo '=== DONE ==='

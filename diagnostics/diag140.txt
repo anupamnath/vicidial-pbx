@@ -1,0 +1,46 @@
+=== STEP1-PHONE-LOGIN ===
+http=302
+<title>302 Found</title>
+=== STEP2-AGENT-LOGIN ===
+http=302
+-- size: 259
+<title>302 Found</title>
+=== KEY-MARKERS ===
+SendManualDial => 0
+NeWManuaLDiaLBox => 0
+MANUAL_DIAL => 0
+no leads in the hopper => 0
+Phone Login Error => 0
+Login Error => 0
+agent_login => 0
+=== HOPPER ===
+hopper_rows
+0
+=== CAMPAIGN-HOPPER-SETTINGS ===
+=== LIVE-AGENTS ===
+=== USER-LOG ===
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT list_id,lead_phone,hopper_id FROM vicidial_hopper LIMIT 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'lead_phone' in 'SELECT'
+--------------
+SELECT campaign_id,active,dial_method,manual_dial_override,manual_dial_list_id,dial_prefix,no_hopper_leads_logins,manual_dial_prefix,use_campaign_prefix FROM vicidial_campaigns WHERE campaign_id='9001'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'use_campaign_prefix' in 'SELECT'
+--------------
+SELECT user,campaign_id,status,conf_exten,server_ip,last_call_date,extension FROM vicidial_live_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'last_call_date' in 'SELECT'
+--------------
+SELECT user,log_date,campaign_id,user_level,log_type,log_code,log_result,agent_id,phone_id,called_from_ip FROM vicidial_user_log ORDER BY log_date DESC LIMIT 12
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'log_date' in 'SELECT'
+
+--- EXIT: 0 ---

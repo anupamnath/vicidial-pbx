@@ -1,0 +1,57 @@
+=== PHONES-TABLE gs10x ===
+=== PHONE-AUTH-VARIANTS ===
+-- pass=Vici103!
+c
+0
+-- pass=Vici103
+c
+1
+-- pass=vici103!
+c
+0
+-- pass=vici103
+c
+1
+=== SERVER_IP-VALUE ===
+login	server_ip	len
+gs103	78.17.72.209	12
+server_ip	len
+78.17.72.209	12
+=== EXACT-PHP-QUERY ===
+ok
+0
+=== PHONE-ONLY-QUERY ===
+ok
+0
+=== AUTH-ENTRIES ===
+-rwxrwxrwx 1 root root 56 Dec 14 15:46 /srv/www/htdocs/agc/vicidial_auth_entries.txt
+vdweb|GOOD|Mon, 14 Dec 2026 15:46:20 +0000|curl/8.14.1|
+=== PHONE-LOG-TAIL ===
+--------------
+select * from vicidial_phone_log order by call_date desc limit 10
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.vicidial_phone_log' doesn't exist
+--------------
+select count(*) from phone_log
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.phone_log' doesn't exist
+--------------
+select phone_number,agent_user,disposition,user,last_call_id,last_call_date from phone_log order by last_call_date desc limit 10
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.phone_log' doesn't exist
+=== USER-DIAL-LOG ===
+count(*)
+0
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT phone_id,login,pass,extension,dialplan_number,active,active_agent_login_server,active_phone_port,protocol,status,is_webphone,phone_ip,server_ip FROM phones WHERE login LIKE 'gs10%' ORDER BY login
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_id' in 'SELECT'
+
+--- EXIT: 0 ---

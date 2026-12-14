@@ -1,0 +1,56 @@
+=== INPUTS ===
+<input type=\"button\" value=\"Refresh Campaign List\" onclick=\"login_allowable_campaigns()\" />
+<input type="hidden" name="DB" value="0" />
+<input type="hidden" name="JS_browser_height" id="JS_browser_height" value="" />
+<input type="hidden" name="JS_browser_width" id="JS_browser_width" value="" />
+<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="" />
+<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="" />
+<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="" />
+<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="" />
+<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="" />
+<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="" />
+<input type="text" name="phone_login" size="10" maxlength="20" value="" />
+<input type="password" name="phone_pass" size="10" maxlength="100" value="" />
+<input type="submit" id="login_sub" name="login_sub" value="SUBMIT" onclick="login_click()">
+=== LOGIN-SUBMIT-FN ===
+90-		login_submit();
+91-		}
+92:	function login_submit()
+93-		{
+94-		submit_clicks++;
+95-		if (submit_clicks > 1)
+96-			{
+97-			document.getElementById("login_sub").value='Loading, please wait... ' + submit_clicks;
+98-			}
+99-		else
+100-			{
+101-			document.vicidial_form.submit();
+102-			document.getElementById("login_sub").value='Loading, please wait...';
+103-			document.getElementById("login_sub").disabled=true;
+104-			document.getElementById("LoginLoadingBox").style.visibility = 'visible';
+105-			}
+106-		}
+107-
+108-	// -->
+109-	</script>
+110-
+111-<title>Agent web client:  Phone Login</title>
+112-</head>
+113-<body onresize="browser_dimensions();"  onload="browser_dimensions();">
+114-<a href="./timeclock.php?referrer=agent&amp;pl=&amp;pp=&amp;VD_login=&amp;VD_pass="> <font class="sb_text">Timeclock</font></a><br />
+115-<table width=100%><tr><td></td>
+116-<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+117-</tr></table>
+=== SELECTS ===
+=== HIDDEN-VALUES ===
+LOGINvarONE" id="LOGINvarONE" value=""
+LOGINvarTWO" id="LOGINvarTWO" value=""
+LOGINvarTHREE" id="LOGINvarTHREE" value=""
+LOGINvarFOUR" id="LOGINvarFOUR" value=""
+LOGINvarFIVE" id="LOGINvarFIVE" value=""
+=== SCRIPT-SRC ===
+<script language="JavaScript" src="calendar_db.js"
+<script language="JavaScript" src="confetti.php"
+=== DONE ===
+
+--- EXIT: 0 ---

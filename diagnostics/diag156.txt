@@ -1,0 +1,8 @@
+=== LOCALSTORAGE USE IN VICIPHONE ===
+=== PASSWORD VAR HANDLING ===
+115:		var auth_user = '<?php echo $auth_user; ?>';
+116:		var password = '<?php echo $password; ?>';
+=== RENDERED PAGE WITH NEW URL ===
+=== DONE ===
+
+--- EXIT: 0 ---

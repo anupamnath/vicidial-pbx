@@ -1,0 +1,10 @@
+echo '=== TODAY-GS103-CHANNELS ==='
+grep -a '2026-12-14.*gs103-00' /var/log/asterisk/messages | tail -10
+echo '=== TODAY-CALL-IDS ==='
+grep -a '2026-12-14 1[3-5].*C-000000' /var/log/asterisk/messages | grep -av 'OPTIONS\|registrar\|pjsip_configuration\|pjsip_options' | tail -25
+echo '=== AGC-MANUAL-DIAL-CODE ==='
+grep -n 'originate\|Originate' /srv/www/htdocs/agc/vicidial.php | head -15
+grep -n 'VD_agent_phone\|agent_phone' /srv/www/htdocs/agc/vicidial.php | head -10
+echo '=== MANAGER-USERS ==='
+grep -A4 '\[vicidial\]\|\[astman' /etc/asterisk/manager.conf 2>/dev/null | head -15
+echo '=== DONE ==='

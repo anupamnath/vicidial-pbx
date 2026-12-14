@@ -1,0 +1,92 @@
+=== PHONE-PASS-STRIP-CODE ===
+791:if (isset($_GET["phone_pass"]))					{$phone_pass=$_GET["phone_pass"];}
+792:	elseif (isset($_POST["phone_pass"]))    {$phone_pass=$_POST["phone_pass"];}
+859:if (!isset($phone_pass))
+861:	if (isset($_GET["pp"]))            {$phone_pass=$_GET["pp"];}
+862:		elseif (isset($_POST["pp"]))   {$phone_pass=$_POST["pp"];}
+863:		else {$phone_pass="";}
+1031:	$phone_pass=preg_replace("/[^-_0-9a-zA-Z]/","",$phone_pass);
+1051:	$phone_pass=preg_replace("/[^-_0-9\p{L}]/u","",$phone_pass);
+1114:$phone_login_webform	= '0';	# set to 1 or 2 to return to default of including the 'phone_login'(1) and 'phone_pass'(2) by default in webform URLs
+1571:	{$grey_link = "<font class=\"sb_text\"> | </font><a href=\"./vicidial-grey.php?pl=$phone_login&pp=$phone_pass&VD_login=$VD_login&VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Old Agent Screen")."</font></a>";}
+1579:		{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1597:		echo "<input type=\"hidden\" name=\"phone_pass\" id=\"phone_pass\" value=\"$phone_pass\" />\n";
+1605:		echo "<input type=\"hidden\" name=\"phone_pass\" id=\"phone_pass\" value=\"$phone_pass\" />\n";
+1638:		echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"20\" maxlength=\"100\" value=\"$phone_pass\" /></td></tr>\n";
+1671:			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1680:		#echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\">\n";
+1717:		if ( (strlen($phone_login)<2) or (strlen($phone_pass)<2) )
+1719:			$stmt="SELECT phone_login,phone_pass from vicidial_users where user='$VD_login' and user_level > 0 and active='Y' and api_only_user != '1';";
+1725:			$phone_pass=$row[1];
+1727:			if ( (strlen($phone_login) < 1) or (strlen($phone_pass) < 1) )
+1733:					{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1755:				echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"20\" maxlength=\"100\" value=\"$phone_pass\" /></td></tr>\n";
+1782:if ( (strlen($phone_login)<2) or (strlen($phone_pass)<2) )
+1788:		{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1810:	echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"10\" maxlength=\"100\" value=\"\" /></td></tr>\n";
+=== PHONEPASS-BLOCK ===
+791
+792
+859
+861
+862
+863
+1031
+1051
+1114
+1571
+1579
+1597
+1605
+1638
+1671
+1680
+1717
+1719
+1725
+1727
+=== VALIDATION-AREA ===
+=== PHONE-VALIDATION-COUNT-BLOCK ===
+1:		echo "<tr><td align=\"left\" colspan=\"2\"><font class=\"body_tiny\"><br />"._QXZ("VERSION:")." $version &nbsp; &nbsp; &nbsp; "._QXZ("BUILD:")." $build</font></td></tr>\n";
+2:		echo "</table>\n";
+3:		echo "</form>\n\n";
+4:		echo "\n\n";
+5:		echo "$LoginLoadingBox";
+6:		echo "</center>\n";
+7:		echo "$INSERT_before_body_close";
+8:		echo "</body>\n\n";
+9:		echo "</html>\n\n";
+13:	$original_phone_login = $phone_login;
+15:	# code for parsing load-balanced agent phone allocation where agent interface
+16:	# will send multiple phones-table logins so that the script can determine the
+20:	$stmt="select count(*) from phones_alias where alias_id = '$phone_login';";
+22:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01018',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+31:		$stmt="select alias_name,logins_list from phones_alias where alias_id = '$phone_login' limit 1;";
+33:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01019',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+39:			$phone_login = $row[1];
+44:	if ( (preg_match('/,/i',$phone_login)) and (strlen($phone_login) > 2) )
+46:		$phoneSQL = "(";
+47:		$phones_auto = explode(',',$phone_login);
+48:		$phones_auto_ct = count($phones_auto);
+49:		while($pa < $phones_auto_ct)
+52:				{$phoneSQL .= " or ";}
+53:			$desc = ($phones_auto_ct - $pa - 1); # traverse in reverse order
+54:			$phoneSQL .= "(login='$phones_auto[$desc]' and pass='$phone_pass')";
+57:		$phoneSQL .= ")";
+59:	else {$phoneSQL = "login='$phone_login' and pass='$phone_pass'";}
+61:	$authphone=0;
+62:	#$stmt="SELECT count(*) from phones where $phoneSQL and active = 'Y';";
+67:	$stmt="SELECT count(*) from phones,servers where $phoneSQL and phones.active = 'Y' and phones.server_ip=servers.server_ip $active_agentSQL;";
+68:	if ($DB) {echo "|$stmt|\n";}
+69:	echo "<!-- server query: $admin_test|$stmt| -->\n";
+72:				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01020',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+74:	$authphone=$row[0];
+75:	if (!$authphone)
+77:		echo "<title>"._QXZ("Agent web client: Phone Login Error")."</title>\n";
+78:		echo "</head>\n";
+79:		echo "<body onresize=\"browser_dimensions();\"  onload=\"browser_dimensions();\">\n";
+81:			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+82:		echo "<table width=\"100%\"><tr><td></td>\n";
+=== DONE ===
+
+--- EXIT: 0 ---

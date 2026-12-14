@@ -1,0 +1,129 @@
+=== PHP-5460-5510 ===
+					echo "<!-- queue_log PAUSE entry added: $VD_login|$affected_rows -->\n";
+
+					if ($queuemetrics_addmember_enabled > 0)
+						{
+						$stmt = "INSERT INTO queue_log SET `partition`='P01',time_id='$StarTtimE',call_id='NONE',queue='$VD_campaign',agent='Agent/$VD_login',verb='ADDMEMBER2',data1='$QM_PHONE',serverid='$queuemetrics_log_id',data4='$qm_phone_environment';";
+						if ($DB) {echo "$stmt\n";}
+						$rslt=mysql_to_mysqli($stmt, $linkB);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$linkB,$mel,$stmt,'01072',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						$affected_rows = mysqli_affected_rows($linkB);
+						echo "<!-- queue_log ADDMEMBER2 entry added: $VD_login|$affected_rows -->\n";
+						}
+
+					mysqli_close($linkB);
+					mysqli_select_db($link, "$VARDB_database");
+					}
+				}
+			}
+		else
+			{
+			echo "<title>"._QXZ("Agent web client: Campaign Login")."</title>\n";
+			echo "</head>\n";
+			echo "<body onresize=\"browser_dimensions();\" onload=\"browser_dimensions();\">\n";
+			if ($hide_timeclock_link < 1)
+				{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+			echo "<table width=\"100%\"><tr><td></td>\n";
+			echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+			echo "</tr></table>\n";
+			echo "<b><font class=\"skb_text\">"._QXZ("Sorry, there are no leads in the hopper for this campaign")."</b>\n";
+			echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+			echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+			echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+			echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+			echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+			echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+			echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+			echo "<font class=\"skb_text\">"._QXZ("Login:")." <input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" />\n<br />";
+			echo "<font class=\"skb_text\">"._QXZ("Password:")." <input type=\"password\" name=\"VD_pass\" size=\"20\" maxlength=\"100\" value=\"$VD_pass\" /><br />\n";
+			echo "<font class=\"skb_text\">"._QXZ("Campaign:")." <span id=\"LogiNCamPaigns\">$camp_form_code</span><br />\n";
+			if ($login_submit_once > 0)
+				{echo "<input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
+			else
+				{echo "<input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("SUBMIT")."\" /> &nbsp; \n";}
+			echo "<span id=\"LogiNReseT\"></span>\n";
+			echo "</table>\n";
+			echo "</form>\n\n";
+			echo "\n\n";
+=== PHP-3840-3900 ===
+				
+				if ( ($VU_agent_lead_search_override == 'ENABLED') or ($VU_agent_lead_search_override == 'LIVE_CALL_INBOUND') or ($VU_agent_lead_search_override == 'LIVE_CALL_INBOUND_AND_MANUAL') or ($VU_agent_lead_search_override == 'DISABLED') )
+					{$agent_lead_search = $VU_agent_lead_search_override;}
+				$AllowManualQueueCalls=1;
+				$AllowManualQueueCallsChoice=0;
+				if ($api_manual_dial == 'QUEUE')
+					{
+					$AllowManualQueueCalls=0;
+					$AllowManualQueueCallsChoice=1;
+					}
+				if ($manual_preview_dial == 'DISABLED')
+					{$manual_dial_preview = 0;}
+				if ( ($manual_dial_override == 'ALLOW_ALL') and ($agentcall_manual < 1) )
+					{$agentcall_manual = 1;}
+				if ($manual_dial_override == 'DISABLE_ALL')
+					{$agentcall_manual = 0;}
+				if ($user_territories_active < 1)
+					{$agent_select_territories = 0;}
+				if (preg_match("/Y/",$agent_select_territories))
+					{$agent_select_territories=1;}
+				else
+					{$agent_select_territories=0;}
+
+				if (preg_match("/Y/",$agent_display_dialable_leads))
+					{$agent_display_dialable_leads=1;}
+				else
+					{$agent_display_dialable_leads=0;}
+
+				if (preg_match("/Y/",$no_hopper_dialing))
+					{$no_hopper_dialing=1;}
+				else
+					{$no_hopper_dialing=0;}
+
+				if ( (preg_match("/Y/",$call_requeue_button)) and ($auto_dial_level > 0) )
+					{$call_requeue_button=1;}
+				else
+					{$call_requeue_button=0;}
+
+				if ( (preg_match("/AUTO/",$view_calls_in_queue_launch)) and ($auto_dial_level > 0) )
+					{$view_calls_in_queue_launch=1;}
+				else
+					{$view_calls_in_queue_launch=0;}
+
+				if ( (!preg_match("/NONE/",$view_calls_in_queue)) and ($auto_dial_level > 0) )
+					{$view_calls_in_queue=1;}
+				else
+					{$view_calls_in_queue=0;}
+
+				if (preg_match("/Y/",$pause_after_each_call))
+					{$dispo_check_all_pause=1;}
+
+				$quick_transfer_button_enabled=0;
+				$quick_transfer_button_locked=0;
+				if (preg_match("/IN_GROUP|PRESET_1|PRESET_2|PRESET_3|PRESET_4|PRESET_5/",$quick_transfer_button))
+					{$quick_transfer_button_enabled=1;}
+				if (preg_match("/LOCKED/",$quick_transfer_button))
+					{$quick_transfer_button_locked=1;}
+
+				$custom_3way_button_transfer_enabled=0;
+				$custom_3way_button_transfer_park=0;
+				$custom_3way_button_transfer_view=0;
+=== NO-HOPPER-SETTINGS ===
+*************************** 1. row ***************************
+no_hopper_leads_logins: N
+     no_hopper_dialing: N
+  manual_dial_override: NONE
+   manual_preview_dial: PREVIEW_AND_SKIP
+=== MANUAL-DIAL-JS-HANDLER ===
+11674:			var MDDiaLOverridEform = document.vicidial_form.MDDiaLOverridE.value;
+11735:			if ( (NeWManuaLDiaLBox_open > 0) && (MDPhonENumbeRform.length < 5) && (MDLeadIDform.length < 1) && (MDDiaLOverridEform.length < 1) )
+11737:				button_click_log = button_click_log + "" + SQLdate + "-----ManDialEmptyPhone---" + agent_log_id + " " + NeWManuaLDiaLBox_open + " " + MDPhonENumbeRform + " " + MDLeadIDform + " " + MDDiaLOverridEform + "|";
+11747:				if ( (MDDiaLOverridEform.length > 0) && (active_ingroup_dial.length < 1) && (manual_dial_override_field == 'ENABLED') )
+11751:					basic_originate_call(session_id,'NO','YES',MDDiaLOverridEform,'YES','','1','0','','','','');
+=== DONE ===
+
+--- EXIT: 0 ---

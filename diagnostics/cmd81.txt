@@ -1,0 +1,15 @@
+echo '=== CALL-ATTEMPTS-IN-LOG ==='
+tail -c 8000000 /var/log/asterisk/messages | grep -aE 'sip:020|0201[0-9]{6,}|originate|Originate|Dial/SIP|Decline|Cause|NOTICE|WARNING|ERROR|No extension|invalid|CONGESTION|CALL REJECTED' | tail -50
+echo '=== ROUTE-020 ==='
+asterisk -rx 'dialplan show default' 2>/dev/null | grep -B2 -A6 '020' | head -40
+echo '=== TRUNKS ==='
+asterisk -rx 'pjsip show contacts' | head -20
+mysql -ucron -p1234 asterisk -e "SELECT cid_name,cid_num,server_ip,extension FROM phones WHERE protocol='EXTERNAL' OR extension LIKE '%CLOAK%' OR phone_type LIKE '%trunk%';" 2>/dev/null
+grep -rn 'CLOAK020\|020X' /etc/asterisk/extensions*.conf /etc/asterisk/additional*.conf 2>/dev/null | head -20
+echo '=== DAEMONS-INIT ==='
+ls /etc/init.d/ | grep -iE 'vicidial|vdad|astga' ; systemctl list-units --type=service 2>/dev/null | grep -iE 'vicidial|vdad' | head -5
+echo '=== APACHE ==='
+ps aux | grep -E 'httpd|apache2' | grep -v grep | head -5
+echo '=== AST-MODULES ==='
+asterisk -rx 'module show like manager' | head -10
+echo '=== DONE ==='

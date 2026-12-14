@@ -1,0 +1,71 @@
+=== LOGIN-ERROR-BLOCK ===
+108-	// -->
+109-	</script>
+110-
+111-<!-- 0 - leads left to call in hopper -->
+112-<!-- server query: |SELECT count(*) from phones,servers where login='gs103' and pass='Vici103' and phones.active = 'Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';| -->
+113:<title>Agent web client: Phone Login Error</title>
+114-</head>
+115-<body onresize="browser_dimensions();"  onload="browser_dimensions();">
+116-<a href="./timeclock.php?referrer=agent&amp;pl=gs103&amp;pp=Vici103&amp;VD_login=1003&amp;VD_pass=agent1003"> <font class="sb_text">Timeclock</font></a><br />
+117-<table width="100%"><tr><td></td>
+118-<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+119-</tr></table>
+120-<form name="vicidial_form" id="vicidial_form" action="https://78.17.72.209/agc/vicidial.php" method="post" onsubmit="login_submit()">
+121-<input type="hidden" name="DB" value="0">
+122-<input type="hidden" name="JS_browser_height" value="" />
+123-<input type="hidden" name="JS_browser_width" value="" />
+124-<input type="hidden" name="VD_login" value="1003" />
+125-<input type="hidden" name="VD_pass" value="agent1003" />
+126-<input type="hidden" name="VD_campaign" value="9001" />
+127-<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="" />
+128-<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="" />
+129-<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="" />
+130-<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="" />
+131-<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="" />
+132-<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="" />
+133-<br /><br /><br /><center><table width="460px" cellpadding="3" cellspacing="0" bgcolor="#D9E6FE"><tr bgcolor="white"><td align="left" valign="bottom" bgcolor="#015B91" width="170"><img src="./images/vicidial_admin_web_logo.png" border="0" height="45" width="170" alt="Agent Screen" /></td><td align="center" valign="middle" bgcolor="#015B91"> <font class="sh_text_white">Login Error</font></td></tr>
+=== HANDLER-CAMPAIGN-LOGIN-VALIDATION ===
+799:if (isset($_GET["VD_campaign"]))		{$VD_campaign=$_GET["VD_campaign"];}
+800:	elseif (isset($_POST["VD_campaign"]))   {$VD_campaign=$_POST["VD_campaign"];}
+865:if (isset($VD_campaign))
+867:	$VD_campaign = mb_strtoupper($VD_campaign,'utf-8');
+868:	$VD_campaign = preg_replace("/\s/i",'',$VD_campaign);
+872:	$VD_campaign="";
+1032:	$VD_campaign = preg_replace("/[^-_0-9a-zA-Z]/","",$VD_campaign);
+1052:	$VD_campaign = preg_replace("/[^-_0-9\p{L}]/u","",$VD_campaign);
+1304:    $camp_form_code  = "<select size=\"1\" name=\"VD_campaign\" id=\"VD_campaign\" onfocus=\"login_allowable_campaigns()\">\n";
+1333:			echo "<select size=1 name=VD_campaign id=VD_campaign onFocus=\"login_allowable_campaigns()\">\n";
+1389:		if ($VD_campaign)
+1391:			if ( (preg_match("/$VD_campaign/i",$rowx[0])) and (strlen($VD_campaign) == strlen($rowx[0])) )
+1410:    $camp_form_code = "<input type=\"text\" name=\"vd_campaign\" size=\"10\" maxlength=\"20\" value=\"$VD_campaign\" />\n";
+1500:						document.getElementById("VD_campaign").focus();
+1665:	if ( (strlen($VD_login)<1) or (strlen($VD_pass)<1) or (strlen($VD_campaign)<1) )
+1833:	if ( (strlen($VD_login)<2) or (strlen($VD_pass)<2) or (strlen($VD_campaign)<2) )
+1860:				$stmt="SELECT max_logged_in_agents from vicidial_campaigns where campaign_id='$VD_campaign' $LOGallowed_campaignsSQL;";
+1873:					$stmt = "SELECT count(*) FROM vicidial_live_agents where campaign_id='$VD_campaign' and user!='$VD_login';";
+2130:								echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+2369:					echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+2426:						echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+2571:						echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+2621:				echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+3025:			if ( (!preg_match("/\s$VD_campaign\s/i",$LOGallowed_campaigns)) and (!preg_match("/ALL-CAMPAIGNS/i",$LOGallowed_campaigns)) )
+3035:				echo "<b><font class=\"skb_text\">"._QXZ("Sorry, you are not allowed to login to this campaign:")." $VD_campaign</b>\n";
+3067:			$stmt="SELECT count(*) FROM vicidial_campaigns where campaign_id='$VD_campaign' and active='Y';";
+3172:				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VD_campaign' order by status limit 500;";
+3226:				$stmt="SELECT hotkey,status,status_name FROM vicidial_campaign_hotkeys WHERE selectable='Y' and status != 'NEW' and campaign_id='$VD_campaign' order by hotkey limit 9;";
+3257:				$stmt="SELECT park_ext,park_file_name,web_form_address,allow_closers,auto_dial_level,dial_timeout,dial_prefix,campaign_cid,campaign_vdad_exten,campaign_rec_exten,campaign_recording,campaign_rec_filename,campaign_script,get_call_launch,am_message_exten,xferconf_a_dtmf,xferconf_a_number,xferconf_b_dtmf,xferconf_b_number,alt_number_dialing,scheduled_callbacks,wrapup_seconds,wrapup_message,closer_campaigns,use_internal_dnc,allcalls_delay,omit_phone_code,agent_pause_codes_active,no_hopper_leads_logins,campaign_allow_inbound,manual_dial_list_id,default_xfer_group,xfer_groups,disable_alter_custphone,display_queue_count,manual_dial_filter,agent_clipboard_copy,use_campaign_dnc,three_way_call_cid,dial_method,three_way_dial_prefix,web_form_target,vtiger_screen_login,agent_allow_group_alias,default_group_alias,quick_transfer_button,prepopulate_transfer_preset,view_calls_in_queue,view_calls_in_queue_launch,call_requeue_button,pause_after_each_call,no_hopper_dialing,agent_dial_owner_only,agent_display_dialable_leads,web_form_address_two,agent_select_territories,crm_popup_login,crm_login_address,timer_action,timer_action_message,timer_action_seconds,start_call_url,dispo_call_url,xferconf_c_number,xferconf_d_number,xferconf_e_number,use_custom_cid,scheduled_callbacks_alert,scheduled_callbacks_count,manual_dial_override,blind_monitor_warning,blind_monitor_message,blind_monitor_filename,timer_action_destination,enable_xfer_presets,hide_xfer_number_to_dial,manual_dial_prefix,customer_3way_hangup_logging,customer_3way_hangup_seconds,customer_3way_hangup_action,ivr_park_call,manual_preview_dial,api_manual_dial,manual_dial_call_time_check,my_callback_option,per_call_notes,agent_lead_search,agent_lead_search_method,queuemetrics_phone_environment,auto_pause_precall,auto_pause_precall_code,auto_resume_precall,manual_dial_cid,custom_3way_button_transfer,callback_days_limit,disable_dispo_screen,disable_dispo_status,screen_labels,status_display_fields,pllb_grouping,pllb_grouping_limit,in_group_dial,in_group_dial_select,pause_after_next_call,owner_populate,manual_dial_lead_id,dead_max,dispo_max,pause_max,dead_max_dispo,dispo_max_dispo,max_inbound_calls,manual_dial_search_checkbox,hide_call_log_info,timer_alt_seconds,wrapup_bypass,wrapup_after_hotkey,callback_active_limit,callback_active_limit_override,comments_all_tabs,comments_dispo_screen,comments_callback_screen,qc_comment_history,show_previous_callback,clear_script,manual_dial_search_filter,web_form_address_three,manual_dial_override_field,status_display_ingroup,customer_gone_seconds,agent_display_fields,manual_dial_timeout,manual_auto_next,manual_auto_show,allow_required_fields,dead_to_dispo,agent_xfer_validation,ready_max_logout,callback_display_days,three_way_record_stop,hangup_xfer_record_start,max_inbound_calls_outcome,manual_auto_next_options,agent_screen_time_display,pause_max_dispo,script_top_dispo,routing_initiated_recordings,dead_trigger_seconds,dead_trigger_action,dead_trigger_repeat,dead_trigger_filename,scheduled_callbacks_force_dial,callback_hours_block,callback_display_days,scheduled_callbacks_timezones_container,three_way_volume_buttons,manual_dial_validation,mute_recordings,leave_vm_no_dispo,leave_vm_message_group_id,campaign_script_two,browser_alert_sound,browser_alert_volume,three_way_record_stop_exception,pause_max_exceptions,transfer_button_launch,leave_3way_start_recording,leave_3way_start_recording_exception,calls_waiting_vl_one,calls_waiting_vl_two,in_man_dial_next_ready_seconds,in_man_dial_next_ready_seconds_override,transfer_no_dispo,local_call_time,pause_max_url,agent_hide_hangup,ig_xfer_list_sort,script_tab_frame_size,user_group_script,agent_hangup_route,agent_hangup_value,agent_hangup_ig_override,show_confetti,custom_one,custom_two,custom_three,custom_four,custom_five,allow_chats,dead_stop_recording,force_per_call_notes,state_descriptions,script_tab_height,leave_3way_stop_recording,manual_minimum_ring_seconds,manual_minimum_attempt_seconds,manual_minimum_answer_seconds,sip_event_logging,stereo_recording,stereo_recording_agent,recording_dtmf_muting,hangup_again_link FROM vicidial_campaigns where campaign_id = '$VD_campaign';";
+3809:							{$campaignCBsql = "and campaign_id='$VD_campaign'";}
+3936:					$stmt="SELECT preset_name,preset_number,preset_dtmf,preset_hide_number FROM vicidial_xfer_presets WHERE campaign_id='$VD_campaign' order by preset_name limit 500;";
+3979:				$stmt = "select group_web_vars from vicidial_campaign_agents where campaign_id='$VD_campaign' and user='$VD_login';";
+4052:					$stmt="SELECT pause_code,pause_code_name,require_mgr_approval FROM vicidial_pause_codes WHERE campaign_id='$VD_campaign' order by pause_code limit 100;";
+4317:				$stmt="SELECT count(*) FROM vicidial_hopper where campaign_id = '$VD_campaign' and status='READY';";
+4490:		echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+4621:							$stmt="SELECT count(*) from vicidial_live_agents where server_ip = '$rowx[0]' and campaign_id='$VD_campaign' and extension NOT LIKE \"R%\";";
+4640:							$stmt="SELECT count(*) from vicidial_live_agents where server_ip = '$rowx[0]' and campaign_id='$VD_campaign' and extension NOT LIKE \"R%\";";
+5070:			$stmt = "INSERT INTO vicidial_user_log (user,event,campaign_id,event_date,event_epoch,user_group,session_id,server_ip,extension,computer_ip,browser,data,phone_login,server_phone,phone_ip,webserver,login_url,browser_width,browser_height) values('$VD_login','LOGIN','$VD_campaign','$NOW_TIME','$StarTtimE','$VU_user_group','$session_id','$server_ip','$protocol/$extension','$ip','$browser','$vul_data','$original_phone_login','$phone_login','LOOKUP','$webserver_id','$url_id','$JS_browser_width','$JS_browser_height');";
+5075:        #   echo "<b>You have logged in as user: $VD_login on phone: $SIP_user to campaign: $VD_campaign</b><br />\n";
+5112:				echo "<!-- sending login sipsak message: $SIPSAK_prefix$VD_campaign -->\n";
+=== DONE ===
+
+--- EXIT: 0 ---

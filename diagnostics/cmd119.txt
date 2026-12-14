@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== PHP-1000-1100 ==='
+sed -n '1000,1100p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-1100-1200 ==='
+sed -n '1100,1200p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-1200-1300 ==='
+sed -n '1200,1300p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

@@ -1,0 +1,52 @@
+echo '=== 1. PATCH: MOVE INVITER + INVITE TO AFTER CLI BLOCK ==='
+python3 - <<'PYEOF'
+f = '/srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js'
+s = open(f).read()
+if 'VP-MOVE-DONE' in s:
+    print('ALREADY MOVED')
+else:
+    import shutil
+    shutil.copy(f, f + '.bak177')
+    # 1) extract Inviter creation + stateChange listener (up to Audio Settings debugOut)
+    i1 = s.index('mySession = new SIP.Inviter')
+    i1s = s.rindex('\n', 0, i1) + 1
+    i2 = s.index("debugOut( 'Audio Settings:")
+    i2s = s.rindex('\n', 0, i2) + 1
+    block_inviter = s[i1s:i2s]
+    s = s[:i1s] + s[i2s:]
+    # 2) extract the invite call (with catch)
+    i3 = s.index('mySession.invite(inviteOptions)')
+    i3s = s.rindex('\n', 0, i3) + 1
+    i3e = s.index('});', i3) + 3
+    while i3e < len(s) and s[i3e] == '\n':
+        i3e += 1
+    invite_call = s[i3s:i3e]
+    s = s[:i3s] + s[i3e:]
+    # 3) insert both after the vp_target makeURI line
+    mk = "myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target"
+    i4 = s.index(mk)
+    i4e = s.index('\n', i4) + 1
+    ins = '\n\t\t// VP-MOVE-DONE: session created + invite fired AFTER CLI applied\n' + block_inviter + '\n' + invite_call + '\n'
+    s = s[:i4e] + ins + s[i4e:]
+    open(f, 'w').write(s)
+    print('MOVED ok. inviter block len:', len(block_inviter), 'invite len:', len(invite_call))
+import re
+t = '/srv/www/htdocs/agc/ViciPhone/src/vp_template.php'
+ts = open(t).read()
+ts2 = re.sub(r'vici_phone\.js\?v=[0-9A-Za-z]+', 'vici_phone.js?v=20261214c', ts)
+open(t, 'w').write(ts2)
+print('template bump:', ts2 != ts)
+PYEOF
+echo '=== 2. VERIFY: ORDER OF OPERATIONS ==='
+grep -n 'new SIP.Inviter\|mySession.invite\|vp_target\|incall = true\|VP-MOVE-DONE' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js | head -12
+echo '=== 3. THE PATCHED REGION ==='
+sed -n '440,500p' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo '=== 4. VP_INTERPRETER: WHAT IS IT? ==='
+ls -la /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php*
+wc -l /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+grep -n 'script\|include\|require\|redirect\|location\|vici' /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php | head -20
+echo '=== 5. VP-CLI EVIDENCE IN ASTERISK MESSAGES ==='
+timeout 60 tail -c 20000000 /var/log/asterisk/messages 2>/dev/null | grep -a 'VP-CLI\|Cloak020' | tail -8
+echo '=== 6. CDR TAIL ==='
+timeout 20 tail -6 /var/log/asterisk/cdr-csv/Master.csv 2>/dev/null | cut -c1-220
+echo '=== 7. DONE177 ==='

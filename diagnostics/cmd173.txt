@@ -1,0 +1,6 @@
+echo '=== A. FULL FILE ==='
+wc -l /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+cat -n /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '=== B. FOLLOW REDIRECTS AS BROWSER WOULD ==='
+timeout 30 curl -skL 'https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==' | grep -n 'script src\|vici_phone'
+echo '=== C. DONE173 ==='

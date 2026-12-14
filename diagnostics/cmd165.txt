@@ -1,0 +1,43 @@
+echo '=== 1. JS FILES ==='
+find /srv/www/htdocs -iname '*.js' -path '*ici*' 2>/dev/null | head -10
+ls -la /srv/www/htdocs/agc/ViciPhone/src/ 2>/dev/null | head -25
+echo '=== 2. TEMPLATE SCRIPT TAGS ==='
+grep -n 'script' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php 2>/dev/null | head -10
+echo '=== 3. LIVE FILE: INVITE PRESENT? ==='
+grep -n '\.invite(' /srv/www/htdocs/agc/ViciPhone/src/vici_phone.js 2>/dev/null | head -5
+echo '=== 4. MARKERS ==='
+grep -n 'AGC CLI\|inviteOptions = \|incall = true\|handleInviteTrying' /srv/www/htdocs/agc/ViciPhone/src/vici_phone.js 2>/dev/null | head -10
+echo '=== 5. PATCH ==='
+python3 - <<'PYEOF'
+import glob, re, shutil
+for f in glob.glob('/srv/www/htdocs/agc/ViciPhone/src/*.js'):
+    if 'vici_phone' not in f:
+        continue
+    s = open(f).read()
+    if '.invite(inviteOptions)' in s:
+        print('ALREADY HAS invite():', f)
+        continue
+    if 'AGC CLI: also accept' not in s:
+        print('MARKER NOT FOUND in', f)
+        continue
+    shutil.copy(f, f + '.bak165')
+    ins = ("\t\tmySession.invite(inviteOptions).catch(function(e) {\n"
+           "\t\t\tconsole.error('INVITE ERROR', e);\n"
+           "\t\t\tuiElements.reg_status.value = 'CALL ERR: ' + ((e && e.name) || '') + ' ' + ((e && e.message) || String(e));\n"
+           "\t\t});\n\n")
+    s = s.replace('// AGC CLI: also accept', ins + '// AGC CLI: also accept', 1)
+    old_re = re.compile(r"(onTrying: \(response\) => \{\s*handleInviteTrying\(response\);\s*\})")
+    new_txt = ("\\1,\n\t\t\t\tonError: (e) => {\n"
+               "\t\t\t\t\tconsole.error('REQUEST ERROR', e);\n"
+               "\t\t\t\t\tuiElements.reg_status.value = 'REQ ERR: ' + ((e && e.body) || String(e));\n"
+               "\t\t\t\t}")
+    s, n = old_re.subn(new_txt, s, count=1)
+    print('onError added:', n, 'times')
+    open(f, 'w').write(s)
+    print('PATCHED', f)
+PYEOF
+echo '=== 6. VERIFY ==='
+grep -n 'invite(inviteOptions)\|onError\|CALL ERR\|REQ ERR\|AGC CLI' /srv/www/htdocs/agc/ViciPhone/src/vici_phone.js 2>/dev/null | head -10
+echo '=== 7. PATCHED REGION ==='
+sed -n '450,500p' /srv/www/htdocs/agc/ViciPhone/src/vici_phone.js 2>/dev/null
+echo '=== DONE165 ==='

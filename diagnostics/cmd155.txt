@@ -1,0 +1,13 @@
+cd /tmp
+echo '=== REGISTER CONTEXT (last REGISTER exchange) ==='
+sed -n '2570740,2570880p' /var/log/asterisk/messages
+echo '=== REGISTER COUNT TOTAL ==='
+grep -c 'REGISTER sip' /var/log/asterisk/messages
+echo '=== LAST 10 REGISTER LINE NUMBERS ==='
+grep -n 'REGISTER sip' /var/log/asterisk/messages | tail -10
+echo '=== TIMESTAMPS IN CONTEXT ==='
+sed -n '2570740,2570880p' /var/log/asterisk/messages | grep -oE '\[2026-12-14 [0-9:.]+\]' | head -3
+sed -n '2570740,2570880p' /var/log/asterisk/messages | grep -oE '\[2026-12-14 [0-9:.]+\]' | tail -3
+echo '=== CURRENT LOG LINE COUNT ==='
+wc -l /var/log/asterisk/messages
+echo '=== DONE ==='

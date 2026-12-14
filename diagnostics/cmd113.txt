@@ -1,0 +1,32 @@
+cd /tmp
+echo '=== PHP-CLI-SIM ==='
+php -r '
+$php_pass="Vici103";
+$VD_pass="agent1003";
+$VD_campaign="9001";
+$VD_login="1003";
+// vicidial.php line 1016 block:
+$VD_pass=preg_replace("/\<|\>|\\x27|\\x22|\\\\\\\\|;| /","",$VD_pass);
+echo "VD_pass_stripped=[$VD_pass]\n";
+$VD_campaign=preg_replace("/[^-_0-9a-zA-Z]/","",$VD_campaign);
+echo "VD_campaign_stripped=[$VD_campaign]\n";
+// campaign lookup:
+$link=null;
+$m=new mysqli("localhost","cron","1234","asterisk");
+if($m->connect_error){echo "CONNECT_FAIL\n";exit;}
+$r=$m->query("SELECT count(*) FROM vicidial_campaigns WHERE campaign_id=\x27$VD_campaign\x27 AND active=\x27Y\x27;");
+echo "camp_active=",$r->fetch_row()[0],"\n";
+$r=$m->query("SELECT count(*) FROM vicidial_campaign_agents WHERE user=\x27$VD_login\x27 AND campaign_id=\x27$VD_campaign\x27;");
+echo "agent_in_camp=",$r->fetch_row()[0],"\n";
+$r=$m->query("SELECT count(*) FROM vicidial_users WHERE user=\x27$VD_login\x27 AND pass=\x27$VD_pass\x27 AND user_level>0 AND active=\x27Y\x27 AND api_only_user!=\x271\x27;");
+echo "user_auth=",$r->fetch_row()[0],"\n";
+$r=$m->query("SELECT count(*) FROM phones,servers WHERE login=\x27gs103\x27 AND pass=\x27$php_pass\x27 AND phones.active=\x27Y\x27 AND phones.server_ip=servers.server_ip AND active_agent_login_server=\x27Y\x27;");
+echo "phone_auth=",$r->fetch_row()[0],"\n";
+$r=$m->query("SELECT count(*) FROM vicidial_live_agents WHERE campaign_id=\x27$VD_campaign\x27 AND user!=\x27$VD_login\x27;");
+echo "others_live=",$r->fetch_row()[0],"\n";
+'
+echo '=== PHONE-SQL-AREA-4440-4480 ==='
+sed -n '4440,4480p' /srv/www/htdocs/agc/vicidial.php
+echo '=== USER-AUTH-AREA ==='
+grep -n "user_level > 0\|user_level>0\|authuser\|auth_user_ct" /srv/www/htdocs/agc/vicidial.php | head -20
+echo '=== DONE ==='

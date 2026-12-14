@@ -1,0 +1,77 @@
+=== GROUP-ALLOWED-CAMPAIGNS ===
+*************************** 1. row ***************************
+       user_group: ADMIN
+allowed_campaigns:  -ALL-CAMPAIGNS- - -
+*************************** 2. row ***************************
+       user_group: Agent
+allowed_campaigns: -ALL-CAMPAIGNS-
+=== GROUP-SHIFTS-TIMECLOCK ===
+*************************** 1. row ***************************
+            user_group: ADMIN
+forced_timeclock_login: N
+     shift_enforcement: OFF
+          group_shifts: NULL
+*************************** 2. row ***************************
+            user_group: Agent
+forced_timeclock_login: N
+     shift_enforcement: OFF
+          group_shifts: NULL
+=== PHP-3060-3100 ===
+				echo "$INSERT_before_body_close";
+				echo "</body>\n\n";
+				echo "</html>\n\n";
+				exit;
+				}
+
+			##### check to see that the campaign is active
+			$stmt="SELECT count(*) FROM vicidial_campaigns where campaign_id='$VD_campaign' and active='Y';";
+			if ($DB) {echo "|$stmt|\n";}
+			$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01009',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+			$row=mysqli_fetch_row($rslt);
+			$CAMPactive=$row[0];
+			if($CAMPactive>0)
+				{
+				$VARstatuses='';
+				$VARstatusnames='';
+				$VARSELstatuses='';
+				$VARSELstatuses_ct=0;
+				$VARCBstatuses='';
+				$VARSALEstatuses='';
+				$VARMINstatuses='';
+				$VARMAXstatuses='';
+				$VARCBstatusesLIST='';
+				$VARSALEstatusesLIST='';
+				$cVARstatuses='';
+				$cVARstatusnames='';
+				$cVARSELstatuses='';
+				$cVARSELstatuses_ct=0;
+				$cVARCBstatuses='';
+				$cVARSALEstatuses='';
+				$cVARMINstatuses='';
+				$cVARMAXstatuses='';
+				$cVARCBstatusesLIST='';
+				$cVARSALEstatusesLIST='';
+				$HKhotkeys='';
+				$HKstatuses='';
+				$HKstatusnames='';
+
+				##### grab the statuses that can be used for dispositioning by an agent for all calls
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_statuses WHERE status != 'NEW' order by status limit 500;";
+=== TIMECLOCK-1003 ===
+=== SHIFTS ===
+shift_id	shift_start_time	shift_length	shift_weekdays
+24HRMIDNIGHT	0000	24:00	0123456
+=== USERLOG-1003-FULL ===
+=== USER-LOG-COUNT ===
+COUNT(*)
+0
+=== PHONE-LOG ===
+--------------
+SELECT phone_log_id,login,event,event_date FROM phone_log ORDER BY phone_log_id DESC LIMIT 5
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'asterisk.phone_log' doesn't exist
+=== DONE ===
+
+--- EXIT: 0 ---

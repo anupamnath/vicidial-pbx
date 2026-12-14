@@ -1,0 +1,27 @@
+=== VD_LOGIN-IN-PAGE ===
+64:				logincampaign_query = "&user=" + document.vicidial_form.VD_login.value + "&pass=" + document.vicidial_form.VD_pass.value + "&ACTION=LogiNCamPaigns&format=html";
+114:<a href="./timeclock.php?referrer=agent&amp;pl=gs103&amp;pp=Vici103&amp;VD_login=&amp;VD_pass="> <font class="sb_text">Timeclock</font></a><br />
+132:<tr><td align="right"><font class="skb_text">User Login:</font>  </td><td align="left"><input type="text" name="VD_login" size="20" maxlength="20" value="" /></td></tr>
+133:<tr><td align="right"><font class="skb_text">User Password:</font>  </td><td align="left"><input type="password" name="VD_pass" size="20" maxlength="100" value="" /></td></tr>
+=== HANDLER ===
+15:#  - $ACTION - ('regCLOSER','regTERRITORY','manDiaLnextCALL','manDiaLskip','manDiaLonly','manDiaLlookCaLL','manDiaLlogCALL','userLOGout','updateDISPO','updateLEAD','VDADpause','VDADready','VDADcheckINCOMING','UpdatEFavoritEs','CalLBacKLisT','CalLBacKCounT','PauseCodeSubmit','LogiNCamPaigns','alt_phone_change','AlertControl','AGENTSview','CALLSINQUEUEview','CALLSINQUEUEgrab','DiaLableLeaDsCounT','UpdateFields','CALLLOGview','LEADINFOview','customer_3way_hangup_process')
+167:# 71120-1520 - added LogiNCamPaigns to show only allowed campaigns for agents upon login
+453:# 180228-0726 - Fix for LogiNCamPaigns function, removed unnecesary onfocus trigger, issue #1074
+534:# 230418-0852 - Changed LogiNCamPaigns to require user auth for campaign list
+1572:if ($ACTION == 'LogiNCamPaigns')
+=== XHR-TEST-1003 ===
+<select size=1 name=VD_campaign id=VD_campaign>
+<option value="">-- PLEASE SELECT A CAMPAIGN --</option>
+<option value="9001">9001 - Manual Dial</option>
+</select>
+
+size=164
+=== XHR-TEST-GS103 ===
+<select size=1 name=VD_campaign id=VD_campaign>
+<option value="">-- ERROR Invalid Username or Password --</option>
+</select>
+
+size=125
+=== DONE ===
+
+--- EXIT: 0 ---

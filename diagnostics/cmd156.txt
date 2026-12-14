@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== LOCALSTORAGE USE IN VICIPHONE ==='
+grep -rn 'localStorage' /srv/www/htdocs/agc/ViciPhone/src/*.php /srv/www/htdocs/agc/ViciPhone/src/*.js 2>/dev/null | head -20
+echo '=== PASSWORD VAR HANDLING ==='
+grep -rn -E "var (password|auth_user)|getItem|setItem" /srv/www/htdocs/agc/ViciPhone/src/vp_template.php 2>/dev/null | head -20
+echo '=== RENDERED PAGE WITH NEW URL ==='
+curl -s -k "http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" | grep -nE "var (cid_name|sip_uri|auth_user|password|ws_server)" | head -8
+echo '=== DONE ==='

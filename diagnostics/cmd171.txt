@@ -1,0 +1,12 @@
+echo '=== A. APACHE LOG DIR ==='
+ls -la /var/log/apache2/ 2>/dev/null | head -15
+echo '=== B. VICIPHONE REQUESTS (last 15, full URLs) ==='
+timeout 60 grep -h 'viciphone' /var/log/apache2/access_log 2>/dev/null | tail -15
+echo '=== C. cli= PARAM VALUES ==='
+timeout 60 grep -ho 'cli=[^&" ]*' /var/log/apache2/access_log 2>/dev/null | sort | uniq -c | sort -rn | head -10
+echo '=== D. ALL PARAM NAMES SEEN ON VICIPHONE ==='
+timeout 60 grep -h 'viciphone' /var/log/apache2/access_log 2>/dev/null | tail -40 | grep -ho '[?&][a-z_]*=' | sort | uniq -c | sort -rn | head -15
+echo '=== E. FORM WRAPPER IN TEMPLATE ==='
+grep -n '<form\|</form' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+sed -n '50,70p' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '=== F. DONE171 ==='

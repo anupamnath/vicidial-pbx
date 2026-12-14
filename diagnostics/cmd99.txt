@@ -1,0 +1,6 @@
+cd /tmp
+echo '=== LOGIN-ERROR-BLOCK ==='
+grep -n -B5 -A20 'Phone Login Error' s7.html | head -50
+echo '=== HANDLER-CAMPAIGN-LOGIN-VALIDATION ==='
+grep -n 'VD_campaign\|invalid_phone\|phone.*password.*incorrect\|invalid.*pass' /srv/www/htdocs/agc/vicidial.php | sed -n '1,40p'
+echo '=== DONE ==='

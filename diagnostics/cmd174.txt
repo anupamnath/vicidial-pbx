@@ -1,0 +1,16 @@
+echo '=== 1. CLI ELEMENTS IN TEMPLATE ==='
+grep -n 'cli\|CLI\|readonly' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '=== 2. uiElements REGISTRATION (live file) ==='
+grep -n 'cli' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js | grep -v 'vp_\|CLI ' | head -20
+echo '=== 3. BACKUP FILE: WHERE WAS THE ORIGINAL INVITE? ==='
+ls -la /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak*
+grep -n 'invite\|AGC CLI\|incall = true' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak_20261213_cli | head -15
+echo '=== 4. BACKUP: CONTEXT AROUND INVITE ==='
+grep -n '\.invite(' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak_20261213_cli | head -3
+sed -n '390,500p' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak_20261213_cli
+echo '=== 5. ASTERISK: HOW IS CLI*DEST HANDLED? ==='
+grep -rn 'vp_\|CLI\|caller' /etc/asterisk/extensions_override_freepbx.conf 2>/dev/null | head -10
+timeout 30 grep -rln '\*.*=>' /etc/asterisk/extensions*.conf 2>/dev/null | head -5
+echo '=== 6. debugOut / debug area in template ==='
+grep -n 'debug\|Debug' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php | head -10
+echo '=== DONE174 ==='

@@ -1,0 +1,73 @@
+=== REGISTRATIONS ===
+=== ACTIVE-CHANNELS ===
+Channel                                                          Location                         State   Application(Data)             
+0 active channels
+0 active calls
+81 calls processed
+=== LOGS-SIZE ===
+-rw-r--r-- 1 root root 499660803 Dec 14 15:23 /var/log/asterisk/messages
+=== RECENT-CALL-LINES ===
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK7907087
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=7c8j3ekdrk
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797261264/40fa075e7abd0e4858426453686ead1e", uri="sip:78.17.72.209", response="e53bcd21366c3f375fc6639141e05efb", opaque="5ab2c0d75e7bf9cd", qop=auth, cnonce="8km8baa1e4p7", nc=00000001
+From: "gs103" <sip:gs103@78.17.72.209>;tag=7c8j3ekdrk
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK1657895
+From: <sip:gs103@calling>;tag=e12e92f7-e310-4901-b4d0-1526eb13044a
+Contact: <sip:gs103@calling:5060;transport=ws>
+From: <sip:gs103@calling>;tag=e12e92f7-e310-4901-b4d0-1526eb13044a
+[2026-12-14 15:17:54.054] VERBOSE[6194] res_pjsip_registrar.c: Removed contact 'sip:qhf60sak@106.222.227.209:19057;transport=ws;x-ast-orig-host=192.0.2.85:0' from AOR 'gs103' due to shutdown
+[2026-12-14 15:17:54.056] VERBOSE[6194] res_pjsip/pjsip_options.c: Contact gs103/sip:qhf60sak@106.222.227.209:19057;transport=ws;x-ast-orig-host=192.0.2.85:0 has been deleted
+[2026-12-14 15:17:54.056] VERBOSE[6194] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Unreachable
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=8cms795egf
+From: "gs103" <sip:gs103@78.17.72.209>;tag=8cms795egf
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK4125679
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=8cms795egf
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797261475/8b9a1be5601a1452aa6e7635beeff4f6", uri="sip:78.17.72.209", response="8e86709ba76a15e4fd1f7e22b7258093", opaque="0843b63533f3144b", qop=auth, cnonce="7mo5k2d0g10g", nc=00000001
+[2026-12-14 15:17:56.211] VERBOSE[6194] res_pjsip_registrar.c: Added contact 'sip:fqftkclo@106.222.227.209:10718;transport=ws;x-ast-orig-host=192.0.2.251:0' to AOR 'gs103' with expiration of 600 seconds
+From: "gs103" <sip:gs103@78.17.72.209>;tag=8cms795egf
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK4926018
+[2026-12-14 15:17:56.213] VERBOSE[15181] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+From: <sip:gs103@calling>;tag=7e1efe34-3cfb-46c0-b021-3711f1102176
+Contact: <sip:gs103@calling:5060;transport=ws>
+From: <sip:gs103@calling>;tag=7e1efe34-3cfb-46c0-b021-3711f1102176
+[2026-12-14 15:20:31.552] VERBOSE[25617] res_pjsip_registrar.c: Removed contact 'sip:fqftkclo@106.222.227.209:10718;transport=ws;x-ast-orig-host=192.0.2.251:0' from AOR 'gs103' due to shutdown
+[2026-12-14 15:20:31.554] VERBOSE[25617] res_pjsip/pjsip_options.c: Contact gs103/sip:fqftkclo@106.222.227.209:10718;transport=ws;x-ast-orig-host=192.0.2.251:0 has been deleted
+[2026-12-14 15:20:31.554] VERBOSE[25617] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Unreachable
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=klbihek1ah
+From: "gs103" <sip:gs103@78.17.72.209>;tag=klbihek1ah
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK6422281
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=klbihek1ah
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797261632/6e6721a7065d0f2263034fb10aa27099", uri="sip:78.17.72.209", response="1885fbf37d856850d68bb7596b7bf98c", opaque="063f8412044aae79", qop=auth, cnonce="kfa22mdq6hgq", nc=00000001
+[2026-12-14 15:20:32.521] VERBOSE[25617] res_pjsip_registrar.c: Added contact 'sip:cii8k4gr@106.222.227.209:3579;transport=ws;x-ast-orig-host=192.0.2.42:0' to AOR 'gs103' with expiration of 600 seconds
+From: "gs103" <sip:gs103@78.17.72.209>;tag=klbihek1ah
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK6186907
+[2026-12-14 15:20:32.523] VERBOSE[15181] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+From: <sip:gs103@calling>;tag=eb45cd11-85d5-49d4-933d-dd20d3b8768e
+Contact: <sip:gs103@calling:5060;transport=ws>
+From: <sip:gs103@calling>;tag=eb45cd11-85d5-49d4-933d-dd20d3b8768e
+[2026-12-14 15:21:01.069] VERBOSE[6194] res_pjsip_registrar.c: Removed contact 'sip:cii8k4gr@106.222.227.209:3579;transport=ws;x-ast-orig-host=192.0.2.42:0' from AOR 'gs103' due to shutdown
+[2026-12-14 15:21:01.070] VERBOSE[25617] res_pjsip/pjsip_options.c: Contact gs103/sip:cii8k4gr@106.222.227.209:3579;transport=ws;x-ast-orig-host=192.0.2.42:0 has been deleted
+[2026-12-14 15:21:01.071] VERBOSE[25617] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Unreachable
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=ie2krih4i4
+From: "gs103" <sip:gs103@78.17.72.209>;tag=ie2krih4i4
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK5899416
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=ie2krih4i4
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797261677/17833f8ad9b171601d6700963118fa3d", uri="sip:78.17.72.209", response="8fc7dbca722d251ca9638f907dd9460c", opaque="12e3aedd483895a0", qop=auth, cnonce="dslklscsvg6c", nc=00000001
+[2026-12-14 15:21:17.374] VERBOSE[25617] res_pjsip_registrar.c: Added contact 'sip:85vn83ik@106.222.227.209:14649;transport=ws;x-ast-orig-host=192.0.2.91:0' to AOR 'gs103' with expiration of 600 seconds
+From: "gs103" <sip:gs103@78.17.72.209>;tag=ie2krih4i4
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK470826
+[2026-12-14 15:21:17.377] VERBOSE[6194] res_pjsip/pjsip_configuration.c: Endpoint gs103 is now Reachable
+From: <sip:gs103@calling>;tag=be6fb9b4-d5e2-49a4-8564-6686cc17469e
+Contact: <sip:gs103@calling:5060;transport=ws>
+From: <sip:gs103@calling>;tag=be6fb9b4-d5e2-49a4-8564-6686cc17469e
+=== VDAC-DAEMONS ===
+=== DONE ===
+
+--- EXIT: 0 ---

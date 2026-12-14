@@ -1,0 +1,18 @@
+cd /tmp
+echo '=== GROUP-ALLOWED-CAMPAIGNS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_group,allowed_campaigns FROM vicidial_user_groups\G"
+echo '=== GROUP-SHIFTS-TIMECLOCK ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_group,forced_timeclock_login,shift_enforcement,group_shifts FROM vicidial_user_groups\G"
+echo '=== PHP-3060-3100 ==='
+sed -n '3060,3100p' /srv/www/htdocs/agc/vicidial.php
+echo '=== TIMECLOCK-1003 ==='
+mysql -ucron -p1234 asterisk -e "SELECT timeclock_id,user,event,event_date,event_epoch FROM vicidial_timeclock_log ORDER BY timeclock_id DESC LIMIT 5;" 2>&1
+echo '=== SHIFTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT shift_id,shift_start_time,shift_length,shift_weekdays FROM vicidial_shifts;" 2>&1
+echo '=== USERLOG-1003-FULL ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_log_id,user,event,campaign_id,event_date,extension,phone_login,LEFT(data,60) d FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 8;" 2>&1
+echo '=== USER-LOG-COUNT ==='
+mysql -ucron -p1234 asterisk -e "SELECT COUNT(*) FROM vicidial_user_log;"
+echo '=== PHONE-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT phone_log_id,login,event,event_date FROM phone_log ORDER BY phone_log_id DESC LIMIT 5;" 2>&1
+echo '=== DONE ==='

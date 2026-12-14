@@ -1,0 +1,156 @@
+=== 1. DIAGNOSE + FIX ===
+cur len: 38277  bak len: 37204  delta: 1073
+'mySession = new SIP.Inviter' | cur: 1 | bak: 1
+"debugOut( 'Audio Settings:" | cur: 3 | bak: 2
+'mySession.invite(inviteOptions)' | cur: 1 | bak: 1
+'function dialNumber' | cur: 2 | bak: 1
+'VP-MOVE-DONE' | cur: 1 | bak: 0
+'// AGC CLI: also accept' | cur: 1 | bak: 1
+'var vp_cli_num' | cur: 1 | bak: 1
+brace balance cur: 0 | bak: 0
+inviter block len: 598
+invite call len: 211
+FINAL len: 37267 brace balance: 0
+counts: [('mySession = new SIP.Inviter', 1), ("debugOut( 'Audio Settings:", 2), ('mySession.invite(inviteOptions)', 1), ('function dialNumber', 1), ('VP-MOVE-DONE', 1), ('// AGC CLI: also accept', 1), ('var vp_cli_num', 1)]
+=== 2. VERIFY ORDER ===
+133:myRegUri = SIP.UserAgent.makeURI("sip:" + sip_uri);
+407:		myCallUri = SIP.UserAgent.makeURI( 'sip:' + uiElements.digits.value + '@' + mySipServer );
+460:		var vp_target = uiElements.digits.value;
+464:			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+467:		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
+469:		// VP-MOVE-DONE: session + invite fired AFTER CLI applied
+470:		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+494:				mySession.invite(inviteOptions).catch(function(e) {
+=== 3. FULL dialNumber REGION ===
+		};
+
+// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
+		var vp_dig_raw = uiElements.digits.value || '';
+		if ( vp_dig_raw.indexOf( '*' ) > 0 ) {
+			var vp_split = vp_dig_raw.split( '*' );
+			if ( uiElements.cli ) { uiElements.cli.value = vp_split[ 0 ]; }
+			uiElements.digits.value = vp_split.slice( 1 ).join( '' );
+		}
+
+		// CLI handling -- AGC custom
+		var vp_cli_num = '';
+		var vp_cli_raw = '';
+		if ( uiElements.cli ) { vp_cli_raw = uiElements.cli.value || ''; }
+		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
+		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
+		var vp_target = uiElements.digits.value;
+		if ( vp_cli_num.length == 11 ) {
+			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
+			myCli = vp_cli_num;
+			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+			debugOut( 'Sending with CLI ' + vp_cli_num );
+		}
+		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
+
+		// VP-MOVE-DONE: session + invite fired AFTER CLI applied
+		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+
+		// Setup session state change handler
+		mySession.stateChange.addListener((state) => {
+			switch (state) {
+				case SIP.SessionState.Initial:
+					handleSessionInitial();
+					break;
+				case SIP.SessionState.Establishing:
+					handleSessionEstablishing();
+					break;
+				case SIP.SessionState.Established:
+					handleSessionEstablished();
+					break;
+				case SIP.SessionState.Terminating:
+				case SIP.SessionState.Terminated:
+					handleSessionTerminated();
+					break;
+				default:
+					debugOut("Unknown session state.");
+			}
+		});
+
+
+				mySession.invite(inviteOptions).catch(function(e) {
+			console.error('INVITE ERROR', e);
+			uiElements.reg_status.value = 'CALL ERR: ' + ((e && e.name) || '') + ' ' + ((e && e.message) || String(e));
+		});
+
+
+
+		incall = true;
+		uiElements.reg_status.value = lang.attempting + ' - ' + uiElements.digits.value;
+
+		caller = uiElements.digits.value;
+
+		uiElements.digits.value = '';
+	}
+
+	return true;
+}
+
+// called when we get a 2XX message for our outgoing call
+function handleInviteAccept(response){
+	if (mySession != false) {
+		debugOut( 'Called party accepted - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+		incall = true;
+
+		uiElements.reg_status.value = lang.incall + ' - ' + caller;
+
+		// They answered stop ringing
+		audioPlayback.progress.pause();
+		audioPlayback.progress.currentTime = 0;
+		stopBlink();
+	} else {
+		debugOut( 'Called party accepted but the session has already been terminated - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+		debugOut( 'Is RTCP-MUX set for this phone account?' );
+
+		incall = false
+
+		uiElements.reg_status.value = lang.registered;
+	}
+
+	// They answered stop ringing
+	audioPlayback.progress.pause();
+	audioPlayback.progress.currentTime = 0;
+	stopBlink();
+
+}
+
+// called when we get a 1XX message for our outgoing call
+// excludes 100 responses
+function handleInviteProgress(response){
+	debugOut( 'Called party is ringing - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+	uiElements.reg_status.value = lang.ringing + ' - ' + caller;
+
+	// start the progress audio
+	audioPlayback.progress.play();
+	startBlink();
+}
+
+// called when we get a 3XX message for our outgoing call
+function handleInviteRedirect(response){
+	debugOut( 'Called party redirected the call - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+	incall = false;
+
+	uiElements.reg_status.value = lang.redirect + ' - ' + caller;
+
+	// stop the progress audio
+	audioPlayback.progress.pause();
+	audioPlayback.progress.currentTime = 0;
+	stopBlink();
+}
+
+// called when we get a 4XX, 5XX, 6XX message for our outgoing call
+function handleInviteReject(response) {
+	debugOut( 'Called party rejected the call - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+=== 4. SERVED CHECK ===
+289
+=== 5. DONE178 ===
+
+--- EXIT: 0 ---

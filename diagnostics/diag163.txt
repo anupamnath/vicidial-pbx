@@ -1,0 +1,51 @@
+=== CHANNELS NOW ===
+=== LAST 4 INVITE LINES ===
+2561405:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2561449:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2563220:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2578211:INVITE sip:6tgahso0@106.222.227.209:11939;transport=ws SIP/2.0
+=== FILTERED TAIL (call flow) ===
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+From: <sip:Cloak020@78.17.72.209>;tag=67e21f3f-2145-4fc6-ae13-c54ebc47bb83
+Contact: <sip:Cloak020@78.17.72.209:5060>
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=67e21f3f-2145-4fc6-ae13-c54ebc47bb83
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+From: <sip:Cloak020@78.17.72.209>;tag=0867a90e-52cc-4acc-819e-82bccaef46c4
+Contact: <sip:Cloak020@78.17.72.209:5060>
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=0867a90e-52cc-4acc-819e-82bccaef46c4
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+From: <sip:Cloak020@78.17.72.209>;tag=37372299-89a1-4b4d-98fd-91e64d0f2dde
+Contact: <sip:Cloak020@78.17.72.209:5060>
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=37372299-89a1-4b4d-98fd-91e64d0f2dde
+SIP/2.0 401 Unauthorized
+From: <sip:Cloak020@78.17.72.209>;tag=ffc257d7-70d3-4638-8298-0799aa1163e7
+Contact: <sip:Cloak020@78.17.72.209:5060>
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=ffc257d7-70d3-4638-8298-0799aa1163e7
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+From: <sip:Cloak020@78.17.72.209>;tag=6de3c63e-9e75-4e77-8dc0-35a9087133f9
+Contact: <sip:Cloak020@78.17.72.209:5060>
+SIP/2.0 200 OK
+From: <sip:Cloak020@78.17.72.209>;tag=6de3c63e-9e75-4e77-8dc0-35a9087133f9
+SIP/2.0 401 Unauthorized
+SIP/2.0 401 Unauthorized
+=== DONE ===
+
+--- EXIT: 0 ---

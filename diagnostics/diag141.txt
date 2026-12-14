@@ -1,0 +1,135 @@
+=== STEP1 ===
+http=200 url=https://127.0.0.1//agc/vicidial.php
+-- size: 6322
+<title>Agent web client:  Phone Login</title>
+=== STEP2 ===
+http=200 url=https://127.0.0.1//agc/vicidial.php
+-- size: 6322
+<title>Agent web client:  Phone Login</title>
+=== MARKERS ===
+SendManualDial => 0
+NeWManuaLDiaLBox => 0
+MANUAL_DIAL => 0
+leads left to call in hopper => 0
+Phone Login Error => 0
+Login Error => 0
+Sorry => 0
+In Use => 0
+already logged in => 0
+shift => 0
+timeclock => 1
+=== S2-COLUMN ===
+=== SCHEMA ===
+Field	Type	Null	Key	Default	Extra
+user_log_id	int(9) unsigned	NO	PRI	NULL	auto_increment
+user	varchar(20)	YES	MUL	NULL	
+event	varchar(50)	YES		NULL	
+campaign_id	varchar(8)	YES		NULL	
+event_date	datetime	YES	MUL	NULL	
+event_epoch	int(10) unsigned	YES		NULL	
+user_group	varchar(20)	YES		NULL	
+session_id	varchar(20)	YES		NULL	
+server_ip	varchar(15)	YES		NULL	
+extension	varchar(50)	YES		NULL	
+computer_ip	varchar(15)	YES		NULL	
+browser	varchar(255)	YES		NULL	
+data	varchar(255)	YES		NULL	
+phone_login	varchar(15)	YES			
+server_phone	varchar(15)	YES			
+phone_ip	varchar(15)	YES	MUL		
+webserver	smallint(5) unsigned	YES		0	
+login_url	int(9) unsigned	YES		0	
+browser_width	smallint(5) unsigned	YES		0	
+browser_height	smallint(5) unsigned	YES		0	
+Field	Type	Null	Key	Default	Extra
+live_agent_id	int(9) unsigned	NO	PRI	NULL	auto_increment
+user	varchar(20)	YES	MUL	NULL	
+server_ip	varchar(15)	NO		NULL	
+conf_exten	varchar(20)	YES		NULL	
+extension	varchar(100)	YES		NULL	
+status	enum('READY','QUEUE','INCALL','PAUSED','CLOSER','MQUEUE')	YES		PAUSED	
+lead_id	int(9) unsigned	NO	MUL	NULL	
+campaign_id	varchar(8)	YES		NULL	
+uniqueid	varchar(20)	YES		NULL	
+callerid	varchar(20)	YES		NULL	
+channel	varchar(100)	YES		NULL	
+random_id	int(8) unsigned	YES	MUL	NULL	
+last_call_time	datetime	YES	MUL	NULL	
+last_update_time	timestamp	NO	MUL	current_timestamp()	on update current_timestamp()
+last_call_finish	datetime	YES	MUL	NULL	
+closer_campaigns	text	YES		NULL	
+call_server_ip	varchar(15)	YES		NULL	
+user_level	tinyint(3) unsigned	YES		0	
+comments	varchar(20)	YES		NULL	
+campaign_weight	tinyint(1)	YES		0	
+calls_today	smallint(5) unsigned	YES		0	
+external_hangup	varchar(1)	YES			
+external_status	varchar(255)	YES			
+external_pause	varchar(20)	YES			
+external_dial	varchar(100)	YES			
+external_ingroups	text	YES		NULL	
+external_blended	enum('0','1')	YES		0	
+external_igb_set_user	varchar(20)	YES			
+external_update_fields	enum('0','1')	YES		0	
+external_update_fields_data	varchar(255)	YES			
+external_timer_action	varchar(20)	YES			
+external_timer_action_message	varchar(255)	YES			
+external_timer_action_seconds	mediumint(7)	YES		-1	
+agent_log_id	int(9) unsigned	YES		0	
+last_state_change	datetime	YES		NULL	
+agent_territories	text	YES		NULL	
+outbound_autodial	enum('Y','N')	YES		N	
+manager_ingroup_set	enum('Y','N','SET')	YES		N	
+ra_user	varchar(20)	YES			
+ra_extension	varchar(100)	YES			
+external_dtmf	varchar(100)	YES			
+external_transferconf	varchar(120)	YES			
+external_park	varchar(40)	YES			
+external_timer_action_destination	varchar(100)	YES			
+on_hook_agent	enum('Y','N')	YES		N	
+on_hook_ring_time	smallint(5)	YES		15	
+ring_callerid	varchar(20)	YES			
+last_inbound_call_time	datetime	YES		NULL	
+last_inbound_call_finish	datetime	YES		NULL	
+campaign_grade	tinyint(2) unsigned	YES		1	
+external_recording	varchar(20)	YES			
+external_pause_code	varchar(6)	YES			
+pause_code	varchar(6)	YES			
+preview_lead_id	int(9) unsigned	YES		0	
+external_lead_id	int(9) unsigned	YES		0	
+last_inbound_call_time_filtered	datetime	YES		NULL	
+last_inbound_call_finish_filtered	datetime	YES		NULL	
+dial_campaign_id	varchar(8)	YES			
+Field	Type	Null	Key	Default	Extra
+hopper_id	int(9) unsigned	NO	PRI	NULL	auto_increment
+lead_id	int(9) unsigned	NO	MUL	NULL	
+campaign_id	varchar(8)	YES		NULL	
+status	enum('READY','QUEUE','INCALL','DONE','HOLD','DNC','RHOLD','RQUEUE')	YES		READY	
+user	varchar(20)	YES		NULL	
+list_id	bigint(14) unsigned	NO		NULL	
+gmt_offset_now	decimal(4,2)	YES		0.00	
+state	varchar(2)	YES			
+alt_dial	varchar(6)	YES		NONE	
+priority	tinyint(2)	YES		0	
+source	varchar(1)	YES			
+vendor_lead_code	varchar(20)	YES			
+=== USERLOG ===
+=== HOPPER-SETTINGS ===
+*************************** 1. row ***************************
+           campaign_id: 9001
+                active: Y
+           dial_method: MANUAL
+  manual_dial_override: ALLOW_ALL
+   manual_dial_list_id: 998
+           dial_prefix: 9
+no_hopper_leads_logins: N
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT user,user_level,log_type,log_code,log_result,campaign_id,agent_ip,agent_phone,phone_id,date_format(logged_in,'%H:%i:%s') t FROM vicidial_user_log ORDER BY logged_in DESC LIMIT 15
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'user_level' in 'SELECT'
+
+--- EXIT: 0 ---

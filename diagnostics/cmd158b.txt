@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== NUMBER MENTIONS ==='
+grep -n '02012139' /var/log/asterisk/messages | tail -8
+echo '=== CHANNELS ==='
+asterisk -rx "core show channels" 2>/dev/null | head -12
+echo '=== LAST CALLEVENTS ==='
+grep -nE 'Dial/PJSIP|PJSIP/gs103-[0-9a-f]+,ringing|603|Decline|CALLERID' /var/log/asterisk/messages | tail -12
+echo '=== DONE ==='

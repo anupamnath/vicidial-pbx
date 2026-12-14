@@ -1,0 +1,22 @@
+cd /tmp && rm -f cj5 s10.html s11.html
+echo '=== AGENT-LOGIN-EXACT-PASS ==='
+curl -sk -c cj5 'https://78.17.72.209/agc/vicidial.php' -o /dev/null -w 'g1=%{size_download}\n'
+curl -sk -b cj5 -c cj5 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103!&DB=0&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s10.html -w 'g2=%{size_download}\n'
+grep -oE '<title>[^<]*' s10.html | head -1
+grep -oE 'name="phone_pass" value="[^"]*"' s10.html
+curl -sk -b cj5 -c cj5 -e 'https://78.17.72.209/agc/vicidial.php' --data-urlencode 'phone_login=gs103' --data-urlencode 'phone_pass=Vici103!' --data-urlencode 'VD_login=1003' --data-urlencode 'VD_pass=agent1003' --data-urlencode 'VD_campaign=9001' -d 'DB=0&JS_browser_height=800&JS_browser_width=1200&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s11.html -w 'g3=%{size_download}\n'
+grep -oE '<title>[^<]*' s11.html | head -1
+echo '--- agent-screen markers ---'
+grep -c 'SendManualDial' s11.html
+grep -oE 'VD_live_call_second|conf_exten|DialWithCustomer|agent_login' s11.html | sort | uniq -c | head -8
+echo '--- sipsak/kickall comments ---'
+grep -oE '<!--[^>]{5,160}-->' s11.html | head -20
+echo '=== MGR-QUEUE ==='
+mysql -ucron -p1234 asterisk -e "SELECT status,COUNT(*) FROM vicidial_manager GROUP BY status;"
+echo '=== LIVE-AGENTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,conf_exten,extension,status,campaign_id FROM vicidial_live_agents;"
+echo '=== USER-DIAL-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_user_dial_log ORDER BY call_date DESC LIMIT 3\G" 2>&1 | head -25
+echo '=== AST-LOGS ==='
+ls /var/log/asterisk/ 2>/dev/null | head -10
+echo '=== DONE ==='

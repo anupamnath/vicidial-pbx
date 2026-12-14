@@ -1,0 +1,32 @@
+=== AGENT-LOGIN-EXACT-PASS ===
+g1=6325
+g2=6760
+<title>Agent web client: Campaign Login
+name="phone_pass" value="Vici103"
+g3=6806
+<title>Agent web client: Phone Login Error
+--- agent-screen markers ---
+0
+      1 agent_login
+--- sipsak/kickall comments ---
+<!-- VERSION: 2.14-730c     BUILD: 261120-1859 -->
+<!-- BROWSER: 770 x 500     1200 x 800 -->
+<!-- 0 - leads left to call in hopper -->
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+=== MGR-QUEUE ===
+=== LIVE-AGENTS ===
+=== USER-DIAL-LOG ===
+=== AST-LOGS ===
+cdr-csv
+cdr-custom
+cel-custom
+messages
+messages.2026-11-25---160537.xz
+messages.2026-11-25---163510.xz
+messages.2026-11-25---173035.xz
+messages.2026-12-08---053208.xz
+queue_log
+queue_log.xz
+=== DONE ===
+
+--- EXIT: 0 ---

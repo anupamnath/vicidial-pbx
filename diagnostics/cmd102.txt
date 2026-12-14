@@ -1,0 +1,11 @@
+cd /tmp
+echo '=== DIAL-FN-CALLERS ==='
+grep -n 'basic_originate_call(\|DIALnow\|DialNow\|function Dial' /srv/www/htdocs/agc/vicidial.php | head -25
+echo '=== MD-DIAL-PATH ==='
+grep -n 'manDiaLnextCALL\|DIALnumber\|dialmanually\|SendManualDial(' /srv/www/htdocs/agc/vicidial.php | head -25
+echo '=== LIVE-AGENTS-COLS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_live_agents;" | head -30
+mysql -ucron -p1234 asterisk -e "SELECT user,extension,session_id,campaign_id FROM vicidial_live_agents;" 2>&1 | head -8
+echo '=== MANAGER-SEND-FLOW ==='
+grep -n 'manager_send' /srv/www/htdocs/agc/vicidial.php | head -10
+echo '=== DONE ==='

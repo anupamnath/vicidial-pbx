@@ -1,0 +1,208 @@
+=== PHP-1820-1850 ===
+	echo "$LoginLoadingBox";
+	echo "</center>\n";
+	echo "$INSERT_before_body_close";
+	echo "</body>\n\n";
+	echo "</html>\n\n";
+	exit;
+	}
+else
+	{
+	if ($WeBRooTWritablE > 0)
+		{$fp = fopen ("./vicidial_auth_entries.txt", "w");}
+	$VDloginDISPLAY=0;
+
+	if ( (strlen($VD_login)<2) or (strlen($VD_pass)<2) or (strlen($VD_campaign)<2) )
+		{
+		$VDloginDISPLAY=1;
+		}
+	else
+		{
+		$auth=0;
+		$auth_message = user_authorization($VD_login,$VD_pass,'',1,0,1,0,'vicidial');
+		if (preg_match("/^GOOD/",$auth_message))
+			{
+			$auth=1;
+			$pass_hash = preg_replace("/GOOD\|/",'',$auth_message);
+			}
+		# case-sensitive check for user
+		if($auth>0)
+			{
+			if ($VD_login != "$VUuser") 
+				{
+=== PHP-4330-4345 ===
+			}
+		else
+			{
+			if ($WeBRooTWritablE > 0)
+				{
+				fwrite ($fp, "vdweb|FAIL|$date|$browser|\n");
+				fclose($fp);
+				}
+			$VDloginDISPLAY=1;
+
+            $VDdisplayMESSAGE = _QXZ("Login incorrect, please try again")."<br />";
+			if ($auth_message == 'LOCK')
+				{$VDdisplayMESSAGE = _QXZ("Too many login attempts, try again in 15 minutes")."<br />";}
+			if ($auth_message == 'ERRNETWORK')
+				{$VDdisplayMESSAGE = _QXZ("Too many network errors, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRSERVERS')
+=== PHP-4345-4400 ===
+			if ($auth_message == 'ERRSERVERS')
+				{$VDdisplayMESSAGE = _QXZ("No available servers, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRPHONES')
+				{$VDdisplayMESSAGE = _QXZ("No available phones, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRDUPLICATE')
+				{$VDdisplayMESSAGE = _QXZ("You are already logged in, please log out of your other session first")."<br />";}
+			if ($auth_message == 'ERRAGENTS')
+				{$VDdisplayMESSAGE = _QXZ("Too many agents logged in, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRCAMPAGENTS')
+				{$VDdisplayMESSAGE = _QXZ("Too many agents logged in to this campaign, please contact your manager")."<br />";}
+			if ($auth_message == 'ERRCASE')
+				{$VDdisplayMESSAGE = _QXZ("Login incorrect, user names are case sensitive")."<br />";}
+			if ($auth_message == 'IPBLOCK')
+				{$VDdisplayMESSAGE = _QXZ("Your IP Address is not allowed").": $ip<br />";}
+			}
+		}
+	if ($VDloginDISPLAY)
+		{
+		echo "<title>"._QXZ("Agent web client: Campaign Login")."</title>\n";
+		echo "</head>\n";
+		echo "<body onresize=\"browser_dimensions();\"  onload=\"browser_dimensions();\">\n";
+		if ($hide_timeclock_link < 1)
+			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+		echo "<table width=\"100%\"><tr><td></td>\n";
+		echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+		echo "</tr></table>\n";
+		echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+		echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+		echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+		echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+		echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+		echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+		echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+		echo "<center><br /><b>".(isset($VDdisplayMESSAGE) ? $VDdisplayMESSAGE : "")."</b><br /><br />";
+		echo "<table width=\"460px\" cellpadding=\"3\" cellspacing=\"0\" bgcolor=\"#$SSframe_background\"><tr bgcolor=\"white\">";
+		echo "<td align=\"left\" valign=\"bottom\" bgcolor=\"#$SSmenu_background\" width=\"170\"><img src=\"$selected_logo\" border=\"0\" height=\"45\" width=\"170\" alt=\"Agent Screen\" /></td>";
+		echo "<td align=\"center\" valign=\"middle\" bgcolor=\"#$SSmenu_background\"> <font class=\"sh_text_white\">"._QXZ("Campaign Login")."</font> </td>";
+		echo "</tr>\n";
+		echo "<tr><td align=\"left\" colspan=\"2\"><font size=\"1\"> &nbsp; </font></td></tr>\n";
+		echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("User Login").":</font>  </td>";
+		echo "<td align=\"left\"><input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" /></td></tr>\n";
+		echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("User Password:")."</font>  </td>";
+		echo "<td align=\"left\"><input type=\"password\" name=\"VD_pass\" size=\"20\" maxlength=\"100\" value=\"$VD_pass\" /></td></tr>\n";
+		echo "<tr><td align=\"right\" valign=\"top\"><font class=\"skb_text\">"._QXZ("Campaign:")."</font>  </td>";
+		echo "<td align=\"left\"><font class=\"skb_text\"><span id=\"LogiNCamPaigns\">$camp_form_code</span></font></td></tr>\n";
+		if ($login_submit_once > 0)
+			{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
+		else
+			{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("SUBMIT")."\" /> &nbsp; \n";}
+		echo "<span id=\"LogiNReseT\"></span></td></tr>\n";
+		echo "<tr><td align=\"left\" colspan=\"2\"><font class=\"body_tiny\"><br />"._QXZ("VERSION:")." $version &nbsp; &nbsp; &nbsp; "._QXZ("BUILD:")." $build</font></td></tr>\n";
+=== WHERE-BRANCH-3140 ===
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_statuses WHERE status != 'NEW' order by status limit 500;";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01010',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$VD_statuses_ct = mysqli_num_rows($rslt);
+				$i=0;
+				while ($i < $VD_statuses_ct)
+					{
+					$row=mysqli_fetch_row($rslt);
+					$statuses[$i] =		$row[0];
+					$status_names[$i] =	$row[1];
+					$CBstatuses[$i] =	$row[2];
+					$SELstatuses[$i] =	$row[3];
+					$MINsec[$i] =		$row[4];
+					$MAXsec[$i] =		$row[5];
+					$SALEstatuses[$i] =	$row[6];
+					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+					$VARstatuses = "$VARstatuses'$statuses[$i]',";
+					$VARstatusnames = "$VARstatusnames'$status_names[$i]',";
+					$VARSELstatuses = "$VARSELstatuses'$SELstatuses[$i]',";
+					$VARCBstatuses = "$VARCBstatuses'$CBstatuses[$i]',";
+					$VARSALEstatuses = "$VARSALEstatuses'$SALEstatuses[$i]',";
+					$VARMINstatuses = "$VARMINstatuses'$MINsec[$i]',";
+					$VARMAXstatuses = "$VARMAXstatuses'$MAXsec[$i]',";
+					if ($CBstatuses[$i] == 'Y')
+						{$VARCBstatusesLIST .= " $statuses[$i]";}
+					if ($SELstatuses[$i] == 'Y')
+						{$VARSELstatuses_ct++;}
+					if ($SALEstatuses[$i] == 'Y')
+						{$VARSALEstatusesLIST .= " $statuses[$i]";}
+					$i++;
+					}
+
+				##### grab the additional user statuses that can be used for dispositioning by an agent for all calls
+				if (strlen($VU_status_group_id) > 0)
+					{
+					$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VU_status_group_id' order by status limit 500;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01093',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$VU_statuses_ct = mysqli_num_rows($rslt);
+					$k=0;
+					while ($k < $VU_statuses_ct)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$statuses[$i] =		$row[0];
+						$status_names[$i] =	$row[1];
+						$CBstatuses[$i] =	$row[2];
+						$SELstatuses[$i] =	$row[3];
+						$MINsec[$i] =		$row[4];
+						$MAXsec[$i] =		$row[5];
+=== PHP-1855-1900 ===
+		# check for campaign max agents
+		if($auth>0)
+			{
+			if ($SSmax_logged_in_agents > 0) 
+				{
+				$stmt="SELECT max_logged_in_agents from vicidial_campaigns where campaign_id='$VD_campaign' $LOGallowed_campaignsSQL;";
+				if ($non_latin > 0) {$rslt=mysql_to_mysqli("SET NAMES 'UTF8'", $link);}
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01099',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$camps_to_print = mysqli_num_rows($rslt);
+				if ($camps_to_print > 0) 
+					{
+					$max_logged_in_agents=999999999;
+					$rowx=mysqli_fetch_row($rslt);
+					$rowx[0]=preg_replace("/[^0-9]/","",$rowx[0]);
+					if (strlen($rowx[0]) > 0)
+						{$max_logged_in_agents = $rowx[0];}
+
+					$stmt = "SELECT count(*) FROM vicidial_live_agents where campaign_id='$VD_campaign' and user!='$VD_login';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01100',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$mvla_ct = mysqli_num_rows($rslt);
+					if ($mvla_ct > 0)
+						{
+						$rowx=mysqli_fetch_row($rslt);
+						$vla_camp_agents =	$rowx[0];
+						}
+
+					if ( ($max_logged_in_agents <= $vla_camp_agents) and ($max_logged_in_agents > 0) )
+						{
+						$auth=0;
+						$auth_message='ERRCAMPAGENTS';
+						}
+					}
+				}
+			}
+
+		if($auth>0)
+			{
+			# check for 2FA being active, and if so, see if there is a non-expired 2FA auth
+			$VALID_2FA=1;
+
+			if ( ($SStwo_factor_auth_hours > 0) and ($SStwo_factor_container != '') and ($SStwo_factor_container != '---DISABLED---') )
+				{
+				$stmt="SELECT count(*) from vicidial_two_factor_auth where user='$VD_login' and auth_stage='1' and auth_exp_date > NOW();";
+=== DONE ===
+
+--- EXIT: 0 ---

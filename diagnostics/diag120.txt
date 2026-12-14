@@ -1,0 +1,211 @@
+=== PHP-1012-1016-CONTEXT ===
+###########################################
+
+$VD_pass=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_pass);
+$VD_language = preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_language);
+$set_pass=preg_replace("/[^0-9]/","",$set_pass);
+$new_pass1=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$new_pass1);
+=== PHP-3845-3860 ===
+				if ($api_manual_dial == 'QUEUE')
+					{
+					$AllowManualQueueCalls=0;
+					$AllowManualQueueCallsChoice=1;
+					}
+				if ($manual_preview_dial == 'DISABLED')
+					{$manual_dial_preview = 0;}
+				if ( ($manual_dial_override == 'ALLOW_ALL') and ($agentcall_manual < 1) )
+					{$agentcall_manual = 1;}
+				if ($manual_dial_override == 'DISABLE_ALL')
+					{$agentcall_manual = 0;}
+				if ($user_territories_active < 1)
+					{$agent_select_territories = 0;}
+				if (preg_match("/Y/",$agent_select_territories))
+					{$agent_select_territories=1;}
+				else
+=== PHP-2350-2360 ===
+					echo "</script>\n";
+
+					echo "<center>\n";
+					echo "<TABLE WIDTH=800><TR><TD>\n";
+					echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+
+					echo "<br><form action=$PHP_SELF method=POST name=userform id=userform>\n";
+					echo "<input type=hidden name=ADD value=99999701>\n";
+					echo "<input type=hidden name=DB value=\"$DB\">\n";
+					echo "<input type=hidden name=stage value=SUBMIT>\n";
+					echo "<input type=hidden name=auth_entry value='2'>\n";
+=== AGENTCALL-MANUAL-FIND ===
+639:# 200425-0948 - Added 2nd option for agentcall_manual to disable FAST DIAL
+2656:			$stmt="SELECT full_name,user_level,hotkeys_active,agent_choose_ingroups,scheduled_callbacks,agentonly_callbacks,agentcall_manual,vicidial_recording,vicidial_transfers,closer_default_blended,user_group,vicidial_recording_override,alter_custphone_override,alert_enabled,agent_shift_enforcement_override,shift_override_flag,allow_alerts,closer_campaigns,agent_choose_territories,custom_one,custom_two,custom_three,custom_four,custom_five,agent_call_log_view_override,agent_choose_blended,agent_lead_search_override,preset_contact_search,max_inbound_calls,wrapup_seconds_override,email,user_choose_language,ready_max_logout,mute_recordings,max_inbound_filter_enabled,status_group_id,manual_dial_filter,inbound_credits,mobile_number,manual_dial_lead_id from vicidial_users where user='$VD_login' and active='Y' and api_only_user != '1';";
+2666:			$agentcall_manual =						$row[6];
+3852:				if ( ($manual_dial_override == 'ALLOW_ALL') and ($agentcall_manual < 1) )
+3853:					{$agentcall_manual = 1;}
+3855:					{$agentcall_manual = 0;}
+6532:	var agentcall_manual = '<?php echo $agentcall_manual ?>';
+21146:			RAview_query = "server_ip=" + server_ip + "&session_name=" + session_name + "&ACTION=LEADINFOview&format=text&user=" + user + "&pass=" + pass + "&conf_exten=" + session_id + "&extension=" + extension + "&protocol=" + protocol + "&lead_id=" + VLI_lead_id + "&disable_alter_custphone=" + disable_alter_custphone + "&campaign=" + campaign + "&callback_id=" + VLI_cb_id + "&inbound_lead_search=" + VLI_inbound_lead_search + "&manual_dial_filter=" + agentcall_manual + "&stage=<?php echo $HCwidth ?>";
+21191:			RAview_query = "server_ip=" + server_ip + "&session_name=" + session_name + "&ACTION=LEADINFOview&format=text&user=" + user + "&pass=" + pass + "&conf_exten=" + session_id + "&extension=" + extension + "&protocol=" + protocol + "&disable_alter_custphone=" + disable_alter_custphone + "&campaign=" + campaign + "&callback_id=FORCED&manual_dial_filter=" + agentcall_manual + "&stage=<?php echo $HCwidth ?>";
+21295:				RAview_query = "server_ip=" + server_ip + "&session_name=" + session_name + "&ACTION=CALLLOGview&format=text&user=" + user + "&pass=" + pass + "&conf_exten=" + session_id + "&extension=" + extension + "&protocol=" + protocol + "&date=" + logdate + "&disable_alter_custphone=" + disable_alter_custphone +"&campaign=" + campaign + "&manual_dial_filter=" + agentcall_manual + "&stage=<?php echo $HCwidth ?>";
+21423:				LSview_query = "server_ip=" + server_ip + "&session_name=" + session_name + "&ACTION=SEARCHRESULTSview&format=text&user=" + user + "&pass=" + pass + "&conf_exten=" + session_id + "&extension=" + extension + "&protocol=" + protocol + "&phone_number=" + document.vicidial_form.search_phone_number.value + "&lead_id=" + document.vicidial_form.search_lead_id.value + "&vendor_lead_code=" + document.vicidial_form.search_vendor_lead_code.value + "&first_name=" + document.vicidial_form.search_first_name.value + "&last_name=" + document.vicidial_form.search_last_name.value + "&city=" + document.vicidial_form.search_city.value + "&state=" + document.vicidial_form.search_state.value + "&postal_code=" + document.vicidial_form.search_postal_code.value + "&search=" + phone_search_fields + "&campaign=" + campaign + "&inbound_lead_search=" + inbound_lead_search + "&inbound_ingroup=" + inbound_ingroup + "&manual_dial_filter=" + agentcall_manual + "&stage=<?php echo $HCwidth ?>";
+21506:			RAview_query = "server_ip=" + server_ip + "&session_name=" + session_name + "&ACTION=LEADINFOview&search=logfirst&format=text&user=" + user + "&pass=" + pass + "&conf_exten=" + session_id + "&extension=" + extension + "&protocol=" + protocol + "&lead_id=" + document.vicidial_form.lead_id.value + "&campaign=" + campaign + "&manual_dial_filter=" + agentcall_manual + "&stage=<?php echo $HCwidth ?>";
+22367:		//	if ( (agentcall_manual != '1') && (starting_dial_level > 0) )
+22368:			if (agentcall_manual < 1)
+24761:<?php if ( ($agentcall_manual == '1') and (!preg_match("/ONLY/",$manual_dial_lead_id)) ) { ?>
+=== PHP-2820-2870 ===
+				if ($HHMM < $timeclock_end_of_day)
+					{$EoD = mktime($HHteod, $MMteod, 10, date("m"), date("d")-1, date("Y"));}
+				else
+					{$EoD = mktime($HHteod, $MMteod, 10, date("m"), date("d"), date("Y"));}
+
+				$EoDdate = date("Y-m-d H:i:s", $EoD);
+
+				##### grab timeclock logged-in time for each user #####
+				$stmt="SELECT event from vicidial_timeclock_log where user='$VD_login' and event_epoch >= '$EoD' order by timeclock_id desc limit 1;";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01053',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$events_to_parse = mysqli_num_rows($rslt);
+				if ($events_to_parse > 0)
+					{
+					$rowx=mysqli_fetch_row($rslt);
+					$last_agent_event = $rowx[0];
+					}
+				if ($DB>0) {echo "|$stmt|$events_to_parse|$last_agent_event|";}
+				if ( (strlen($last_agent_event)<2) or (preg_match('/LOGOUT/',$last_agent_event)) )
+					{
+					$VDloginDISPLAY=1;
+                    $VDdisplayMESSAGE = _QXZ("YOU MUST LOG IN TO THE TIMECLOCK FIRST")."<br />";
+					}
+				}
+			### END - CHECK TO SEE IF AGENT IS LOGGED IN TO TIMECLOCK, IF NOT, OUTPUT ERROR
+
+			### BEGIN - CHECK TO SEE IF SHIFT ENFORCEMENT IS ENABLED AND AGENT IS OUTSIDE OF THEIR SHIFTS, IF SO, OUTPUT ERROR
+			if ( ( (preg_match("/START|ALL/",$shift_enforcement)) and (!preg_match("/OFF/",$VU_agent_shift_enforcement_override)) ) or (preg_match("/START|ALL/",$VU_agent_shift_enforcement_override)) )
+				{
+				$shift_ok=0;
+				if ( (strlen($LOGgroup_shiftsSQL) < 3) and ($VU_shift_override_flag < 1) )
+					{
+					$VDloginDISPLAY=1;
+                    $VDdisplayMESSAGE = _QXZ("ERROR: There are no Shifts enabled for your user group")."<br />";
+					}
+				else
+					{
+					$HHMM = date("Hi");
+					$wday = date("w");
+
+					$stmt="SELECT shift_id,shift_start_time,shift_length,shift_weekdays from vicidial_shifts where $LOGgroup_shiftsSQL order by shift_id";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01056',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$shifts_to_print = mysqli_num_rows($rslt);
+
+					$o=0;
+					while ( ($shifts_to_print > $o) and ($shift_ok < 1) )
+						{
+						$rowx=mysqli_fetch_row($rslt);
+						$shift_id =			$rowx[0];
+						$shift_start_time =	$rowx[1];
+=== PHP-3590-3640 ===
+					$stmt = "SELECT container_entry FROM vicidial_settings_containers where container_id='$leave_3way_start_recording_exception';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01096',$user,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$SCinfo_ct = mysqli_num_rows($rslt);
+					if ($SCinfo_ct > 0)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$LTWSRcontainer_entry =	$row[0];
+						$LTWSRcontainer_entry = preg_replace("/\r|\t|\'|\"/",'',$LTWSRcontainer_entry);
+						$LTWSRcontainer_entry = preg_replace("/\n/",'x',$LTWSRcontainer_entry);
+						if (strlen($LTWSRcontainer_entry) > 2) {$LTWSRcontainer_entry = 'x'.$LTWSRcontainer_entry.'x';}
+						echo "<!-- LEAVE 3WAY START REC EXCEPTION: |$leave_3way_start_recording_exception($LTWSRcontainer_entry)| -->\n";
+						}
+					}
+
+				$TWRSEcontainer_entry='';
+				if ( (strlen($three_way_record_stop_exception) > 1) and ($three_way_record_stop_exception != 'DISABLED') )
+					{
+					# Gather details on 3-Way Recording Stop Exception settings container
+					$stmt = "SELECT container_entry FROM vicidial_settings_containers where container_id='$three_way_record_stop_exception';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01092',$user,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$SCinfo_ct = mysqli_num_rows($rslt);
+					if ($SCinfo_ct > 0)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$TWRSEcontainer_entry =	$row[0];
+						$TWRSEcontainer_entry = preg_replace("/\r|\t|\'|\"/",'',$TWRSEcontainer_entry);
+						$TWRSEcontainer_entry = preg_replace("/\n/",'x',$TWRSEcontainer_entry);
+						if (strlen($TWRSEcontainer_entry) > 2) {$TWRSEcontainer_entry = 'x'.$TWRSEcontainer_entry.'x';}
+						echo "<!-- 3WAY STOP REC EXCEPTION: |$three_way_record_stop_exception($TWRSEcontainer_entry)| -->\n";
+						}
+					}
+
+				if ($leave_vm_no_dispo == 'ENABLED')
+					{$leave_vm_no_dispo = 'VMNOHANG';}
+				else
+					{$leave_vm_no_dispo = '';}
+
+				$transfer_no_dispoLOCAL=0;
+				$transfer_no_dispoEXTERNAL=0;
+				$transfer_no_dispoLEAVE3WAY=0;
+				if (preg_match("/LOCAL/",$transfer_no_dispo)) {$transfer_no_dispoLOCAL=1;}
+				if (preg_match("/EXTERNAL/",$transfer_no_dispo)) {$transfer_no_dispoEXTERNAL=1;}
+				if (preg_match("/LEAVE3WAY/",$transfer_no_dispo)) {$transfer_no_dispoLEAVE3WAY=1;}
+
+				if ( ($SSmute_recordings < 1) or ( ($SSrecording_dtmf_detection > 0) and ($SSrecording_dtmf_muting > 0) and ($recording_dtmf_muting > 0) ) )
+					{$mute_recordings='N';}
+				else
+=== PHP-3720-3770 ===
+
+				if ( (strlen($leave_vm_message_group_id) > 1) and ($leave_vm_message_group_id != '---NONE---') )
+					{
+					$leave_vm_message_group_exists=0;
+					$stmt="SELECT count(*) from leave_vm_message_groups where leave_vm_message_group_id='$leave_vm_message_group_id' and active='Y';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01089',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$vmmg_count = mysqli_num_rows($rslt);
+					if ($vmmg_count > 0)
+						{
+						$row=mysqli_fetch_row($rslt);
+						if (strlen($row[0])>0)	{$leave_vm_message_group_exists=1;}
+						}
+					if ($leave_vm_message_group_exists > 0)
+						{
+						$stmt="SELECT count(*) from leave_vm_message_groups_entries where leave_vm_message_group_id='$leave_vm_message_group_id';";
+						$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01090',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						$vmmge_count = mysqli_num_rows($rslt);
+						if ($vmmge_count > 0)
+							{
+							$row=mysqli_fetch_row($rslt);
+							if (strlen($row[0])>0)	{$leave_vm_message_group_exists = $row[0];}
+							}
+						}
+					}
+
+				if ( ($screen_labels != '--SYSTEM-SETTINGS--') and (strlen($screen_labels)>1) )
+					{
+					$stmt="SELECT label_title,label_first_name,label_middle_initial,label_last_name,label_address1,label_address2,label_address3,label_city,label_state,label_province,label_postal_code,label_vendor_lead_code,label_gender,label_phone_number,label_phone_code,label_alt_phone,label_security_phrase,label_email,label_comments,label_lead_id,label_list_id,label_entry_date,label_gmt_offset_now,label_source_id,label_called_since_last_reset,label_status,label_user,label_date_of_birth,label_country_code,label_last_local_call_time,label_called_count,label_rank,label_owner,label_entry_list_id from vicidial_screen_labels where label_id='$screen_labels' and active='Y' limit 1;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01073',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$screenlabels_count = mysqli_num_rows($rslt);
+					if ($screenlabels_count > 0)
+						{
+						$row=mysqli_fetch_row($rslt);
+						if (strlen($row[0])>0)	{$label_title =				$row[0];}
+						if (strlen($row[1])>0)	{$label_first_name =		$row[1];}
+						if (strlen($row[2])>0)	{$label_middle_initial =	$row[2];}
+						if (strlen($row[3])>0)	{$label_last_name =			$row[3];}
+						if (strlen($row[4])>0)	{$label_address1 =			$row[4];}
+						if (strlen($row[5])>0)	{$label_address2 =			$row[5];}
+						if (strlen($row[6])>0)	{$label_address3 =			$row[6];}
+						if (strlen($row[7])>0)	{$label_city =				$row[7];}
+						if (strlen($row[8])>0)	{$label_state =				$row[8];}
+						if (strlen($row[9])>0)	{$label_province =			$row[9];}
+						if (strlen($row[10])>0) {$label_postal_code =		$row[10];}
+						if (strlen($row[11])>0) {$label_vendor_lead_code =	$row[11];}
+						if (strlen($row[12])>0) {$label_gender =			$row[12];   $hide_gender=0;}
+						if (strlen($row[13])>0) {$label_phone_number =		$row[13];}
+						if (strlen($row[14])>0) {$label_phone_code =		$row[14];}
+=== DONE ===
+
+--- EXIT: 0 ---

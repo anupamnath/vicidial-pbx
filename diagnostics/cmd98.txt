@@ -1,0 +1,17 @@
+cd /tmp
+echo '=== ERROR-TEXT ==='
+grep -oE '[^<>]{5,120}' s5.html | grep -iE 'error|invalid|phone|login|campaign' | head -15
+echo '=== REDO-WITH-COOKIES ==='
+rm -f cj3 s6.html s7.html
+curl -sk -c cj3 'https://78.17.72.209/agc/vicidial.php' -o /dev/null -w 'get1=%{size_download}\n'
+curl -sk -b cj3 -c cj3 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103!&DB=0&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s6.html -w 'phone=%{size_download}\n'
+grep -oE '<title>[^<]*' s6.html | head -2
+curl -sk -b cj3 -c cj3 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103!&VD_login=1003&VD_pass=agent1003&VD_campaign=9001&DB=0&JS_browser_height=800&JS_browser_width=1200&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s7.html -w 'full=%{size_download}\n'
+grep -oE '<title>[^<]*' s7.html | head -2
+echo '--- markers ---'
+grep -c 'SendManualDial' s7.html
+grep -oE 'Dial Manually|VD_live_call_second|manager_send' s7.html | sort | uniq -c | head -6
+grep -oE '[^<>]{5,120}' s7.html | grep -iE 'error|invalid' | head -8
+echo '=== MANAGER-QUEUE ==='
+mysql -ucron -p1234 asterisk -e "SELECT status,COUNT(*) cnt FROM vicidial_manager GROUP BY status; SELECT COUNT(*) total FROM vicidial_manager;"
+echo '=== DONE ==='

@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== PHP-2280-2350 ==='
+sed -n '2280,2350p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-2360-2440 ==='
+sed -n '2360,2440p' /srv/www/htdocs/agc/vicidial.php
+echo '=== LOGIN-DISPLAY-MESSAGE-FIND ==='
+grep -n 'VDdisplayMESSAGE\|VDloginDISPLAY' /srv/www/htdocs/agc/vicidial.php | head -30
+echo '=== DONE ==='

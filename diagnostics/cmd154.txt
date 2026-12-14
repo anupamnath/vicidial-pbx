@@ -1,0 +1,17 @@
+cd /tmp
+echo '=== RAW LOG TAIL (last SIP signaling) ==='
+tail -100 /var/log/asterisk/messages
+echo '=== LAST 401 / REGISTER LINE NUMBERS ==='
+grep -n '401 Unauthorized' /var/log/asterisk/messages | tail -2
+grep -n 'REGISTER sip' /var/log/asterisk/messages | tail -3
+echo '=== LISTENERS 8089/5060 ==='
+ss -ltnp | grep -E ':8089|:5060'
+echo '=== HTTPD PROCS ==='
+ps -ef | grep -iE 'httpd|apache2' | grep -v grep | head -5
+echo '=== APACHE ERROR LOG ==='
+tail -15 /var/log/apache2/error_log 2>/dev/null || tail -15 /var/log/apache2/error.log 2>/dev/null
+echo '=== ESTABLISHED ON 8089 ==='
+ss -tn | grep 8089 | head -10
+echo '=== CONTACTS NOW ==='
+asterisk -rx "pjsip show contacts" 2>/dev/null | grep -iE 'gs1|Contact:'
+echo '=== DONE ==='

@@ -1,0 +1,30 @@
+=== CAMPAIGN-SETTINGS ===
+*************************** 1. row ***************************
+         campaign_id: 9001
+         dial_method: MANUAL
+manual_dial_override: NONE
+  manual_dial_prefix: 
+ manual_preview_dial: PREVIEW_AND_SKIP
+     api_manual_dial: STANDARD
+ manual_dial_list_id: 998
+         dial_prefix: 9
+        campaign_cid: 0000000000
+              active: Y
+=== SIPSAK-SETTINGS ===
+--------------
+SELECT sip_messages_enabled,queuemetrics_paused FROM servers
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'sip_messages_enabled' in 'SELECT'
+=== SIPSAK-PATH ===
+ls: cannot access '/usr/local/bin/sipsak': No such file or directory
+=== USER-DIAL-LOG ===
+=== LIVE-AGENTS ===
+--------------
+SELECT user,phone_login,extension,session_id FROM vicidial_live_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_login' in 'SELECT'
+=== DONE ===
+
+--- EXIT: 0 ---

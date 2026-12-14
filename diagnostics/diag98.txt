@@ -1,0 +1,32 @@
+=== ERROR-TEXT ===
+	// Send Request for allowable campaigns to populate the campaigns pull-down
+		function login_allowable_campaigns() 
+				logincampaign_query = "&user=" + document.vicidial_form.VD_login.value + "&pass=" + document.vicidial_form.VD_pass.v
+alue + "&ACTION=LogiNCamPaigns&format=html";
+				xmlhttp.send(logincampaign_query); 
+					//	alert(logincampaign_query);
+						document.getElementById("LogiNCamPaigns").innerHTML = Nactiveext;
+						document.getElementById("LogiNReseT").innerHTML = "
+input type=\"button\" value=\"Refresh Campaign List\" onclick=\"login_allowable_campaigns()\" /
+						document.getElementById("VD_campaign").focus();
+	function login_click()
+		login_submit();
+	function login_submit()
+			document.getElementById("login_sub").value='Loading, please wait... ' + submit_clicks;
+			document.getElementById("login_sub").value='Loading, please wait...';
+=== REDO-WITH-COOKIES ===
+get1=6325
+phone=6760
+<title>Agent web client: Campaign Login
+full=6806
+<title>Agent web client: Phone Login Error
+--- markers ---
+0
+Agent web client: Phone Login Error
+Login Error
+=== MANAGER-QUEUE ===
+total
+0
+=== DONE ===
+
+--- EXIT: 0 ---

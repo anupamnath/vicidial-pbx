@@ -1,0 +1,61 @@
+=== PHONE-QUERY-CODE ===
+255:# 90831-1456 - Added active_agent_login_server option for servers
+4419:	$stmt="select count(*) from phones_alias where alias_id = '$phone_login';";
+4461:	#$stmt="SELECT count(*) from phones where $phoneSQL and active = 'Y';";
+4463:	$active_agentSQL = "and active_agent_login_server='Y'";
+4466:	$stmt="SELECT count(*) from phones,servers where $phoneSQL and phones.active = 'Y' and phones.server_ip=servers.server_ip $active_agentSQL;";
+4538:				$stmtn="SELECT count(*) from phones where login = '$phones_auto[$pb]';";
+=== PHP-CHECK-SIMULATED ===
+login_ok
+0
+--- with real pass ---
+login_ok
+1
+=== PHONE-ROW-FULL ===
+=== SERVERS-ROW ===
+=== LOGIN-VALIDATE-CODE-1600-1700 ===
+2:	if (preg_match("/^READONLY_PHONE$/",$hide_relogin_fields))
+4:		echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"\" />\n"; # RESET, as this is one-time
+5:		echo "<input type=\"hidden\" name=\"phone_login\" id=\"phone_login\" value=\"$phone_login\" />\n";
+6:		echo "<input type=\"hidden\" name=\"phone_pass\" id=\"phone_pass\" value=\"$phone_pass\" />\n";
+13:	if (preg_match("/^READONLY_PHONE$/",$hide_relogin_fields))
+16:		echo "<td align=\"left\"><b>$phone_login</b></td></tr>\n";
+18:		echo "<td align=\"left\"><input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" /></td></tr>\n";
+20:		echo "<td align=\"left\"><input type=\"password\" name=\"VD_pass\" size=\"20\" maxlength=\"100\" value=\"$VD_pass\" /></td></tr>\n";
+22:	if (preg_match("/^READONLY_LOGIN$/",$hide_relogin_fields))
+25:		echo "<td align=\"left\"><b>$VD_login</b></td></tr>\n";
+27:	if (preg_match("/^READONLY_LOGINPHONE$/",$hide_relogin_fields))
+30:		echo "<td align=\"left\"><b>$VD_login</b></td></tr>\n";
+32:		echo "<td align=\"left\"><b>$phone_login</b></td></tr>\n";
+34:	if (!preg_match("/^YES$|^READONLY_LOGIN$|^READONLY_PHONE$|^READONLY_LOGINPHONE$/",$hide_relogin_fields))
+37:		echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"20\" maxlength=\"20\" value=\"$phone_login\" /></td></tr>\n";
+39:		echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"20\" maxlength=\"100\" value=\"$phone_pass\" /></td></tr>\n";
+41:		echo "<td align=\"left\"><input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" /></td></tr>\n";
+43:		echo "<td align=\"left\"><input type=\"password\" name=\"VD_pass\" size=\"20\" maxlength=\"100\" value=\"$VD_pass\" /></td></tr>\n";
+47:	if ($login_submit_once > 0)
+48:		{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
+51:	echo "<span id=\"LogiNReseT\"><input type=\"button\" value=\""._QXZ("Refresh Campaign List")."\" onclick=\"login_allowable_campaigns()\"></span></td></tr>\n";
+64:if ($user_login_first == 1)
+66:	if ( (strlen($VD_login)<1) or (strlen($VD_pass)<1) or (strlen($VD_campaign)<1) )
+72:			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+80:		#echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\">\n";
+81:		#echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\">\n";
+87:		echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+95:		echo "<td align=\"left\"><input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" /></td></tr>\n";
+97:		echo "<td align=\"left\"><input type=\"password\" name=\"VD_pass\" size=\"20\" maxlength=\"100\" value=\"$VD_pass\" /></td></tr>\n";
+100:		if ($login_submit_once > 0)
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT login,pass,active,server_ip,phone_id FROM phones WHERE login='gs103'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_id' in 'SELECT'
+--------------
+SELECT server_ip,active_agent_login_server,active_agent_phone,active_phone_port FROM servers
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'active_agent_phone' in 'SELECT'
+
+--- EXIT: 0 ---

@@ -1,0 +1,91 @@
+=== PAGE-110-160 ===
+
+<!-- 0 - leads left to call in hopper -->
+<!-- server query: |SELECT count(*) from phones,servers where login='gs103' and pass='Vici103' and phones.active = 'Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';| -->
+<title>Agent web client</title>
+<!-- ASTERISK 13 VOLUME CONTROLS DISABLED:  |18.26.1-vici(18)|1|0| -->
+<!-- CAMPAIGN DEFAULT PARKING: |8301|park| -->
+<!-- CAMPAIGN DEFAULT WEB FORM:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN DEFAULT WEB FORM 2:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN DEFAULT WEB FORM 3:  |http://www.vicidial.org/test_VICIDIAL_output.php| -->
+<!-- CAMPAIGN ALLOWS CLOSERS:    |1| -->
+<title>Agent web client: Campaign Login</title>
+</head>
+<body onresize="browser_dimensions();" onload="browser_dimensions();">
+<a href="./timeclock.php?referrer=agent&amp;pl=gs103&amp;pp=Vici103&amp;VD_login=1003&amp;VD_pass=agent1003"> <font class="sb_text">Timeclock</font></a><br />
+<table width="100%"><tr><td></td>
+<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->
+</tr></table>
+<b><font class="skb_text">Sorry, there are no leads in the hopper for this campaign</b>
+<form name="vicidial_form" id="vicidial_form" action="https://78.17.72.209/agc/vicidial.php" method="post" onsubmit="login_submit()">
+<input type="hidden" name="DB" value="0" />
+<input type="hidden" name="JS_browser_height" id="JS_browser_height" value="" />
+<input type="hidden" name="JS_browser_width" id="JS_browser_width" value="" />
+<input type="hidden" name="phone_login" value="gs103" />
+<input type="hidden" name="phone_pass" value="Vici103" />
+<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="" />
+<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="" />
+<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="" />
+<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="" />
+<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="" />
+<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="" />
+<font class="skb_text">Login: <input type="text" name="VD_login" size="20" maxlength="20" value="1003" />
+<br /><font class="skb_text">Password: <input type="password" name="VD_pass" size="20" maxlength="100" value="agent1003" /><br />
+<font class="skb_text">Campaign: <span id="LogiNCamPaigns"><select size="1" name="VD_campaign" id="VD_campaign" onfocus="login_allowable_campaigns()">
+<option value=""></option>
+<option value="9001" selected="selected">9001 - Manual Dial</option>
+</select>
+</span><br />
+<input type="submit" id="login_sub" name="login_sub" value="SUBMIT" onclick="login_click()"> &nbsp; 
+<span id="LogiNReseT"></span>
+</table>
+</form>
+
+
+
+<span id="LoginLoadingBox"  style="visibility:hidden">
+<br />
+<font class="skb_text">Logging in...</font>
+<br /><br />
+<img src="./images/agent_loading_animation.gif" height="103px" width="103px" alt="Loading..." />
+</span>
+</center>
+</body>
+
+</html>
+
+=== PAGE-160-260 ===
+</center>
+</body>
+
+</html>
+
+=== SIZE ===
+6756 s14.html
+=== FORMS ===
+<form name="vicidial_form" id="vicidial_form" action="https://78.17.72.209/agc/vicidial.php" method="post" onsubmit="login_submit()">
+=== INPUTS-FULL ===
+<input type=\"button\" value=\"Refresh Campaign List\" onclick=\"login_allowable_campaigns()\" />
+<input type="hidden" name="DB" value="0" />
+<input type="hidden" name="JS_browser_height" id="JS_browser_height" value="" />
+<input type="hidden" name="JS_browser_width" id="JS_browser_width" value="" />
+<input type="hidden" name="phone_login" value="gs103" />
+<input type="hidden" name="phone_pass" value="Vici103" />
+<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="" />
+<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="" />
+<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="" />
+<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="" />
+<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="" />
+<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="" />
+<input type="text" name="VD_login" size="20" maxlength="20" value="1003" />
+<input type="password" name="VD_pass" size="20" maxlength="100" value="agent1003" />
+<input type="submit" id="login_sub" name="login_sub" value="SUBMIT" onclick="login_click()">
+=== BUTTONS ===
+=== LINKS ===
+href="css/style.css"
+href="css/custom.css"
+href="calendar.css"
+href="./timeclock.php?referrer=agent&amp;pl=gs103&amp;pp=Vici103&amp;VD_login=1003&amp;VD_pass=agent1003"
+=== DONE ===
+
+--- EXIT: 0 ---

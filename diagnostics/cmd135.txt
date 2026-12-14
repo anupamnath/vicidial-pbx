@@ -1,0 +1,29 @@
+cd /tmp
+M='mysql -ucron -p1234 asterisk -N -B'
+echo '=== CAMPAIGN-9001 ==='
+$M -e "select campaign_id,active,dial_method,glob_date_time,glob_lead_time,use_custom_cid,campaign_cid,max_logged_in_agents,disposition,no_hopper_leads_logins,manual_dial_override,dial_prefix from vicidial_campaigns where campaign_id='9001'\G"
+echo '=== LIVE-AGENTS ==='
+$M -e "select user,phone_login,campaign_id,conf_exten,server_ip,status from vicidial_live_agents"
+echo '=== CAMPAIGN-AGENTS ==='
+$M -e "select user_id,campaign_id from vicidial_campaign_agents"
+echo '=== COUNTERS ==='
+$M -e "select 'hopper',count(*) from vicidial_hopper; select 'lists',count(*) from vicidial_lists; select 'userlog',count(*) from vicidial_user_log; select 'timeclock',count(*) from vicidial_timeclock_log; select 'liveagents',count(*) from vicidial_live_agents"
+echo '=== MGR-RECENT ==='
+$M -e "select uniqueid,entry_date,status,response,action,cmd_line_b from vicidial_manager order by entry_date desc limit 5"
+echo '=== SERVERS ==='
+$M -e "select server_ip,nameserver,active_agent_login_server,use_external_server_ip,generate_vicidial_conf,rebuild_conf_files from servers"
+echo '=== PHP-GREPS ==='
+cd /srv/www/htdocs/agc
+echo '--- hopper-no-leads sites ---'
+grep -n 'no leads in the hopper' vicidial.php phone_only.php
+echo '--- phpManualDialNumber ---'
+grep -n 'phpManualDialNumber' vicidial.php phone_only.php | head -20
+echo '--- agentcall_manual in phone_only ---'
+grep -n 'agentcall_manual' phone_only.php | head -20
+echo '--- SendManualDial defs ---'
+grep -n 'function SendManualDial' vicidial.php phone_only.php
+echo '--- lines ---'
+wc -l vicidial.php phone_only.php
+echo '=== PHONE-ONLY-HEAD ==='
+sed -n '1,50p' phone_only.php
+echo '=== DONE ==='

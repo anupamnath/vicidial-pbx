@@ -1,0 +1,47 @@
+echo '=== 1. DIAGNOSE + FIX ==='
+python3 - <<'PYEOF'
+import shutil
+f = '/srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js'
+cur = open(f).read()
+bak = open(f + '.bak177').read()
+print('cur len:', len(cur), ' bak len:', len(bak), ' delta:', len(cur) - len(bak))
+anchors = ['mySession = new SIP.Inviter', "debugOut( 'Audio Settings:", 'mySession.invite(inviteOptions)', 'function dialNumber', 'VP-MOVE-DONE', '// AGC CLI: also accept', 'var vp_cli_num']
+for a in anchors:
+    print(repr(a), '| cur:', cur.count(a), '| bak:', bak.count(a))
+print('brace balance cur:', cur.count('{') - cur.count('}'), '| bak:', bak.count('{') - bak.count('}'))
+shutil.copy(f, f + '.bad177')
+s = bak
+# anchored extraction: Audio Settings AFTER the Inviter
+i1 = s.index('mySession = new SIP.Inviter')
+i1s = s.rindex('\n', 0, i1) + 1
+i2 = s.index("debugOut( 'Audio Settings:", i1)
+i2s = s.rindex('\n', 0, i2) + 1
+block_inviter = s[i1s:i2s]
+s = s[:i1s] + s[i2s:]
+print('inviter block len:', len(block_inviter))
+# extract invite call
+i3 = s.index('mySession.invite(inviteOptions)')
+i3s = s.rindex('\n', 0, i3) + 1
+i3e = s.index('});', i3) + 3
+while i3e < len(s) and s[i3e] == '\n':
+    i3e += 1
+invite_call = s[i3s:i3e]
+s = s[:i3s] + s[i3e:]
+print('invite call len:', len(invite_call))
+# insert after vp_target makeURI
+mk = "myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target"
+i4 = s.index(mk)
+i4e = s.index('\n', i4) + 1
+ins = '\n\t\t// VP-MOVE-DONE: session + invite fired AFTER CLI applied\n' + block_inviter + '\n' + invite_call + '\n'
+s = s[:i4e] + ins + s[i4e:]
+open(f, 'w').write(s)
+print('FINAL len:', len(s), 'brace balance:', s.count('{') - s.count('}'))
+print('counts:', [(a, s.count(a)) for a in anchors])
+PYEOF
+echo '=== 2. VERIFY ORDER ==='
+grep -n 'new SIP.Inviter\|mySession.invite\|vp_target = \|VP-MOVE-DONE\|makeURI' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js | head -14
+echo '=== 3. FULL dialNumber REGION ==='
+sed -n '444,570p' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo '=== 4. SERVED CHECK ==='
+timeout 20 curl -sk 'http://127.0.0.1/agc/ViciPhone/src/js/vici_phone.js?v=20261214c' | wc -c
+echo '=== 5. DONE178 ==='

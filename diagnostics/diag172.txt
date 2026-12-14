@@ -1,0 +1,7 @@
+=== A. BUMP CACHE-BUSTER IN TEMPLATE ===
+=== B. WHAT THE BROWSER WILL GET NOW (fetch the page like a browser) ===
+162:		<!--<script src="js/adapter.js"></script>-->
+163:		<!--<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script> -->
+=== C. DONE172 ===
+
+--- EXIT: 0 ---

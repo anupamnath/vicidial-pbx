@@ -1,0 +1,13 @@
+cd /tmp
+echo '=== CAMPAIGN-SETTINGS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,dial_method,manual_dial_override,manual_dial_prefix,manual_preview_dial,api_manual_dial,manual_dial_list_id,dial_prefix,campaign_cid,active FROM vicidial_campaigns WHERE campaign_id='9001'\G"
+echo '=== SIPSAK-SETTINGS ==='
+grep -inE 'sipsak' /etc/astguiclient.conf | head -5
+mysql -ucron -p1234 asterisk -e "SELECT sip_messages_enabled,queuemetrics_paused FROM servers;" 2>&1 | head -5
+echo '=== SIPSAK-PATH ==='
+ls -la /usr/local/bin/sipsak 2>&1
+echo '=== USER-DIAL-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_user_dial_log ORDER BY call_date DESC LIMIT 5\G" 2>&1 | head -25
+echo '=== LIVE-AGENTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,phone_login,extension,session_id FROM vicidial_live_agents;" 2>&1 | head -10
+echo '=== DONE ==='

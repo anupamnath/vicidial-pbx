@@ -1,0 +1,12 @@
+echo '=== CONTACT DETAIL ==='
+asterisk -rx "pjsip show contact" 2>/dev/null | grep -i gs103
+echo '=== ESTAB CONNS ON 8089 ==='
+ss -tnp state established '( sport = :8089 )' 2>/dev/null | head -8
+echo '=== ECHO TEST ORIGINATE (phone should ring) ==='
+asterisk -rx "originate PJSIP/gs103 &echo" 2>/dev/null
+sleep 6
+echo '=== CHANNELS AFTER 6s ==='
+asterisk -rx "core show channels" 2>/dev/null | head -8
+echo '=== NEW LOG TAIL (echo test trace) ==='
+tail -25 /var/log/asterisk/messages | grep -vE 'OPTIONS sip:1@1|No matching endpoint'
+echo '=== DONE ==='

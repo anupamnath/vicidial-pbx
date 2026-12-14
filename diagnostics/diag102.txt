@@ -1,0 +1,76 @@
+=== DIAL-FN-CALLERS ===
+8032:				basic_originate_call(manual_string,'NO','YES',dial_conf_exten,'NO',taskFromConf,threeway_cid,sending_group_alias,'',sending_preset_name,call_variables,'');
+8036:			{basic_originate_call(manual_string,'NO','NO','','','',threeway_cid,sending_group_alias,'',sending_preset_name,call_variables,'');}
+8043:	function basic_originate_call(tasknum,taskprefix,taskreverse,taskdialvalue,tasknowait,taskconfxfer,taskcid,taskusegroupalias,taskalert,taskpresetname,taskvariables,taskplay) 
+10220:	function DialLog(taskMDstage,nodeletevdac)
+11751:					basic_originate_call(session_id,'NO','YES',MDDiaLOverridEform,'YES','','1','0','','','','');
+17153:	function DialTimeHangup(tasktypecall) 
+18943:		basic_originate_call(CalL_XC_a_NuMber,'NO','YES',session_id_dial,'YES','','1','0','','','','');
+18954:		basic_originate_call(CalL_XC_b_NuMber,'NO','YES',session_id_dial,'YES','','1','0','','','','');
+18962:		basic_originate_call(CalL_XC_c_NuMber,'NO','YES',session_id_dial,'YES','','1','0','','','','');
+18970:		basic_originate_call(CalL_XC_d_NuMber,'NO','YES',session_id_dial,'YES','','1','0','','','','');
+18978:		basic_originate_call(CalL_XC_e_NuMber,'NO','YES',session_id_dial,'YES','','1','0','','','','');
+22840:									basic_originate_call(dead_trigger_filename,'NO','YES',session_id,'YES','','1','0','1','','','DEAD');
+23043:							basic_originate_call(blind_monitor_filename,'NO','YES',session_id,'YES','','1','0','1','','','BLIND');
+=== MD-DIAL-PATH ===
+7641:						SendManualDial('YES');
+7714:			SendManualDial('YES');
+7760:	function SendManualDial(taskFromConf,SMDclick)
+8139:			document.getElementById("DialWithCustomer").innerHTML ="<a href=\"#\" onclick=\"SendManualDial('YES','YES');return false;\"><img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+8745:										SendManualDial('YES','YES');
+12337:				document.getElementById("DialWithCustomer").innerHTML ="<a href=\"#\" onclick=\"SendManualDial('YES','YES');return false;\"><img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+17139:            document.getElementById("DialWithCustomer").innerHTML ="<a href=\"#\" onclick=\"SendManualDial('YES','YES');return false;\"><img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+17832:        document.getElementById("DialWithCustomer").innerHTML ="<a href=\"#\" onclick=\"SendManualDial('YES','YES');return false;\"><img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+17904:        document.getElementById("DialWithCustomer").innerHTML ="<a href=\"#\" onclick=\"SendManualDial('YES','YES');return false;\"><img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+23122:					{SendManualDial('YES');}
+25099:    <span style="background-color: <?php echo $MAIN_COLOR ?>" id="DialWithCustomer"><a href="#" onclick="SendManualDial('YES','YES');return false;"><img src="./images/<?php echo _QXZ("vdc_XB_dialwithcustomer.gif"); ?>" border="0" alt="Dial With Customer" style="vertical-align:middle" /></a></span>
+=== LIVE-AGENTS-COLS ===
+Field	Type	Null	Key	Default	Extra
+live_agent_id	int(9) unsigned	NO	PRI	NULL	auto_increment
+user	varchar(20)	YES	MUL	NULL	
+server_ip	varchar(15)	NO		NULL	
+conf_exten	varchar(20)	YES		NULL	
+extension	varchar(100)	YES		NULL	
+status	enum('READY','QUEUE','INCALL','PAUSED','CLOSER','MQUEUE')	YES		PAUSED	
+lead_id	int(9) unsigned	NO	MUL	NULL	
+campaign_id	varchar(8)	YES		NULL	
+uniqueid	varchar(20)	YES		NULL	
+callerid	varchar(20)	YES		NULL	
+channel	varchar(100)	YES		NULL	
+random_id	int(8) unsigned	YES	MUL	NULL	
+last_call_time	datetime	YES	MUL	NULL	
+last_update_time	timestamp	NO	MUL	current_timestamp()	on update current_timestamp()
+last_call_finish	datetime	YES	MUL	NULL	
+closer_campaigns	text	YES		NULL	
+call_server_ip	varchar(15)	YES		NULL	
+user_level	tinyint(3) unsigned	YES		0	
+comments	varchar(20)	YES		NULL	
+campaign_weight	tinyint(1)	YES		0	
+calls_today	smallint(5) unsigned	YES		0	
+external_hangup	varchar(1)	YES			
+external_status	varchar(255)	YES			
+external_pause	varchar(20)	YES			
+external_dial	varchar(100)	YES			
+external_ingroups	text	YES		NULL	
+external_blended	enum('0','1')	YES		0	
+external_igb_set_user	varchar(20)	YES			
+external_update_fields	enum('0','1')	YES		0	
+--------------
+SELECT user,extension,session_id,campaign_id FROM vicidial_live_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'session_id' in 'SELECT'
+=== MANAGER-SEND-FLOW ===
+8:# - manager_send.php: Sends manager actions to the DB for execution
+7369:			xmlhttp.open('POST', 'manager_send.php'); 
+7440:			xmlhttp.open('POST', 'manager_send.php'); 
+7503:			xmlhttp.open('POST', 'manager_send.php'); 
+8232:				xmlhttp.open('POST', 'manager_send.php'); 
+8338:			xmlhttp.open('POST', 'manager_send.php'); 
+9450:			xmlhttp.open('POST', 'manager_send.php'); 
+9590:			xmlhttp.open('POST', 'manager_send.php'); 
+10027:					xmlhttpXF.open('POST', 'manager_send.php'); 
+10088:						xmlhttpXF2.open('POST', 'manager_send.php'); 
+=== DONE ===
+
+--- EXIT: 0 ---

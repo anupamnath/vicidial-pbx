@@ -1,0 +1,167 @@
+=== REGISTER CONTEXT (last REGISTER exchange) ===
+
+
+[2026-12-14 16:15:37.442] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.19:58738' (callid: 1) - No matching endpoint found
+[2026-12-14 16:15:37.442] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (355 bytes) to UDP:103.232.121.19:58738 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=58738;received=103.232.121.19;branch=1
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=1
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264937/7a8c402edeedd08717e241fcc2f90c74",opaque="0c0817896ce1eb39",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:15:38.243] VERBOSE[24400] res_http_websocket.c: WebSocket connection from '106.222.227.209:17510' for protocol 'sip' accepted using version '13'
+[2026-12-14 16:15:38.476] VERBOSE[6194] res_pjsip_logger.c: <--- Received SIP request (449 bytes) from WSS:106.222.227.209:17510 --->
+REGISTER sip:78.17.72.209 SIP/2.0
+Via: SIP/2.0/TCP 192.0.2.242;branch=z9hG4bK8920948
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=jnrvdd7a9a
+CSeq: 2 REGISTER
+Call-ID: ef6idob3263k067ac9a3
+Max-Forwards: 70
+Contact: <sip:5d685jvd@192.0.2.242;transport=wss>;expires=600
+Allow: ACK,CANCEL,INVITE,MESSAGE,BYE,OPTIONS,INFO,NOTIFY,REFER
+Supported: outbound, path, gruu
+User-Agent: VICIphone 3.0.0
+Content-Length: 0
+
+
+[2026-12-14 16:15:38.477] VERBOSE[6194] res_pjsip_logger.c: <--- Transmitting SIP response (454 bytes) to WSS:106.222.227.209:17510 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/TCP 192.0.2.242;rport=17510;received=106.222.227.209;branch=z9hG4bK8920948
+Call-ID: ef6idob3263k067ac9a3
+From: "gs103" <sip:gs103@78.17.72.209>;tag=jnrvdd7a9a
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK8920948
+CSeq: 2 REGISTER
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264938/381f26d4d9f1f7751f714c75ed423ddd",opaque="1166a19f4ae59f84",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:15:38.723] VERBOSE[25617] res_pjsip_logger.c: <--- Received SIP request (717 bytes) from WSS:106.222.227.209:17510 --->
+REGISTER sip:78.17.72.209 SIP/2.0
+Via: SIP/2.0/TCP 192.0.2.242;branch=z9hG4bK5450218
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=jnrvdd7a9a
+CSeq: 3 REGISTER
+Call-ID: ef6idob3263k067ac9a3
+Max-Forwards: 70
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797264938/381f26d4d9f1f7751f714c75ed423ddd", uri="sip:78.17.72.209", response="7391163143371ade2a0109498df2d43a", opaque="1166a19f4ae59f84", qop=auth, cnonce="8o3hr93ibhpu", nc=00000001
+Contact: <sip:5d685jvd@192.0.2.242;transport=wss>;expires=600
+Allow: ACK,CANCEL,INVITE,MESSAGE,BYE,OPTIONS,INFO,NOTIFY,REFER
+Supported: outbound, path, gruu
+User-Agent: VICIphone 3.0.0
+Content-Length: 0
+
+
+[2026-12-14 16:15:38.723] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:17510' (callid: ef6idob3263k067ac9a3) - Failed to authenticate
+[2026-12-14 16:15:38.723] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (454 bytes) to WSS:106.222.227.209:17510 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/TCP 192.0.2.242;rport=17510;received=106.222.227.209;branch=z9hG4bK5450218
+Call-ID: ef6idob3263k067ac9a3
+From: "gs103" <sip:gs103@78.17.72.209>;tag=jnrvdd7a9a
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK5450218
+CSeq: 3 REGISTER
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264938/381f26d4d9f1f7751f714c75ed423ddd",opaque="3fec752244fa349b",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:15:42.606] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:103.27.61.130:51173 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=7
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:15:42.607] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.130:51173' (callid: 1) - No matching endpoint found
+[2026-12-14 16:15:42.607] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:103.27.61.130:51173 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=51173;received=103.27.61.130;branch=7
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=7
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264942/2656e45b142e27efaf5a65b30cab23fc",opaque="15a503eb4ccffa5c",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:15:42.844] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP request (422 bytes) to UDP:69.197.176.87:5060 --->
+OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPj30024325-1eb0-4ea5-9175-b04b5c8e8887
+From: <sip:Cloak020@78.17.72.209>;tag=bef33561-c2b8-4ba3-9e4c-ed1c7c3d2a00
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+Call-ID: 5f8bcddc-fff9-4958-99b0-7b1e195e254a
+CSeq: 56520 OPTIONS
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:15:42.967] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPj30024325-1eb0-4ea5-9175-b04b5c8e8887
+From: <sip:Cloak020@78.17.72.209>;tag=bef33561-c2b8-4ba3-9e4c-ed1c7c3d2a00
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 5f8bcddc-fff9-4958-99b0-7b1e195e254a
+CSeq: 56520 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:15:48.284] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:115.70.50.90:51783 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=b
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:15:48.284] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '115.70.50.90:51783' (callid: 1) - No matching endpoint found
+[2026-12-14 16:15:48.285] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (353 bytes) to UDP:115.70.50.90:51783 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=51783;received=115.70.50.90;branch=b
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=b
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264948/ed8699adbd597f6a3d5f8b80649f2b5a",opaque="5624fbef260896dc",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+=== REGISTER COUNT TOTAL ===
+212
+=== LAST 10 REGISTER LINE NUMBERS ===
+2566017:REGISTER sip:78.17.72.209 SIP/2.0
+2566046:REGISTER sip:78.17.72.209 SIP/2.0
+2566362:REGISTER sip:78.17.72.209 SIP/2.0
+2566412:REGISTER sip:78.17.72.209 SIP/2.0
+2566510:REGISTER sip:78.17.72.209 SIP/2.0
+2566539:REGISTER sip:78.17.72.209 SIP/2.0
+2570390:REGISTER sip:78.17.72.209 SIP/2.0
+2570417:REGISTER sip:78.17.72.209 SIP/2.0
+2570757:REGISTER sip:78.17.72.209 SIP/2.0
+2570784:REGISTER sip:78.17.72.209 SIP/2.0
+=== TIMESTAMPS IN CONTEXT ===
+[2026-12-14 16:15:37.442]
+[2026-12-14 16:15:37.442]
+[2026-12-14 16:15:38.243]
+[2026-12-14 16:15:48.284]
+[2026-12-14 16:15:48.284]
+[2026-12-14 16:15:48.285]
+=== CURRENT LOG LINE COUNT ===
+2571845 /var/log/asterisk/messages
+=== DONE ===
+
+--- EXIT: 0 ---

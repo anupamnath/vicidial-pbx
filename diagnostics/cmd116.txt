@@ -1,0 +1,22 @@
+cd /tmp
+echo '=== HOPPER-SCHEMA ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_hopper;" | awk '{print $1}' | head -25
+echo '=== HOPPER-9001 ==='
+mysql -ucron -p1234 asterisk -e "SELECT lead_id,list_id,status FROM vicidial_hopper WHERE campaign_id='9001' LIMIT 10;" 2>&1
+echo '=== LIST-998-SETTINGS ==='
+mysql -ucron -p1234 asterisk -e "SELECT list_id,list_name,active,use_custom_dialplan,skip_append,exten_area_code FROM vicidial_lists WHERE list_id='998';" 2>&1
+echo '=== LIST-998-LEADS ==='
+mysql -ucron -p1234 asterisk -e "SELECT lead_id,list_id,status,phone_code FROM vicidial_list WHERE list_id='998' LIMIT 10;" 2>&1
+echo '=== LIST-998-LEAD-COUNT ==='
+mysql -ucron -p1234 asterisk -e "SELECT status,COUNT(*) c FROM vicidial_list WHERE list_id='998' GROUP BY status;" 2>&1
+echo '=== PHONE-CODES ==='
+mysql -ucron -p1234 asterisk -e "SELECT phone_code,area_code,country_id FROM vicidial_area_codes LIMIT 5;" 2>&1
+echo '=== HOPPER-FULL-COUNT ==='
+mysql -ucron -p1234 asterisk -e "SELECT COUNT(*) FROM vicidial_hopper;"
+echo '=== MANUAL-DIAL-OVERRIDE-FIND ==='
+grep -n "manual_dial_override" /srv/www/htdocs/agc/vicidial.php | head -10
+echo '=== MANDIAL-PHP-FIND ==='
+ls /srv/www/htdocs/agc/ | grep -i mandial
+echo '=== PHP-NO-HOPPER-PATH ==='
+grep -n "Sorry, there are no leads in the hopper" /srv/www/htdocs/agc/vicidial.php | head -5
+echo '=== DONE ==='

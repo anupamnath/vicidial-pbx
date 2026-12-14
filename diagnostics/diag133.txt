@@ -1,0 +1,185 @@
+=== PHP-3150-3330 ===
+						$MAXsec[$i] =		$row[5];
+						$SALEstatuses[$i] =	$row[6];
+						if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+						$VARstatuses = "$VARstatuses'$statuses[$i]',";
+						$VARstatusnames = "$VARstatusnames'$status_names[$i]',";
+						$VARSELstatuses = "$VARSELstatuses'$SELstatuses[$i]',";
+						$VARCBstatuses = "$VARCBstatuses'$CBstatuses[$i]',";
+						$VARSALEstatuses = "$VARSALEstatuses'$SALEstatuses[$i]',";
+						$VARMINstatuses = "$VARMINstatuses'$MINsec[$i]',";
+						$VARMAXstatuses = "$VARMAXstatuses'$MAXsec[$i]',";
+						if ($CBstatuses[$i] == 'Y')
+							{$VARCBstatusesLIST .= " $statuses[$i]";}
+						if ($SELstatuses[$i] == 'Y')
+							{$VARSELstatuses_ct++;}
+						if ($SALEstatuses[$i] == 'Y')
+							{$VARSALEstatusesLIST .= " $statuses[$i]";}
+						$i++;
+						$k++;
+						}
+					}
+
+				##### grab the campaign-specific statuses that can be used for dispositioning by an agent
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VD_campaign' order by status limit 500;";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01011',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$VD_statuses_camp = mysqli_num_rows($rslt);
+				$j=0;
+				while ($j < $VD_statuses_camp)
+					{
+					$row=mysqli_fetch_row($rslt);
+					$statuses[$i] =		$row[0];
+					$status_names[$i] =	$row[1];
+					$CBstatuses[$i] =	$row[2];
+					$SELstatuses[$i] =	$row[3];
+					$MINsec[$i] =		$row[4];
+					$MAXsec[$i] =		$row[5];
+					$SALEstatuses[$i] =	$row[6];
+					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+					$cVARstatuses = "$cVARstatuses'$statuses[$i]',";
+					$cVARstatusnames = "$cVARstatusnames'$status_names[$i]',";
+					$cVARSELstatuses = "$cVARSELstatuses'$SELstatuses[$i]',";
+					$cVARCBstatuses = "$cVARCBstatuses'$CBstatuses[$i]',";
+					$cVARSALEstatuses = "$cVARSALEstatuses'$SALEstatuses[$i]',";
+					$cVARMINstatuses = "$cVARMINstatuses'$MINsec[$i]',";
+					$cVARMAXstatuses = "$cVARMAXstatuses'$MAXsec[$i]',";
+					if ($CBstatuses[$i] == 'Y')
+						{$cVARCBstatusesLIST .= " $statuses[$i]";}
+					if ($SELstatuses[$i] == 'Y')
+						{$cVARSELstatuses_ct++;}
+					if ($SALEstatuses[$i] == 'Y')
+						{$cVARSALEstatusesLIST .= " $statuses[$i]";}
+					$i++;
+					$j++;
+					}
+			#	$VD_statuses_ct = ($VD_statuses_ct+$VD_statuses_camp);
+				$VARstatuses = substr("$VARstatuses", 0, -1);
+				$VARstatusnames = substr("$VARstatusnames", 0, -1);
+				$VARSELstatuses = substr("$VARSELstatuses", 0, -1);
+				$VARCBstatuses = substr("$VARCBstatuses", 0, -1);
+				$VARSALEstatuses = substr("$VARSALEstatuses", 0, -1);
+				$VARMINstatuses = substr("$VARMINstatuses", 0, -1);
+				$VARMAXstatuses = substr("$VARMAXstatuses", 0, -1);
+				$VARCBstatusesLIST .= " ";
+				$VARSALEstatusesLIST .= " ";
+				$cVARstatuses = substr("$cVARstatuses", 0, -1);
+				$cVARstatusnames = substr("$cVARstatusnames", 0, -1);
+				$cVARSELstatuses = substr("$cVARSELstatuses", 0, -1);
+				$cVARCBstatuses = substr("$cVARCBstatuses", 0, -1);
+				$cVARSALEstatuses = substr("$cVARSALEstatuses", 0, -1);
+				$cVARMINstatuses = substr("$cVARMINstatuses", 0, -1);
+				$cVARMAXstatuses = substr("$cVARMAXstatuses", 0, -1);
+				$cVARCBstatusesLIST .= " ";
+				$cVARSALEstatusesLIST .= " ";
+				
+				##### grab the campaign-specific HotKey statuses that can be used for dispositioning by an agent
+				$stmt="SELECT hotkey,status,status_name FROM vicidial_campaign_hotkeys WHERE selectable='Y' and status != 'NEW' and campaign_id='$VD_campaign' order by hotkey limit 9;";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01012',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$HK_statuses_camp = mysqli_num_rows($rslt);
+				$w=0;
+				$HKboxA='';
+				$HKboxB='';
+				$HKboxC='';
+				while ($w < $HK_statuses_camp)
+					{
+					$row=mysqli_fetch_row($rslt);
+					$HKhotkey[$w] =$row[0];
+					$HKstatus[$w] =$row[1];
+					$HKstatus_name[$w] =$row[2];
+					$HKhotkeys = "$HKhotkeys'$HKhotkey[$w]',";
+					$HKstatuses = "$HKstatuses'$HKstatus[$w]',";
+					$HKstatusnames = "$HKstatusnames'$HKstatus_name[$w]',";
+					if ($w < 3)
+                        {$HKboxA = "$HKboxA <font class=\"skb_text\">$HKhotkey[$w]</font> - $HKstatus[$w] - $HKstatus_name[$w]<br />";}
+					if ( ($w >= 3) and ($w < 6) )
+                        {$HKboxB = "$HKboxB <font class=\"skb_text\">$HKhotkey[$w]</font> - $HKstatus[$w] - $HKstatus_name[$w]<br />";}
+					if ($w >= 6)
+                        {$HKboxC = "$HKboxC <font class=\"skb_text\">$HKhotkey[$w]</font> - $HKstatus[$w] - $HKstatus_name[$w]<br />";}
+					$w++;
+					}
+				$HKhotkeys = substr("$HKhotkeys", 0, -1); 
+				$HKstatuses = substr("$HKstatuses", 0, -1); 
+				$HKstatusnames = substr("$HKstatusnames", 0, -1); 
+
+				##### grab the campaign settings
+				$stmt="SELECT park_ext,park_file_name,web_form_address,allow_closers,auto_dial_level,dial_timeout,dial_prefix,campaign_cid,campaign_vdad_exten,campaign_rec_exten,campaign_recording,campaign_rec_filename,campaign_script,get_call_launch,am_message_exten,xferconf_a_dtmf,xferconf_a_number,xferconf_b_dtmf,xferconf_b_number,alt_number_dialing,scheduled_callbacks,wrapup_seconds,wrapup_message,closer_campaigns,use_internal_dnc,allcalls_delay,omit_phone_code,agent_pause_codes_active,no_hopper_leads_logins,campaign_allow_inbound,manual_dial_list_id,default_xfer_group,xfer_groups,disable_alter_custphone,display_queue_count,manual_dial_filter,agent_clipboard_copy,use_campaign_dnc,three_way_call_cid,dial_method,three_way_dial_prefix,web_form_target,vtiger_screen_login,agent_allow_group_alias,default_group_alias,quick_transfer_button,prepopulate_transfer_preset,view_calls_in_queue,view_calls_in_queue_launch,call_requeue_button,pause_after_each_call,no_hopper_dialing,agent_dial_owner_only,agent_display_dialable_leads,web_form_address_two,agent_select_territories,crm_popup_login,crm_login_address,timer_action,timer_action_message,timer_action_seconds,start_call_url,dispo_call_url,xferconf_c_number,xferconf_d_number,xferconf_e_number,use_custom_cid,scheduled_callbacks_alert,scheduled_callbacks_count,manual_dial_override,blind_monitor_warning,blind_monitor_message,blind_monitor_filename,timer_action_destination,enable_xfer_presets,hide_xfer_number_to_dial,manual_dial_prefix,customer_3way_hangup_logging,customer_3way_hangup_seconds,customer_3way_hangup_action,ivr_park_call,manual_preview_dial,api_manual_dial,manual_dial_call_time_check,my_callback_option,per_call_notes,agent_lead_search,agent_lead_search_method,queuemetrics_phone_environment,auto_pause_precall,auto_pause_precall_code,auto_resume_precall,manual_dial_cid,custom_3way_button_transfer,callback_days_limit,disable_dispo_screen,disable_dispo_status,screen_labels,status_display_fields,pllb_grouping,pllb_grouping_limit,in_group_dial,in_group_dial_select,pause_after_next_call,owner_populate,manual_dial_lead_id,dead_max,dispo_max,pause_max,dead_max_dispo,dispo_max_dispo,max_inbound_calls,manual_dial_search_checkbox,hide_call_log_info,timer_alt_seconds,wrapup_bypass,wrapup_after_hotkey,callback_active_limit,callback_active_limit_override,comments_all_tabs,comments_dispo_screen,comments_callback_screen,qc_comment_history,show_previous_callback,clear_script,manual_dial_search_filter,web_form_address_three,manual_dial_override_field,status_display_ingroup,customer_gone_seconds,agent_display_fields,manual_dial_timeout,manual_auto_next,manual_auto_show,allow_required_fields,dead_to_dispo,agent_xfer_validation,ready_max_logout,callback_display_days,three_way_record_stop,hangup_xfer_record_start,max_inbound_calls_outcome,manual_auto_next_options,agent_screen_time_display,pause_max_dispo,script_top_dispo,routing_initiated_recordings,dead_trigger_seconds,dead_trigger_action,dead_trigger_repeat,dead_trigger_filename,scheduled_callbacks_force_dial,callback_hours_block,callback_display_days,scheduled_callbacks_timezones_container,three_way_volume_buttons,manual_dial_validation,mute_recordings,leave_vm_no_dispo,leave_vm_message_group_id,campaign_script_two,browser_alert_sound,browser_alert_volume,three_way_record_stop_exception,pause_max_exceptions,transfer_button_launch,leave_3way_start_recording,leave_3way_start_recording_exception,calls_waiting_vl_one,calls_waiting_vl_two,in_man_dial_next_ready_seconds,in_man_dial_next_ready_seconds_override,transfer_no_dispo,local_call_time,pause_max_url,agent_hide_hangup,ig_xfer_list_sort,script_tab_frame_size,user_group_script,agent_hangup_route,agent_hangup_value,agent_hangup_ig_override,show_confetti,custom_one,custom_two,custom_three,custom_four,custom_five,allow_chats,dead_stop_recording,force_per_call_notes,state_descriptions,script_tab_height,leave_3way_stop_recording,manual_minimum_ring_seconds,manual_minimum_attempt_seconds,manual_minimum_answer_seconds,sip_event_logging,stereo_recording,stereo_recording_agent,recording_dtmf_muting,hangup_again_link FROM vicidial_campaigns where campaign_id = '$VD_campaign';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01013',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$row=mysqli_fetch_row($rslt);
+				$park_ext =					$row[0];
+				$park_file_name =			$row[1];
+				$web_form_address =			stripslashes($row[2]);
+				$allow_closers =			$row[3];
+				$auto_dial_level =			$row[4];
+				$dial_timeout =				$row[5];
+				$dial_prefix =				$row[6];
+				$campaign_cid =				$row[7];
+				$campaign_vdad_exten =		$row[8];
+				$campaign_rec_exten =		$row[9];
+				$campaign_recording =		$row[10];
+				$campaign_rec_filename =	$row[11];
+				$campaign_script =			$row[12];
+				$get_call_launch =			$row[13];
+				$campaign_am_message_exten = '8320';
+				$xferconf_a_dtmf =			$row[15];
+				$xferconf_a_number =		$row[16];
+				$xferconf_b_dtmf =			$row[17];
+				$xferconf_b_number =		$row[18];
+				$alt_number_dialing =		$row[19];
+				$VC_scheduled_callbacks =	$row[20];
+				$wrapup_seconds =			$row[21];
+				$wrapup_message =			$row[22];
+				$closer_campaigns =			$row[23];
+				$use_internal_dnc =			$row[24];
+				$allcalls_delay =			$row[25];
+				$omit_phone_code =			$row[26];
+				$agent_pause_codes_active =	$row[27];
+				$no_hopper_leads_logins =	$row[28];
+				$campaign_allow_inbound =	$row[29];
+				$manual_dial_list_id =		$row[30];
+				$default_xfer_group =		$row[31];
+				$xfer_groups =				$row[32];
+				$disable_alter_custphone =	$row[33];
+				$display_queue_count =		$row[34];
+				$manual_dial_filter =		$row[35];
+				$CopY_tO_ClipboarD =		$row[36];
+				$use_campaign_dnc =			$row[37];
+				$three_way_call_cid =		$row[38];
+				$dial_method =				$row[39];
+				$three_way_dial_prefix =	$row[40];
+				$web_form_target =			$row[41];
+				$vtiger_screen_login =		$row[42];
+				$agent_allow_group_alias =	$row[43];
+				$default_group_alias =		$row[44];
+				$quick_transfer_button =	$row[45];
+				$prepopulate_transfer_preset = $row[46];
+				$view_calls_in_queue =		$row[47];
+				$view_calls_in_queue_launch = $row[48];
+				$call_requeue_button =		$row[49];
+				$pause_after_each_call =	$row[50];
+				$no_hopper_dialing =		$row[51];
+				$agent_dial_owner_only =	$row[52];
+				$agent_display_dialable_leads = $row[53];
+				$web_form_address_two =		$row[54];
+				$agent_select_territories = $row[55];
+				$crm_popup_login =			$row[56];
+				$crm_login_address =		$row[57];
+				$timer_action =				$row[58];
+				$timer_action_message =		$row[59];
+				$timer_action_seconds =		$row[60];
+				$start_call_url =			$row[61];
+				$dispo_call_url =			$row[62];
+				$xferconf_c_number =		$row[63];
+				$xferconf_d_number =		$row[64];
+				$xferconf_e_number =		$row[65];
+				$use_custom_cid =			$row[66];
+				$scheduled_callbacks_alert = $row[67];
+				$scheduled_callbacks_count = $row[68];
+=== DONE ===
+
+--- EXIT: 0 ---

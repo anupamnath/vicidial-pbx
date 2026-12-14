@@ -1,0 +1,10 @@
+cd /tmp
+echo '=== PHONE-PASS-STRIP-CODE ==='
+grep -n "phone_pass" /srv/www/htdocs/agc/vicidial.php | head -25
+echo '=== PHONEPASS-BLOCK ==='
+sed -n '/phone_pass/=' /srv/www/htdocs/agc/vicidial.php | head -20
+echo '=== VALIDATION-AREA ==='
+grep -n 'str_replace.*phone_pass\|substr.*phone_pass\|phone_pass.*str_replace\|phone_pass.*substr' /srv/www/htdocs/agc/vicidial.php | head -10
+echo '=== PHONE-VALIDATION-COUNT-BLOCK ==='
+sed -n '4400,4560p' /srv/www/htdocs/agc/vicidial.php | grep -n 'phone\|pass\|count\|echo\|die\|error' | head -40
+echo '=== DONE ==='

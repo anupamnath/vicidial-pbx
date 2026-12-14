@@ -1,0 +1,11 @@
+echo '=== MANAGER-QUEUE ==='
+mysql -ucron -p1234 asterisk -e "SELECT status,COUNT(*) AS cnt FROM vicidial_manager GROUP BY status;"
+mysql -ucron -p1234 asterisk -e "SELECT entry_date,status,action,callerid,cmd_line_b,cmd_line_c,cmd_line_d,cmd_line_e FROM vicidial_manager ORDER BY entry_date DESC LIMIT 8\G"
+echo '=== VICIDIAL-SERVICE ==='
+systemctl cat vicidial.service 2>/dev/null | head -20
+echo '=== DAEMON-BINARIES ==='
+ls /usr/sbin/ | grep -iE 'vdad|vdl|vipl|vmpl|vbc|vdcl'
+echo '=== ASTGUICLIENT-CONF ==='
+grep -E 'SERVER_IP|PHONE_EXTEN|VDAD|LIST' /etc/asterisk/astguiclient.conf 2>/dev/null | head -10
+ls /etc/asterisk/astguiclient.conf /usr/share/astguiclient/astguiclient.conf 2>/dev/null
+echo '=== DONE ==='

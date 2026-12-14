@@ -1,0 +1,27 @@
+=== STEP3-POST-PHONELOGIN ===
+size=6760 code=200
+<title>Agent web client: Campaign Login
+--- selects ---
+<select size="1" name="VD_campaign" id="VD_campaign" onfocus="login_allowable_campaigns()">
+--- options ---
+<option value="">
+--- hidden inputs ---
+<input type="hidden" name="DB" value="0" />
+<input type="hidden" name="JS_browser_height" id="JS_browser_height" value="" />
+<input type="hidden" name="JS_browser_width" id="JS_browser_width" value="" />
+<input type="hidden" name="phone_login" value="gs103" />
+<input type="hidden" name="phone_pass" value="Vici103" />
+<input type="hidden" name="LOGINvarONE" id="LOGINvarONE" value="" />
+<input type="hidden" name="LOGINvarTWO" id="LOGINvarTWO" value="" />
+<input type="hidden" name="LOGINvarTHREE" id="LOGINvarTHREE" value="" />
+<input type="hidden" name="LOGINvarFOUR" id="LOGINvarFOUR" value="" />
+<input type="hidden" name="LOGINvarFIVE" id="LOGINvarFIVE" value="" />
+<input type="hidden" name="hide_relogin_fields" id="hide_relogin_fields" value="" />
+--- error strings ---
+=== STEP4-POST-CAMPAIGN (adaptive) ===
+select_field=VD_campaign option_value=
+size=6325 code=200
+<title>Agent web client:  Phone Login
+=== DONE ===
+
+--- EXIT: 0 ---

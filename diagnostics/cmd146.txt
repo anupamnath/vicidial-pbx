@@ -1,0 +1,49 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== FIX-HOPPER-LEAD_ID ==='
+$M -e "SHOW COLUMNS FROM vicidial_lists;" | head -8
+LID=$($M -N -e "SELECT list_entry_id FROM vicidial_lists WHERE list_id='998' LIMIT 1;")
+echo "list_entry_id=$LID"
+$M -e "UPDATE vicidial_hopper SET lead_id='$LID' WHERE hopper_id='1';"
+$M -e "SELECT hopper_id,lead_id,campaign_id,status,list_id FROM vicidial_hopper;"
+echo '=== LOGOUT-STALE-AGENT ==='
+$M -e "DELETE FROM vicidial_live_agents WHERE user='1003';"
+echo '=== RELOGIN ==='
+S1="http://127.0.0.1/agc/vicidial.php"
+rm -f cjf f1.html f2.html hdr1.txt
+curl -s -k -c cjf -D hdr1.txt -o f1.html -X POST "$S1" \
+ --data-urlencode "phone_login=gs103" --data-urlencode "phone_pass=Vici103" \
+ --data-urlencode "VD_login=1003" --data-urlencode "VD_pass=agent1003" --data-urlencode "VD_campaign=9001" \
+ --data-urlencode "logtype=phone_login" --data-urlencode "skipWelcome=Agent"
+LOC=$(grep -i '^location' hdr1.txt | head -1 | tr -d '\r' | cut -d' ' -f2-)
+case "$LOC" in http*) U="$LOC";; *) U="http://127.0.0.1${LOC}";; esac
+curl -s -k -c cjf -b cjf -o /dev/null "$U"
+curl -s -k -c cjf -b cjf -o f2.html -w "agent-stage http=%{http_code}\n" -X POST "$U" \
+ --data-urlencode "VD_login=1003" --data-urlencode "VD_pass=agent1003" --data-urlencode "VD_campaign=9001" \
+ --data-urlencode "logtype=agent" --data-urlencode "logcode=agent_login" --data-urlencode "user_country_code=US" \
+ --data-urlencode "skipWelcome=Agent" --data-urlencode "phpManualDialNumber=" \
+ --data-urlencode "phone_login=gs103" --data-urlencode "phone_pass=Vici103" \
+ --data-urlencode "DB=0"
+echo "-- f2 size: $(wc -c < f2.html)"
+grep -o '<title>[^<]*</title>' f2.html | head -3
+for K in 'SendManualDial' 'NeWManuaLDiaLBox' 'no leads in the hopper' 'Sorry' 'Logout'; do
+  printf '%s => %s\n' "$K" "$(grep -ci "$K" f2.html)"
+done
+echo '=== SIMULATE MANUAL DIAL (agent_call) ==='
+CONF=$(grep -o 'conf_exten[^0-9]*[0-9]*' f2.html | head -1)
+echo "conf hint: $CONF"
+curl -s -k -c cjf -b cjf -o g1.html -w "http=%{http_code}\n" -X POST "http://127.0.0.1/agc/vicidial.php" \
+ --data-urlencode "VD_login=1003" --data-urlencode "VD_pass=agent1003" --data-urlencode "VD_campaign=9001" \
+ --data-urlencode "logtype=agent" --data-urlencode "agentcall_type=MANUAL_DIAL" \
+ --data-urlencode "VD_phone_number=17035550103" --data-urlencode "phone_login=gs103" --data-urlencode "phone_pass=Vici103" \
+ --data-urlencode "VD_country_code=US" --data-urlencode "DB=0"
+echo "-- g1 size: $(wc -c < g1.html)"; grep -o '<title>[^<]*</title>' g1.html | head -3
+grep -io 'manual dial[^<]*\|error[^<]*' g1.html | head -10
+echo '=== MANAGER-QUEUE ==='
+$M -e "SELECT uniqueid,action,carrier,cid_num,dest,dial_number,status,created,modified FROM vicidial_manager ORDER BY created DESC LIMIT 8\G" 2>&1 | head -60
+echo '=== ASTERISK-ORIGIMATE ==='
+grep -i 'originate\|MANUAL_DIAL\|agentmanual' /var/log/asterisk/full 2>/dev/null | tail -15
+ls /var/log/asterisk/ | head
+echo '=== LIVE-AGENTS-FINAL ==='
+$M -e "SELECT user,campaign_id,status,conf_exten,extension FROM vicidial_live_agents;"
+echo '=== DONE ==='

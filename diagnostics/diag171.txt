@@ -1,0 +1,58 @@
+=== A. APACHE LOG DIR ===
+total 4728
+drwxr-x---  2 root root    4096 Dec 11 00:01 .
+drwxr-xr-x 17 root root    4096 Dec 14 00:00 ..
+-rw-r--r--  1 root root 3569590 Dec 14 17:08 access_log
+-rw-r--r--  1 root root  169212 Dec 10 23:56 access_log-20261211.xz
+-rw-r--r--  1 root root    7072 Dec 13 00:00 dynportal-error_log
+-rw-r--r--  1 root root  989944 Dec 14 17:06 error_log
+-rw-r--r--  1 root root   81516 Nov 25 23:25 error_log-20261126.xz
+=== B. VICIPHONE REQUESTS (last 15, full URLs) ===
+127.0.0.1 - - [14/Dec/2026:11:55:39 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 302 447 "-" "curl/8.14.1"
+127.0.0.1 - - [14/Dec/2026:11:57:08 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 200 5749 "-" "curl/8.14.1"
+139.5.240.68 - - [14/Dec/2026:14:41:16 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw== HTTP/1.1" 200 1858 "-" "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36"
+139.5.240.68 - - [14/Dec/2026:14:41:16 +0000] "GET /agc/ViciPhone/src/css/default.css HTTP/1.1" 200 1798 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36"
+139.5.240.68 - - [14/Dec/2026:14:41:16 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261213b HTTP/1.1" 200 8281 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/26.0 Chrome/122.0.0.0 Mobile Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:15:17:53 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw== HTTP/1.1" 200 1858 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:15:17:54 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261213b HTTP/1.1" 200 8281 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:15:20:31 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw== HTTP/1.1" 200 1858 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [14/Dec/2026:16:01:53 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5 HTTP/1.1" 302 351 "-" "curl/8.14.1"
+127.0.0.1 - - [14/Dec/2026:16:03:02 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 302 444 "-" "curl/8.14.1"
+127.0.0.1 - - [14/Dec/2026:16:03:03 +0000] "GET //agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 200 5747 "-" "curl/8.14.1"
+127.0.0.1 - - [14/Dec/2026:16:18:51 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 302 447 "-" "curl/8.14.1"
+127.0.0.1 - - [14/Dec/2026:16:18:51 +0000] "GET //agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M= HTTP/1.1" 200 5748 "-" "curl/8.14.1"
+106.222.227.209 - - [14/Dec/2026:16:39:32 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:16:40:03 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== C. cli= PARAM VALUES ===
+=== D. ALL PARAM NAMES SEEN ON VICIPHONE ===
+     38 ?phone_login=
+     38 &server_ip=
+     38 &phone_pass=
+     37 &options=
+      6 &codecs=
+      3 ?v=
+=== E. FORM WRAPPER IN TEMPLATE ===
+					<section id="registration_control">
+						<input type="text" value="Unregistered" id="reg_status" readonly>
+						<button class="button" id="register"><img id="reg_icon" src="images/wp_register_inactive.gif" alt="register"></button>
+						<button class="button" id="unregister"><img id="unreg_icon" src="images/wp_unregister_inactive.gif" alt="register"></button>
+					</section>
+					<section id="dial_control">
+						<input type="text" name="digits" value="" id="digits"/>
+						<button class="button" id="dial"><img id="dial_icon" src="images/wp_dial.gif" alt="register"></button>
+						<input type="text" name="cli" value="" id="cli" placeholder="CLI" maxlength="16"/>
+						<button class="button" id="cli_set">CLI</button>
+					</section>
+					<section id="audio_control">
+						<button class="button" id="mic_mute"><img id="mute_icon" src="images/wp_mic_on.gif" alt="mute"></button>
+						<button class="button" id="vol_up"><img id="vol_up_icon" src="images/wp_speaker_up.gif" alt="register"></button>
+						<button class="button" id="vol_down"><img id="vol_down_icon" src="images/wp_speaker_down.gif" alt="register"></button>
+					</section>
+				</section>
+				<!-- End Controls -->
+
+				<!-- Dialpad -->
+				<section id="dialpad">
+=== F. DONE171 ===
+
+--- EXIT: 0 ---

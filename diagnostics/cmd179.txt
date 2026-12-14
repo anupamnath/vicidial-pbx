@@ -1,0 +1,11 @@
+echo '=== 1. SERVED JS (https, follow redirects) ==='
+timeout 20 curl -skL 'https://127.0.0.1/agc/ViciPhone/src/js/vici_phone.js?v=20261214c' -o /tmp/served.js
+wc -c /tmp/served.js
+grep -c 'VP-MOVE-DONE\|CLI loaded' /tmp/served.js
+grep -n 'mySession.invite(inviteOptions)\|new SIP.Inviter' /tmp/served.js
+echo '=== 2. JS SYNTAX CHECK ==='
+which node nodejs 2>/dev/null
+if command -v node >/dev/null 2>&1; then node --check /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js && echo NODE_SYNTAX_OK; else echo 'no node on server'; fi
+echo '=== 3. PAGE TAGS ==='
+timeout 20 curl -skL 'https://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | grep -n 'vici_phone.js\|id="cli"'
+echo '=== 4. DONE179 ==='

@@ -1,0 +1,7 @@
+echo '=== A. viciphone.php FULL ==='
+cat /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '=== B. vp_interpreter.php FULL ==='
+cat /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '=== C. cli= ACROSS HTPS (php/js, excl softphone js) ==='
+timeout 60 grep -rn "cli=" /srv/www/htdocs --include=*.php --include=*.js 2>/dev/null | grep -v 'ViciPhone/src/js' | head -25
+echo '=== D. DONE170 ==='

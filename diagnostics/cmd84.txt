@@ -1,0 +1,16 @@
+echo '=== ANY-020-INVITE ==='
+grep -ac 'sip:020' /var/log/asterisk/messages
+grep -an 'INVITE sip:020\|Received INVITE.*020\|Sending.*INVITE.*020' /var/log/asterisk/messages | tail -10
+echo '=== VP-CLI-NOOP ==='
+grep -a 'VP-CLI' /var/log/asterisk/messages | tail -5
+echo '=== CLOAK020-DIALS ==='
+grep -a 'Cloak020' /var/log/asterisk/messages | grep -av 'Contact\|Avail\|Qualify' | tail -20
+echo '=== ORIGINEATES ==='
+grep -an 'Originate\|originate' /var/log/asterisk/messages | tail -10
+echo '=== LOCAL-CHANNELS ==='
+grep -a 'Local/' /var/log/asterisk/messages | tail -10
+echo '=== HANGUP-CAUSES-RECENT ==='
+grep -a 'Cause\|HANGUPCAUSE\|DIALSTATUS' /var/log/asterisk/messages | tail -15
+echo '=== GS103-INVITES ==='
+grep -a 'INVITE' /var/log/asterisk/messages | grep -a 'gs103' | tail -10
+echo '=== DONE ==='

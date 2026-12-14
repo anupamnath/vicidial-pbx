@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== PHP-3250-3345 ==='
+sed -n '3250,3345p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3345-3445 ==='
+sed -n '3345,3445p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3445-3590-CONDENSED ==='
+sed -n '3445,3590p' /srv/www/htdocs/agc/vicidial.php | grep -n 'if \|else\|echo\|stmt=' | head -50
+echo '=== DONE ==='

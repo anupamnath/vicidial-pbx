@@ -1,0 +1,7 @@
+echo '=== A. BUMP CACHE-BUSTER IN TEMPLATE ==='
+cp /srv/www/htdocs/agc/ViciPhone/src/viciphone.php /srv/www/htdocs/agc/ViciPhone/src/viciphone.php.bak172
+sed -i 's/vici_phone\.js?v=20261213b/vici_phone.js?v=20261214a/' /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+grep -n 'vici_phone.js' /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '=== B. WHAT THE BROWSER WILL GET NOW (fetch the page like a browser) ==='
+timeout 30 curl -sk 'https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwz&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==' | grep -n 'script src'
+echo '=== C. DONE172 ==='

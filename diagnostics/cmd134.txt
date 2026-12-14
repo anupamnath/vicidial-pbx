@@ -1,0 +1,18 @@
+cd /tmp
+echo '=== DATE ==='
+date -u
+echo '=== CONF ==='
+grep -E 'VARDB_|VARASTCRMDIR|VARASTERISKLOGDIR|VARSPIDLEXTENSION|VARADMIN_EMAIL|VARinbound|VAROUTBOUND|VARPHONEBOY|VARweB' /etc/astguiclient.conf
+echo '=== WEBROOT ==='
+ls /srv/www/htdocs/
+echo '--- agc ---'
+ls /srv/www/htdocs/agc/
+echo '=== ASTERISK-CONF ==='
+ls /etc/asterisk/
+echo '=== PHP-LOC ==='
+find /srv/www/htdocs -maxdepth 3 -name vicidial.php 2>/dev/null
+echo '=== PHONE-ONLY ==='
+find /srv/www/htdocs -maxdepth 3 -name 'phone_only*' 2>/dev/null
+echo '=== VER ==='
+grep -rn 'version' /srv/www/htdocs/agc/vicidial.php | head -5
+echo '=== DONE ==='

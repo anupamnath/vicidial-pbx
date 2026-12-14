@@ -1,0 +1,41 @@
+=== 1. JS FILES ===
+/srv/www/htdocs/vicidial/line.js
+/srv/www/htdocs/vicidial/wz_jsgraphics.js
+/srv/www/htdocs/vicidial/vicidial_chat.js
+/srv/www/htdocs/vicidial/dygraph_vici.js
+/srv/www/htdocs/vicidial/chart/Chart.js
+/srv/www/htdocs/vicidial/vicidial_chart_functions.js
+/srv/www/htdocs/vicidial/calendar_db.js
+/srv/www/htdocs/vicidial/dygraph.js
+/srv/www/htdocs/vicidial/help.js
+/srv/www/htdocs/vicidial/pureknob.js
+total 64
+drwxr-xr-x 7 wwwrun www 4096 Nov 25 17:53 .
+drwxr-xr-x 4 wwwrun www 4096 Nov 25 17:53 ..
+drwxr-xr-x 2 wwwrun www 4096 Dec 13 16:47 css
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 debug
+-rwxr-xr-x 1 wwwrun www  318 Nov 25 17:53 favicon.ico
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 images
+-rwxr-xr-x 1 wwwrun www  333 Dec 13 17:37 index.html
+drwxr-xr-x 2 wwwrun www 4096 Dec 13 16:47 js
+drwxr-xr-x 2 wwwrun www 4096 Nov 25 17:53 sounds
+-rwxr-xr-x 1 wwwrun www   43 Nov 25 17:53 viciphone.appcache
+-rwxr-xr-x 1 wwwrun www 7175 Nov 25 17:53 viciphone.php
+-rwxr-xr-x 1 wwwrun www  407 Nov 25 17:53 vp_int_example.php
+-rwxr-xr-x 1 wwwrun www 1291 Nov 25 17:53 vp_interpreter.php
+-rwxr-xr-x 1 wwwrun www 6651 Dec 13 17:37 vp_template.php
+=== 2. TEMPLATE SCRIPT TAGS ===
+110:		<script>
+159:		</script>
+162:		<!--<script src="js/adapter.js"></script>-->
+163:		<!--<script src="https://webrtc.github.io/adapter/adapter-latest.js"></script> -->
+166:		<script  type="text/javascript" src="js/sip.js"></script>
+169:		<script  type="text/javascript" src="js/vici_phone.js?v=20261213b"></script>
+=== 3. LIVE FILE: INVITE PRESENT? ===
+=== 4. MARKERS ===
+=== 5. PATCH ===
+=== 6. VERIFY ===
+=== 7. PATCHED REGION ===
+=== DONE165 ===
+
+--- EXIT: 0 ---

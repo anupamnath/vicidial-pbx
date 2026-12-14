@@ -1,0 +1,22 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== CAMPAIGN-9001 ==='
+$M -e "select campaign_id,campaign_name,active,dial_method,max_logged_in_agents,manual_dial_override,manual_dial_list_id,dial_prefix,use_custom_cid,campaign_cid,no_hopper_leads_logins from vicidial_campaigns\G"
+echo '=== SERVERS ==='
+$M -e "select server_id,server_ip,active_agent_login_server,use_external_server_ip,generate_vicidial_conf,rebuild_conf_files,external_web_socket_url,web_socket_url from servers\G"
+echo '=== CAMPAIGN-AGENTS ==='
+$M -e "select * from vicidial_campaign_agents\G"
+echo '=== LISTS ==='
+$M -e "select list_id,list_name,active,exten_area_code,use_custom_cid from vicidial_lists\G"
+echo '=== USERS-1003 ==='
+$M -e "select user,pass,phone_login,phone_pass,user_group,user_level,active,agentcall_manual,force_change_password,failed_login_count from vicidial_users where user in ('1003','1004','1005')\G"
+echo '=== GREP-AUTHFN ==='
+cd /srv/www/htdocs/agc
+grep -n 'function user_authorization' functions.php
+echo '=== AUTHFN-SIZE ==='
+awk '/^function user_authorization/{f=NR} END{print f}' functions.php
+echo '=== PO-AUTH-CALLS ==='
+grep -n 'user_authorization\|phones where login\|from phones' phone_only.php | head -30
+echo '=== PO-AUTH-BLOCK ==='
+sed -n '420,520p' phone_only.php
+echo '=== DONE ==='

@@ -1,0 +1,100 @@
+=== CAMPAIGN-9001 ===
+=== LIVE-AGENTS ===
+=== CAMPAIGN-AGENTS ===
+=== COUNTERS ===
+hopper	0
+lists	2
+userlog	0
+timeclock	0
+liveagents	0
+=== MGR-RECENT ===
+=== SERVERS ===
+=== PHP-GREPS ===
+--- hopper-no-leads sites ---
+vicidial.php:155:# 70319-1626 - Added option to allow agent logins to campaigns with no leads in the hopper
+vicidial.php:5487:			echo "<b><font class=\"skb_text\">"._QXZ("Sorry, there are no leads in the hopper for this campaign")."</b>\n";
+--- phpManualDialNumber ---
+--- agentcall_manual in phone_only ---
+432:			$stmt="SELECT full_name,user_level,hotkeys_active,agent_choose_ingroups,scheduled_callbacks,agentonly_callbacks,agentcall_manual,vicidial_recording,vicidial_transfers,closer_default_blended,user_group,vicidial_recording_override,alter_custphone_override,alert_enabled,agent_shift_enforcement_override,shift_override_flag,allow_alerts,closer_campaigns,agent_choose_territories,custom_one,custom_two,custom_three,custom_four,custom_five,agent_call_log_view_override,agent_choose_blended,agent_lead_search_override from vicidial_users where user='$VD_login';";
+--- SendManualDial defs ---
+vicidial.php:7760:	function SendManualDial(taskFromConf,SMDclick)
+--- lines ---
+  26050 vicidial.php
+   1071 phone_only.php
+  27121 total
+=== PHONE-ONLY-HEAD ===
+<?php
+# phone_only.php - the web-based web-phone-only client application
+# 
+# Copyright (C) 2026  Matt Florell <vicidial@gmail.com>    LICENSE: AGPLv2
+#
+# CHANGELOG
+# 110511-1336 - First Build
+# 110526-1757 - Added webphone_auto_answer option
+# 120223-2124 - Removed logging of good login passwords if webroot writable is enabled
+# 130123-1923 - Added ability to use user-login-first options.php option
+# 130328-0005 - Converted ereg to preg functions
+# 130603-2212 - Added login lockout for 15 minutes after 10 failed logins, and other security fixes
+# 130718-0946 - Fixed login bug
+# 130802-1139 - Changed to PHP mysqli functions
+# 140810-2113 - Changed to use QXZ function for echoing text
+# 141118-1238 - Formatting changes for QXZ output
+# 141216-2127 - Added language settings lookups and user/pass variable standardization
+# 170409-1600 - Added IP List validation code
+# 170511-1107 - Added code for WebRTC phones
+# 181003-1736 - Added external_web_socket_url option
+# 200123-1639 - Added Webphone options
+# 210615-1028 - Default security fixes, CVE-2021-28854
+# 210616-2043 - Added optional CORS support, see options.php for details
+# 220220-0936 - Added allow_web_debug system setting
+# 221021-1026 - Added webphone_settings phones option
+# 260302-1200 - Code updates for PHP8 compatibility
+#
+
+$version = '2.14-20p';
+$build = '260302-1200';
+$php_script = 'phone_only.php';
+$mel=1;					# Mysql Error Log enabled = 1
+$mysql_log_count=74;
+$one_mysql_log=0;
+
+require_once("dbconnect_mysqli.php");
+require_once("functions.php");
+
+if (isset($_GET["DB"]))						    {$DB=$_GET["DB"];}
+        elseif (isset($_POST["DB"]))            {$DB=$_POST["DB"];}
+if (isset($_GET["phone_login"]))                {$phone_login=$_GET["phone_login"];}
+        elseif (isset($_POST["phone_login"]))   {$phone_login=$_POST["phone_login"];}
+if (isset($_GET["phone_pass"]))					{$phone_pass=$_GET["phone_pass"];}
+        elseif (isset($_POST["phone_pass"]))    {$phone_pass=$_POST["phone_pass"];}
+if (isset($_GET["VD_login"]))					{$VD_login=$_GET["VD_login"];}
+        elseif (isset($_POST["VD_login"]))      {$VD_login=$_POST["VD_login"];}
+	else {$VD_login="";}
+if (isset($_GET["VD_pass"]))					{$VD_pass=$_GET["VD_pass"];}
+        elseif (isset($_POST["VD_pass"]))       {$VD_pass=$_POST["VD_pass"];}
+	else {$VD_pass="";}
+=== DONE ===
+
+--- STDERR ---
+--------------
+select campaign_id,active,dial_method,glob_date_time,glob_lead_time,use_custom_cid,campaign_cid,max_logged_in_agents,disposition,no_hopper_leads_logins,manual_dial_override,dial_prefix from vicidial_campaigns where campaign_id='9001'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'glob_date_time' in 'SELECT'
+--------------
+select user,phone_login,campaign_id,conf_exten,server_ip,status from vicidial_live_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_login' in 'SELECT'
+--------------
+select user_id,campaign_id from vicidial_campaign_agents
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'user_id' in 'SELECT'
+--------------
+select server_ip,nameserver,active_agent_login_server,use_external_server_ip,generate_vicidial_conf,rebuild_conf_files from servers
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'nameserver' in 'SELECT'
+
+--- EXIT: 0 ---

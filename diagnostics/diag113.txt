@@ -1,0 +1,55 @@
+=== PHP-CLI-SIM ===
+VD_pass_stripped=[agent1003]
+VD_campaign_stripped=[9001]
+camp_active=1
+agent_in_camp=1
+user_auth=1
+phone_auth=1
+others_live=0
+=== PHONE-SQL-AREA-4440-4480 ===
+		}
+
+	$pa=0;
+	if ( (preg_match('/,/i',$phone_login)) and (strlen($phone_login) > 2) )
+		{
+		$phoneSQL = "(";
+		$phones_auto = explode(',',$phone_login);
+		$phones_auto_ct = count($phones_auto);
+		while($pa < $phones_auto_ct)
+			{
+			if ($pa > 0)
+				{$phoneSQL .= " or ";}
+			$desc = ($phones_auto_ct - $pa - 1); # traverse in reverse order
+			$phoneSQL .= "(login='$phones_auto[$desc]' and pass='$phone_pass')";
+			$pa++;
+			}
+		$phoneSQL .= ")";
+		}
+	else {$phoneSQL = "login='$phone_login' and pass='$phone_pass'";}
+
+	$authphone=0;
+	#$stmt="SELECT count(*) from phones where $phoneSQL and active = 'Y';";
+
+	$active_agentSQL = "and active_agent_login_server='Y'";
+	if ($admin_test == 'YES')
+		{$active_agentSQL='';}
+	$stmt="SELECT count(*) from phones,servers where $phoneSQL and phones.active = 'Y' and phones.server_ip=servers.server_ip $active_agentSQL;";
+	if ($DB) {echo "|$stmt|\n";}
+	echo "<!-- server query: $admin_test|$stmt| -->\n";
+
+	$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01020',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	$row=mysqli_fetch_row($rslt);
+	$authphone=$row[0];
+	if (!$authphone)
+		{
+		echo "<title>"._QXZ("Agent web client: Phone Login Error")."</title>\n";
+		echo "</head>\n";
+		echo "<body onresize=\"browser_dimensions();\"  onload=\"browser_dimensions();\">\n";
+		if ($hide_timeclock_link < 1)
+			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+=== USER-AUTH-AREA ===
+1719:			$stmt="SELECT phone_login,phone_pass from vicidial_users where user='$VD_login' and user_level > 0 and active='Y' and api_only_user != '1';";
+=== DONE ===
+
+--- EXIT: 0 ---

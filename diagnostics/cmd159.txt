@@ -1,0 +1,12 @@
+cd /tmp
+echo '=== GS103 CONTACT NOW ==='
+asterisk -rx "pjsip show contacts" 2>/dev/null | grep -iE 'gs10'
+echo '=== ANY RECENT INVITE LINES ==='
+grep -n 'INVITE sip' /var/log/asterisk/messages | tail -6
+echo '=== LAST 60 LOG LINES ==='
+tail -60 /var/log/asterisk/messages
+echo '=== WC ==='
+wc -l /var/log/asterisk/messages
+echo '=== 8089 LISTENER ==='
+ss -ltnp | grep 8089
+echo '=== DONE ==='

@@ -1,0 +1,217 @@
+=== MANUAL-DIAL-REFS ===
+297:# 100423-1156 - Added more user logging data and manual_dial_override, blind monitor warnings, uniqueid display and codec features
+313:# 100815-1015 - Added manual_dial_prefix campaign option
+351:# 110428-1549 - Added use of manual_dial_cid setting
+431:# 140423-1728 - Added campaign options manual_dial_search_checkbox and hide_call_log_info
+472:# 150111-1545 - Added manual_dial_search_filter campaign option(Issue #812)
+482:# 150210-1225 - Added LOCK options for manual_dial_search_checkbox, fixed missing QXZ tags(issue #827)
+514:# 151229-2331 - Added campaign setting for manual_dial_timeout, Issue #903
+608:# 181005-1909 - Added SYSTEM manual_dial_filter option
+609:# 190108-0833 - Added manual_dial_validation option, updated dates for 2019
+633:# 200310-1116 - Added manual_dial_cid AGENT_PHONE_OVERRIDE option 
+647:# 200922-0948 - Added manual_dial_phone_strip system setting feature
+677:# 210705-1038 - Added User override for campaign manual_dial_filter setting
+749:# 250806-0859 - Added manual_dial_lead_id 'ONLY' option and user override setting
+911:$stmt = "SELECT use_non_latin,vdc_header_date_format,vdc_customer_date_format,vdc_header_phone_format,webroot_writable,timeclock_end_of_day,vtiger_url,enable_vtiger_integration,outbound_autodial_active,enable_second_webform,user_territories_active,static_agent_url,custom_fields_enabled,pllb_grouping_limit,qc_features_active,allow_emails,callback_time_24hour,enable_languages,language_method,meetme_enter_login_filename,meetme_enter_leave3way_filename,enable_third_webform,default_language,active_modules,allow_chats,chat_url,default_phone_code,agent_screen_colors,manual_auto_next,agent_xfer_park_3way,admin_web_directory,agent_script,agent_push_events,agent_push_url,agent_logout_link,agentonly_callback_campaign_lock,manual_dial_validation,mute_recordings,enable_second_script,enable_first_webform,recording_buttons,outbound_cid_any,browser_call_alerts,manual_dial_phone_strip,require_password_length,pass_hash_enabled,agent_hidden_sound_seconds,agent_hidden_sound,agent_hidden_sound_volume,agent_screen_timer,agent_hide_hangup,allow_web_debug,max_logged_in_agents,login_kickall,agent_notifications,inbound_credits,two_factor_auth_agent_hours,two_factor_container,sip_event_logging,stereo_recording,agent_hide_dial_fail,agent_man_dial_filter,agent_3way_dial_filter,recording_dtmf_detection,recording_dtmf_muting,xfer_min_container,max_inbound_auto_reenable,webrtc_ping_url,webrtc_ping_auth_token FROM system_settings;";
+955:	$SSmanual_dial_validation =			$row[36];
+962:	$SSmanual_dial_phone_strip =		$row[43];
+1080:$manual_dial_preview	= '1';	# allow preview lead option when manual dial
+2656:			$stmt="SELECT full_name,user_level,hotkeys_active,agent_choose_ingroups,scheduled_callbacks,agentonly_callbacks,agentcall_manual,vicidial_recording,vicidial_transfers,closer_default_blended,user_group,vicidial_recording_override,alter_custphone_override,alert_enabled,agent_shift_enforcement_override,shift_override_flag,allow_alerts,closer_campaigns,agent_choose_territories,custom_one,custom_two,custom_three,custom_four,custom_five,agent_call_log_view_override,agent_choose_blended,agent_lead_search_override,preset_contact_search,max_inbound_calls,wrapup_seconds_override,email,user_choose_language,ready_max_logout,mute_recordings,max_inbound_filter_enabled,status_group_id,manual_dial_filter,inbound_credits,mobile_number,manual_dial_lead_id from vicidial_users where user='$VD_login' and active='Y' and api_only_user != '1';";
+2696:			$VU_manual_dial_filter =				$row[36];
+2699:			$VU_manual_dial_lead_id =				$row[39];
+=== DIALSTRING-FILTER ===
+//			}
+
+		agent_events('3way_agent_leave', '', aec);   aec++;
+		left_3way_timeout=3;
+
+		if( document.images ) { document.images['livecall'].src = image_livecall_OFF.src;}
+		}
+
+// ################################################################################
+// filter manual dialstring and pass on to originate call
+	function SendManualDial(taskFromConf,SMDclick)
+		{
+		conf_dialed=1;
+		leave_3way_start_recording_trigger=0;
+		leave_3way_start_recording_filename='';
+		var sending_group_alias = 0;
+		// Dial With Customer button
+		if (taskFromConf == 'YES')
+			{
+			xfer_in_call=1;
+			agent_dialed_number='1';
+			agent_dialed_type='XFER_3WAY';
+
+			document.getElementById("DialWithCustomer").innerHTML ="<img src=\"./images/<?php echo _QXZ("vdc_XB_dialwithcustomer_OFF.gif") ?>\" border=\"0\" alt=\"Dial With Customer\" style=\"vertical-align:middle\" /></a>";
+
+            document.getElementById("ParkCustomerDial").innerHTML ="<img src=\"./images/<?php echo _QXZ("vdc_XB_parkcustomerdial_OFF.gif") ?>\" border=\"0\" alt=\"Park Customer Dial\" style=\"vertical-align:middle\" /></a>";
+
+			var manual_number = document.vicidial_form.xfernumber.value;
+			var manual_number_hidden = document.vicidial_form.xfernumhidden.value;
+			if ( (manual_number.length < 1) && (manual_number_hidden.length > 0) )
+				{manual_number=manual_number_hidden;}
+			var manual_string = manual_number.toString();
+			var dial_conf_exten = session_id;
+
+			manual_string = manual_string.replace(/\||`|&|\'|\"|\\\\|;| /ig,'');
+
+			// START agent_3way_dial_filter process MDPhonENumbeRform variable
+			<?php
+			if ( ($SSagent_3way_dial_filter!='DISABLED') and (strlen($SSagent_3way_dial_filter) > 0) )
+				{
+				echo "var temp_manual_string = manual_string;\n";
+				$temp_agent_3way_dial_filter = '-'.$SSagent_3way_dial_filter.'-';
+				if (preg_match("/-DO-/",$temp_agent_3way_dial_filter))
+					{
+					echo "			temp_manual_string = temp_manual_string.replace(/\D/g, '');\n";
+					}
+				if (preg_match("/-DPO-/",$temp_agent_3way_dial_filter))
+					{
+					echo "			temp_manual_string = temp_manual_string.replace(/[^0-9+]/gi, '');\n";
+					}
+				if (preg_match("/-DLO-/",$temp_agent_3way_dial_filter))
+=== ORIG-FN-HEAD ===
+	function basic_originate_call(tasknum,taskprefix,taskreverse,taskdialvalue,tasknowait,taskconfxfer,taskcid,taskusegroupalias,taskalert,taskpresetname,taskvariables,taskplay) 
+		{
+		if (taskalert == '1')
+			{
+			var TAqueryCID = tasknum;
+			tasknum = '83047777777777';
+			taskdialvalue = '7' + taskdialvalue;
+			var alertquery = 'alertCID=1';
+			}
+		else
+			{var alertquery = 'alertCID=0';}
+
+		if ( (taskplay != 'DEAD') && (taskplay != 'BLIND') )
+			{
+			var usegroupalias=0;
+			var consultativexfer_checked = 0;
+			if (document.vicidial_form.consultativexfer.checked==true)
+				{consultativexfer_checked = 1;}
+			var regCXFvars = new RegExp("CXFER","g");
+			var tasknum_string = tasknum.toString();
+			if ( (tasknum_string.match(regCXFvars)) || (consultativexfer_checked > 0) )
+				{
+				if (tasknum_string.match(regCXFvars))
+					{
+					var Ctasknum = tasknum_string.replace(regCXFvars, '');
+					if (Ctasknum.length < 2)
+						{Ctasknum = '90009';}
+					var agentdirect = '';
+					}
+				else
+					{
+					Ctasknum = '90009';
+					var agentdirect = tasknum_string;
+					}
+				var XfeRSelecT = document.getElementById("XfeRGrouP");
+				var XfeR_GrouP = XfeRSelecT.value;
+				if (API_selected_xfergroup.length > 1)
+					{var XfeR_GrouP = API_selected_xfergroup;}
+				// 		 "90009*$group*CXFER*$lead_id**$phone_number*$user*$agent_only*$seconds*";
+				tasknum = Ctasknum + "*" + XfeR_GrouP + '*CXFER*' + document.vicidial_form.lead_id.value + '**' + dialed_number + '*' + user + '*' + agentdirect + '*' + VD_live_call_secondS + '*';
+
+				if (consult_custom_sent < 1)
+					{CustomerData_update('NO');}
+
+				// check minimum talk sec of in-group
+				var loop_ct = 0;
+				XFmin_talk_sec_fail = 0;
+				temp_XFmin_talk_sec = 0;
+				temp_XFgroup_id='';
+				temp_XFgroup_name='';
+				while ( (loop_ct < XFgroupCOUNT) && (XFmin_talk_sec_fail < 1) )
+					{
+					if (VARxfergroups[loop_ct] == XfeR_GrouP)
+						{
+						temp_XFgroup_id = XfeR_GrouP;
+						temp_XFgroup_name = VARxfergroupsnames[loop_ct];
+						temp_XFmin_talk_sec = VARxfergroupstalkminsec[loop_ct];
+						temp_XFmin_talk_sec = parseInt(temp_XFmin_talk_sec);
+						if (VD_live_call_secondS < temp_XFmin_talk_sec)
+							{XFmin_talk_sec_fail++;}
+						}
+					loop_ct++;
+					}
+				}
+			var regAXFvars = new RegExp("AXFER","g");
+			if (tasknum_string.match(regAXFvars))
+				{
+				var Ctasknum = tasknum_string.replace(regAXFvars, '');
+				if (Ctasknum.length < 2)
+					{Ctasknum = '83009';}
+				var closerxfercamptail = '_L';
+				if (closerxfercamptail.length < 3)
+					{closerxfercamptail = 'IVR';}
+=== ORIG-FN-MID ===
+			  xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+			 } catch (e) {
+			  try {
+			   xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+			  } catch (E) {
+			   xmlhttp = false;
+			  }
+			 }
+			@end @*/
+			if (!xmlhttp && typeof XMLHttpRequest!='undefined')
+				{
+				xmlhttp = new XMLHttpRequest();
+				}
+			if (xmlhttp) 
+				{
+				if (taskprefix == 'NO') {var call_prefix = '';}
+				  else {var call_prefix = agc_dial_prefix;}
+
+				if (prefix_choice.length > 0)
+					{var call_prefix = prefix_choice;}
+
+				if (taskreverse == 'YES')
+					{
+					if (taskdialvalue.length < 2)
+						{var dialnum = dialplan_number;}
+					else
+						{var dialnum = taskdialvalue;}
+					var call_prefix = '';
+					var originatevalue = "Local/" + tasknum + "@" + ext_context;
+					}
+				  else 
+					{
+					var dialnum = tasknum;
+					if ( (protocol == 'EXTERNAL') || (protocol == 'Local') )
+						{
+						var protodial = 'Local';
+						var extendial = extension;
+				//		var extendial = extension + "@" + ext_context;
+						}
+					else
+						{
+						var protodial = protocol;
+						var extendial = extension;
+						}
+					var originatevalue = protodial + "/" + extendial;
+					}
+
+				var leadCID = document.vicidial_form.lead_id.value;
+				var epochCID = epoch_sec;
+				if (leadCID.length < 1)
+					{leadCID = user_abb;}
+				leadCID = set_length(leadCID,'10','left');
+				epochCID = set_length(epochCID,'6','right');
+				if (taskconfxfer == 'YES')
+					{var queryCID = "DC" + epochCID + 'W' + leadCID + 'W';}
+				else
+					{var queryCID = "DV" + epochCID + 'W' + leadCID + 'W';}
+
+		//		if (taskconfxfer == 'YES')
+		//			{var queryCID = "DCagcW" + epoch_sec + user_abb;}
+		//		else
+		//			{var queryCID = "DVagcW" + epoch_sec + user_abb;}
+
+				if (taskalert == '1')
+					{
+					queryCID = TAqueryCID;
+=== DONE ===
+
+--- EXIT: 0 ---

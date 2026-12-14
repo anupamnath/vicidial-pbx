@@ -1,0 +1,9 @@
+echo '=== MANUAL-DIAL-REFS ==='
+grep -n 'manual_dial' /srv/www/htdocs/agc/vicidial.php | head -20
+echo '=== DIALSTRING-FILTER ==='
+sed -n '7750,7800p' /srv/www/htdocs/agc/vicidial.php
+echo '=== ORIG-FN-HEAD ==='
+sed -n '8043,8115p' /srv/www/htdocs/agc/vicidial.php
+echo '=== ORIG-FN-MID ==='
+sed -n '8150,8215p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

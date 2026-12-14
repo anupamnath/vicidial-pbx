@@ -1,0 +1,72 @@
+=== ANY-020-INVITE ===
+617
+2192574:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+2196722:INVITE sip:02019094040795@78.17.72.209 SIP/2.0
+2196808:INVITE sip:02019094040795@78.17.72.209 SIP/2.0
+2196897:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+2197552:INVITE sip:02013479519529@78.17.72.209 SIP/2.0
+2197638:INVITE sip:02013479519529@78.17.72.209 SIP/2.0
+2197725:INVITE sip:02013479519529@69.197.176.87 SIP/2.0
+2199176:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+2206843:INVITE sip:02019094040795@69.197.176.87 SIP/2.0
+2208009:INVITE sip:02013479519529@69.197.176.87 SIP/2.0
+=== VP-CLI-NOOP ===
+[2026-12-13 17:35:32.551] VERBOSE[2053][C-0000004f] pbx.c: Executing [18889097788*02019094040795@default:2] NoOp("PJSIP/gs103-0000005d", "VP-CLI: caller=gs103 target=18889097788*02019094040795") in new stack
+[2026-12-13 17:51:32.831] VERBOSE[4008][C-00000050] pbx.c: Executing [13479519529*02019094040795@default:2] NoOp("PJSIP/gs103-0000005f", "VP-CLI: caller=gs103 target=13479519529*02019094040795") in new stack
+[2026-12-13 17:53:05.400] VERBOSE[4191][C-00000051] pbx.c: Executing [18008693557*02013479519529@default:2] NoOp("PJSIP/gs103-00000061", "VP-CLI: caller=gs103 target=18008693557*02013479519529") in new stack
+=== CLOAK020-DIALS ===
+From: <sip:Cloak020@78.17.72.209>;tag=92b1e76c-d66a-42f3-8a0c-f7260d533a78
+From: <sip:Cloak020@78.17.72.209>;tag=92b1e76c-d66a-42f3-8a0c-f7260d533a78
+From: <sip:Cloak020@78.17.72.209>;tag=6d82d428-dc91-4d03-a7a5-d0857196b68b
+From: <sip:Cloak020@78.17.72.209>;tag=6d82d428-dc91-4d03-a7a5-d0857196b68b
+From: <sip:Cloak020@78.17.72.209>;tag=f2d37571-4a4a-4f1f-8fea-ef7097d353b6
+From: <sip:Cloak020@78.17.72.209>;tag=f2d37571-4a4a-4f1f-8fea-ef7097d353b6
+From: <sip:Cloak020@78.17.72.209>;tag=adcf152d-d6e4-4f46-bd43-6d00b96c49b0
+From: <sip:Cloak020@78.17.72.209>;tag=adcf152d-d6e4-4f46-bd43-6d00b96c49b0
+From: <sip:Cloak020@78.17.72.209>;tag=6a39a242-4725-41f9-8cc4-1c40ace20827
+From: <sip:Cloak020@78.17.72.209>;tag=6a39a242-4725-41f9-8cc4-1c40ace20827
+From: <sip:Cloak020@78.17.72.209>;tag=837e9557-48cf-4798-94c4-ae844e4df48e
+From: <sip:Cloak020@78.17.72.209>;tag=837e9557-48cf-4798-94c4-ae844e4df48e
+From: <sip:Cloak020@78.17.72.209>;tag=b596bafa-c003-4942-b689-92a7c232a920
+From: <sip:Cloak020@78.17.72.209>;tag=b596bafa-c003-4942-b689-92a7c232a920
+From: <sip:Cloak020@78.17.72.209>;tag=15345d91-9466-4683-8f64-c08f5cb7f154
+From: <sip:Cloak020@78.17.72.209>;tag=15345d91-9466-4683-8f64-c08f5cb7f154
+From: <sip:Cloak020@78.17.72.209>;tag=9ef5d643-528e-41fc-b654-aa636c5168a5
+From: <sip:Cloak020@78.17.72.209>;tag=9ef5d643-528e-41fc-b654-aa636c5168a5
+From: <sip:Cloak020@78.17.72.209>;tag=71b48de5-30e6-47e7-9216-e6e917930968
+From: <sip:Cloak020@78.17.72.209>;tag=71b48de5-30e6-47e7-9216-e6e917930968
+=== ORIGINEATES ===
+992:[2026-12-08 05:32:15.831] VERBOSE[2049] pbx_app.c: Registered application 'Originate'
+993:[2026-12-08 05:32:15.831] VERBOSE[2049] loader.c: app_originate.so => (Originate call)
+1170:[2026-12-08 05:32:15.879] VERBOSE[2049] res_clialiases.c: Aliased CLI command 'originate' to 'channel originate'
+1935017:[2026-12-13 00:00:23.916] VERBOSE[2049] manager.c: Manager registered action Originate
+1935727:[2026-12-13 00:00:25.282] VERBOSE[2049] loader.c: Loading res_clioriginate.so.
+1935728:[2026-12-13 00:00:25.282] VERBOSE[2049] loader.c: res_clioriginate.so => (Call origination and redirection from the CLI)
+1935872:[2026-12-13 00:00:25.324] VERBOSE[2049] loader.c: Loading app_originate.so.
+1935873:[2026-12-13 00:00:25.326] VERBOSE[2049] pbx_app.c: Registered application 'Originate'
+1935874:[2026-12-13 00:00:25.326] VERBOSE[2049] loader.c: app_originate.so => (Originate call)
+1936051:[2026-12-13 00:00:25.518] VERBOSE[2049] res_clialiases.c: Aliased CLI command 'originate' to 'channel originate'
+=== LOCAL-CHANNELS ===
+[2026-12-13 16:41:58.648] VERBOSE[27628][C-0000004a] pbx.c: Executing [9997@cliprobe:6] NoOp("Local/9997@cliprobe-0000003f;2", "C4=[]") in new stack
+[2026-12-13 16:41:58.648] VERBOSE[27628][C-0000004a] pbx.c: Auto fallthrough, channel 'Local/9997@cliprobe-0000003f;2' status is 'UNKNOWN'
+[2026-12-13 16:45:12.670] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:1] Set("Local/9996@cliprobe-00000040;2", "T=11*22") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:2] NoOp("Local/9996@cliprobe-00000040;2", "T=[11*22]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:3] NoOp("Local/9996@cliprobe-00000040;2", "A=[]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:4] NoOp("Local/9996@cliprobe-00000040;2", "B=[]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:5] NoOp("Local/9996@cliprobe-00000040;2", "H=[]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:6] NoOp("Local/9996@cliprobe-00000040;2", "P=[]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Executing [9996@cliprobe:7] NoOp("Local/9996@cliprobe-00000040;2", "S=[11]") in new stack
+[2026-12-13 16:45:12.671] VERBOSE[28070][C-0000004b] pbx.c: Auto fallthrough, channel 'Local/9996@cliprobe-00000040;2' status is 'UNKNOWN'
+=== HANGUP-CAUSES-RECENT ===
+[2026-12-08 05:32:15.880] VERBOSE[2049] pbx_functions.c: Registered custom function 'HANGUPCAUSE'
+[2026-12-08 05:32:15.880] VERBOSE[2049] pbx_functions.c: Registered custom function 'HANGUPCAUSE_KEYS'
+[2026-12-08 05:32:15.880] VERBOSE[2049] pbx_app.c: Registered application 'HangupCauseClear'
+[2026-12-08 05:32:15.880] VERBOSE[2049] loader.c: func_hangupcause.so => (HANGUPCAUSE related functions and applications)
+[2026-12-13 00:00:25.520] VERBOSE[2049] pbx_functions.c: Registered custom function 'HANGUPCAUSE'
+[2026-12-13 00:00:25.521] VERBOSE[2049] pbx_functions.c: Registered custom function 'HANGUPCAUSE_KEYS'
+[2026-12-13 00:00:25.522] VERBOSE[2049] pbx_app.c: Registered application 'HangupCauseClear'
+[2026-12-13 00:00:25.522] VERBOSE[2049] loader.c: func_hangupcause.so => (HANGUPCAUSE related functions and applications)
+=== GS103-INVITES ===
+=== DONE ===
+
+--- EXIT: 0 ---

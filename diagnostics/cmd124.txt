@@ -1,0 +1,12 @@
+cd /tmp
+echo '=== PHP-1820-1850 ==='
+sed -n '1820,1850p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-4330-4345 ==='
+sed -n '4330,4345p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-4345-4400 ==='
+sed -n '4345,4400p' /srv/www/htdocs/agc/vicidial.php
+echo '=== WHERE-BRANCH-3140 ==='
+sed -n '3100,3150p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-1855-1900 ==='
+sed -n '1855,1900p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

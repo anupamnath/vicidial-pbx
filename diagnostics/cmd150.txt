@@ -1,0 +1,14 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== DAEMONS ==='
+ps ax | grep -E 'sendcron|listencron|server_updater|vicidial' | grep -v grep
+echo '=== MANAGER-NOW ==='
+$M -e "SELECT man_id,uniqueid,status,response,action,entry_date FROM vicidial_manager ORDER BY man_id DESC LIMIT 6;"
+echo '=== CHANNELS ==='
+asterisk -rx "core show channels" 2>/dev/null | head -12
+echo '=== PJSIP gs103 ==='
+asterisk -rx "pjsip show endpoint gs103" 2>/dev/null | head -8
+asterisk -rx "pjsip show contacts" 2>/dev/null | grep -i gs103
+echo '=== PHONE-CONF-REGEN-CHECK ==='
+grep -A2 'gs103' /etc/asterisk/pjsip.conf 2>/dev/null | grep -i 'inbound_auth\|password' | head -4
+echo '=== DONE ==='

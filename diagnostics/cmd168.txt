@@ -1,0 +1,13 @@
+echo '=== 1. ACCESS LOG: cli= PARAMS ==='
+for L in /var/log/apache2/access.log /var/log/httpd/access_log /var/log/apache2/other_vhosts_access.log /var/log/vicidial/access.log; do [ -f "$L" ] && timeout 30 grep -ho 'cli=[^&" ]*' "$L" 2>/dev/null; done | sort | uniq -c | sort -rn | head -10
+echo '=== 2. FILES REFERENCING VICIPHONE ==='
+grep -rln 'viciphone\|ViciPhone' /srv/www/htdocs/vicidial/ 2>/dev/null | head -10
+echo '=== 3. cli= IN VICIDIAL PHP ==='
+timeout 30 grep -rn 'cli=' /srv/www/htdocs/vicidial/*.php 2>/dev/null | head -15
+echo '=== 4. base64_encode IN VICIDIAL PHP ==='
+timeout 30 grep -rn 'base64_encode' /srv/www/htdocs/vicidial/*.php 2>/dev/null | head -15
+echo '=== 5. cli IN ViciPhone PHP/TEMPLATE ==='
+grep -n 'cli' /srv/www/htdocs/agc/ViciPhone/src/viciphone.php /srv/www/htdocs/agc/ViciPhone/src/vp_template.php 2>/dev/null | head -20
+echo '=== 6. AGC DIRS ==='
+ls /srv/www/htdocs/agc/ 2>/dev/null
+echo '=== DONE168 ==='

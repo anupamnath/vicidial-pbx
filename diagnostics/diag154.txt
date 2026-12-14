@@ -1,0 +1,140 @@
+=== RAW LOG TAIL (last SIP signaling) ===
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=3
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264996/3b1881e9cc83c8a5f67040d5a01b4802",opaque="439eff3254d70e93",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:16:38.163] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:103.27.60.237:42131 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=9
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:16:38.164] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.237:42131' (callid: 1) - No matching endpoint found
+[2026-12-14 16:16:38.164] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:103.27.60.237:42131 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=42131;received=103.27.60.237;branch=9
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=9
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264998/9ec8227b9c4082509916718bfdb19653",opaque="594926e71dc92178",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:16:41.919] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:103.27.60.158:41280 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=b
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:16:41.919] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.158:41280' (callid: 1) - No matching endpoint found
+[2026-12-14 16:16:41.919] VERBOSE[6194] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:103.27.60.158:41280 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=41280;received=103.27.60.158;branch=b
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=b
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265001/357ba7da5cb9a8c5a4bd988d372ac1cb",opaque="226b28767a688f2f",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:16:42.844] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP request (422 bytes) to UDP:69.197.176.87:5060 --->
+OPTIONS sip:cloak020@69.197.176.87 SIP/2.0
+Via: SIP/2.0/UDP 78.17.72.209:5060;rport;branch=z9hG4bKPjc0cb8883-cd9b-4e9f-84d6-f0570cfb4970
+From: <sip:Cloak020@78.17.72.209>;tag=86592546-bba4-467a-a97f-e1aab7136405
+To: <sip:cloak020@69.197.176.87>
+Contact: <sip:Cloak020@78.17.72.209:5060>
+Call-ID: 25769887-2ff3-44e2-9346-d6b3c9969bbd
+CSeq: 13749 OPTIONS
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+
+
+[2026-12-14 16:16:42.966] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP response (337 bytes) from UDP:69.197.176.87:5060 --->
+SIP/2.0 200 OK
+Via: SIP/2.0/UDP 78.17.72.209:5060;received=78.17.72.209;rport=5060;branch=z9hG4bKPjc0cb8883-cd9b-4e9f-84d6-f0570cfb4970
+From: <sip:Cloak020@78.17.72.209>;tag=86592546-bba4-467a-a97f-e1aab7136405
+To: <sip:cloak020@69.197.176.87>
+Call-ID: 25769887-2ff3-44e2-9346-d6b3c9969bbd
+CSeq: 13749 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:16:43.378] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:45.122.220.91:45970 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=a
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+
+
+[2026-12-14 16:16:43.378] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.91:45970' (callid: 1) - No matching endpoint found
+[2026-12-14 16:16:43.378] VERBOSE[6194] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:45.122.220.91:45970 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=45970;received=45.122.220.91;branch=a
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=a
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265003/7ce6cd8a6a8d6cfbdeefe26ab2bc9a1a",opaque="25b6a66e73412940",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+
+
+=== LAST 401 / REGISTER LINE NUMBERS ===
+2571520:SIP/2.0 401 Unauthorized
+2571543:SIP/2.0 401 Unauthorized
+2570417:REGISTER sip:78.17.72.209 SIP/2.0
+2570757:REGISTER sip:78.17.72.209 SIP/2.0
+2570784:REGISTER sip:78.17.72.209 SIP/2.0
+=== LISTENERS 8089/5060 ===
+LISTEN 0      10           0.0.0.0:8089       0.0.0.0:*    users:(("asterisk",pid=2049,fd=8))                                                                                                                                                                                                                                                                                                                                                                               
+=== HTTPD PROCS ===
+root      1428     1  0 Dec08 ?        00:01:33 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun    6799  1428  0 14:05 ?        00:00:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun   15507  1428  0 15:23 ?        00:00:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun   16897  1428  0 15:32 ?        00:00:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun   20391  1428  0 15:49 ?        00:00:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+=== APACHE ERROR LOG ===
+[Mon Dec 14 16:15:34.989366 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langExten in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 142
+[Mon Dec 14 16:15:34.989389 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langIncall in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 143
+[Mon Dec 14 16:15:34.989412 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langInit in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 144
+[Mon Dec 14 16:15:34.989430 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langRedirect in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 145
+[Mon Dec 14 16:15:34.989449 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langRegFailed in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 146
+[Mon Dec 14 16:15:34.989471 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langRegistering in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 147
+[Mon Dec 14 16:15:34.989486 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langRegistered in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 148
+[Mon Dec 14 16:15:34.989502 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langReject in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 149
+[Mon Dec 14 16:15:34.989518 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langRinging in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 150
+[Mon Dec 14 16:15:34.989531 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langSend in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 151
+[Mon Dec 14 16:15:34.989543 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langTrying in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 152
+[Mon Dec 14 16:15:34.989553 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langUnregFailed in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 153
+[Mon Dec 14 16:15:34.989566 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langUnregistered in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 154
+[Mon Dec 14 16:15:34.989581 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langUnregistering in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 155
+[Mon Dec 14 16:15:34.989601 2026] [php:warn] [pid 6799:tid 6799] [client 106.222.227.209:22863] PHP Warning:  Undefined variable $langWebrtcError in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 156
+=== ESTABLISHED ON 8089 ===
+ESTAB 0      0               78.17.72.209:8089           106.222.227.209:17510
+ESTAB 0      0               78.17.72.209:8089           106.222.227.209:15508
+=== CONTACTS NOW ===
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       122.309
+=== DONE ===
+
+--- EXIT: 0 ---

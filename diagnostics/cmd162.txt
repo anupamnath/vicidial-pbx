@@ -1,0 +1,3 @@
+echo '=== ECHO-TEST INVITE CONTEXT ==='
+sed -n '2578211,2578450p' /var/log/asterisk/messages | grep -vE '^[[:space:]]*$' | head -130
+echo '=== DONE ==='

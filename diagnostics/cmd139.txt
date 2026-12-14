@@ -1,0 +1,20 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== PHONE-ROW ==='
+$M -e "SELECT extension,dialplan_number,login,pass,LENGTH(pass) plen,active,active_agent_login_server,active_phone_port,protocol,status,is_webphone,server_ip FROM phones WHERE login='gs103'\G"
+echo '=== HEX-PASS ==='
+$M -e "SELECT HEX(pass) FROM phones WHERE login='gs103';"
+echo '=== ALL-PHONES ==='
+$M -e "SELECT extension,dialplan_number,login,pass,active,active_agent_login_server,server_ip FROM phones ORDER BY login;"
+echo '=== FIX: strip ! from agent phone passes ==='
+$M -e "UPDATE phones SET pass=REPLACE(pass,'!','') WHERE pass LIKE '%!';"
+$M -e "SELECT extension,login,pass FROM phones WHERE login LIKE 'gs10%' ORDER BY login;"
+echo '=== ALIGN vicidial_users.phone_pass ==='
+$M -e "UPDATE vicidial_users SET phone_pass=REPLACE(phone_pass,'!','') WHERE phone_pass LIKE '%!';"
+$M -e "SELECT user,phone_login,phone_pass FROM vicidial_users WHERE user IN ('1003','1004','1005');"
+echo '=== RE-CHECK AUTH QUERIES ==='
+$M -e "SELECT count(*) vicidialphp_ok FROM phones,servers where login='gs103' and pass='Vici103' and phones.active='Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';"
+$M -e "SELECT count(*) phoneonly_ok FROM phones,servers where login='gs103' and pass='Vici103' and phones.active='Y' and active_asterisk_server='Y' and phones.server_ip=servers.server_ip;"
+echo '=== SIPCONF ==='
+grep -h 'inbound_auth\|accepts_registrations\|^\[' /etc/asterisk/pjsip.conf 2>/dev/null | head -40
+echo '=== DONE ==='

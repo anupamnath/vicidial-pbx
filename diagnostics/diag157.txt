@@ -1,0 +1,21 @@
+=== RENDERED: OLD URL (what refresh reloads) ===
+		var cid_name = 'gs103';
+		var sip_uri = 'gs103@78.17.72.209';
+		var auth_user = 'gs103';
+		var password = 'Vici103!';
+		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== RENDERED: NEW URL ===
+		var cid_name = 'gs103';
+		var sip_uri = 'gs103@78.17.72.209';
+		var auth_user = 'gs103';
+		var password = 'Vici103';
+		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== RENDERED: NEW BASE64 URL ===
+		var cid_name = 'gs103';
+		var sip_uri = 'gs103@78.17.72.209';
+		var auth_user = 'gs103';
+		var password = 'Vici103';
+		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== DONE ===
+
+--- EXIT: 0 ---

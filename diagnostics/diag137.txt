@@ -1,0 +1,352 @@
+=== EXACT-PHONE-AUTH-COUNT ===
+ok
+0
+=== SERVERS-FULL ===
+*************************** 1. row ***************************
+                   server_id: vicibox12
+          server_description: Server vicibox12
+                   server_ip: 78.17.72.209
+                      active: Y
+            asterisk_version: 18.26.1-vici
+         max_vicidial_trunks: 23
+                 telnet_host: localhost
+                 telnet_port: 5038
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+        ASTmgrUSERNAMEupdate: updatecron
+        ASTmgrUSERNAMElisten: listencron
+          ASTmgrUSERNAMEsend: sendcron
+                   local_gmt: -5.00
+        voicemail_dump_exten: 85026666666666
+       answer_transfer_agent: 8365
+                 ext_context: default
+                sys_perf_log: N
+              vd_server_logs: Y
+                  agi_output: FILE
+     vicidial_balance_active: Y
+    balance_trunks_offlimits: 0
+          recording_web_link: SERVER_IP
+               alt_server_ip: 
+      active_asterisk_server: Y
+      generate_vicidial_conf: Y
+          rebuild_conf_files: N
+   outbound_calls_per_second: 5
+                     sysload: 176
+              channels_total: 0
+            cpu_idle_percent: 43
+                  disk_usage: 1 30|2 0|3 0|4 10|5 0|6 0|7 0|8 0|9 11|10 0|11 1|12 0|
+               sounds_update: N
+    vicidial_recording_limit: 60
+      carrier_logging_active: Y
+       vicidial_balance_rank: 0
+       rebuild_music_on_hold: N
+   active_agent_login_server: Y
+                 conf_secret: yBXz7UOmlncgp8k
+          external_server_ip: 78.17.72.209
+       custom_dialplan_entry: NULL
+       active_twin_server_ip: 
+                  user_group: ---ALL---
+           audio_store_purge: NULL
+                svn_revision: 4042
+                    svn_info: /usr/src/astguiclient/trunk
+Path: .
+Working Copy Root Path: /usr/src/astguiclient/trunk
+URL: svn://svn.eflo.net/agc_2-X/trunk
+Relative URL: ^/agc_2-X/trunk
+Repository Root: svn://svn.eflo.net
+Repository UUID: 3d104415-ff17-0410-8863-d5cf3c621b8a
+Revision: 4042
+Node Kind: directory
+Schedule: normal
+Last Changed Author: mattf
+Last Changed Rev: 4042
+Last Changed Date: 2026-11-23 03:25:14 +0000 (Mon, 23 Nov 2026)
+
+
+
+               system_uptime: 6 days 10:21
+       auto_restart_asterisk: Y
+    asterisk_temp_no_restart: N
+voicemail_dump_exten_no_inst: 85026666666667
+      gather_asterisk_output: N
+              web_socket_url: wss://calling.cloakshield.info:8089/ws
+                conf_qualify: Y
+              routing_prefix: 13
+     external_web_socket_url: wss://calling.cloakshield.info:8089/ws
+                 conf_engine: MEETME
+        conf_update_interval: 60
+                     ara_url: NULL
+=== PHP-4415-4545 ===
+	# will send multiple phones-table logins so that the script can determine the
+	# server that has the fewest agents logged into it.
+	#   login: ca101,cb101,cc101
+		$alias_found=0;
+	$stmt="select count(*) from phones_alias where alias_id = '$phone_login';";
+	$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01018',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	$alias_ct = mysqli_num_rows($rslt);
+	if ($alias_ct > 0)
+		{
+		$row=mysqli_fetch_row($rslt);
+		$alias_found = $row[0];
+		}
+	if ($alias_found > 0)
+		{
+		$stmt="select alias_name,logins_list from phones_alias where alias_id = '$phone_login' limit 1;";
+		$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01019',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+		$alias_ct = mysqli_num_rows($rslt);
+		if ($alias_ct > 0)
+			{
+			$row=mysqli_fetch_row($rslt);
+			$alias_name = $row[0];
+			$phone_login = $row[1];
+			}
+		}
+
+	$pa=0;
+	if ( (preg_match('/,/i',$phone_login)) and (strlen($phone_login) > 2) )
+		{
+		$phoneSQL = "(";
+		$phones_auto = explode(',',$phone_login);
+		$phones_auto_ct = count($phones_auto);
+		while($pa < $phones_auto_ct)
+			{
+			if ($pa > 0)
+				{$phoneSQL .= " or ";}
+			$desc = ($phones_auto_ct - $pa - 1); # traverse in reverse order
+			$phoneSQL .= "(login='$phones_auto[$desc]' and pass='$phone_pass')";
+			$pa++;
+			}
+		$phoneSQL .= ")";
+		}
+	else {$phoneSQL = "login='$phone_login' and pass='$phone_pass'";}
+
+	$authphone=0;
+	#$stmt="SELECT count(*) from phones where $phoneSQL and active = 'Y';";
+
+	$active_agentSQL = "and active_agent_login_server='Y'";
+	if ($admin_test == 'YES')
+		{$active_agentSQL='';}
+	$stmt="SELECT count(*) from phones,servers where $phoneSQL and phones.active = 'Y' and phones.server_ip=servers.server_ip $active_agentSQL;";
+	if ($DB) {echo "|$stmt|\n";}
+	echo "<!-- server query: $admin_test|$stmt| -->\n";
+
+	$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01020',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	$row=mysqli_fetch_row($rslt);
+	$authphone=$row[0];
+	if (!$authphone)
+		{
+		echo "<title>"._QXZ("Agent web client: Phone Login Error")."</title>\n";
+		echo "</head>\n";
+		echo "<body onresize=\"browser_dimensions();\"  onload=\"browser_dimensions();\">\n";
+		if ($hide_timeclock_link < 1)
+			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+		echo "<table width=\"100%\"><tr><td></td>\n";
+		echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+		echo "</tr></table>\n";
+		echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+		echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\">\n";
+		echo "<input type=\"hidden\" name=\"JS_browser_height\" value=\"\" />\n";
+		echo "<input type=\"hidden\" name=\"JS_browser_width\" value=\"\" />\n";
+		echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+		echo "<input type=\"hidden\" name=\"VD_pass\" value=\"$VD_pass\" />\n";
+		echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+		echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+		echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+		echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"3\" cellspacing=\"0\" bgcolor=\"#$SSframe_background\"><tr bgcolor=\"white\">";
+		echo "<td align=\"left\" valign=\"bottom\" bgcolor=\"#$SSmenu_background\" width=\"170\"><img src=\"$selected_logo\" border=\"0\" height=\"45\" width=\"170\" alt=\"Agent Screen\" /></td>";
+		echo "<td align=\"center\" valign=\"middle\" bgcolor=\"#$SSmenu_background\"> <font class=\"sh_text_white\">"._QXZ("Login Error")."</font></td>";
+		echo "</tr>\n";
+		echo "<tr><td align=\"center\" colspan=\"2\"><font size=\"1\"> &nbsp; <br /><font size=\"3\">"._QXZ("Sorry, your phone login and password are not active in this system, please try again:")." <br /> &nbsp;</font></td></tr>\n";
+		echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("Phone Login:")."</font> </td>";
+		echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"20\" maxlength=\"20\" value=\"$phone_login\"></td></tr>\n";
+		echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("Phone Password:")."</font>  </td>";
+		echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=20 maxlength=100 value=\"$phone_pass\"></td></tr>\n";
+		if ($login_submit_once > 0)
+			{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
+		else
+			{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("SUBMIT")."\" /></td></tr>\n";}
+		echo "<tr><td align=\"left\" colspan=\"2\"><font class=\"body_tiny\"><br />"._QXZ("VERSION:")." $version &nbsp; &nbsp; &nbsp; "._QXZ("BUILD:")." $build</font></td></tr>\n";
+		echo "</table>\n";
+		echo "</form>\n\n";
+		echo "\n\n";
+		echo "$LoginLoadingBox";
+		echo "</center>\n";
+		echo "$INSERT_before_body_close";
+		echo "</body>\n\n";
+		echo "</html>\n\n";
+		exit;
+		}
+	else
+		{
+		##### BEGIN phone login load balancing functions #####
+		### go through the phones logins list to figure out which server has 
+		### fewest non-remote agents logged in and use that phone login account
+		if ($pa > 0)
+			{
+			$pb=0;
+			$pb_login='';
+			$pb_server_ip='';
+			$pb_count=0;
+			$pb_log='';
+			$pb_valid_server_ips='';
+			$pb_force_set=0;
+			while ( ($pb < $phones_auto_ct) and ($pb_force_set < 1) )
+				{
+				### find the server_ip of each phone_login
+				$stmtn="SELECT count(*) from phones where login = '$phones_auto[$pb]';";
+				if ($DB) {echo "|$stmtx|\n";}
+				if ($non_latin > 0) {$rslt=mysql_to_mysqli("SET NAMES 'UTF8'", $link);}
+				$rslt=mysql_to_mysqli($stmtn, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01084',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$rown=mysqli_fetch_row($rslt);
+				if ($rown[0] > 0)
+					{
+=== PHP-4545-4620 ===
+					{
+					$stmtx="SELECT server_ip from phones where login = '$phones_auto[$pb]';";
+					if ($DB) {echo "|$stmtx|\n";}
+					$rslt=mysql_to_mysqli($stmtx, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01021',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$rowx=mysqli_fetch_row($rslt);
+					}
+				else
+					{$rowx[0]='0.0.0.0';}
+
+				##### figure out which table to look for conferences in
+				$stmt="SELECT conf_engine from servers where server_ip = '$rowx[0]';";
+				if ($DB) {echo "|$stmt|\n";}
+                		$rslt=mysql_to_mysqli($stmt, $link);
+		                $row=mysqli_fetch_row($rslt);
+                		$conf_engine = $row[0];
+	                        if ( $conf_engine == "CONFBRIDGE" ) { $conf_table = "vicidial_confbridges"; }
+				
+				### get number of agents logged in to each server
+				$stmt="SELECT count(*) from vicidial_live_agents where server_ip = '$rowx[0]' and extension NOT LIKE \"R%\";";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01022',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$row=mysqli_fetch_row($rslt);
+				
+				### find out whether the server is set to active
+				$stmt="SELECT count(*) from servers where server_ip = '$rowx[0]' and active='Y' $active_agentSQL;";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01023',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$rowy=mysqli_fetch_row($rslt);
+
+				$stmt="SELECT count(*) FROM $conf_table where server_ip='$rowx[0]' and ((extension='') or (extension is null));";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01085',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$rowys=mysqli_fetch_row($rslt);
+
+				### find out if this server has a twin
+				$twin_not_live=0;
+				if ($rowy[0] > 0)
+					{
+					$stmt="SELECT active_twin_server_ip from servers where server_ip = '$rowx[0]';";
+					if ($DB) {echo "|$stmt|\n";}
+					$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01070',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$rowyy=mysqli_fetch_row($rslt);
+					if (strlen($rowyy[0]) > 4)
+						{
+						### find out whether the twin server_updater is running
+						$stmt="SELECT count(*) from server_updater where server_ip = '$rowyy[0]' and last_update > '$past_minutes_date';";
+						if ($DB) {echo "|$stmt|\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01071',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						$rowyz=mysqli_fetch_row($rslt);
+						if ($rowyz[0] < 1) {$twin_not_live=1;}
+						}
+					}
+
+				### find out whether the server_updater is running
+				$stmt="SELECT count(*) from server_updater where server_ip = '$rowx[0]' and last_update > '$past_minutes_date';";
+				if ($DB) {echo "|$stmt|\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01024',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$rowz=mysqli_fetch_row($rslt);
+
+				$pb_log .= "$phones_auto[$pb]|$rowx[0]|$row[0]|$rowy[0]|$rowys[0]|$rowz[0]|$twin_not_live|   ";
+
+				if ( ($rowy[0] > 0) and ($rowys[0] > 0) and ($rowz[0] > 0) and ($twin_not_live < 1) )
+					{
+					if ( ($pllb_grouping == 'ONE_SERVER_ONLY') or ($pllb_grouping == 'CASCADING') )
+						{
+						if ($pllb_grouping == 'ONE_SERVER_ONLY')
+							{
+							### one-server-only plib check
+							### get number of agents logged in to each server
+=== PHP-5440-5500 ===
+					mysqli_select_db($linkB, "$queuemetrics_dbname");
+
+					if ($queuemetrics_loginout!='NONE')
+						{
+						$stmt = "INSERT INTO queue_log SET `partition`='P01',time_id='$StarTtimE',call_id='NONE',queue='$VD_campaign',agent='Agent/$VD_login',verb='$QM_LOGIN',data1='$QM_PHONE',serverid='$queuemetrics_log_id',data4='$qm_phone_environment';";
+						if ($DB) {echo "$stmt\n";}
+						$rslt=mysql_to_mysqli($stmt, $linkB);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$linkB,$mel,$stmt,'01048',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						$affected_rows = mysqli_affected_rows($linkB);
+						echo "<!-- queue_log $QM_LOGIN entry added: $VD_login|$affected_rows|$QM_PHONE -->\n";
+						}
+
+					$pause_typeSQL='';
+					if ($queuemetrics_pause_type > 0)
+						{$pause_typeSQL=",data5='AGENT'";}
+					$stmt = "INSERT INTO queue_log SET `partition`='P01',time_id='$StarTtimE',call_id='NONE',queue='NONE',agent='Agent/$VD_login',verb='PAUSEALL',serverid='$queuemetrics_log_id',data4='$qm_phone_environment' $pause_typeSQL;";
+					if ($DB) {echo "$stmt\n";}
+					$rslt=mysql_to_mysqli($stmt, $linkB);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$linkB,$mel,$stmt,'01049',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					$affected_rows = mysqli_affected_rows($linkB);
+					echo "<!-- queue_log PAUSE entry added: $VD_login|$affected_rows -->\n";
+
+					if ($queuemetrics_addmember_enabled > 0)
+						{
+						$stmt = "INSERT INTO queue_log SET `partition`='P01',time_id='$StarTtimE',call_id='NONE',queue='$VD_campaign',agent='Agent/$VD_login',verb='ADDMEMBER2',data1='$QM_PHONE',serverid='$queuemetrics_log_id',data4='$qm_phone_environment';";
+						if ($DB) {echo "$stmt\n";}
+						$rslt=mysql_to_mysqli($stmt, $linkB);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$linkB,$mel,$stmt,'01072',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+						$affected_rows = mysqli_affected_rows($linkB);
+						echo "<!-- queue_log ADDMEMBER2 entry added: $VD_login|$affected_rows -->\n";
+						}
+
+					mysqli_close($linkB);
+					mysqli_select_db($link, "$VARDB_database");
+					}
+				}
+			}
+		else
+			{
+			echo "<title>"._QXZ("Agent web client: Campaign Login")."</title>\n";
+			echo "</head>\n";
+			echo "<body onresize=\"browser_dimensions();\" onload=\"browser_dimensions();\">\n";
+			if ($hide_timeclock_link < 1)
+				{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+			echo "<table width=\"100%\"><tr><td></td>\n";
+			echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+			echo "</tr></table>\n";
+			echo "<b><font class=\"skb_text\">"._QXZ("Sorry, there are no leads in the hopper for this campaign")."</b>\n";
+			echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+			echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+			echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+			echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+			echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+			echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+			echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+			echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+			echo "<font class=\"skb_text\">"._QXZ("Login:")." <input type=\"text\" name=\"VD_login\" size=\"20\" maxlength=\"20\" value=\"$VD_login\" />\n<br />";
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,15 @@
+echo '=== 1. VP_INTERPRETER: SCRIPT TAG + CLI ELEMENTS ==='
+grep -n 'vici_phone.js\|id="cli"\|cli_set\|id="digits"' /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '=== 2. BUMP INTERPRETER CACHE-BUSTER TOO ==='
+cp /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php.bak176
+sed -i 's/vici_phone\.js?v=[0-9A-Za-z]*/vici_phone.js?v=20261214b/' /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+grep -n 'vici_phone.js' /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '=== 3. DIALPLAN: FULL _020X. CONTEXT ==='
+sed -n '160,215p' /etc/asterisk/extensions-vicidial.conf
+echo '=== 4. ALL CLI/CALLERID/STAR LINES IN THAT FILE ==='
+grep -n 'CALLERID\|CLI\|9094\|CUT\|Goto' /etc/asterisk/extensions-vicidial.conf | head -30
+echo '=== 5. ASTERISK LOG DIR ==='
+ls -la /var/log/asterisk/ 2>/dev/null | head -15
+echo '=== 6. WHICH CONTEXT DOES _020X. LIVE IN? ==='
+awk '/^\[/{ctx=$0} /_020X\./{print ctx" -> line "NR": "$0}' /etc/asterisk/extensions-vicidial.conf | head -8
+echo '=== 7. DONE176 ==='

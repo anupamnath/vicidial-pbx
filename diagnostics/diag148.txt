@@ -1,0 +1,62 @@
+=== LISTS-COLS ===
+Field list_id list_name campaign_id active list_description list_changedate list_lastcalldate reset_time agent_script_override campaign_cid_override am_message_exten_override drop_inbound_group_override xferconf_a_number xferconf_b_number xferconf_c_number xferconf_d_number xferconf_e_number web_form_address web_form_address_two time_zone_setting inventory_report expiration_date na_call_url local_call_time web_form_address_three status_group_id user_new_lead_limit inbound_list_script_override default_xfer_group daily_reset_limit resets_today auto_active_list_rank cache_count cache_count_new cache_count_dialable_new cache_date inbound_drop_voicemail inbound_after_hours_voicemail qc_scorecard_id qc_statuses_id qc_web_form_address auto_alt_threshold cid_group_id dial_prefix weekday_resets_container 
+=== LIST-998-ROW ===
+*************************** 1. row ***************************
+                      list_id: 998
+                    list_name: Default Manual list
+                  campaign_id: TESTCAMP
+                       active: N
+             list_description: NULL
+              list_changedate: NULL
+            list_lastcalldate: NULL
+                   reset_time: 
+        agent_script_override: 
+        campaign_cid_override: 
+    am_message_exten_override: 
+  drop_inbound_group_override: 
+            xferconf_a_number: 
+            xferconf_b_number: 
+            xferconf_c_number: 
+            xferconf_d_number: 
+            xferconf_e_number: 
+             web_form_address: NULL
+         web_form_address_two: NULL
+            time_zone_setting: COUNTRY_AND_AREA_CODE
+             inventory_report: Y
+              expiration_date: 2099-12-31
+                  na_call_url: NULL
+              local_call_time: campaign
+       web_form_address_three: NULL
+              status_group_id: 
+          user_new_lead_limit: -1
+ inbound_list_script_override: NULL
+           default_xfer_group: ---NONE---
+            daily_reset_limit: -1
+                 resets_today: 0
+        auto_active_list_rank: 0
+                  cache_count: 0
+              cache_count_new: 0
+     cache_count_dialable_new: 0
+                   cache_date: NULL
+       inbound_drop_voicemail: NULL
+inbound_after_hours_voicemail: NULL
+              qc_scorecard_id: 
+               qc_statuses_id: 
+          qc_web_form_address: 
+           auto_alt_threshold: -1
+                 cid_group_id: ---DISABLED---
+                  dial_prefix: 
+=== HOPPER-COLS ===
+Field hopper_id lead_id campaign_id status user list_id gmt_offset_now state alt_dial priority source vendor_lead_code 
+=== MGR-COLS ===
+Field man_id uniqueid entry_date status response server_ip channel action callerid cmd_line_b cmd_line_c cmd_line_d cmd_line_e cmd_line_f cmd_line_g cmd_line_h cmd_line_i cmd_line_j cmd_line_k 
+=== DIAL-LOG-COUNT ===
+count(*)
+2
+=== USERLOG ===
+user_log_id	user	event	campaign_id	event_date	data
+2	1003	LOGIN	9001	2026-12-14 15:58:46	0|0|0|0
+1	1003	LOGIN	9001	2026-12-14 15:58:17	0|0|0|0
+=== DONE ===
+
+--- EXIT: 0 ---

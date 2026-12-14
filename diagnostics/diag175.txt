@@ -1,0 +1,30 @@
+=== 1. PATCH vp_set_cli (visible CLI loaded notice) ===
+ALREADY PATCHED
+BUMP FAILED
+=== 2. VERIFY PATCH ===
+32:var vp_cli_flash = false;
+232:	uiElements.reg_status.value = 'CLI loaded: ' + v;
+233:	if ( vp_cli_flash ) { clearTimeout( vp_cli_flash ); }
+234:	vp_cli_flash = setTimeout( function() {
+235:		if ( uiElements.reg_status.value.indexOf( 'CLI loaded' ) === 0 ) { uiElements.reg_status.value = vp_prev; }
+237:	debugOut( 'CLI loaded: ' + v + ' (saved - used on next dial)' );
+109:		<!-- variables to pass vici_phone.js -->
+169:		<script  type="text/javascript" src="js/vici_phone.js?v=20261214b"></script>
+=== 3. DID USER BROWSER EVER FETCH 20261214a? ===
+106.219.68.109 - - [14/Dec/2026:16:44:36 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:16:46:56 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:16:53:19 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:17:06:37 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:17:14:39 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [14/Dec/2026:17:15:44 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261214a HTTP/1.1" 200 8386 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 4. ASTERISK: WHAT INVITES ACTUALLY ARRIVED? ===
+=== 5. CDR: LAST DIALED NUMBERS ===
+=== 6. DIALPLAN: THE 020 DID + STAR PATTERNS ===
+453:                    2. ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795)) [extensions-vicidial.conf:183]
+/etc/asterisk/extensions-vicidial.conf:183:exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+-rw-r--r-- 1 root root     13318 Dec 13 16:54 /etc/asterisk/extensions-vicidial.conf
+-rw-r----- 1 root asterisk 30375 Dec 13 16:45 /etc/asterisk/extensions.conf
+-rw-r----- 1 root asterisk  7421 Nov 25 01:22 /etc/asterisk/extensions_minivm.conf
+=== 7. DONE175 ===
+
+--- EXIT: 0 ---

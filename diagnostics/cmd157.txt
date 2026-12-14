@@ -1,0 +1,8 @@
+cd /tmp
+echo '=== RENDERED: OLD URL (what refresh reloads) ==='
+curl -s -k -L "http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" | grep -E "var (cid_name|sip_uri|auth_user|password|ws_server) =" | head -6
+echo '=== RENDERED: NEW URL ==='
+curl -s -k -L "http://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws" | grep -E "var (cid_name|sip_uri|auth_user|password|ws_server) =" | head -6
+echo '=== RENDERED: NEW BASE64 URL ==='
+curl -s -k -L "http://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=" | grep -E "var (cid_name|sip_uri|auth_user|password|ws_server) =" | head -6
+echo '=== DONE ==='

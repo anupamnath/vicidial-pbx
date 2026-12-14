@@ -1,1 +1,29 @@
 ===SCRUB=== 
+scrubbed pfinal.txt
+remaining: NONE
+===AMEND=== 
+warning: in the working copy of 'pfin2.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pfinal.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pfin3.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pfin4.txt', CRLF will be replaced by LF the next time Git touches it
+[main 686202f] Final push evidence + clean remote URL (PAT out of git config)
+ Date: Mon Dec 14 17:35:19 2026 +0530
+ 5 files changed, 122 insertions(+)
+ create mode 100644 pfin2.txt
+ create mode 100644 pfin3.txt
+ create mode 100644 pfin4.txt
+ create mode 100644 pfinal.txt
+===PUSHF3=== 
+To https://github.com/anupamnath/vicidial-pbx.git
+   8608330..686202f  main -> main
+===LS=== 
+686202f8411e6113ae86bfffbb4feb9389427b00	refs/heads/main
+===STATUS=== 
+## main...origin/main
+ M pfin4.txt
+===LOG=== 
+686202f Final push evidence + clean remote URL (PAT out of git config)
+8608330 REPORT: admin-login details + round-5 diagnostics (cmd72/diag72); push evidence (PAT scrubbed)
+b03e3f3 10 new ViciPhone users (1005-1014 / gs105-gs114): vicidial_users + phones rows + pjsip_wizard endpoints, conf_secret/codecs sync; REPORT sec 9; round-5 diagnostics (cmd/diag65-71, urls_gen)
+726f3a8 ViciPhone custom outbound CLI feature + Round 2/3 diagnostics
+b6f7cb6 install.sh: remove scaffolding markers

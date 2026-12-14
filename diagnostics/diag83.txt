@@ -1,0 +1,60 @@
+=== VICIDIAL-AUTO-CONTEXT ===
+[vicidial-auto-phones]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+
+; Phones direct dial extensions:
+exten => 102,1,Dial(SIP/gs102,60,)
+exten => 102,2,Goto(default,85026666666666102,1)
+exten => 102,3,Hangup()
+exten => 103,1,Dial(${PJSIP_DIAL_CONTACTS(gs103)},60,)
+exten => 103,2,Goto(default,85026666666666103,1)
+exten => 103,3,Hangup()
+exten => 104,1,Dial(${PJSIP_DIAL_CONTACTS(gs104)},60,)
+exten => 104,2,Goto(default,85026666666666104,1)
+exten => 104,3,Hangup()
+
+[vicidial-auto]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+
+include => vicidial-auto-internal
+include => vicidial-auto-phones
+include => vicidial-auto-external
+
+[vici_monitor_menu_exec]
+; FastAGI for VICIDIAL/astGUIclient call logging
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+exten => 4,1,Verbose("Enhanced Agent Monitoring: Mute the manager channel")
+exten => 4,n,AGI(enhancedMONITORswitch.agi,CMD-----MONITOR)
+exten => 5,1,Verbose("Enhanced Agent Monitoring: UnMute the manager channel")
+exten => 5,n,AGI(enhancedMONITORswitch.agi,CMD-----BARGE)
+exten => 6,1,Verbose("Enhanced Agent Monitoring: Whisper to the agent channel")
+exten => 6,n,AGI(enhancedMONITORswitch.agi,CMD-----WHISPER)
+
+
+[vici_monitor_whisper]
+; FastAGI for VICIDIAL/astGUIclient call logging
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+; Enhanced Agent Monitoring Whisper to agent channel entry
+exten => _473782219600XXX,1,Answer
+exten => _473782219600XXX,n,Set(CALLERID(name)=${MONITORCG})
+exten => _473782219600XXX,n,Wait(1)
+exten => _473782219600XXX,n,AGI(getAGENTchannel.agi)
+exten => _473782219600XXX,n,NoOp(${monitorsession})
+exten => _473782219600XXX,n,NoOp(${agent_zap_channel})
+=== INCLUDES-IN-EXT-CONF ===
+14:#include extensions-vicidial.conf
+51:include => vicidial-auto
+=== AGI-PORT ===
+LISTEN 0      4096               *:4577             *:*    users:(("FastAGI_log.pl",pid=4437,fd=3),("FastAGI_log.pl",pid=4193,fd=3),("FastAGI_log.pl",pid=2055,fd=3),("FastAGI_log.pl",pid=1947,fd=3),("FastAGI_log.pl",pid=1761,fd=3),("FastAGI_log.pl",pid=1671,fd=3))                                                                                                                                                                  
+LISTEN 0      4096               *:4577             *:*   
+=== AGI-PROCS ===
+root      1671  0.0  0.5  32540 20488 pts/6    S+   Dec13   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1761  0.0  0.5  32412 20360 pts/6    S+   Dec13   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1946  0.0  0.0   9116  2560 ?        Ss   Dec08   0:00 /usr/bin/SCREEN -d -m -S ASTfastlog /usr/share/astguiclient/FastAGI_log.pl --debug
+root      1947  0.0  0.6  32412 25344 pts/6    Ss+  Dec08   0:36 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      2055  0.0  0.5  32412 20360 pts/6    S+   Dec13   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      4193  0.0  0.4  32412 18696 pts/6    S+   Dec13   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+root      4437  0.0  0.4  32412 18824 pts/6    S+   Dec13   0:00 /usr/bin/perl /usr/share/astguiclient/FastAGI_log.pl --debug
+=== DONE ===
+
+--- EXIT: 0 ---

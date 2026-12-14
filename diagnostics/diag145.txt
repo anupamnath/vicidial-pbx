@@ -1,0 +1,40 @@
+=== FIX-1: allow logins with empty hopper ===
+campaign_id	active	dial_method	no_hopper_leads_logins	manual_dial_override	manual_dial_list_id
+9001	Y	MANUAL	Y	ALLOW_ALL	998
+=== FIX-2: ensure list 998 has leads ===
+list998_leads=1
+=== FIX-3: load hopper for 9001 ===
+hopper_rows=0
+loaded lead_id= into hopper
+hopper_id	lead_id	campaign_id	status	list_id
+1	0	9001	READY	998
+=== LOGIN-TEST (full chain) ===
+agent-stage http=200
+-- e2 size: 976141
+<title>Agent web client</title>
+SendManualDial => 12
+NeWManuaLDiaLBox => 11
+MANUAL_DIAL => 78
+no leads in the hopper => 0
+Sorry => 0
+Login Error => 0
+Logout => 73
+Phone Login Error => 0
+=== LIVE-AGENTS-AFTER ===
+user	campaign_id	status	conf_exten	server_ip	extension	last_update_time
+1003	9001	PAUSED	8600051	78.17.72.209	PJSIP/gs103	2026-12-14 15:58:17
+=== DONE ===
+
+--- STDERR ---
+--------------
+SELECT lead_id,list_id,first_name,last_name,area_code,phone_number FROM vicidial_lists WHERE list_id='998'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'lead_id' in 'SELECT'
+--------------
+SELECT lead_id FROM vicidial_lists WHERE list_id='998' LIMIT 1
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'lead_id' in 'SELECT'
+
+--- EXIT: 0 ---

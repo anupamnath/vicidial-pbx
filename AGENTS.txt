@@ -21,18 +21,18 @@
  ------ --------------- ----------------- ------- ------ ------- --------- ----------
  1001   kane1001        Kane              Agent   1      Y       (none)    (none)
  1002   jake1002        Jake              Agent   1      Y       (none)    (none)
- 1003   agent1003       Client Agent 03   Agent   1      Y       gs103     Vici103!
- 1004   agent1004       Client Agent 04   Agent   1      Y       gs104     Vici104!
- 1005   agent1005       Client Agent 05   Agent   1      Y       gs105     Vici105!
- 1006   agent1006       Client Agent 06   Agent   1      Y       gs106     Vici106!
- 1007   agent1007       Client Agent 07   Agent   1      Y       gs107     Vici107!
- 1008   agent1008       Client Agent 08   Agent   1      Y       gs108     Vici108!
- 1009   agent1009       Client Agent 09   Agent   1      Y       gs109     Vici109!
- 1010   agent1010       Client Agent 10   Agent   1      Y       gs110     Vici110!
- 1011   agent1011       Client Agent 11   Agent   1      Y       gs111     Vici111!
- 1012   agent1012       Client Agent 12   Agent   1      Y       gs112     Vici112!
- 1013   agent1013       Client Agent 13   Agent   1      Y       gs113     Vici113!
- 1014   agent1014       Client Agent 14   Agent   1      Y       gs114     Vici114!
+ 1003   agent1003       Client Agent 03   Agent   1      Y       gs103     Vici103
+ 1004   agent1004       Client Agent 04   Agent   1      Y       gs104     Vici104
+ 1005   agent1005       Client Agent 05   Agent   1      Y       gs105     Vici105
+ 1006   agent1006       Client Agent 06   Agent   1      Y       gs106     Vici106
+ 1007   agent1007       Client Agent 07   Agent   1      Y       gs107     Vici107
+ 1008   agent1008       Client Agent 08   Agent   1      Y       gs108     Vici108
+ 1009   agent1009       Client Agent 09   Agent   1      Y       gs109     Vici109
+ 1010   agent1010       Client Agent 10   Agent   1      Y       gs110     Vici110
+ 1011   agent1011       Client Agent 11   Agent   1      Y       gs111     Vici111
+ 1012   agent1012       Client Agent 12   Agent   1      Y       gs112     Vici112
+ 1013   agent1013       Client Agent 13   Agent   1      Y       gs113     Vici113
+ 1014   agent1014       Client Agent 14   Agent   1      Y       gs114     Vici114
 
  Notes:
  - 1001 (Kane) and 1002 (Jake) are pre-existing agent logins with NO SIP
@@ -63,24 +63,27 @@
 
  ext    dialplan#  SIP login  SIP pass    type/status        codecs
  ------ ---------- ---------- ----------- ------------------ ---------
- gs103  103        gs103      Vici103!    AGENT              ulaw,alaw
- gs104  104        gs104      Vici104!    AGENT              ulaw,alaw
- gs105  105        gs105      Vici105!    AGENT              ulaw,alaw
- gs106  106        gs106      Vici106!    AGENT              ulaw,alaw
- gs107  107        gs107      Vici107!    AGENT              ulaw,alaw
- gs108  108        gs108      Vici108!    AGENT              ulaw,alaw
- gs109  109        gs109      Vici109!    AGENT              ulaw,alaw
- gs110  110        gs110      Vici110!    AGENT              ulaw,alaw
- gs111  111        gs111      Vici111!    AGENT              ulaw,alaw
- gs112  112        gs112      Vici112!    AGENT              ulaw,alaw
- gs113  113        gs113      Vici113!    AGENT              ulaw,alaw
- gs114  114        gs114      Vici114!    AGENT              ulaw,alaw
+ gs103  103        gs103      Vici103    AGENT              ulaw,alaw
+ gs104  104        gs104      Vici104    AGENT              ulaw,alaw
+ gs105  105        gs105      Vici105    AGENT              ulaw,alaw
+ gs106  106        gs106      Vici106    AGENT              ulaw,alaw
+ gs107  107        gs107      Vici107    AGENT              ulaw,alaw
+ gs108  108        gs108      Vici108    AGENT              ulaw,alaw
+ gs109  109        gs109      Vici109    AGENT              ulaw,alaw
+ gs110  110        gs110      Vici110    AGENT              ulaw,alaw
+ gs111  111        gs111      Vici111    AGENT              ulaw,alaw
+ gs112  112        gs112      Vici112    AGENT              ulaw,alaw
+ gs113  113        gs113      Vici113    AGENT              ulaw,alaw
+ gs114  114        gs114      Vici114    AGENT              ulaw,alaw
 
  (Also present, not agent users: gs102 legacy SIP admin phone, 'callin'
   EXTERNAL dial-in phone 8300. conf_secret = pass on all gs10x-11x.)
 
 ==============================================================================
- VICIPHONE SOFTPHONE URLs (per agent)
+ VICIPHONE SOFTPHONE URLs (per agent)  -- UPDATED 2026-12-14: password no
+ longer contains '!' (Vici103 ... Vici114). If a softphone tab shows
+ "Registering.../Unregistered" it is using an OLD URL with Vici1xx! --
+ close it and reopen the URL below.
 ==============================================================================
  Open in a browser; phone registers over SIP-over-WebSocket.
  (Apache redirects http->https; opening by IP gives a cert warning
@@ -88,52 +91,52 @@
   https://calling.cloakshield.info/... in place of the IP.)
 
  --- gs103 (agent 1003) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs104 (agent 1004) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs104&auth_user=gs104&password=Vici104%21&sip_uri=gs104%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs104&auth_user=gs104&password=Vici104&sip_uri=gs104%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs105 (agent 1005) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs105&auth_user=gs105&password=Vici105%21&sip_uri=gs105%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDU=&phone_pass=VmljaTEwNQ==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs105&auth_user=gs105&password=Vici105&sip_uri=gs105%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs106 (agent 1006) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDY=&phone_pass=VmljaTEwNiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs106&auth_user=gs106&password=Vici106%21&sip_uri=gs106%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDY=&phone_pass=VmljaTEwNg==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs106&auth_user=gs106&password=Vici106&sip_uri=gs106%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs107 (agent 1007) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDc=&phone_pass=VmljaTEwNyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs107&auth_user=gs107&password=Vici107%21&sip_uri=gs107%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDc=&phone_pass=VmljaTEwNw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs107&auth_user=gs107&password=Vici107&sip_uri=gs107%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs108 (agent 1008) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDg=&phone_pass=VmljaTEwOCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs108&auth_user=gs108&password=Vici108%21&sip_uri=gs108%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDg=&phone_pass=VmljaTEwOA==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs108&auth_user=gs108&password=Vici108&sip_uri=gs108%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs109 (agent 1009) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDk=&phone_pass=VmljaTEwOSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs109&auth_user=gs109&password=Vici109%21&sip_uri=gs109%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDk=&phone_pass=VmljaTEwOQ==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs109&auth_user=gs109&password=Vici109&sip_uri=gs109%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs110 (agent 1010) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTA=&phone_pass=VmljaTExMCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs110&auth_user=gs110&password=Vici110%21&sip_uri=gs110%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTA=&phone_pass=VmljaTExMA==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs110&auth_user=gs110&password=Vici110&sip_uri=gs110%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs111 (agent 1011) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTE=&phone_pass=VmljaTExMSE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs111&auth_user=gs111&password=Vici111%21&sip_uri=gs111%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTE=&phone_pass=VmljaTExMQ==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs111&auth_user=gs111&password=Vici111&sip_uri=gs111%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs112 (agent 1012) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTI=&phone_pass=VmljaTExMiE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs112&auth_user=gs112&password=Vici112%21&sip_uri=gs112%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTI=&phone_pass=VmljaTExMg==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs112&auth_user=gs112&password=Vici112&sip_uri=gs112%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs113 (agent 1013) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTM=&phone_pass=VmljaTExMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs113&auth_user=gs113&password=Vici113%21&sip_uri=gs113%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTM=&phone_pass=VmljaTExMw==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs113&auth_user=gs113&password=Vici113&sip_uri=gs113%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  --- gs114 (agent 1014) ---
- https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTQ=&phone_pass=VmljaTExNCE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
- https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs114&auth_user=gs114&password=Vici114%21&sip_uri=gs114%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
+ https://78.17.72.209/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMTQ=&phone_pass=VmljaTExNA==&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=
+ https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs114&auth_user=gs114&password=Vici114&sip_uri=gs114%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws
 
  (viciphone.php = canonical base64 form used by admin-generated links;
   vp_interpreter.php = plain-parameter form, easier to read/edit. Both render

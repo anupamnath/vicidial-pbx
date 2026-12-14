@@ -1,0 +1,12 @@
+cd /tmp
+echo '=== ALL MENTIONS OF CALLED NUMBER ==='
+grep -n '02012139' /var/log/asterisk/messages | tail -15
+echo '=== LAST gs103 INVITE CONTEXT ==='
+L=$(grep -n 'INVITE sip:02012139' /var/log/asterisk/messages | tail -1 | cut -d: -f1)
+echo "line=$L"
+if [ -n "$L" ]; then sed -n "${L},$((L+150))p" /var/log/asterisk/messages | grep -vE '^$'; fi
+echo '=== CHANNELS NOW ==='
+asterisk -rx "core show channels" 2>/dev/null | head -15
+echo '=== CLOAK020 ENDPOINT ==='
+asterisk -rx "pjsip show endpoint Cloak020" 2>/dev/null | head -12
+echo '=== DONE ==='

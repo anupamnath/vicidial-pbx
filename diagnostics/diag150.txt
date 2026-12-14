@@ -1,0 +1,28 @@
+=== DAEMONS ===
+=== MANAGER-NOW ===
+man_id	uniqueid	status	response	action	entry_date
+6	1797264008.237	DEAD	N	Originate	2026-12-14 16:00:08
+5	1797264008.237	DEAD	N	Originate	2026-12-14 16:00:08
+4	1797263977.235	DEAD	N	Originate	2026-12-14 15:59:36
+3	1797263977.235	DEAD	N	Originate	2026-12-14 15:59:36
+2	1797263926.233	DEAD	N	Originate	2026-12-14 15:58:46
+1	1797263898.231	DEAD	N	Originate	2026-12-14 15:58:17
+=== CHANNELS ===
+Channel                                                          Location                         State   Application(Data)             
+0 active channels
+0 active calls
+83 calls processed
+=== PJSIP gs103 ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+  Contact:  gs103/sip:guevsl0v@106.222.227.209:16858;trans 2d456b2a24 NonQual         nan
+=== PHONE-CONF-REGEN-CHECK ===
+=== DONE ===
+
+--- EXIT: 0 ---

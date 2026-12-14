@@ -1,0 +1,137 @@
+=== PHP-2960-3040 ===
+			$label_user =				_QXZ("User");
+			$label_date_of_birth =		_QXZ("Date of Birth");
+			$label_country_code =		_QXZ("Country");
+			$label_last_local_call_time =	_QXZ("Last Call");
+			$label_called_count =		_QXZ("Called Count");
+			$label_rank =				_QXZ("Rank");
+			$label_owner =				_QXZ("Owner");
+			$label_entry_list_id =		_QXZ("Entry List ID");
+
+			$stmt="SELECT label_title,label_first_name,label_middle_initial,label_last_name,label_address1,label_address2,label_address3,label_city,label_state,label_province,label_postal_code,label_vendor_lead_code,label_gender,label_phone_number,label_phone_code,label_alt_phone,label_security_phrase,label_email,label_comments,label_lead_id,label_list_id,label_entry_date,label_gmt_offset_now,label_source_id,label_called_since_last_reset,label_status,label_user,label_date_of_birth,label_country_code,label_last_local_call_time,label_called_count,label_rank,label_owner,label_entry_list_id from system_settings;";
+			$rslt=mysql_to_mysqli($stmt, $link);
+			$row=mysqli_fetch_row($rslt);
+			if (strlen($row[0])>0)	{$label_title =				$row[0];}
+			if (strlen($row[1])>0)	{$label_first_name =		$row[1];}
+			if (strlen($row[2])>0)	{$label_middle_initial =	$row[2];}
+			if (strlen($row[3])>0)	{$label_last_name =			$row[3];}
+			if (strlen($row[4])>0)	{$label_address1 =			$row[4];}
+			if (strlen($row[5])>0)	{$label_address2 =			$row[5];}
+			if (strlen($row[6])>0)	{$label_address3 =			$row[6];}
+			if (strlen($row[7])>0)	{$label_city =				$row[7];}
+			if (strlen($row[8])>0)	{$label_state =				$row[8];}
+			if (strlen($row[9])>0)	{$label_province =			$row[9];}
+			if (strlen($row[10])>0) {$label_postal_code =		$row[10];}
+			if (strlen($row[11])>0) {$label_vendor_lead_code =	$row[11];}
+			if (strlen($row[12])>0) {$label_gender =			$row[12];}
+			if (strlen($row[13])>0) {$label_phone_number =		$row[13];}
+			if (strlen($row[14])>0) {$label_phone_code =		$row[14];}
+			if (strlen($row[15])>0) {$label_alt_phone =			$row[15];}
+			if (strlen($row[16])>0) {$label_security_phrase =	$row[16];}
+			if (strlen($row[17])>0) {$label_email =				$row[17];}
+			if (strlen($row[18])>0) {$label_comments =			$row[18];}
+			if (strlen($row[19])>0) {$label_lead_id =			$row[19];}
+			if (strlen($row[20])>0) {$label_list_id =			$row[20];}
+			if (strlen($row[21])>0) {$label_entry_date =		$row[21];}
+			if (strlen($row[22])>0) {$label_gmt_offset_now =	$row[22];}
+			if (strlen($row[23])>0) {$label_source_id =			$row[23];}
+			if (strlen($row[24])>0) {$label_called_since_last_reset = $row[24];}
+			if (strlen($row[25])>0) {$label_status =			$row[25];}
+			if (strlen($row[26])>0) {$label_user =				$row[26];}
+			if (strlen($row[27])>0) {$label_date_of_birth =		$row[27];}
+			if (strlen($row[28])>0) {$label_country_code =		$row[28];}
+			if (strlen($row[29])>0) {$label_last_local_call_time =	$row[29];}
+			if (strlen($row[30])>0) {$label_called_count =		$row[30];}
+			if (strlen($row[31])>0) {$label_rank =				$row[31];}
+			if (strlen($row[32])>0) {$label_owner =				$row[32];}
+			if (strlen($row[33])>0) {$label_entry_list_id =		$row[33];}
+			### END find any custom field labels ###
+			if ($label_gender == '---HIDE---')
+				{$hide_gender=1;}
+
+			if ($WeBRooTWritablE > 0)
+				{
+				fwrite ($fp, "vdweb|GOOD|$date|$browser|\n");
+				fclose($fp);
+				}
+			$user_abb = "$VD_login$VD_login$VD_login$VD_login";
+			while ( (strlen($user_abb) > 4) and ($forever_stop < 200) )
+				{$user_abb = preg_replace("/^\./i","",$user_abb);   $forever_stop++;}
+
+			$stmt="SELECT allowed_campaigns from vicidial_user_groups where user_group='$VU_user_group';";
+			$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01008',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+			$row=mysqli_fetch_row($rslt);
+			$LOGallowed_campaigns		=$row[0];
+
+			if ( (!preg_match("/\s$VD_campaign\s/i",$LOGallowed_campaigns)) and (!preg_match("/ALL-CAMPAIGNS/i",$LOGallowed_campaigns)) )
+				{
+				echo "<title>"._QXZ("Agent web client: Campaign Login")."</title>\n";
+				echo "</head>\n";
+				echo "<body onresize=\"browser_dimensions();\" onload=\"browser_dimensions();\">\n";
+				if ($hide_timeclock_link < 1)
+					{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+				echo "<table width=\"100%\"><tr><td></td>\n";
+				echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+				echo "</tr></table>\n";
+				echo "<b><font class=\"skb_text\">"._QXZ("Sorry, you are not allowed to login to this campaign:")." $VD_campaign</b>\n";
+				echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+				echo "<input type=\"hidden\" name=\"db\" value=\"$DB\" />\n";
+				echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+				echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+				echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+=== PHP-3100-3150 ===
+				$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_statuses WHERE status != 'NEW' order by status limit 500;";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01010',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$VD_statuses_ct = mysqli_num_rows($rslt);
+				$i=0;
+				while ($i < $VD_statuses_ct)
+					{
+					$row=mysqli_fetch_row($rslt);
+					$statuses[$i] =		$row[0];
+					$status_names[$i] =	$row[1];
+					$CBstatuses[$i] =	$row[2];
+					$SELstatuses[$i] =	$row[3];
+					$MINsec[$i] =		$row[4];
+					$MAXsec[$i] =		$row[5];
+					$SALEstatuses[$i] =	$row[6];
+					if ($TEST_all_statuses > 0) {$SELstatuses[$i]='Y';}
+					$VARstatuses = "$VARstatuses'$statuses[$i]',";
+					$VARstatusnames = "$VARstatusnames'$status_names[$i]',";
+					$VARSELstatuses = "$VARSELstatuses'$SELstatuses[$i]',";
+					$VARCBstatuses = "$VARCBstatuses'$CBstatuses[$i]',";
+					$VARSALEstatuses = "$VARSALEstatuses'$SALEstatuses[$i]',";
+					$VARMINstatuses = "$VARMINstatuses'$MINsec[$i]',";
+					$VARMAXstatuses = "$VARMAXstatuses'$MAXsec[$i]',";
+					if ($CBstatuses[$i] == 'Y')
+						{$VARCBstatusesLIST .= " $statuses[$i]";}
+					if ($SELstatuses[$i] == 'Y')
+						{$VARSELstatuses_ct++;}
+					if ($SALEstatuses[$i] == 'Y')
+						{$VARSALEstatusesLIST .= " $statuses[$i]";}
+					$i++;
+					}
+
+				##### grab the additional user statuses that can be used for dispositioning by an agent for all calls
+				if (strlen($VU_status_group_id) > 0)
+					{
+					$stmt="SELECT status,status_name,scheduled_callback,selectable,min_sec,max_sec,sale FROM vicidial_campaign_statuses WHERE status != 'NEW' and campaign_id='$VU_status_group_id' order by status limit 500;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01093',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$VU_statuses_ct = mysqli_num_rows($rslt);
+					$k=0;
+					while ($k < $VU_statuses_ct)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$statuses[$i] =		$row[0];
+						$status_names[$i] =	$row[1];
+						$CBstatuses[$i] =	$row[2];
+						$SELstatuses[$i] =	$row[3];
+						$MINsec[$i] =		$row[4];
+						$MAXsec[$i] =		$row[5];
+=== DONE ===
+
+--- EXIT: 0 ---

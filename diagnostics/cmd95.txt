@@ -1,0 +1,6 @@
+cd /tmp
+echo '=== FN-DEF ==='
+grep -n -A35 'function login_allowable_campaigns' s3.html | head -60
+echo '=== XHR-REFS-IN-PAGE ==='
+grep -n 'vdc_db_query\|XMLHttpRequest\|xmlhttp.open\|\.php?' s3.html | head -20
+echo '=== DONE ==='

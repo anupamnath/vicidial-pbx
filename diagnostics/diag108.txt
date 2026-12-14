@@ -1,0 +1,106 @@
+=== PHP-SIM ===
+nonlatin_strip=[Vici103]
+latin_strip=[Vici103]
+strlen=8
+=== SS-COLUMNS ===
+Field
+version
+install_date
+use_non_latin
+webroot_writable
+enable_queuemetrics_logging
+queuemetrics_server_ip
+queuemetrics_dbname
+queuemetrics_login
+queuemetrics_pass
+queuemetrics_url
+queuemetrics_log_id
+queuemetrics_eq_prepend
+vicidial_agent_disable
+allow_sipsak_messages
+admin_home_url
+enable_agc_xfer_log
+db_schema_version
+auto_user_add_value
+timeclock_end_of_day
+timeclock_last_reset_date
+vdc_header_date_format
+vdc_customer_date_format
+vdc_header_phone_format
+vdc_agent_api_active
+qc_last_pull_time
+enable_vtiger_integration
+vtiger_server_ip
+vtiger_dbname
+vtiger_login
+vtiger_pass
+vtiger_url
+qc_features_active
+outbound_autodial_active
+outbound_calls_per_second
+enable_tts_integration
+agentonly_callback_campaign_lock
+sounds_central_control_active
+sounds_web_server
+sounds_web_directory
+active_voicemail_server
+auto_dial_limit
+user_territories_active
+allow_custom_dialplan
+db_schema_update_date
+enable_second_webform
+default_webphone
+default_external_server_ip
+webphone_url
+static_agent_url
+=== SS-KEY-VALUES ===
+                        use_non_latin: 0
+                   queuemetrics_login: 
+                allow_sipsak_messages: 0
+              vdc_header_phone_format: US_PARN (000)000-0000
+                         vtiger_login: 
+                     default_webphone: 0
+                         webphone_url: /agc/ViciPhone/src/viciphone.php
+                   default_phone_code: 1
+                queuemetrics_loginout: STANDARD
+                   label_phone_number: 
+                     label_phone_code: 
+                      label_alt_phone: 
+                   webphone_systemkey: 
+                  first_login_trigger: N
+  default_phone_registration_password: q1rZl3LMO0JshIr
+         default_phone_login_password: test
+         queuemetrics_pe_phone_append: 0
+                        alt_log_login: 
+                    pass_hash_enabled: 0
+          meetme_enter_login_filename: 
+=== USER-PHONE-PASS-1003 ===
+user	phone_login	phone_pass
+1003	gs103	Vici103!
+1004	gs104	Vici104!
+1005	gs105	Vici105!
+=== USERLOG-1003 ===
+=== USERLOG-COLUMNS ===
+Field
+user_log_id
+user
+event
+campaign_id
+event_date
+event_epoch
+user_group
+session_id
+server_ip
+extension
+computer_ip
+browser
+data
+phone_login
+server_phone
+phone_ip
+webserver
+login_url
+browser_width
+=== DONE ===
+
+--- EXIT: 0 ---

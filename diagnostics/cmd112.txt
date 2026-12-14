@@ -1,0 +1,24 @@
+cd /tmp && rm -f s14.html
+echo '=== FRESH-FULL-LOGIN ==='
+rm -f cj7
+curl -sk -c cj7 'https://78.17.72.209/agc/vicidial.php' -o /dev/null -w 'g1=%{size_download}\n'
+curl -sk -b cj7 -c cj7 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103&VD_login=1003&VD_pass=agent1003&VD_campaign=9001&DB=0&JS_browser_height=800&JS_browser_width=1200&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s14.html -w 'g2=%{size_download}\n'
+grep -oE '<title>[^<]*' s14.html | head -2
+echo '--- titles count ---'
+grep -c '<title>' s14.html
+grep -n '<title>' s14.html | head -5
+echo '--- comments ---'
+grep -oE '<!--[^>]{5,160}-->' s14.html | head -20
+echo '--- markers ---'
+grep -oE 'SendManualDial|DialWithCustomer|conf_exten|xfernumber|VD_live_call' s14.html | sort | uniq -c | head -10
+echo '--- body-classes/frames ---'
+grep -oE '(frameset|iframe|onload="[^"]*")' s14.html | head -10
+echo '=== MGR-QUEUE ==='
+mysql -ucron -p1234 asterisk -e "SELECT uniqueid,action,status FROM vicidial_manager;"
+echo '=== LIVE-AGENTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,conf_exten,extension,status,campaign_id FROM vicidial_live_agents;"
+echo '=== USER-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT user_log_id,user,event,campaign_id,event_date,extension,phone_login FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 8;"
+echo '=== USER-DIAL-LOG ==='
+mysql -ucron -p1234 asterisk -e "SELECT caller_code,user,call_type,call_date,notes FROM vicidial_user_dial_log ORDER BY call_date DESC LIMIT 5;"
+echo '=== DONE ==='

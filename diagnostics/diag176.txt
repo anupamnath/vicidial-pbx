@@ -1,0 +1,111 @@
+=== 1. VP_INTERPRETER: SCRIPT TAG + CLI ELEMENTS ===
+=== 2. BUMP INTERPRETER CACHE-BUSTER TOO ===
+=== 3. DIALPLAN: FULL _020X. CONTEXT ===
+; Enhanced Agent Monitoring Whisper to agent channel GoTo
+exten => _473782219600XXX,1,GoTo(vici_monitor_whisper,${EXTEN},1)
+
+; Inbound Answer Config DISABLED
+; Unanswered inbound VICIDIAL transfer calls
+exten => _98009.,1,Dial(${TRUNKloop}/9${EXTEN},,to)
+exten => _98009.,n,Hangup()
+exten => _998009.,1,AGI(agi-VDAD_ALL_inbound.agi,CLOSER-----LB-----CL_TESTCAMP-----7275551212-----Closer-----park----------999-----1)
+exten => _998009.,n,Hangup()
+; Unanswered DID forwarded calls
+exten => _99809*.,1,AGI(agi-VDAD_ALL_inbound.agi)
+exten => _99809*.,n,Hangup()
+; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+; Outbound prefix 020 routed to gateway 69.197.176.87
+; ViciPhone CLI outbound (AGC custom): dial 11-digit CLI + * + 020X
+exten => _XXXXXXXXXXX*020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+same => n,NoOp(VP-CLI: caller=${CALLERID(num)} target=${EXTEN})
+same => n,Set(CALLERID(name)=)
+same => n,Set(CALLERID(num)=${EXTEN:0:11})
+same => n,Dial(PJSIP/${EXTEN:12}@Cloak020,60,To)
+same => n,Hangup()
+
+exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+
+[vicidial-auto-internal]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+; Voicemail Extensions:
+exten => _85026666666666.,1,Wait(1)
+exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+exten => _85026666666666.,n,Hangup()
+exten => _85026666666667.,1,Wait(1)
+exten => _85026666666667.,n,Voicemail(${EXTEN:14},su)
+exten => _85026666666667.,n,Hangup()
+exten => 8500,1,VoicemailMain
+exten => 8500,2,Goto(s,6)
+exten => 8500,3,Hangup()
+exten => 8501,1,VoicemailMain(s${CALLERID(num)})
+exten => 8501,2,Hangup()
+
+; Prompt Extensions:
+exten => 8167,1,Answer
+exten => 8167,2,AGI(agi-record_prompts.agi,wav-----720000)
+exten => 8167,3,Hangup()
+exten => 8168,1,Answer
+exten => 8168,2,AGI(agi-record_prompts.agi,gsm-----720000)
+exten => 8168,3,Hangup()
+
+; this is used for recording conference calls, the client app sends the filename
+;    value as a callerID recordings go to /var/spool/asterisk/monitor (WAV)
+;    Recording is limited to 1 hour, to make longer, just change the server
+;    setting ViciDial Recording Limit
+;     this is the WAV verison, default
+exten => 8309,1,Answer
+=== 4. ALL CLI/CALLERID/STAR LINES IN THAT FILE ===
+32:exten => i,1,Goto(s,4)
+50:exten => i,1,Goto(s,4)
+74:exten => i,1,Goto(s,4)
+81:exten => _X.,n,Goto(default,${EXTEN},1)
+90:exten => _078*017*072*209*.,1,Goto(default,${EXTEN:16},1)
+92:exten => _**078*017*072*209*.,1,Goto(default,${EXTEN:18},1)
+110:exten => 473782158521111,n,ControlPlayback(${CALLERID(name)},99999,0,1,2,3,4)
+114:exten => _473782148521111.,n,SendDTMF(${CALLERID(num)},250,250,IAX2/ASTplay-${EXTEN:15})
+122:exten => _473782188600XXX,n,Set(CALLERID(name)=${MONITORCG})
+126:exten => _473782188600XXX,n,GotoIf($[ "${agent_zap_channel}" = "101" ]?fin)
+131:exten => _473782189600XXX,n,Set(CALLERID(name)=${MONITORCG})
+135:exten => _473782189600XXX,n,GotoIf($[ "${agent_zap_channel}" = "101" ]?fin)
+140:exten => _473782199600XXX,n,Set(CALLERID(name)=${MONITORCG})
+151:exten => _473782209600XXX,n,Set(CALLERID(name)=${MONITORCG})
+174:; ViciPhone CLI outbound (AGC custom): dial 11-digit CLI + * + 020X
+176:same => n,NoOp(VP-CLI: caller=${CALLERID(num)} target=${EXTEN})
+177:same => n,Set(CALLERID(name)=)
+178:same => n,Set(CALLERID(num)=${EXTEN:0:11})
+183:exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+197:exten => 8500,2,Goto(s,6)
+199:exten => 8501,1,VoicemailMain(s${CALLERID(num)})
+216:exten => 8309,2,Monitor(wav,${CALLERID(name)})
+221:exten => 8310,2,Monitor(gsm,${CALLERID(name)})
+227:exten => 83047777777777,2,Playback(${CALLERID(name)})
+259:exten => 102,2,Goto(default,85026666666666102,1)
+262:exten => 103,2,Goto(default,85026666666666103,1)
+265:exten => 104,2,Goto(default,85026666666666104,1)
+291:exten => _473782219600XXX,n,Set(CALLERID(name)=${MONITORCG})
+297:exten => _473782219600XXX,n,GotoIf($[ "${agent_zap_channel}" = "101" ]?fin)
+=== 5. ASTERISK LOG DIR ===
+total 626928
+drwxr-x---  5 asterisk asterisk      4096 Dec 11 01:08 .
+drwxr-xr-x 17 root     root          4096 Dec 14 00:00 ..
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cdr-csv
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cdr-custom
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cel-custom
+-rw-r--r--  1 root     root     502355899 Dec 14 17:22 messages
+-rw-r--r--  1 root     root         17856 Nov 25 16:03 messages.2026-11-25---160537.xz
+-rw-r--r--  1 root     root         25852 Nov 25 16:38 messages.2026-11-25---163510.xz
+-rw-r--r--  1 root     root         23304 Nov 25 17:28 messages.2026-11-25---173035.xz
+-rw-r--r--  1 root     root     139503176 Dec  8 05:25 messages.2026-12-08---053208.xz
+-rw-r--r--  1 root     root           152 Dec 13 00:00 queue_log
+-rw-r--r--  1 root     root           144 Nov 25 17:30 queue_log.xz
+=== 6. WHICH CONTEXT DOES _020X. LIVE IN? ===
+[vicidial-auto-external] -> line 182: exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+[vicidial-auto-external] -> line 183: exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+[vicidial-auto-external] -> line 184: exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+[vicidial-auto-external] -> line 185: exten => _020X.,n,Hangup()
+=== 7. DONE176 ===
+
+--- EXIT: 0 ---

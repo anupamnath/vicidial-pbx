@@ -1,0 +1,45 @@
+=== FN-DEF ===
+40:		function login_allowable_campaigns() 
+41-			{
+42-		//	alert(document.vicidial_form.JS_browser_width.value + '|' + BrowseWidth + '|' + document.vicidial_form.JS_browser_height.value + '|' + BrowseHeight);
+43-			var xmlhttp=false;
+44-			/*@cc_on @*/
+45-			/*@if (@_jscript_version >= 5)
+46-			// JScript gives us Conditional compilation, we can cope with old IE versions.
+47-			// and security blocked creation of the objects.
+48-			 try {
+49-			  xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+50-			 } catch (e) {
+51-			  try {
+52-			   xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+53-			  } catch (E) {
+54-			   xmlhttp = false;
+55-			  }
+56-			 }
+57-			@end @*/
+58-			if (!xmlhttp && typeof XMLHttpRequest!='undefined')
+59-				{
+60-				xmlhttp = new XMLHttpRequest();
+61-				}
+62-			if (xmlhttp) 
+63-				{ 
+64-				logincampaign_query = "&user=" + document.vicidial_form.VD_login.value + "&pass=" + document.vicidial_form.VD_pass.value + "&ACTION=LogiNCamPaigns&format=html";
+65-				xmlhttp.open('POST', 'vdc_db_query.php'); 
+66-				xmlhttp.setRequestHeader('Content-Type','application/x-www-form-urlencoded; charset=UTF-8');
+67-				xmlhttp.send(logincampaign_query); 
+68-				xmlhttp.onreadystatechange = function() 
+69-					{ 
+70-					if (xmlhttp.readyState == 4 && xmlhttp.status == 200) 
+71-						{
+72-						Nactiveext = null;
+73-						Nactiveext = xmlhttp.responseText;
+74-					//	alert(logincampaign_query);
+75-					//	alert(xmlhttp.responseText);
+=== XHR-REFS-IN-PAGE ===
+58:			if (!xmlhttp && typeof XMLHttpRequest!='undefined')
+60:				xmlhttp = new XMLHttpRequest();
+65:				xmlhttp.open('POST', 'vdc_db_query.php'); 
+114:<a href="./timeclock.php?referrer=agent&amp;pl=gs103&amp;pp=Vici103&amp;VD_login=&amp;VD_pass="> <font class="sb_text">Timeclock</font></a><br />
+=== DONE ===
+
+--- EXIT: 0 ---

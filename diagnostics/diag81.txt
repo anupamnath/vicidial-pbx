@@ -1,0 +1,88 @@
+=== CALL-ATTEMPTS-IN-LOG ===
+[2026-12-14 15:20:35.366] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.102:42971' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:39.040] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.146:57835' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:42.715] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '40.160.85.131:52665' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:43.727] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.35:49557' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:47.994] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.120.95:55853' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:50.382] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.10:50578' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:54.432] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.166:51473' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:54.562] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.68:45860' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:54.855] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.22:48998' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:56.880] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.21:56297' (callid: 1) - No matching endpoint found
+[2026-12-14 15:20:58.872] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.198:48411' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:02.606] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.24:48348' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:07.021] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.123.234:59060' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:09.482] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.76:54685' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:10.758] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.71:44516' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:11.519] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.122.172:56451' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:13.628] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.226:49119' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:29.135] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.41:52262' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:30.590] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.167:59444' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:33.812] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.11:56560' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:36.710] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.120.33:49135' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:37.655] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.41:49805' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:38.508] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.122.72:51948' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:40.631] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.244:52662' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:55.464] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.189:54267' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:56.350] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '80.87.206.89:57433' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:58.176] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.98:56213' (callid: 1) - No matching endpoint found
+[2026-12-14 15:21:58.769] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.101:41445' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:01.552] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.5:57787' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:03.956] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.70:48560' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:08.704] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.123.155:53740' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:12.245] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.246:43769' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:13.387] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.121.162:55880' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:20.677] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.62:57012' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:29.134] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.0:48766' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:36.727] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.120.147:45738' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:42.587] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.55:45785' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:46.062] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.120.110:50821' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:53.865] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.122.210:54243' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:57.557] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.122.71:52239' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:58.377] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.55:58694' (callid: 1) - No matching endpoint found
+[2026-12-14 15:22:59.711] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.121:45600' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:04.539] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.217:57831' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:09.507] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.233:51964' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:13.180] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.123.212:49464' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:24.920] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.61.99:55870' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:30.548] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '80.87.206.89:45671' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:35.812] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.34:50096' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:44.916] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.220.53:44694' (callid: 1) - No matching endpoint found
+[2026-12-14 15:23:50.403] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.27.60.226:59995' (callid: 1) - No matching endpoint found
+=== ROUTE-020 ===
+=== TRUNKS ===
+
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       127.363
+  Contact:  gs103/sip:q6en51p0@106.222.227.209:18148;trans 646a3f5bc9 NonQual         nan
+
+Objects found: 2
+
+/etc/asterisk/extensions-vicidial.conf:5:CLOAK020TRK=Cloak020
+/etc/asterisk/extensions-vicidial.conf:172:; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+/etc/asterisk/extensions-vicidial.conf:174:; ViciPhone CLI outbound (AGC custom): dial 11-digit CLI + * + 020X
+/etc/asterisk/extensions-vicidial.conf:175:exten => _XXXXXXXXXXX*020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+/etc/asterisk/extensions-vicidial.conf:182:exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+/etc/asterisk/extensions-vicidial.conf:183:exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+/etc/asterisk/extensions-vicidial.conf:184:exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+/etc/asterisk/extensions-vicidial.conf:185:exten => _020X.,n,Hangup()
+=== DAEMONS-INIT ===
+  vicidial.service                         loaded active exited  ViciDial Telephony Server
+=== APACHE ===
+root      1428  0.0  1.1 215888 46188 ?        Ss   Dec08   1:32 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun    6791  0.0  0.5 216732 20164 ?        S    14:05   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun    6799  0.0  0.5 216728 20164 ?        S    14:05   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun   13528  0.0  0.8 216592 34308 ?        S    15:06   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+wwwrun   13711  0.0  0.4 216520 20036 ?        S    15:08   0:00 /usr/sbin/httpd-prefork -DSYSCONFIG -DphpMyAdmin -DSSL -C PidFile /run/httpd.pid -C Include /etc/apache2/sysconfig.d//loadmodule.conf -C Include /etc/apache2/sysconfig.d//global.conf -f /etc/apache2/httpd.conf -c Include /etc/apache2/sysconfig.d//include.conf -DSYSTEMD -DFOREGROUND -k start
+=== AST-MODULES ===
+Module                         Description                              Use Count  Status      Support Level
+cel_manager.so                 Asterisk Manager Interface CEL Backend   0          Running              core
+manager                        Asterisk Manager Interface               1          Running              core
+res_manager_devicestate.so     Manager Device State Topic Forwarder     0          Running              core
+res_manager_presencestate.so   Manager Presence State Topic Forwarder   0          Running              core
+4 modules loaded
+=== DONE ===
+
+--- EXIT: 0 ---

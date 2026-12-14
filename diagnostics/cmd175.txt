@@ -1,0 +1,48 @@
+echo '=== 1. PATCH vp_set_cli (visible CLI loaded notice) ==='
+python3 - <<'PYEOF'
+import re, shutil
+f = '/srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js'
+s = open(f).read()
+if 'CLI loaded' in s:
+    print('ALREADY PATCHED')
+else:
+    shutil.copy(f, f + '.bak175')
+    s2, n1 = s.replace("var myCli = '';", "var myCli = '';\nvar vp_cli_flash = false;", 1), 0
+    n1 = s2.count('vp_cli_flash')
+    old = "debugOut( 'CLI set: ' + v );"
+    new = ("if ( uiElements.cli ) { uiElements.cli.value = v; }\n"
+           "\tvar vp_prev = uiElements.reg_status.value;\n"
+           "\tuiElements.reg_status.value = 'CLI loaded: ' + v;\n"
+           "\tif ( vp_cli_flash ) { clearTimeout( vp_cli_flash ); }\n"
+           "\tvp_cli_flash = setTimeout( function() {\n"
+           "\t\tif ( uiElements.reg_status.value.indexOf( 'CLI loaded' ) === 0 ) { uiElements.reg_status.value = vp_prev; }\n"
+           "\t}, 5000 );\n"
+           "\tdebugOut( 'CLI loaded: ' + v + ' (saved - used on next dial)' );")
+    s3, n2 = re.subn(re.escape(old), new, s2, count=1)
+    print('set_cli replaced:', n2, 'flash refs:', n1)
+    open(f, 'w').write(s3)
+    print('PATCHED')
+t = '/srv/www/htdocs/agc/ViciPhone/src/vp_template.php'
+ts = open(t).read()
+ts2 = re.sub(r'vici_phone\.js\?v=[0-9A-Za-z]+', 'vici_phone.js?v=20261214b', ts)
+if ts2 != ts:
+    open(t, 'w').write(ts2)
+    print('BUMPED to 20261214b')
+else:
+    print('BUMP FAILED')
+PYEOF
+echo '=== 2. VERIFY PATCH ==='
+grep -n 'CLI loaded\|vp_cli_flash' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js | head -12
+grep -n 'vici_phone.js' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '=== 3. DID USER BROWSER EVER FETCH 20261214a? ==='
+timeout 30 grep 'vici_phone.js' /var/log/apache2/access_log | tail -6
+echo '=== 4. ASTERISK: WHAT INVITES ACTUALLY ARRIVED? ==='
+ls -la /var/log/asterisk/full 2>/dev/null
+timeout 40 grep -a 'INVITE sip:' /var/log/asterisk/full 2>/dev/null | tail -12
+echo '=== 5. CDR: LAST DIALED NUMBERS ==='
+timeout 30 tail -12 /var/log/asterisk/cdr-csv/Master.csv 2>/dev/null | cut -c1-200
+echo '=== 6. DIALPLAN: THE 020 DID + STAR PATTERNS ==='
+timeout 40 asterisk -rx 'dialplan show' 2>/dev/null | grep -n '02012139182\|02012139\|9094040795' | head -15
+timeout 30 grep -rn '9094\|vp_\|CLI\*' /etc/asterisk/extensions*.conf 2>/dev/null | head -15
+ls -la /etc/asterisk/extensions*.conf 2>/dev/null | head -8
+echo '=== 7. DONE175 ==='

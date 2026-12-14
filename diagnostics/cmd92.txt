@@ -1,0 +1,13 @@
+cd /tmp && rm -f cj s1.html s2.html s3.html
+echo '=== STEP1-GET-LOGINPAGE ==='
+curl -sk -c cj 'https://78.17.72.209/agc/vicidial.php' -o s1.html -w 'size=%{size_download} code=%{http_code}\n'
+grep -oE '<form[^>]*>' s1.html | head -5
+grep -oE 'name="[a-zA-Z_0-9]+"' s1.html | sort -u | head -30
+echo '=== STEP2-POST-CREDS ==='
+curl -sk -b cj -c cj -e 'https://78.17.72.209/agc/vicidial.php' -d 'user=1003&pass=agent1003' 'https://78.17.72.209/agc/vicidial.php' -o s2.html -w 'size=%{size_download} code=%{http_code}\n'
+grep -oE '<title>[^<]*' s2.html | head -3
+grep -oE 'name="[a-zA-Z_0-9]+"' s2.html | sort -u | head -40
+echo '=== STEP2-CAMPAIGN-OPTIONS ==='
+grep -oE '<option[^>]*>[^<]*' s2.html | head -15
+grep -oiE '(error|invalid|not assigned|auth|2fa|code)[^<]{0,60}' s2.html | head -10
+echo '=== DONE ==='

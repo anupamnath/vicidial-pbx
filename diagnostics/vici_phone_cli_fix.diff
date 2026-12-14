@@ -1,0 +1,163 @@
+--- a/vici_phone.js (served pre-fix, vp_served2.js)
++++ b/vici_phone.js (v=20261214c, CLI fix)
+@@ -29,6 +29,7 @@
+ var myRegUri = false;
+ var myCallUri = false;
+ var myCli = '';
++var vp_cli_flash = false;
+ 
+ // AGC CLI outbound: user-settable outbound caller ID (chosen on the phone)
+ function vp_init_cli() {
+@@ -226,7 +227,14 @@
+ 	if ( v.length == 10 ) { v = '1' + v; }
+ 	try { localStorage.setItem( 'vp_cli', v ); } catch(err) {}
+ 	myCli = v;
+-	debugOut( 'CLI set: ' + v );
++	if ( uiElements.cli ) { uiElements.cli.value = v; }
++	var vp_prev = uiElements.reg_status.value;
++	uiElements.reg_status.value = 'CLI loaded: ' + v;
++	if ( vp_cli_flash ) { clearTimeout( vp_cli_flash ); }
++	vp_cli_flash = setTimeout( function() {
++		if ( uiElements.reg_status.value.indexOf( 'CLI loaded' ) === 0 ) { uiElements.reg_status.value = vp_prev; }
++	}, 5000 );
++	debugOut( 'CLI loaded: ' + v + ' (saved - used on next dial)' );
+ }
+ 
+ 	// set the reg status variable
+@@ -398,6 +406,67 @@
+ 	} else {
+ 		myCallUri = SIP.UserAgent.makeURI( 'sip:' + uiElements.digits.value + '@' + mySipServer );
+ 
++		debugOut( 'Audio Settings: autoGainControl=' + auto_gain + ' echoCancellation=' + echo_can + ' noiseSuppression=' + noise_sup );
++		// Options including delegate to capture response messages
++		const inviteOptions = {
++			requestDelegate: {
++				onAccept: (response) => {
++					handleInviteAccept(response);
++				}
++				,
++				onProgress: (response) => {
++					handleInviteProgress(response);
++				},
++				onRedirect: (response) => {
++					handleInviteRedirect(response);
++				},
++				onReject: (response) => {
++					handleInviteReject(response);
++				},
++				onTrying: (response) => {
++					handleInviteTrying(response);
++				},
++				onError: (e) => {
++					console.error('REQUEST ERROR', e);
++					uiElements.reg_status.value = 'REQ ERR: ' + ((e && e.body) || String(e));
++				}
++			},
++			sessionDescriptionHandlerOptions: {
++				constraints: {
++					audio: {
++						autoGainControl: auto_gain,
++						echoCancellation: echo_can,
++						noiseSuppression: noise_sup,
++					},
++					video: false
++				}
++			}
++		};
++
++// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
++		var vp_dig_raw = uiElements.digits.value || '';
++		if ( vp_dig_raw.indexOf( '*' ) > 0 ) {
++			var vp_split = vp_dig_raw.split( '*' );
++			if ( uiElements.cli ) { uiElements.cli.value = vp_split[ 0 ]; }
++			uiElements.digits.value = vp_split.slice( 1 ).join( '' );
++		}
++
++		// CLI handling -- AGC custom
++		var vp_cli_num = '';
++		var vp_cli_raw = '';
++		if ( uiElements.cli ) { vp_cli_raw = uiElements.cli.value || ''; }
++		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
++		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
++		var vp_target = uiElements.digits.value;
++		if ( vp_cli_num.length == 11 ) {
++			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
++			myCli = vp_cli_num;
++			vp_target = vp_cli_num + '*' + uiElements.digits.value;
++			debugOut( 'Sending with CLI ' + vp_cli_num );
++		}
++		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
++
++		// VP-MOVE-DONE: session + invite fired AFTER CLI applied
+ 		mySession = new SIP.Inviter(myUserAgent, myCallUri);
+ 
+ 		// Setup session state change handler
+@@ -421,61 +490,13 @@
+ 			}
+ 		});
+ 
+-		debugOut( 'Audio Settings: autoGainControl=' + auto_gain + ' echoCancellation=' + echo_can + ' noiseSuppression=' + noise_sup );
+-		// Options including delegate to capture response messages
+-		const inviteOptions = {
+-			requestDelegate: {
+-				onAccept: (response) => {
+-					handleInviteAccept(response);
+-				}
+-				,
+-				onProgress: (response) => {
+-					handleInviteProgress(response);
+-				},
+-				onRedirect: (response) => {
+-					handleInviteRedirect(response);
+-				},
+-				onReject: (response) => {
+-					handleInviteReject(response);
+-				},
+-				onTrying: (response) => {
+-					handleInviteTrying(response);
+-				}
+-			},
+-			sessionDescriptionHandlerOptions: {
+-				constraints: {
+-					audio: {
+-						autoGainControl: auto_gain,
+-						echoCancellation: echo_can,
+-						noiseSuppression: noise_sup,
+-					},
+-					video: false
+-				}
+-			}
+-		};
+-
+-		// AGC CLI: also accept "CLI*DEST" typed directly into the digits field
+-		var vp_dig_raw = uiElements.digits.value || '';
+-		if ( vp_dig_raw.indexOf( '*' ) > 0 ) {
+-			var vp_split = vp_dig_raw.split( '*' );
+-			if ( uiElements.cli ) { uiElements.cli.value = vp_split[ 0 ]; }
+-			uiElements.digits.value = vp_split.slice( 1 ).join( '' );
+-		}
+-
+-		// CLI handling -- AGC custom
+-		var vp_cli_num = '';
+-		var vp_cli_raw = '';
+-		if ( uiElements.cli ) { vp_cli_raw = uiElements.cli.value || ''; }
+-		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
+-		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
+-		var vp_target = uiElements.digits.value;
+-		if ( vp_cli_num.length == 11 ) {
+-			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
+-			myCli = vp_cli_num;
+-			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+-			debugOut( 'Sending with CLI ' + vp_cli_num );
+-		}
+-		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
++
++				mySession.invite(inviteOptions).catch(function(e) {
++			console.error('INVITE ERROR', e);
++			uiElements.reg_status.value = 'CALL ERR: ' + ((e && e.name) || '') + ' ' + ((e && e.message) || String(e));
++		});
++
++
+ 
+ 		incall = true;
+ 		uiElements.reg_status.value = lang.attempting + ' - ' + uiElements.digits.value;

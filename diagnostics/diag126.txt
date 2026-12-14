@@ -1,0 +1,165 @@
+=== PHP-1885-2010 ===
+						{
+						$auth=0;
+						$auth_message='ERRCAMPAGENTS';
+						}
+					}
+				}
+			}
+		if($auth>0)
+			{
+			# check for 2FA being active, and if so, see if there is a non-expired 2FA auth
+			$VALID_2FA=1;
+			if ( ($SStwo_factor_auth_hours > 0) and ($SStwo_factor_container != '') and ($SStwo_factor_container != '---DISABLED---') )
+				{
+				$stmt="SELECT count(*) from vicidial_two_factor_auth where user='$VD_login' and auth_stage='1' and auth_exp_date > NOW();";
+				if ($DB) {echo "$stmt\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01105',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$auth_check_to_print = mysqli_num_rows($rslt);
+				if ($auth_check_to_print < 1)
+					{$VALID_2FA=0;}
+				else
+					{
+					$row=mysqli_fetch_row($rslt);
+					$VALID_2FA = $row[0];
+					}
+				}
+			if ($VALID_2FA < 1)
+				{
+				$subhead_font = "style=\"font-family:HELVETICA;font-size:14;color:BLACK;font-weight:bold;\"";
+				echo "<img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" SIZE=4><B> "._QXZ("Two-Factor-Authentication")."</B></FONT><BR><CENTER>\n";
+				if ( ($SStwo_factor_auth_hours < 1) or ($SStwo_factor_container == '') or ($SStwo_factor_container == '---DISABLED---') )
+					{
+					echo _QXZ("Two-Factor-Authentication is disabled on your system. Please contact your system administrator")." $SStwo_factor_auth_hours|$SStwo_factor_container\n";
+					exit;
+					}
+				$stmt="SELECT full_name,email,mobile_number,user_group from vicidial_users where user='$VD_login' and active='Y' and api_only_user != '1';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01106',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$row=mysqli_fetch_row($rslt);
+				$LOGfullname =							$row[0];
+				$LOGemail =								$row[1];
+				$LOGmobile_number =						$row[2];
+				$LOGuser_group =						$row[3];
+				$OBSCUREemail = $LOGemail;
+				$OBSCUREmobile_number = $LOGmobile_number;
+				# first character and last 6 characters
+				$temp_emailARY = explode('@',$OBSCUREemail);
+				$field_temp_val = $temp_emailARY[0];
+				if (strlen($field_temp_val) > 1)
+					{$OBSCUREemail = substr($field_temp_val,0,2) . str_repeat(".", (strlen($field_temp_val) - 2)) . '@' . $temp_emailARY[1];}
+				else
+					{$OBSCUREemail = '<'._QXZ("none").'>';}
+				# first 3 digits and last 2 digits
+				$field_temp_val = $OBSCUREmobile_number;
+				if (strlen($field_temp_val) > 1)
+					{$OBSCUREmobile_number = substr($field_temp_val,0,3) . str_repeat("x", (strlen($field_temp_val) - 5)) . substr($field_temp_val,-2,2);}
+				else
+					{$OBSCUREmobile_number = '<'._QXZ("none").'>';}
+				### BEGIN Gather 2FA settings container details ###
+				$valid_2FA_config=0;
+				$active_2FA_methods=0;
+				$auth_code_expire_minutes='30';
+				$auth_code_attempts='10';
+				$auth_code_length='6';
+				$email_auth='';
+				$email_from='';
+				$email_subject='';
+				$email_message='';
+				$phone_auth='';
+				$phone_prefix='';
+				$phone_server_ip='';
+				$phone_cid_number='';
+				$phone_message_override='';
+				$sms_auth='';
+				$sms_cid_number='';
+				$sms_url='';
+				$stmt = "SELECT container_entry FROM vicidial_settings_containers where container_id='$SStwo_factor_container';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				$SCinfo_ct = mysqli_num_rows($rslt);
+				if ($DB) {echo "$SCinfo_ct|$stmt\n";}
+=== PHP-2010-2140 ===
+						if (preg_match("/^email_subject=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/email_subject=>/",'',$two_factor_settings[$tfal]);
+							$email_subject = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^email_message=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/email_message=>/",'',$two_factor_settings[$tfal]);
+							$email_message = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^phone_auth=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/phone_auth=>/",'',$two_factor_settings[$tfal]);
+							$phone_auth = $two_factor_settings[$tfal];
+							$active_2FA_methods++;
+							}
+						if (preg_match("/^phone_prefix=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/phone_prefix=>/",'',$two_factor_settings[$tfal]);
+							$phone_prefix = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^phone_server_ip=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/phone_server_ip=>/",'',$two_factor_settings[$tfal]);
+							$phone_server_ip = $two_factor_settings[$tfal];
+							$valid_2FA_config++;
+							}
+						if (preg_match("/^phone_cid_number=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/phone_cid_number=>/",'',$two_factor_settings[$tfal]);
+							$phone_cid_number = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^phone_message_override=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/phone_message_override=>/",'',$two_factor_settings[$tfal]);
+							$phone_message_override = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^sms_auth=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/sms_auth=>/",'',$two_factor_settings[$tfal]);
+							$sms_auth = $two_factor_settings[$tfal];
+							$active_2FA_methods++;
+							}
+						if (preg_match("/^sms_cid_number=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/sms_cid_number=>/",'',$two_factor_settings[$tfal]);
+							$sms_cid_number = $two_factor_settings[$tfal];
+							}
+						if (preg_match("/^sms_url=>/",$two_factor_settings[$tfal]))
+							{
+							$two_factor_settings[$tfal] = preg_replace("/sms_url=>/",'',$two_factor_settings[$tfal]);
+							$sms_url = $two_factor_settings[$tfal];
+							$valid_2FA_config++;
+							}
+						$tfal++;
+						}
+					}
+				### END Gather 2FA settings container details ###
+				if ( ($valid_2FA_config < 1) or ($active_2FA_methods < 1) )
+					{
+					echo "<BR><b>"._QXZ("Two-Factor-Authentication is not properly configured on your system. Please contact your system administrator")." <BR><BR>$valid_2FA_config|$SStwo_factor_auth_hours|$SStwo_factor_container</b><BR>\n";
+					exit;
+					}
+				if ( (strlen($LOGemail) < 4) and (strlen($LOGmobile_number) < 2) )
+					{
+					echo _QXZ("Your User account is not configured for Two-Factor-Authentication. Please contact your system administrator. (no email or mobile number)").".\n";
+					exit;
+					}
+				$show_form=1;
+				if ( ($stage=='SUBMIT') or ($stage==_QXZ("SUBMIT")) )
+					{
+					$auth_fail=0;
+					echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>";
+					if (strlen($rank) < 2)
+						{
+						echo _QXZ("Please go back and enter a valid authorization code")." |1|" . strlen($rank) . "|";   $auth_fail++;
+						}
+					else
+						{
+						$stmt="SELECT count(*) from vicidial_two_factor_auth where user='$VD_login' and auth_code='$rank' and auth_stage='0' and auth_code_exp_date > NOW() and (auth_attempts < $auth_code_attempts);";
+=== DONE ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,155 @@
+=== 1. CLI ELEMENTS IN TEMPLATE ===
+51:						<input type="text" value="Unregistered" id="reg_status" readonly>
+58:						<input type="text" name="cli" value="" id="cli" placeholder="CLI" maxlength="16"/>
+59:						<button class="button" id="cli_set">CLI</button>
+=== 2. uiElements REGISTRATION (live file) ===
+37:		var m = window.location.search.match(/[?&]cli=([^&]*)/);
+45:	if (uiElements.cli) uiElements.cli.value = c;
+60:	cli:			document.getElementById('cli'),
+61:	cli_set:		document.getElementById('cli_set'),
+216:	if ( uiElements.cli ) {
+217:		uiElements.cli.value = myCli;
+219:		if ( uiElements.cli_set ) {
+225:	var v = ( uiElements.cli.value || '' ).replace( /[^0-9]/g, '' );
+1246:	uiElements.one.addEventListener("click", function() { dialPadPressed('1',mySession) } );
+1247:	uiElements.two.addEventListener("click", function() { dialPadPressed('2',mySession) } );
+1248:	uiElements.three.addEventListener("click", function() { dialPadPressed('3',mySession) } );
+1249:	uiElements.four.addEventListener("click", function() { dialPadPressed('4',mySession) } );
+1250:	uiElements.five.addEventListener("click", function() { dialPadPressed('5',mySession) } );
+1251:	uiElements.six.addEventListener("click", function() { dialPadPressed('6',mySession) } );
+1252:	uiElements.seven.addEventListener("click", function() { dialPadPressed('7',mySession) } );
+1253:	uiElements.eight.addEventListener("click", function() { dialPadPressed('8',mySession) } );
+1254:	uiElements.nine.addEventListener("click", function() { dialPadPressed('9',mySession) } );
+1255:	uiElements.zero.addEventListener("click", function() { dialPadPressed('0',mySession) } );
+1256:	uiElements.star.addEventListener("click", function() { dialPadPressed('*',mySession) } );
+1257:	uiElements.pound.addEventListener("click", function() { dialPadPressed('#',mySession) } );
+=== 3. BACKUP FILE: WHERE WAS THE ORIGINAL INVITE? ===
+-rwxr-xr-x 1 root   root 36419 Dec 14 16:44 /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak167
+-rwxr-xr-x 1 wwwrun www  35608 Dec 13 16:47 /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js.bak_20261213_cli
+345:			//incall = true;
+409:		const inviteOptions = {
+455:		incall = true;
+471:		incall = true;
+561:	incall = true;
+959:			//incall = true;
+=== 4. BACKUP: CONTEXT AROUND INVITE ===
+					handleSessionInitial();
+					break;
+				case SIP.SessionState.Establishing:
+					handleSessionEstablishing();
+					break;
+				case SIP.SessionState.Established:
+					handleSessionEstablished();
+					break;
+				case SIP.SessionState.Terminating:
+				case SIP.SessionState.Terminated:
+					handleSessionTerminated();
+					break;
+				default:
+					debugOut("Unknown session state.");
+			}
+		});
+
+		debugOut( 'Audio Settings: autoGainControl=' + auto_gain + ' echoCancellation=' + echo_can + ' noiseSuppression=' + noise_sup );
+		// Options including delegate to capture response messages
+		const inviteOptions = {
+			requestDelegate: {
+				onAccept: (response) => {
+					handleInviteAccept(response);
+				}
+				,
+				onProgress: (response) => {
+					handleInviteProgress(response);
+				},
+				onRedirect: (response) => {
+					handleInviteRedirect(response);
+				},
+				onReject: (response) => {
+					handleInviteReject(response);
+				},
+				onTrying: (response) => {
+					handleInviteTrying(response);
+				}
+			},
+			sessionDescriptionHandlerOptions: {
+				constraints: {
+					audio: {
+						autoGainControl: auto_gain,
+						echoCancellation: echo_can,
+						noiseSuppression: noise_sup,
+					},
+					video: false
+				}
+			}
+		};
+
+		// CLI handling -- AGC custom
+		var vp_cli_num = '';
+		var vp_cli_raw = '';
+		if ( uiElements.cli ) { vp_cli_raw = uiElements.cli.value || ''; }
+		vp_cli_num = vp_cli_raw.replace( /[^0-9]/g, '' );
+		if ( vp_cli_num.length == 10 ) { vp_cli_num = '1' + vp_cli_num; }
+		var vp_target = uiElements.digits.value;
+		if ( vp_cli_num.length == 11 ) {
+			try { localStorage.setItem( 'vp_cli', vp_cli_num ); } catch(err) {}
+			myCli = vp_cli_num;
+			vp_target = vp_cli_num + '*' + uiElements.digits.value;
+			debugOut( 'Sending with CLI ' + vp_cli_num );
+		}
+		myCallUri = SIP.UserAgent.makeURI( 'sip:' + vp_target + '@' + mySipServer );
+
+		incall = true;
+		uiElements.reg_status.value = lang.attempting + ' - ' + uiElements.digits.value;
+
+		caller = uiElements.digits.value;
+
+		uiElements.digits.value = '';
+	}
+
+	return true;
+}
+
+// called when we get a 2XX message for our outgoing call
+function handleInviteAccept(response){
+	if (mySession != false) {
+		debugOut( 'Called party accepted - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+		incall = true;
+
+		uiElements.reg_status.value = lang.incall + ' - ' + caller;
+
+		// They answered stop ringing
+		audioPlayback.progress.pause();
+		audioPlayback.progress.currentTime = 0;
+		stopBlink();
+	} else {
+		debugOut( 'Called party accepted but the session has already been terminated - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+		debugOut( 'Is RTCP-MUX set for this phone account?' );
+
+		incall = false
+
+		uiElements.reg_status.value = lang.registered;
+	}
+
+	// They answered stop ringing
+	audioPlayback.progress.pause();
+	audioPlayback.progress.currentTime = 0;
+	stopBlink();
+
+}
+
+// called when we get a 1XX message for our outgoing call
+// excludes 100 responses
+function handleInviteProgress(response){
+	debugOut( 'Called party is ringing - ' + response.message.statusCode + ":" + response.message.reasonPhrase );
+
+	uiElements.reg_status.value = lang.ringing + ' - ' + caller;
+=== 5. ASTERISK: HOW IS CLI*DEST HANDLED? ===
+=== 6. debugOut / debug area in template ===
+104:		<!-- Debug Output -->
+105:		<div id="debug"></div>
+119:		// whether debug should be enabled
+120:		var debug_enabled = '<?php echo $debug_enabled; ?>';
+=== DONE174 ===
+
+--- EXIT: 0 ---

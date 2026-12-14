@@ -1,0 +1,20 @@
+cd /tmp && rm -f s15.html
+echo '=== SET-AGENTCALL-MANUAL ==='
+mysql -ucron -p1234 asterisk -e "UPDATE vicidial_users SET agentcall_manual='1' WHERE user IN ('1003','1004','1005'); SELECT user,agentcall_manual FROM vicidial_users WHERE user IN ('1003','1004','1005');"
+echo '=== SET-MANUAL-DIAL-OVERRIDE ==='
+mysql -ucron -p1234 asterisk -e "UPDATE vicidial_campaigns SET manual_dial_override='ALLOW_ALL' WHERE campaign_id='9001'; SELECT campaign_id,manual_dial_override,dial_method FROM vicidial_campaigns;"
+echo '=== USER-SETTINGS-CHECK ==='
+mysql -ucron -p1234 asterisk -e "SELECT full_name,user_level,hotkeys_active,agentcall_manual,user_group,vicidial_recording,alter_custphone_override,shift_override_flag,manual_dial_filter,manual_dial_lead_id FROM vicidial_users WHERE user='1003'\G"
+echo '=== FRESH-LOGIN ==='
+rm -f cj8
+curl -sk -c cj8 'https://78.17.72.209/agc/vicidial.php' -o /dev/null -w 'g1=%{size_download}\n'
+curl -sk -b cj8 -c cj8 -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103&VD_login=1003&VD_pass=agent1003&VD_campaign=9001&DB=0&JS_browser_height=800&JS_browser_width=1200&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s15.html -w 'g2=%{size_download}\n'
+grep -c '<title>' s15.html
+grep -oE '<title>[^<]*' s15.html | head -5
+echo '--- markers ---'
+grep -oE 'SendManualDial|agent_events|VD_live_call|vicidial_live_agents|MDDiaLOverridE|NeWManuaLDiaLBox' s15.html | sort | uniq -c | head -12
+echo '--- comments ---'
+grep -oE '<!--[^>]{3,140}-->' s15.html | head -40
+echo '=== LIVE-AGENTS ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,conf_exten,extension,status,campaign_id FROM vicidial_live_agents;"
+echo '=== DONE ==='

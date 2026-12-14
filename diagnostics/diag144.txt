@@ -1,0 +1,50 @@
+=== USER-LOG-COLUMNS ===
+Field	Type	Null	Key	Default	Extra
+user_log_id	int(9) unsigned	NO	PRI	NULL	auto_increment
+user	varchar(20)	YES	MUL	NULL	
+event	varchar(50)	YES		NULL	
+campaign_id	varchar(8)	YES		NULL	
+event_date	datetime	YES	MUL	NULL	
+event_epoch	int(10) unsigned	YES		NULL	
+user_group	varchar(20)	YES		NULL	
+session_id	varchar(20)	YES		NULL	
+server_ip	varchar(15)	YES		NULL	
+extension	varchar(50)	YES		NULL	
+computer_ip	varchar(15)	YES		NULL	
+browser	varchar(255)	YES		NULL	
+data	varchar(255)	YES		NULL	
+phone_login	varchar(15)	YES			
+server_phone	varchar(15)	YES			
+phone_ip	varchar(15)	YES	MUL		
+webserver	smallint(5) unsigned	YES		0	
+login_url	int(9) unsigned	YES		0	
+browser_width	smallint(5) unsigned	YES		0	
+browser_height	smallint(5) unsigned	YES		0	
+=== USERLOG-RECENT ===
+=== FRESH-LOGIN: phone stage ===
+http=302
+Location: https://127.0.0.1//agc/vicidial.php
+-- d1 size: 259
+<title>302 Found</title>
+=== FOLLOW location ===
+-- d2 size: 6322
+<title>Agent web client:  Phone Login</title>
+=== POST agent stage from d2 form fields ===
+http=200
+-- d3 size: 6748
+<title>Agent web client</title>
+<title>Agent web client: Campaign Login</title>
+SendManualDial => 0
+NeWManuaLDiaLBox => 0
+MANUAL-DIAL => 0
+leads left to call in hopper => 1
+Sorry => 1
+Login Error => 0
+phone login and password => 0
+Logout => 0
+In use => 0
+127:<b><font class="skb_text">Sorry, there are no leads in the hopper for this campaign</b>
+=== LIVE-AGENTS ===
+=== DONE ===
+
+--- EXIT: 0 ---

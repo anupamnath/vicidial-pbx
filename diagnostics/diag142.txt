@@ -1,0 +1,31 @@
+=== A) REPRODUCE-USER-ERROR (phone_login=1003) ===
+http=200
+<title>Agent web client:  Phone Login</title>
+=== B) CORRECT PHONE LOGIN (gs103/Vici103) with headers ===
+http=302
+Location: https://127.0.0.1//agc/vicidial.php
+-- b1 size: 259
+<title>302 Found</title>
+-- following: https://127.0.0.1//agc/vicidial.php
+-- b2 size: 6322
+<title>Agent web client:  Phone Login</title>
+=== C) AGENT LOGIN STEP (reuse jar) ===
+http=200
+-- b3 size: 6322
+<title>Agent web client:  Phone Login</title>
+=== MARKERS on b3 ===
+SendManualDial => 0
+NeWManuaLDiaLBox => 0
+manual_dial => 0
+leads left to call in hopper => 0
+Phone Login Error => 0
+Login Error => 0
+Sorry => 0
+VDpass => 0
+Logout => 0
+agent_status => 0
+=== USERLOG ===
+=== LIVE-AGENTS ===
+=== DONE ===
+
+--- EXIT: 0 ---

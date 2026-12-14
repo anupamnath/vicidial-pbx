@@ -1,0 +1,17 @@
+cd /tmp
+echo '=== CAMPAIGN-AGENT-ROW ==='
+mysql -ucron -p1234 asterisk -e "SELECT * FROM vicidial_campaign_agents WHERE campaign_id='9001' AND user='1003'\G" 2>&1 | head -40
+echo '=== CAMPAIGN-AGENT-COLS ==='
+mysql -ucron -p1234 asterisk -e "SHOW COLUMNS FROM vicidial_campaign_agents;" | awk '{print $1}' | head -30
+echo '=== ALL-CAMPS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,campaign_name,dial_method,active FROM vicidial_campaigns;"
+echo '=== CAMPS-ASSIGNED-1003 ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,user FROM vicidial_campaign_agents WHERE user='1003';"
+echo '=== XHR-LOGINCAM-1003 ==='
+curl -sk -e 'https://78.17.72.209/agc/vdc_db_query.php' -d 'user=1003&pass=agent1003&ACTION=LogiNCamPaigns&format=html' 'https://78.17.72.209/agc/vdc_db_query.php'
+echo ''
+echo '=== ALLOWED-CAMPAIGNS-USER-COL ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,allowed_campaigns FROM vicidial_users WHERE user='1003';" 2>&1 | head -5
+echo '=== PHONE-VALIDATION-COUNT-AREA ==='
+grep -n 'authphone' /srv/www/htdocs/agc/vicidial.php | head -20
+echo '=== DONE ==='

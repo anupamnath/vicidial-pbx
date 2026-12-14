@@ -1,0 +1,205 @@
+=== PHP-2660-2820 ===
+			$LOGfullname =							$row[0];
+			$user_level =							$row[1];
+			$VU_hotkeys_active =					$row[2];
+			$VU_agent_choose_ingroups =				$row[3];
+			$VU_scheduled_callbacks =				$row[4];
+			$agentonly_callbacks =					$row[5];
+			$agentcall_manual =						$row[6];
+			$VU_vicidial_recording =				$row[7];
+			$VU_vicidial_transfers =				$row[8];
+			$VU_closer_default_blended =			$row[9];
+			$VU_user_group =						$row[10];
+			$VU_vicidial_recording_override =		$row[11];
+			$VU_alter_custphone_override =			$row[12];
+			$VU_alert_enabled =						$row[13];
+			$VU_agent_shift_enforcement_override =	$row[14];
+			$VU_shift_override_flag =				$row[15];
+			$VU_allow_alerts =						$row[16];
+			$VU_closer_campaigns =					$row[17];
+			$VU_agent_choose_territories =			$row[18];
+			$VU_custom_one =						$row[19];
+			$VU_custom_two =						$row[20];
+			$VU_custom_three =						$row[21];
+			$VU_custom_four =						$row[22];
+			$VU_custom_five =						$row[23];
+			$VU_agent_call_log_view_override =		$row[24];
+			$VU_agent_choose_blended =				$row[25];
+			$VU_agent_lead_search_override =		$row[26];
+			$VU_preset_contact_search =				$row[27];
+			$VU_max_inbound_calls =					$row[28];
+			$VU_wrapup_seconds_override =			$row[29];
+			$LOGemail =								$row[30];
+			$VU_user_choose_language =				$row[31];
+			$VU_ready_max_logout =					$row[32];
+			$VU_mute_recordings =					$row[33];
+			$VU_max_inbound_filter_enabled =		$row[34];
+			$VU_status_group_id =					$row[35];
+			$VU_manual_dial_filter =				$row[36];
+			$VU_inbound_credits =					$row[37];
+			$LOGmobile_number =						$row[38];
+			$VU_manual_dial_lead_id =				$row[39];
+			if ( ($VU_alert_enabled > 0) and ($VU_allow_alerts > 0) ) {$VU_alert_enabled = 'ON';}
+			else {$VU_alert_enabled = 'OFF';}
+			$AgentAlert_allowed = $VU_allow_alerts;
+			### Gather timeclock and shift enforcement restriction settings
+			$stmt="SELECT forced_timeclock_login,shift_enforcement,group_shifts,agent_status_viewable_groups,agent_status_view_time,agent_call_log_view,agent_xfer_consultative,agent_xfer_dial_override,agent_xfer_vm_transfer,agent_xfer_blind_transfer,agent_xfer_dial_with_customer,agent_xfer_park_customer_dial,agent_fullscreen,webphone_url_override,webphone_dialpad_override,webphone_systemkey_override,admin_viewable_groups,agent_xfer_park_3way,webphone_layout,script_id from vicidial_user_groups where user_group='$VU_user_group';";
+			$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01052',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+			$row=mysqli_fetch_row($rslt);
+			$forced_timeclock_login =	$row[0];
+			$shift_enforcement =		$row[1];
+			$LOGgroup_shiftsSQL = preg_replace('/\s\s/i','',$row[2]);
+			$LOGgroup_shiftsSQL = preg_replace('/\s/i',"','",$LOGgroup_shiftsSQL);
+			$LOGgroup_shiftsSQL = "shift_id IN('$LOGgroup_shiftsSQL')";
+			$agent_status_viewable_groups = $row[3];
+			$agent_status_viewable_groupsSQL = preg_replace('/\s\s/i','',$agent_status_viewable_groups);
+			$agent_status_viewable_groupsSQL = preg_replace('/\s/i',"','",$agent_status_viewable_groupsSQL);
+			$agent_status_viewable_groupsSQL = "user_group IN('$agent_status_viewable_groupsSQL')";
+			$agent_status_view = 0;
+			$agent_status_view_time=0;
+			$agent_call_log_view = 0;
+			$agent_xfer_park_3way = 0;
+			$agent_xfer_consultative = 0;
+			$agent_xfer_dial_override = 0;
+			$agent_xfer_vm_transfer = 0;
+			$agent_xfer_blind_transfer = 0;
+			$agent_xfer_dial_with_customer = 0;
+			$agent_xfer_park_customer_dial = 0;
+			if (strlen($agent_status_viewable_groups) > 2)
+				{$agent_status_view = 1;}
+			if ($row[4] == 'Y')
+				{$agent_status_view_time=1;}
+			if ($row[5] == 'Y')
+				{$agent_call_log_view=1;}
+			if ($row[6] == 'Y')
+				{$agent_xfer_consultative=1;}
+			if ($row[7] == 'Y')
+				{$agent_xfer_dial_override=1;}
+			if ($row[8] == 'Y')
+				{$agent_xfer_vm_transfer=1;}
+			if ($row[9] == 'Y')
+				{$agent_xfer_blind_transfer=1;}
+			if ($row[10] == 'Y')
+				{$agent_xfer_dial_with_customer=1;}
+			if ($row[11] == 'Y')
+				{$agent_xfer_park_customer_dial=1;}
+			if ( ($row[17] == 'Y') and ($SSagent_xfer_park_3way > 0) )
+				{$agent_xfer_park_3way=1;}
+			if ($VU_agent_call_log_view_override == 'Y')
+				{$agent_call_log_view=1;}
+			if ($VU_agent_call_log_view_override == 'N')
+				{$agent_call_log_view=0;}
+			$agent_fullscreen =				$row[12];
+			$webphone_url =					$row[13];
+			$webphone_dialpad_override =	$row[14];
+			$system_key =					$row[15];
+			$admin_viewable_groups =		$row[16];
+			$webphone_layout_override =		$row[18];
+			$UGscript_id =					$row[19];
+			$admin_viewable_groupsALL=0;
+			$LOGadmin_viewable_groupsSQL='';
+=== PHP-2930-3100 ===
+				}
+			### END - CHECK TO SEE IF SHIFT ENFORCEMENT IS ENABLED AND AGENT IS OUTSIDE OF THEIR SHIFTS, IF SO, OUTPUT ERROR
+			### BEGIN find any custom field labels ###
+			$label_title =				_QXZ(" Title");
+			$label_first_name =			_QXZ("First");
+			$label_middle_initial =		_QXZ("MI");
+			$label_last_name =			_QXZ("Last ");
+			$label_address1 =			_QXZ("Address1");
+			$label_address2 =			_QXZ("Address2");
+			$label_address3 =			_QXZ("Address3");
+			$label_city =				_QXZ("City");
+			$label_state =				_QXZ(" State");
+			$label_province =			_QXZ("Province");
+			$label_postal_code =		_QXZ("PostCode");
+			$label_vendor_lead_code =	_QXZ("Vendor ID");
+			$label_gender =				_QXZ(" Gender");
+			$label_phone_number =		_QXZ("Phone");
+			$label_phone_code =			_QXZ("DialCode");
+			$label_alt_phone =			_QXZ("Alt. Phone");
+			$label_security_phrase =	_QXZ("Show");
+			$label_email =				_QXZ("Email");
+			$label_comments =			_QXZ(" Comments");
+			$label_lead_id =			_QXZ("Lead ID");
+			$label_list_id =			_QXZ("List ID");
+			$label_entry_date =			_QXZ("Entry Date");
+			$label_gmt_offset_now =		_QXZ("Timezone");
+			$label_source_id =			_QXZ("Source ID");
+			$label_called_since_last_reset = _QXZ("Reset Code");
+			$label_status =				_QXZ("Status");
+			$label_user =				_QXZ("User");
+			$label_date_of_birth =		_QXZ("Date of Birth");
+			$label_country_code =		_QXZ("Country");
+			$label_last_local_call_time =	_QXZ("Last Call");
+			$label_called_count =		_QXZ("Called Count");
+			$label_rank =				_QXZ("Rank");
+			$label_owner =				_QXZ("Owner");
+			$label_entry_list_id =		_QXZ("Entry List ID");
+			$stmt="SELECT label_title,label_first_name,label_middle_initial,label_last_name,label_address1,label_address2,label_address3,label_city,label_state,label_province,label_postal_code,label_vendor_lead_code,label_gender,label_phone_number,label_phone_code,label_alt_phone,label_security_phrase,label_email,label_comments,label_lead_id,label_list_id,label_entry_date,label_gmt_offset_now,label_source_id,label_called_since_last_reset,label_status,label_user,label_date_of_birth,label_country_code,label_last_local_call_time,label_called_count,label_rank,label_owner,label_entry_list_id from system_settings;";
+			$rslt=mysql_to_mysqli($stmt, $link);
+			$row=mysqli_fetch_row($rslt);
+			if (strlen($row[0])>0)	{$label_title =				$row[0];}
+			if (strlen($row[1])>0)	{$label_first_name =		$row[1];}
+			if (strlen($row[2])>0)	{$label_middle_initial =	$row[2];}
+			if (strlen($row[3])>0)	{$label_last_name =			$row[3];}
+			if (strlen($row[4])>0)	{$label_address1 =			$row[4];}
+			if (strlen($row[5])>0)	{$label_address2 =			$row[5];}
+			if (strlen($row[6])>0)	{$label_address3 =			$row[6];}
+			if (strlen($row[7])>0)	{$label_city =				$row[7];}
+			if (strlen($row[8])>0)	{$label_state =				$row[8];}
+			if (strlen($row[9])>0)	{$label_province =			$row[9];}
+			if (strlen($row[10])>0) {$label_postal_code =		$row[10];}
+			if (strlen($row[11])>0) {$label_vendor_lead_code =	$row[11];}
+			if (strlen($row[12])>0) {$label_gender =			$row[12];}
+			if (strlen($row[13])>0) {$label_phone_number =		$row[13];}
+			if (strlen($row[14])>0) {$label_phone_code =		$row[14];}
+			if (strlen($row[15])>0) {$label_alt_phone =			$row[15];}
+			if (strlen($row[16])>0) {$label_security_phrase =	$row[16];}
+			if (strlen($row[17])>0) {$label_email =				$row[17];}
+			if (strlen($row[18])>0) {$label_comments =			$row[18];}
+			if (strlen($row[19])>0) {$label_lead_id =			$row[19];}
+			if (strlen($row[20])>0) {$label_list_id =			$row[20];}
+			if (strlen($row[21])>0) {$label_entry_date =		$row[21];}
+			if (strlen($row[22])>0) {$label_gmt_offset_now =	$row[22];}
+			if (strlen($row[23])>0) {$label_source_id =			$row[23];}
+			if (strlen($row[24])>0) {$label_called_since_last_reset = $row[24];}
+			if (strlen($row[25])>0) {$label_status =			$row[25];}
+			if (strlen($row[26])>0) {$label_user =				$row[26];}
+			if (strlen($row[27])>0) {$label_date_of_birth =		$row[27];}
+			if (strlen($row[28])>0) {$label_country_code =		$row[28];}
+			if (strlen($row[29])>0) {$label_last_local_call_time =	$row[29];}
+			if (strlen($row[30])>0) {$label_called_count =		$row[30];}
+			if (strlen($row[31])>0) {$label_rank =				$row[31];}
+			if (strlen($row[32])>0) {$label_owner =				$row[32];}
+			if (strlen($row[33])>0) {$label_entry_list_id =		$row[33];}
+			### END find any custom field labels ###
+			if ($label_gender == '---HIDE---')
+				{$hide_gender=1;}
+			if ($WeBRooTWritablE > 0)
+				{
+				fwrite ($fp, "vdweb|GOOD|$date|$browser|\n");
+				fclose($fp);
+				}
+			$user_abb = "$VD_login$VD_login$VD_login$VD_login";
+			while ( (strlen($user_abb) > 4) and ($forever_stop < 200) )
+				{$user_abb = preg_replace("/^\./i","",$user_abb);   $forever_stop++;}
+			$stmt="SELECT allowed_campaigns from vicidial_user_groups where user_group='$VU_user_group';";
+			$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01008',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+			$row=mysqli_fetch_row($rslt);
+			$LOGallowed_campaigns		=$row[0];
+			if ( (!preg_match("/\s$VD_campaign\s/i",$LOGallowed_campaigns)) and (!preg_match("/ALL-CAMPAIGNS/i",$LOGallowed_campaigns)) )
+				{
+				echo "<title>"._QXZ("Agent web client: Campaign Login")."</title>\n";
+				echo "</head>\n";
+				echo "<body onresize=\"browser_dimensions();\" onload=\"browser_dimensions();\">\n";
+				if ($hide_timeclock_link < 1)
+					{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+				echo "<table width=\"100%\"><tr><td></td>\n";
+				echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+				echo "</tr></table>\n";
+=== DONE ===
+
+--- EXIT: 0 ---

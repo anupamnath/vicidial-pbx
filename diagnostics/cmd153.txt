@@ -1,0 +1,16 @@
+cd /tmp
+echo '=== CONTACTS ==='
+asterisk -rx "pjsip show contacts" 2>/dev/null | grep -iE 'Contact:|gs1'
+echo '=== TRANSPORTS ==='
+asterisk -rx "pjsip show transports" 2>/dev/null | head -12
+echo '=== ENDPOINT gs103 ==='
+asterisk -rx "pjsip show endpoint gs103" 2>/dev/null | head -25
+echo '=== WIZARD CONF gs103 SECTION ==='
+awk '/^\[gs103\]/,/^\[gs104\]/' /etc/asterisk/pjsip_wizard-vicidial.conf | head -30
+echo '=== OTHER CONF FILES WITH Vici10 ==='
+grep -rn 'Vici10' /etc/asterisk/*.conf 2>/dev/null | grep -v 'pjsip_wizard-vicidial.conf' | head -20
+echo '=== DB passwords now ==='
+mysql -ucron -p1234 asterisk -e "SELECT login,pass,conf_secret FROM phones WHERE login LIKE 'gs10%';"
+echo '=== RECENT REGISTER/AUTH LOG ==='
+tail -500 /var/log/asterisk/messages | grep -iE 'gs10[0-9]|challenge|authen|regist|401|403' | tail -40
+echo '=== DONE ==='

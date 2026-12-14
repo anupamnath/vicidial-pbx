@@ -1,0 +1,19 @@
+=== CONTACTS ===
+  Contact:  gs103/sip:1rgqkvs8@106.222.227.209:22829;trans bd0d959345 NonQual         nan
+Objects found: 2
+=== ESTAB 8089 ===
+Recv-Q Send-Q Local Address:Port    Peer Address:Port Process                             
+0      0       78.17.72.209:8089 106.222.227.209:22829 users:(("asterisk",pid=2049,fd=25))
+=== LAST GS103 AUTH LINES ===
+2574052:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265284/21224e009367c5abcbdf074f28e8f6d1", uri="sip:78.17.72.209", response="fda9546898ce40871547ea1e572b7e18", opaque="4c6b29b01bc8e257", qop=auth, cnonce="lj44dltucu4h", nc=00000001
+2579056:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265284/21224e009367c5abcbdf074f28e8f6d1", uri="sip:78.17.72.209", response="fda9546898ce40871547ea1e572b7e18", opaque="4c6b29b01bc8e257", qop=auth, cnonce="lj44dltucu4h", nc=00000001
+2579084:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265878/8b7c3e52fad85a08feda2e70bc6b2dd1", uri="sip:78.17.72.209", response="cde2bf2fc74a45870b4c2510de95b373", opaque="77601465711cfd7a", qop=auth, cnonce="e0ol9vqi5dbh", nc=00000001
+2580050:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265981/22b3e2ea81dfa42b26511a9fc4c93042", uri="sip:78.17.72.209", response="9c0d94e9aca24d3300e70b2ddb553147", opaque="44b326f11749c298", qop=auth, cnonce="3e2tfgihdrb8", nc=00000001
+=== GS103 REGISTER 200 OK CHECK ===
+2580866:SIP/2.0 200 OK
+2581050:SIP/2.0 200 OK
+2581102:SIP/2.0 200 OK
+2581286:SIP/2.0 200 OK
+=== DONE ===
+
+--- EXIT: 0 ---

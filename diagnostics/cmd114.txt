@@ -1,0 +1,16 @@
+cd /tmp
+echo '=== PAGE-110-160 ==='
+sed -n '110,165p' s14.html
+echo '=== PAGE-160-260 ==='
+sed -n '160,260p' s14.html
+echo '=== SIZE ==='
+wc -c s14.html
+echo '=== FORMS ==='
+grep -oE '<form[^>]*>' s14.html
+echo '=== INPUTS-FULL ==='
+grep -oE '<input[^>]*>' s14.html | head -40
+echo '=== BUTTONS ==='
+grep -oE '<button[^>]*>[^<]*' s14.html | head -10
+echo '=== LINKS ==='
+grep -oE 'href="[^"]*"' s14.html | head -20
+echo '=== DONE ==='

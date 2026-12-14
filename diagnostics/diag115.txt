@@ -1,0 +1,28 @@
+=== HOPPER-ROWS ===
+=== LIST-998 ===
+=== LIST-998-SETTINGS ===
+--------------
+SELECT list_id,list_name,active,type FROM vicidial_lists WHERE list_id='998'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'type' in 'SELECT'
+=== LIST-998-HOPPER ===
+--------------
+SELECT lead_id,phone_code,status FROM vicidial_hopper WHERE list_id='998' AND campaign_id='9001' LIMIT 10
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'phone_code' in 'SELECT'
+=== CAMPAIGN-SETTINGS-FULL ===
+*************************** 1. row ***************************
+         manual_dial_list_id: 998
+        manual_dial_override: NONE
+         manual_preview_dial: PREVIEW_AND_SKIP
+             api_manual_dial: STANDARD
+          manual_dial_prefix: 
+          manual_dial_filter: NONE
+       agent_dial_owner_only: NONE
+agent_display_dialable_leads: N
+     agent_allow_group_alias: N
+=== DONE ===
+
+--- EXIT: 0 ---

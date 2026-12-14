@@ -1,0 +1,4 @@
+cd /tmp
+echo '=== B2-FULL (6322-byte page) ==='
+cat b2.html
+echo '=== DONE ==='

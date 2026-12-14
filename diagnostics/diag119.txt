@@ -1,0 +1,309 @@
+=== PHP-1000-1100 ===
+if ($DB) {echo "|$stmt|\n";}
+$rslt=mysql_to_mysqli($stmt, $link);
+	if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01081',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+$sl_ct = mysqli_num_rows($rslt);
+if ($sl_ct > 0)
+	{
+	$row=mysqli_fetch_row($rslt);
+	$VUuser =					$row[0];
+	$VUselected_language =		$row[1];
+	$VUforce_change_password =	$row[2];
+	}
+##### END SETTINGS LOOKUP #####
+###########################################
+
+$VD_pass=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_pass);
+$VD_language = preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$VD_language);
+$set_pass=preg_replace("/[^0-9]/","",$set_pass);
+$new_pass1=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$new_pass1);
+$new_pass2=preg_replace("/\<|\>|\'|\"|\\\\|;| /","",$new_pass2);
+$JS_browser_width=preg_replace("/[^0-9]/","",$JS_browser_width);
+$JS_browser_height=preg_replace("/[^0-9]/","",$JS_browser_height);
+# $relogin=preg_replace("/[^0-9a-zA-Z]/","",$relogin);
+$MGR_override=preg_replace("/[^0-9]/","",$MGR_override);
+
+if ($non_latin < 1)
+	{
+	$VD_login=preg_replace("/[^-_0-9a-zA-Z]/","",$VD_login);
+	$VD_pass=preg_replace("/[^-\.\+\/\=_0-9a-zA-Z]/","",$VD_pass);
+	$new_pass1=preg_replace("/[^-_0-9a-zA-Z]/","",$new_pass1);
+	$new_pass2=preg_replace("/[^-_0-9a-zA-Z]/","",$new_pass2);
+	$phone_login=preg_replace("/[^\,0-9a-zA-Z]/","",$phone_login);
+	$phone_pass=preg_replace("/[^-_0-9a-zA-Z]/","",$phone_pass);
+	$VD_campaign = preg_replace("/[^-_0-9a-zA-Z]/","",$VD_campaign);
+	$admin_test = preg_replace("/[^0-9a-zA-Z]/","",$admin_test);
+	$LOGINvarONE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarONE);
+	$LOGINvarTWO=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarTWO);
+	$LOGINvarTHREE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarTHREE);
+	$LOGINvarFOUR=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarFOUR);
+	$LOGINvarFIVE=preg_replace("/[^-_0-9a-zA-Z]/","",$LOGINvarFIVE);
+	$hide_relogin_fields=preg_replace("/[^-_0-9a-zA-Z]/","",$hide_relogin_fields);
+	$stage = preg_replace('/[^-_0-9a-zA-Z]/','',$stage);
+	$rank = preg_replace('/[^-_0-9a-zA-Z]/','',$rank);
+	$relogin=preg_replace("/[^0-9a-zA-Z]/","",$relogin);
+	}
+else
+	{
+	$VD_login = preg_replace('/[^-_0-9\p{L}]/u','',$VD_login);
+	$VD_pass = preg_replace('/[^-\.\+\/\=_0-9\p{L}]/u','',$VD_pass);
+	$new_pass1=preg_replace("/[^-_0-9\p{L}]/u","",$new_pass1);
+	$new_pass2=preg_replace("/[^-_0-9\p{L}]/u","",$new_pass2);
+	$phone_login=preg_replace("/[^\,0-9\p{L}]/u","",$phone_login);
+	$phone_pass=preg_replace("/[^-_0-9\p{L}]/u","",$phone_pass);
+	$VD_campaign = preg_replace("/[^-_0-9\p{L}]/u","",$VD_campaign);
+	$admin_test = preg_replace("/[^0-9\p{L}]/u","",$admin_test);
+	$LOGINvarONE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarONE);
+	$LOGINvarTWO=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarTWO);
+	$LOGINvarTHREE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarTHREE);
+	$LOGINvarFOUR=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarFOUR);
+	$LOGINvarFIVE=preg_replace("/[^-_0-9\p{L}]/u","",$LOGINvarFIVE);
+	$hide_relogin_fields=preg_replace("/[^-_0-9\p{L}]/u","",$hide_relogin_fields);
+	$stage = preg_replace('/[^-_0-9\p{L}]/u','',$stage);
+	$rank = preg_replace('/[^-_0-9\p{L}]/u','',$rank);
+	$relogin=preg_replace("/[^0-9\p{L}]/u","",$relogin);
+	}
+
+if ($force_logout)
+	{
+    echo _QXZ("You have now logged out. Thank you")."\n";
+    exit;
+	}
+
+
+##### DEFINABLE SETTINGS AND OPTIONS
+###########################################
+
+# set defaults for hard-coded variables
+$conf_silent_prefix		= '5';	# vicidial_conferences prefix to enter silently and muted for recording
+$dtmf_silent_prefix		= '7';	# vicidial_conferences prefix to enter silently
+$HKuser_level			= '1';	# minimum vicidial user_level for HotKeys
+$campaign_login_list	= '1';	# show drop-down list of campaigns at login	
+$manual_dial_preview	= '1';	# allow preview lead option when manual dial
+$multi_line_comments	= '1';	# set to 1 to allow multi-line comment box
+$user_login_first		= '0';	# set to 1 to have the vicidial_user login before the phone login
+$view_scripts			= '1';	# set to 1 to show the SCRIPTS tab
+$dispo_check_all_pause	= '0';	# set to 1 to allow for persistent pause after dispo
+$callholdstatus			= '1';	# set to 1 to show calls on hold count
+$agentcallsstatus		= '0';	# set to 1 to show agent status and call dialed count
+   $campagentstatctmax	= '3';	# Number of seconds for campaign call and agent stats
+$show_campname_pulldown	= '1';	# set to 1 to show campaign name on login pulldown
+$webform_sessionname	= '1';	# set to 1 to include the session_name in webform URL
+$local_consult_xfers	= '1';	# set to 1 to send consultative transfers from original server
+$clientDST				= '1';	# set to 1 to check for DST on server for agent time
+$no_delete_sessions		= '1';	# set to 1 to not delete sessions at logout
+$volumecontrol_active	= '1';	# set to 1 to allow agents to alter volume of channels
+$ast13_volume_override	= '0';	# set to 1 to allow agent to use volume controls even on Asterisk 13 servers
+$PreseT_DiaL_LinKs		= '0';	# set to 1 to show a DIAL link for Dial Presets
+$LogiNAJAX				= '1';	# set to 1 to do lookups on campaigns for login
+$HidEMonitoRSessionS	= '1';	# set to 1 to hide remote monitoring channels from "session calls"
+$hangup_all_non_reserved= '1';	# set to 1 to force hangup all non-reserved channels upon Hangup Customer
+$LogouTKicKAlL			= '1';	# set to 1 to hangup all calls in session upon agent logout
+$PhonESComPIP			= '1';	# set to 1 to log computer IP to phone if blank, set to 2 to force log each login
+=== PHP-1100-1200 ===
+$PhonESComPIP			= '1';	# set to 1 to log computer IP to phone if blank, set to 2 to force log each login
+$DefaulTAlTDiaL			= '0';	# set to 1 to enable ALT DIAL by default if enabled for the campaign
+$AgentAlert_allowed		= '1';	# set to 1 to allow Agent alert option
+$disable_blended_checkbox='0';	# set to 1 to disable the BLENDED checkbox from the in-group chooser screen
+$hide_timeclock_link	= '0';	# set to 1 to hide the timeclock link on the agent login screen
+$conf_check_attempts	= '3';	# number of attempts to try before loosing webserver connection, for bad network setups
+$focus_blur_enabled		= '0';	# set to 1 to enable the focus/blur enter key blocking(some IE instances have issues)
+$consult_custom_delay	= '2';	# number of seconds to delay consultative transfers when customfields are active
+$mrglock_ig_select_ct	= '4';	# number of seconds to leave in-group select screen open if agent select is disabled
+$link_to_grey_version	= '0';	# show link to old grey version of agent screen at login screen, next to timeclock link
+$no_empty_session_warnings=0;	# set to 1 to disable empty session warnings on agent screen
+$logged_in_refresh_link = '0';	# set to 1 to allow clickable "Logged in as..." link at top to force Javascript refresh
+$webphone_call_seconds	= '0';	# set to 1 or higher to have the agent phone(if set to webphone) called X seconds after login
+$user_pass_webform		= '0';	# set to 1 or 2 to return to default of including the 'user'(1) and 'pass'(2) by default in webform URLs
+$phone_login_webform	= '0';	# set to 1 or 2 to return to default of including the 'phone_login'(1) and 'phone_pass'(2) by default in webform URLs
+$login_submit_once		= '1';	# set to 0 to remove the "disable the login submit button after submitting" feature
+$default_consultative	= '0';	# set the CONSULTATIVE checkbox on the transfer panel be checked by default
+$xfer_button_commit		= '0';	# set to 1 to have the Customer Info 'commit' action run when the Transfer-Conf panel is opened
+$disable_ping_widget	= '0';	# set to 1 to have the WebRTC Ping widget disabled even if it is active in the system settings
+$hide_ping_widget		= '0';	# set to 1 to have the WebRTC Ping widget hidden even if it is active
+
+$TEST_all_statuses		= '0';	# TEST variable allows all statuses in dispo screen, FOR DEBUG ONLY
+
+$stretch_dimensions		= '1';	# sets the vicidial screen to the size of the browser window
+$BROWSER_HEIGHT			= 500;	# set to the minimum browser height, default=500
+$BROWSER_WIDTH			= 770;	# set to the minimum browser width, default=770
+$webphone_width			= 460;	# set the webphone frame width
+$webphone_height		= 500;	# set the webphone frame height
+$webphone_pad			= 0;	# set the table cellpadding for the webphone
+$webphone_location		= 'right';	# set the location on the agent screen 'right' or 'bar'
+$banner_height			= 15;	# state description banner
+$MAIN_COLOR				= '#CCCCCC';	# old default is E0C2D6
+$SCRIPT_COLOR			= '#E6E6E6';	# old default is FFE7D0
+$FORM_COLOR				= '#EFEFEF';
+$SIDEBAR_COLOR			= '#F6F6F6';
+
+$window_validation		= 0;	# set to 1 to disallow direct logins to vicidial.php
+$win_valid_name			= 'subwindow_launch';	# only window name to allow if validation enabled
+
+$INSERT_before_body_close = '';	# inserted right above the </body> line
+$INSERT_head_script		= '';	# inserted right above the <script language="Javascript"> line after logging in
+$INSERT_head_js			= '';	# inserted after first javascript function
+$INSERT_first_onload	= '';	# inserted at the beginning of the first section of the onload function
+$INSERT_window_onload	= '';	# inserted at the end of the onload function
+$INSERT_agent_events	= '';	# inserted within the agent_events function
+
+# if options file exists, use the override values for the above variables
+#   see the options-example.php file for more information
+if (file_exists('options.php'))
+	{
+	require('options.php');
+	}
+
+##### BEGIN Define colors and logo #####
+$SSmenu_background='015B91';
+$SSframe_background='D9E6FE';
+$SSstd_row1_background='9BB9FB';
+$SSstd_row2_background='B9CBFD';
+$SSstd_row3_background='8EBCFD';
+$SSstd_row4_background='B6D3FC';
+$SSstd_row5_background='FFFFFF';
+$SSalt_row1_background='BDFFBD';
+$SSalt_row2_background='99FF99';
+$SSalt_row3_background='CCFFCC';
+$SSweb_logo='default_new';
+
+$browser_alert_sounds_list = 'bark_dog,beep_double,beep_five,beep_up,bell_double,bell_school,bird,blaster1,blaster2,buzz1,buzz2,cash_register,chat_alert,click_single,click_double,click_quiet,close_encounter,confirmation,ding,droplet,droplet_double,elephant,email_alert,hold_tone,horn_bike,horn_car,horn_car_triple,horn_clown,horn_double,horn_train,meow_cat,scream_wilhelm,silence_quick,siren,slide_down,slide_up,swish,teleport1,teleport2,ticking_two,ticking_four,ticking_six,whip,whistle_up,whistle_two,whistle_three,whoosh,xylophone1,xylophone2,xylophone3,xylophone4,20Hz_tone';
+
+if ($agent_screen_colors != 'default')
+	{
+	$stmt = "SELECT menu_background,frame_background,std_row1_background,std_row2_background,std_row3_background,std_row4_background,std_row5_background,alt_row1_background,alt_row2_background,alt_row3_background,web_logo FROM vicidial_screen_colors where colors_id='$agent_screen_colors';";
+	$rslt=mysql_to_mysqli($stmt, $link);
+		if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01088',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	if ($DB) {echo "$stmt\n";}
+	$qm_conf_ct = mysqli_num_rows($rslt);
+	if ($qm_conf_ct > 0)
+		{
+		$row=mysqli_fetch_row($rslt);
+		$SSmenu_background =		$row[0];
+		$SSframe_background =		$row[1];
+		$SSstd_row1_background =	$row[2];
+		$SSstd_row2_background =	$row[3];
+		$SSstd_row3_background =	$row[4];
+		$SSstd_row4_background =	$row[5];
+		$SSstd_row5_background =	$row[6];
+		$SSalt_row1_background =	$row[7];
+		$SSalt_row2_background =	$row[8];
+		$SSalt_row3_background =	$row[9];
+		$SSweb_logo =				$row[10];
+		}
+	}
+$Mhead_color =	$SSstd_row5_background;
+$Mmain_bgcolor = $SSmenu_background;
+
+$selected_logo = "./images/vicidial_admin_web_logo.png";
+$logo_new=0;
+$logo_old=0;
+if (file_exists('../$admin_web_directory/images/vicidial_admin_web_logo.png')) {$logo_new++;}
+if (file_exists('vicidial_admin_web_logo.gif')) {$logo_old++;}
+if ($SSweb_logo=='default_new')
+	{
+=== PHP-1200-1300 ===
+	{
+	$selected_logo = "./images/vicidial_admin_web_logo.png";
+	}
+if ( ($SSweb_logo=='default_old') and ($logo_old > 0) )
+	{
+	$selected_logo = "../$admin_web_directory/vicidial_admin_web_logo.gif";
+	}
+if ( ($SSweb_logo!='default_new') and ($SSweb_logo!='default_old') )
+	{
+	if (file_exists("../$admin_web_directory/images/vicidial_admin_web_logo$SSweb_logo")) 
+		{
+		$selected_logo = "../$admin_web_directory/images/vicidial_admin_web_logo$SSweb_logo";
+		}
+	}
+##### END Define colors and logo #####
+
+# gather dial error override message, if enabled
+$agent_hide_dial_fail_MESSAGE='';
+if (preg_match("/1|2/",$SSagent_hide_dial_fail))
+	{
+	$agent_hide_dial_fail_MESSAGE='Dial Failed';
+	$stmt="SELECT container_entry FROM vicidial_settings_containers WHERE container_id='FAILED_DIAL_MESSAGE_OVERRIDE';";
+	$rslt=mysql_to_mysqli($stmt, $link);
+			if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01104',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	if ($DB) {echo "$stmt\n";}
+	$stde_ct = mysqli_num_rows($rslt);
+	if ($stde_ct > 0)
+		{
+		$row=mysqli_fetch_row($rslt);
+		$agent_hide_dial_fail_MESSAGE =		preg_replace("/\r|\n|\"/",'<br>',$row[0]);
+		}
+	}
+
+$XFmin_talk_sec_message = "This transfer In-Group has a minimum talk-time threshold of --A--talk_sec_minimum--B-- seconds. You cannot transfer to this In-Group until your talk time reaches that length.";
+if (strlen($SSxfer_min_container) > 0)
+	{
+	$stmt="SELECT container_entry FROM vicidial_settings_containers WHERE container_id='$SSxfer_min_container';";
+	$rslt=mysql_to_mysqli($stmt, $link);
+			if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01109',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+	if ($DB) {echo "$stmt\n";}
+	$tsmm_ct = mysqli_num_rows($rslt);
+	if ($tsmm_ct > 0)
+		{
+		$row=mysqli_fetch_row($rslt);
+		$XFmin_talk_sec_message =		preg_replace("/\r|\n|\"/",'<br>',$row[0]);
+		}
+	}
+
+$hide_gender=0;
+$dialRegExten_enabled=0;
+$US='_';
+$AT='@';
+$DS='-';
+$date = date("r");
+$ip = getenv("REMOTE_ADDR");
+$browser = getenv("HTTP_USER_AGENT");
+$browser=preg_replace("/\'|\"|\\\\|<|>/","",$browser);
+$script_name = getenv("SCRIPT_NAME");
+$server_name = getenv("SERVER_NAME");
+$server_port = getenv("SERVER_PORT");
+$PHP_SELF=$_SERVER['PHP_SELF'];
+$PHP_SELF = preg_replace('/\.php.*/i','.php',$PHP_SELF);
+$CL=':';
+if (preg_match("/443/i",$server_port)) {$HTTPprotocol = 'https://';}
+  else {$HTTPprotocol = 'http://';}
+if (($server_port == '80') or ($server_port == '443') ) {$server_port='';}
+else {$server_port = "$CL$server_port";}
+$FQDN = "$server_name$server_port";
+$chat_URL = preg_replace("/LOCALFQDN/",$FQDN,$chat_URL);
+$agent_push_url = preg_replace("/LOCALFQDN/",$FQDN,$agent_push_url);
+$agcPAGE = "$HTTPprotocol$server_name$server_port$script_name";
+$agcDIR = preg_replace('/vicidial\.php/i','',$agcPAGE);
+$agcDIR = preg_replace("/$SSagent_script/i",'',$agcDIR);
+if (strlen($static_agent_url) > 5)
+	{$agcPAGE = $static_agent_url;}
+if (strlen($VUselected_language) < 1)
+	{$VUselected_language = $default_language;}
+$vdc_form_display = 'vdc_form_display.php';
+if (preg_match("/cf_encrypt/",$active_modules))
+	{$vdc_form_display = 'vdc_form_display_encrypt.php';}
+$SSwebrtc_ping_url_length = (strlen($SSwebrtc_ping_url));
+
+header ("Content-type: text/html; charset=utf-8");
+header ("Cache-Control: no-cache, must-revalidate");  // HTTP/1.1
+header ("Pragma: no-cache");                          // HTTP/1.0
+echo '<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<link rel="stylesheet" type="text/css" href="css/style.css" />
+<link rel="stylesheet" type="text/css" href="css/custom.css" />
+<script language="JavaScript" src="calendar_db.js"></script>
+<script language="JavaScript" src="confetti.php"></script>';
+if ($SSagent_screen_timer == 'setWTTimeout')
+	{
+	echo '<script language="JavaScript" src="wt_main.js"></script>';
+	}
+echo '<link rel="stylesheet" href="calendar.css" />';
+echo "<!-- VERSION: $version     "._QXZ("BUILD:")." $build -->\n";
+echo "<!-- BROWSER: $BROWSER_WIDTH x $BROWSER_HEIGHT     $JS_browser_width x $JS_browser_height -->\n";
+=== DONE ===
+
+--- EXIT: 0 ---

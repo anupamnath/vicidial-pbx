@@ -1,0 +1,10 @@
+echo '=== A. cli= IN AGC TREE ==='
+timeout 40 grep -rn "cli=" /srv/www/htdocs/agc/*.php 2>/dev/null | head -20
+echo '=== B. WEBPHONE DIR ==='
+ls -la /srv/www/htdocs/agc/webphone/ 2>/dev/null | head -15
+timeout 40 grep -rn "cli=\|viciphone\|ViciPhone" /srv/www/htdocs/agc/webphone/ 2>/dev/null | head -20
+echo '=== C. FILES REFERENCING VICIPHONE IN AGC ==='
+timeout 60 grep -rln 'viciphone\|ViciPhone' /srv/www/htdocs/agc/*.php /srv/www/htdocs/agc/webphone/ 2>/dev/null | head -10
+echo '=== D. REALTIME_REPORT CONTEXT ==='
+sed -n '1410,1475p' /srv/www/htdocs/vicidial/realtime_report.php
+echo '=== E. DONE169 ==='

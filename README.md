@@ -83,8 +83,12 @@ crontab        full VICIDIAL crontab template pulled by install.sh
 README.md      this file
 diagnostics/   ViciBox PBX investigation archive: REPORT.md (480 root-cause,
                CloakShield/VOS3000 route, ViciPhone custom outbound CLI
-               feature), sshx.py harness, 71 diag captures, run.vbs remote
-               exec, served-asset captures (vp_served*)
+               feature), sshx.py harness, diag captures through 180, run.vbs
+               remote exec, served-asset captures (vp_served*), and the
+               2026-12-14 outbound-CLI fix: vici_phone_20261214c.js +
+               vp_template_20261214c.php (byte-identical to the server,
+               md5 79b50502b989e702ed50ad0dc679fdd8 / 30508341c346f07ae71391c058ae6a9b)
+               and the patch record vici_phone_cli_fix.diff
 ```
 
 ## Notes & caveats

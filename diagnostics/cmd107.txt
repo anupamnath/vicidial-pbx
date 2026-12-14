@@ -1,0 +1,14 @@
+cd /tmp
+echo '=== STRIP-BRANCH ==='
+sed -n '1000,1065p' /srv/www/htdocs/agc/vicidial.php
+echo '=== EXACT-COUNT ==='
+mysql -ucron -p1234 asterisk -e "SELECT count(*) FROM phones,servers where login='gs103' and pass='Vici103' and phones.active='Y' and phones.server_ip=servers.server_ip and active_agent_login_server='Y';"
+echo '=== PHONE-ROW-RECHECK ==='
+mysql -ucron -p1234 asterisk -e "SELECT login,pass,active,server_ip,extension FROM phones WHERE login='gs103';"
+echo '=== PHP-LIBRARY ==='
+php -v 2>&1 | head -2
+echo '=== USERLOG-1003-LOGIN ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,event,campaign_id,event_date,phone_login,data FROM vicidial_user_log WHERE user='1003' ORDER BY event_id DESC LIMIT 8\G" 2>&1 | head -50
+echo '=== USERLOG-EVENTS-TODAY ==='
+mysql -ucron -p1234 asterisk -e "SELECT user,event,event_date,LEFT(data,60) d FROM vicidial_user_log WHERE event_date > '2026-12-14 00:00:00' ORDER BY event_id DESC LIMIT 20;" 2>&1 | head -30
+echo '=== DONE ==='

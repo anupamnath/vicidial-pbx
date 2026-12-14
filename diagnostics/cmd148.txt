@@ -1,0 +1,15 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+echo '=== LISTS-COLS ==='
+$M -e 'SHOW COLUMNS FROM vicidial_lists;' | awk '{print $1}' | tr '\n' ' '; echo
+echo '=== LIST-998-ROW ==='
+$M -e 'SELECT * FROM vicidial_lists WHERE list_id=998\G' | head -45
+echo '=== HOPPER-COLS ==='
+$M -e 'SHOW COLUMNS FROM vicidial_hopper;' | awk '{print $1}' | tr '\n' ' '; echo
+echo '=== MGR-COLS ==='
+$M -e 'SHOW COLUMNS FROM vicidial_manager;' | awk '{print $1}' | tr '\n' ' '; echo
+echo '=== DIAL-LOG-COUNT ==='
+$M -e 'SELECT count(*) FROM vicidial_user_dial_log;'
+echo '=== USERLOG ==='
+$M -e 'SELECT user_log_id,user,event,campaign_id,event_date,data FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 10;'
+echo '=== DONE ==='

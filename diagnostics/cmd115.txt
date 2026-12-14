@@ -1,0 +1,12 @@
+cd /tmp
+echo '=== HOPPER-ROWS ==='
+mysql -ucron -p1234 asterisk -e "SELECT campaign_id,status,COUNT(*) c FROM vicidial_hopper GROUP BY campaign_id,status;" 2>&1 | head -10
+echo '=== LIST-998 ==='
+mysql -ucron -p1234 asterisk -e "SELECT lead_id,phone_code,list_id,status,entry_date FROM vicidial_list WHERE list_id='998' ORDER BY lead_id DESC LIMIT 10;" 2>&1 | head -15
+echo '=== LIST-998-SETTINGS ==='
+mysql -ucron -p1234 asterisk -e "SELECT list_id,list_name,active,type FROM vicidial_lists WHERE list_id='998';" 2>&1
+echo '=== LIST-998-HOPPER ==='
+mysql -ucron -p1234 asterisk -e "SELECT lead_id,phone_code,status FROM vicidial_hopper WHERE list_id='998' AND campaign_id='9001' LIMIT 10;" 2>&1
+echo '=== CAMPAIGN-SETTINGS-FULL ==='
+mysql -ucron -p1234 asterisk -e "SELECT manual_dial_list_id,manual_dial_override,manual_preview_dial,api_manual_dial,manual_dial_prefix,manual_dial_filter,agent_dial_owner_only,agent_display_dialable_leads,agent_allow_group_alias FROM vicidial_campaigns WHERE campaign_id='9001'\G"
+echo '=== DONE ==='

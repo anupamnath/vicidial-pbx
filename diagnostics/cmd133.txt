@@ -1,0 +1,4 @@
+cd /tmp
+echo '=== PHP-3150-3330 ==='
+sed -n '3150,3330p' /srv/www/htdocs/agc/vicidial.php
+echo '=== DONE ==='

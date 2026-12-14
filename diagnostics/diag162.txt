@@ -1,0 +1,134 @@
+=== ECHO-TEST INVITE CONTEXT ===
+INVITE sip:6tgahso0@106.222.227.209:11939;transport=ws SIP/2.0
+Via: SIP/2.0/WSS 78.17.72.209:8089;rport;branch=z9hG4bKPjb9e1631c-36be-4707-a61e-6c8321117771;alias
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=74bdfe5f-740b-4c38-97be-1e918a2789a5
+To: <sip:6tgahso0@106.222.227.209>
+Contact: <sip:Asterisk@calling:5060;transport=ws>
+Call-ID: dfd26ef3-50bd-4817-bc7d-d3cd3db2e6e9
+CSeq: 16972 INVITE
+Allow: OPTIONS, REGISTER, SUBSCRIBE, NOTIFY, PUBLISH, INVITE, ACK, BYE, CANCEL, UPDATE, PRACK, INFO, MESSAGE, REFER
+Supported: 100rel, timer, replaces, norefersub, histinfo
+Session-Expires: 1800
+Min-SE: 90
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Type: application/sdp
+Content-Length:   592
+v=0
+o=- 603433963 603433963 IN IP4 78.17.72.209
+s=Asterisk
+c=IN IP4 78.17.72.209
+t=0 0
+m=audio 15774 UDP/TLS/RTP/SAVP 0 8 101
+a=connection:new
+a=setup:actpass
+a=fingerprint:SHA-256 F3:56:28:14:A6:F7:3F:EA:25:7A:2B:43:34:19:AB:0D:F0:1F:F7:96:22:46:E4:2C:77:BE:31:BB:9C:E4:9A:C3
+a=ice-ufrag:76f76c1e25b65b281698a7cb7f2022dc
+a=ice-pwd:1a7e5f7a47f9cc8d0579eb2e415115bc
+a=candidate:H4e1148d1 1 UDP 2130706431 78.17.72.209 15774 typ host
+a=rtpmap:0 PCMU/8000
+a=rtpmap:8 PCMA/8000
+a=rtpmap:101 telephone-event/8000
+a=fmtp:101 0-16
+a=ptime:20
+a=maxptime:140
+a=sendrecv
+a=rtcp-mux
+[2026-12-14 16:29:47.600] VERBOSE[6194] res_pjsip_logger.c: <--- Received SIP response (389 bytes) from WSS:106.222.227.209:11939 --->
+SIP/2.0 100 Trying
+Via: SIP/2.0/WSS 78.17.72.209:8089;rport;branch=z9hG4bKPjb9e1631c-36be-4707-a61e-6c8321117771;alias
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=74bdfe5f-740b-4c38-97be-1e918a2789a5
+To: <sip:6tgahso0@106.222.227.209>
+CSeq: 16972 INVITE
+Call-ID: dfd26ef3-50bd-4817-bc7d-d3cd3db2e6e9
+Supported: outbound
+User-Agent: VICIphone 3.0.0
+Content-Length: 0
+[2026-12-14 16:29:47.609] VERBOSE[25617] res_pjsip_logger.c: <--- Received SIP response (455 bytes) from WSS:106.222.227.209:11939 --->
+SIP/2.0 180 Ringing
+Via: SIP/2.0/WSS 78.17.72.209:8089;rport;branch=z9hG4bKPjb9e1631c-36be-4707-a61e-6c8321117771;alias
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=74bdfe5f-740b-4c38-97be-1e918a2789a5
+To: <sip:6tgahso0@106.222.227.209>;tag=pprvh0ci13
+CSeq: 16972 INVITE
+Call-ID: dfd26ef3-50bd-4817-bc7d-d3cd3db2e6e9
+Supported: outbound
+User-Agent: VICIphone 3.0.0
+Contact: <sip:6tgahso0@192.0.2.46;transport=wss>
+Content-Length: 0
+[2026-12-14 16:29:47.610] VERBOSE[15181] res_pjsip_logger.c: <--- Received SIP response (407 bytes) from WSS:106.222.227.209:11939 --->
+SIP/2.0 486 Busy Here
+Via: SIP/2.0/WSS 78.17.72.209:8089;rport;branch=z9hG4bKPjb9e1631c-36be-4707-a61e-6c8321117771;alias
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=74bdfe5f-740b-4c38-97be-1e918a2789a5
+To: <sip:6tgahso0@106.222.227.209>;tag=pprvh0ci13
+CSeq: 16972 INVITE
+Call-ID: dfd26ef3-50bd-4817-bc7d-d3cd3db2e6e9
+Supported: outbound
+User-Agent: VICIphone 3.0.0
+Content-Length: 0
+[2026-12-14 16:29:47.610] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP request (433 bytes) to WSS:106.222.227.209:11939 --->
+ACK sip:6tgahso0@106.222.227.209:11939;transport=ws SIP/2.0
+Via: SIP/2.0/WSS 78.17.72.209:8089;rport;branch=z9hG4bKPjb9e1631c-36be-4707-a61e-6c8321117771;alias
+From: "Anonymous" <sip:anonymous@anonymous.invalid>;tag=74bdfe5f-740b-4c38-97be-1e918a2789a5
+To: <sip:6tgahso0@106.222.227.209>;tag=pprvh0ci13
+Call-ID: dfd26ef3-50bd-4817-bc7d-d3cd3db2e6e9
+CSeq: 16972 ACK
+Max-Forwards: 70
+User-Agent: Asterisk
+Content-Length:  0
+[2026-12-14 16:29:47.611] VERBOSE[26310] dial.c: PJSIP/gs103-0000006c is ringing
+[2026-12-14 16:29:51.393] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:45.122.222.125:45610 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+[2026-12-14 16:29:51.394] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.222.125:45610' (callid: 1) - No matching endpoint found
+[2026-12-14 16:29:51.394] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (355 bytes) to UDP:45.122.222.125:45610 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=45610;received=45.122.222.125;branch=1
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=1
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265791/67e36e14122253cda4184bc7886e930f",opaque="38837dd93b248d6e",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+[2026-12-14 16:29:51.603] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:103.232.120.200:49214 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=d
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+[2026-12-14 16:29:51.604] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.232.120.200:49214' (callid: 1) - No matching endpoint found
+[2026-12-14 16:29:51.604] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (356 bytes) to UDP:103.232.120.200:49214 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=49214;received=103.232.120.200;branch=d
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=d
+CSeq: 1 OPTIONS
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797265791/4df67f48e5a85463a9ef98e576066863",opaque="233b1ad66e631aa5",algorithm=MD5,qop="auth"
+Server: Asterisk
+Content-Length:  0
+[2026-12-14 16:29:51.962] VERBOSE[8630] res_pjsip_logger.c: <--- Received SIP request (147 bytes) from UDP:45.122.223.44:46136 --->
+OPTIONS sip:1@1 SIP/2.0
+Via: SIP/2.0/UDP 1:5060;branch=4
+From: <sip:1@1>;tag=1
+To: <sip:1@1>
+Call-ID: 1
+CSeq: 1 OPTIONS
+Content-Length: 0
+[2026-12-14 16:29:51.963] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.223.44:46136' (callid: 1) - No matching endpoint found
+[2026-12-14 16:29:51.963] VERBOSE[6194] res_pjsip_logger.c: <--- Transmitting SIP response (354 bytes) to UDP:45.122.223.44:46136 --->
+SIP/2.0 401 Unauthorized
+Via: SIP/2.0/UDP 1:5060;rport=46136;received=45.122.223.44;branch=4
+Call-ID: 1
+From: <sip:1@1>;tag=1
+To: <sip:1@1>;tag=4
+=== DONE ===
+
+--- EXIT: 0 ---

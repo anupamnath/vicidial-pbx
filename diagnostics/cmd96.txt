@@ -1,0 +1,10 @@
+cd /tmp
+echo '=== VD_LOGIN-IN-PAGE ==='
+grep -n 'VD_login\|VD_pass' s3.html | head -10
+echo '=== HANDLER ==='
+grep -n 'LogiNCamPaigns' /srv/www/htdocs/agc/vdc_db_query.php | head -5
+echo '=== XHR-TEST-1003 ==='
+curl -sk -b cj -c cj -e 'https://78.17.72.209/agc/vdc_db_query.php' -d 'user=1003&pass=agent1003&ACTION=LogiNCamPaigns&format=html' 'https://78.17.72.209/agc/vdc_db_query.php' -w '\nsize=%{size_download}\n' | head -20
+echo '=== XHR-TEST-GS103 ==='
+curl -sk -b cj -c cj -e 'https://78.17.72.209/agc/vdc_db_query.php' -d 'user=gs103&pass=Vici103!&ACTION=LogiNCamPaigns&format=html' 'https://78.17.72.209/agc/vdc_db_query.php' -w '\nsize=%{size_download}\n' | head -20
+echo '=== DONE ==='

@@ -1,0 +1,22 @@
+=== NUMBER MENTIONS ===
+=== CHANNELS ===
+Channel                                                          Location                         State   Application(Data)             
+0 active channels
+0 active calls
+83 calls processed
+=== LAST CALLEVENTS ===
+2570252:From: <sip:Cloak020@78.17.72.209>;tag=15da49b7-d059-4e97-97f2-1a7e70397603
+2570265:From: <sip:Cloak020@78.17.72.209>;tag=15da49b7-d059-4e97-97f2-1a7e70397603
+2571714:Call-ID: 1860fc56-b48f-4515-9b11-3e603e790902
+2571726:Call-ID: 1860fc56-b48f-4515-9b11-3e603e790902
+2571985:WWW-Authenticate: Digest realm="Asterisk",nonce="1797265060/b8e3dd0bbf191e43ee9a72c6038c7b63",opaque="3760763414f9a4ed",algorithm=MD5,qop="auth"
+2571998:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265060/b8e3dd0bbf191e43ee9a72c6038c7b63", uri="sip:78.17.72.209", response="6819cd9d903009156f9ae87c39e3debd", opaque="3760763414f9a4ed", qop=auth, cnonce="nl7ms80ufjj5", nc=00000001
+2572014:WWW-Authenticate: Digest realm="Asterisk",nonce="1797265060/b8e3dd0bbf191e43ee9a72c6038c7b63",opaque="160ee6072f9fd10f",algorithm=MD5,qop="auth"
+2572192:Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797265060/b8e3dd0bbf191e43ee9a72c6038c7b63", uri="sip:78.17.72.209", response="6819cd9d903009156f9ae87c39e3debd", opaque="3760763414f9a4ed", qop=auth, cnonce="nl7ms80ufjj5", nc=00000001
+2572580:[2026-12-14 16:19:03.603] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '45.122.221.87:44423' (callid: 1) - No matching endpoint found
+2573097:WWW-Authenticate: Digest realm="Asterisk",nonce="1797265192/0860d76befe351576d09603e0cfd963b",opaque="18fa8b517ac3a443",algorithm=MD5,qop="auth"
+2573965:WWW-Authenticate: Digest realm="Asterisk",nonce="1797265275/99906e1f71eadc0252440320ad79129b",opaque="1006642567d44603",algorithm=MD5,qop="auth"
+2575642:WWW-Authenticate: Digest realm="Asterisk",nonce="1797265466/fe0befc80290603af125ea752fde2d36",opaque="49fc88555bf41b2a",algorithm=MD5,qop="auth"
+=== DONE ===
+
+--- EXIT: 0 ---

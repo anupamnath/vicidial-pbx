@@ -1,0 +1,10 @@
+cd /tmp
+echo '=== PHP-5460-5510 ==='
+sed -n '5460,5510p' /srv/www/htdocs/agc/vicidial.php
+echo '=== PHP-3840-3900 ==='
+sed -n '3840,3900p' /srv/www/htdocs/agc/vicidial.php
+echo '=== NO-HOPPER-SETTINGS ==='
+mysql -ucron -p1234 asterisk -e "SELECT no_hopper_leads_logins,no_hopper_dialing,manual_dial_override,manual_preview_dial FROM vicidial_campaigns WHERE campaign_id='9001'\G"
+echo '=== MANUAL-DIAL-JS-HANDLER ==='
+grep -n 'function send_manual_dial\|MDDiaLOverridEform\|manual_dial_override_field==' /srv/www/htdocs/agc/vicidial.php | head -15
+echo '=== DONE ==='

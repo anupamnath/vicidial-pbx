@@ -1,0 +1,124 @@
+=== CONTACTS ===
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       129.236
+=== TRANSPORTS ===
+
+Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress....................>
+==========================================================================================
+
+Transport:  transport-udp             udp      0     96  0.0.0.0:5060
+Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+Objects found: 2
+
+=== ENDPOINT gs103 ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ @pjsip_wizard                      : gs103
+ accept_multiple_sdp_answers        : false
+ accountcode                        : gs103
+ acl                                : 
+=== WIZARD CONF gs103 SECTION ===
+[gs103]
+type=wizard
+accepts_auth=yes
+accepts_registrations=yes
+inbound_auth/username=gs103
+inbound_auth/password=Vici103
+endpoint/callerid="Client Agent 03" <>
+endpoint/mailboxes=103
+endpoint/accountcode=gs103
+endpoint/disallow=all
+endpoint/allow=ulaw
+endpoint/allow=alaw
+inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+
+endpoint/context = default
+endpoint/dtmf_mode = rfc4733
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = no
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+endpoint/tos_audio = ef
+=== OTHER CONF FILES WITH Vici10 ===
+/etc/asterisk/BUILDvoicemail-vicidial.conf:61:103 => Vici103!,Client Agent 03,,,|delete=no|tz=eastern|
+/etc/asterisk/BUILDvoicemail-vicidial.conf:62:104 => Vici104!,Client Agent 04,,,|delete=no|tz=eastern|
+/etc/asterisk/voicemail.conf:61:103 => Vici103!,Client Agent 03,,,|delete=no|tz=eastern|
+/etc/asterisk/voicemail.conf:62:104 => Vici104!,Client Agent 04,,,|delete=no|tz=eastern|
+=== DB passwords now ===
+login	pass	conf_secret
+gs102	test	q1rZl3LMO0JshIr
+gs103	Vici103	Vici103
+gs104	Vici104	Vici104
+gs105	Vici105	Vici105
+gs106	Vici106	Vici106
+gs107	Vici107	Vici107
+gs108	Vici108	Vici108
+gs109	Vici109	Vici109
+=== RECENT REGISTER/AUTH LOG ===
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264517/b52463d2174f1d2008b887c1fcddee58",opaque="5579babd23eb84b8",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264521/3aac593799e69e6260efdb2c75c6d38f",opaque="7c82c8ac6f941568",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264527/7d3e5961ca2e36de2809594fa77a3014",opaque="00040fff15110c41",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264529/3871ff243c4efdf3be657123f08c31fd",opaque="20d25e467b31bcee",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264531/fa19f9cfe9ea0a7af5b892f8bd1adb48",opaque="61446a2b60b782da",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264531/c33c3aa89fe7ca90288d0d9eef405ca1",opaque="68f41a6120b22cd8",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264538/cdefbb8a30b3391d0c93399f239f3571",opaque="3bf8c80b371c05c6",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264543/34a63ec78eb2116b55813a763d9110b5",opaque="2b483a7c163bf823",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264543/389c1609c88c47307946ada53c9bdac2",opaque="61a69b406e03f7db",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264548/418a791a35d9c913f7e07245e8b8f386",opaque="308e37ce6d606777",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264550/04bf3f0548096f0fa61c3875e1fc5ea2",opaque="36765392297a49f1",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264553/75982c5717f60cee49db49f34db8b2aa",opaque="3e14f15a1239337b",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264553/bfd04a7a5183257960b96b33e16de1ba",opaque="7e4089553749532f",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264559/dbe4e74c6caf1d4ba47ee364220689aa",opaque="24ba9f0617a4f3ab",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264566/ef4a548c093161dc26c4b05e3a6dc7f2",opaque="1dfeb7f3404676bd",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264567/68c0743a3e2d02a01c5f76e1111ca730",opaque="0c4afef53dec49ea",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264567/a543818fa7dbfcc33b7b4522795f920b",opaque="4d058e521648c20b",algorithm=MD5,qop="auth"
+SIP/2.0 401 Unauthorized
+WWW-Authenticate: Digest realm="Asterisk",nonce="1797264574/016159c9c42390e393dfb0957da16d13",opaque="2f69ba70439eb545",algorithm=MD5,qop="auth"
+=== DONE ===
+
+--- EXIT: 0 ---

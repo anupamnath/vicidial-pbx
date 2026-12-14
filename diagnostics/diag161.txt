@@ -1,0 +1,39 @@
+=== ENDPOINT GS103 ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  gs103                                                Not in use    0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+      Contact:  gs103/sip:6tgahso0@106.222.227.209:11939;t 855c154440 NonQual         nan
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ @pjsip_wizard                      : gs103
+ accept_multiple_sdp_answers        : false
+ accountcode                        : gs103
+=== ECHO TEST v2 (should ring the phone) ===
+=== CHANNELS AFTER 8s ===
+Channel                                                          Location                         State   Application(Data)             
+0 active channels
+0 active calls
+83 calls processed
+=== LAST INVITE LINES ===
+2561449:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2563220:INVITE sip:guevsl0v@106.222.227.209:16858;transport=ws SIP/2.0
+2578211:INVITE sip:6tgahso0@106.222.227.209:11939;transport=ws SIP/2.0
+=== DONE ===
+
+--- EXIT: 0 ---

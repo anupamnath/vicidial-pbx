@@ -1,0 +1,85 @@
+=== CONTEXTS-IN-EXT-VICIDIAL ===
+11:[2FA_say_auth_code]
+39:[default---agent]
+63:[defaultlog]
+86:[vicidial-auto-external]
+187:[vicidial-auto-internal]
+254:[vicidial-auto-phones]
+268:[vicidial-auto]
+275:[vici_monitor_menu_exec]
+286:[vici_monitor_whisper]
+=== ROUTE-BLOCK ===
+; Enhanced Agent Monitoring Whisper to agent channel GoTo
+exten => _473782219600XXX,1,GoTo(vici_monitor_whisper,${EXTEN},1)
+
+; Inbound Answer Config DISABLED
+; Unanswered inbound VICIDIAL transfer calls
+exten => _98009.,1,Dial(${TRUNKloop}/9${EXTEN},,to)
+exten => _98009.,n,Hangup()
+exten => _998009.,1,AGI(agi-VDAD_ALL_inbound.agi,CLOSER-----LB-----CL_TESTCAMP-----7275551212-----Closer-----park----------999-----1)
+exten => _998009.,n,Hangup()
+; Unanswered DID forwarded calls
+exten => _99809*.,1,AGI(agi-VDAD_ALL_inbound.agi)
+exten => _99809*.,n,Hangup()
+; VICIDIAL Carrier: CLOAK020 - CloakShield Route 020
+; Outbound prefix 020 routed to gateway 69.197.176.87
+; ViciPhone CLI outbound (AGC custom): dial 11-digit CLI + * + 020X
+exten => _XXXXXXXXXXX*020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+same => n,NoOp(VP-CLI: caller=${CALLERID(num)} target=${EXTEN})
+same => n,Set(CALLERID(name)=)
+same => n,Set(CALLERID(num)=${EXTEN:0:11})
+same => n,Dial(PJSIP/${EXTEN:12}@Cloak020,60,To)
+same => n,Hangup()
+
+exten => _020X.,1,AGI(agi://127.0.0.1:4577/call_log)
+exten => _020X.,n,ExecIf($[${LEN(${CALLERID(num)})} < 10]?Set(CALLERID(num)=19094040795))
+exten => _020X.,n,Dial(PJSIP/${EXTEN}@Cloak020,60,To)
+exten => _020X.,n,Hangup()
+
+[vicidial-auto-internal]
+exten => h,1,AGI(agi://127.0.0.1:4577/call_log--HVcauses--PRI-----NODEBUG-----${HANGUPCAUSE}-----${DIALSTATUS}-----${DIALEDTIME}-----${ANSWEREDTIME}-----${HANGUPCAUSE(${HANGUPCAUSE_KEYS()},tech)}))
+; Voicemail Extensions:
+exten => _85026666666666.,1,Wait(1)
+exten => _85026666666666.,n,Voicemail(${EXTEN:14},u)
+exten => _85026666666666.,n,Hangup()
+exten => _85026666666667.,1,Wait(1)
+exten => _85026666666667.,n,Voicemail(${EXTEN:14},su)
+exten => _85026666666667.,n,Hangup()
+exten => 8500,1,VoicemailMain
+exten => 8500,2,Goto(s,6)
+exten => 8500,3,Hangup()
+exten => 8501,1,VoicemailMain(s${CALLERID(num)})
+exten => 8501,2,Hangup()
+=== WHICH-CONTEXT-HAS-020 ===
+452:  '_020X.' =>       1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:182]
+514:  '_XXXXXXXXXXX*020X.' => 1. AGI(agi://127.0.0.1:4577/call_log)         [extensions-vicidial.conf:175]
+=== DEFAULT-CONTEXT ===
+/etc/asterisk/extensions.conf:50:[default]
+/etc/asterisk/extensions.conf-51-include => vicidial-auto
+/etc/asterisk/extensions.conf-52-
+/etc/asterisk/extensions.conf-53-; Local agent alert extensions
+/etc/asterisk/extensions.conf-54-exten => _8600XXX*.,1,AGI(agi-VDADfixCXFER.agi)
+/etc/asterisk/extensions.conf-55-exten => _8600XXX*.,n,Hangup()
+/etc/asterisk/extensions.conf-56-exten => _78600XXX*.,1,AGI(agi-VDADfixCXFER.agi)
+/etc/asterisk/extensions.conf-57-exten => _78600XXX*.,n,Hangup()
+/etc/asterisk/extensions.conf-58-
+/etc/asterisk/extensions.conf-59-; Local blind monitoring
+/etc/asterisk/extensions.conf-60-exten => _08600XXX,1,Dial(${TRUNKblind}/6${EXTEN:1},55,To)
+/etc/asterisk/extensions.conf-61-exten => _08600XXX,n,Hangup()
+/etc/asterisk/extensions.conf-62-
+/etc/asterisk/extensions.conf-63-
+/etc/asterisk/extensions.conf-64-; playback of recorded prompts
+/etc/asterisk/extensions.conf-65-exten => _851XXXXX,1,Answer()
+/etc/asterisk/extensions.conf-66-exten => _851XXXXX,n,Playback(${EXTEN})
+/etc/asterisk/extensions.conf-67-exten => _851XXXXX,n,Hangup()
+/etc/asterisk/extensions.conf-68-
+/etc/asterisk/extensions.conf-69-; this is used for playing a message to an answering machine forwarded from AMD in VICIDIAL
+/etc/asterisk/extensions.conf-70-exten => _6851XXXXX,1,Answer()
+/etc/asterisk/extensions.conf-71-exten => _6851XXXXX,n,WaitForSilence(2000,1,90)
+/etc/asterisk/extensions.conf-72-exten => _6851XXXXX,n,Playback(sip-silence)
+/etc/asterisk/extensions.conf-73-exten => _6851XXXXX,n,Playback(${EXTEN:1})
+/etc/asterisk/extensions.conf-74-exten => _6851XXXXX,n,Hangup()
+/etc/asterisk/extensions.conf-75-exten => _7851XXXXX,1,WaitForSilence(2000,2) ; AMD got machine.  leave message after recording
+=== DONE ===
+
+--- EXIT: 0 ---

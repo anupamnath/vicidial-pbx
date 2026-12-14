@@ -1,0 +1,31 @@
+=== MANAGER-SEND-PHP ===
+-rwxr-xr-x 1 root root 172259 Nov 25 15:55 /srv/www/htdocs/agc/manager_send.php
+0
+=== KEEPALIVE-CONF ===
+=== DAEMON-PROCS ===
+root      1954  0.0  0.0   9116  2688 ?        Ss   Dec08   1:16 /usr/bin/SCREEN -d -m -S ASTVDadFILL /usr/share/astguiclient/AST_VDauto_dial_FILL.pl --debug
+root      1955  0.1  0.3  21756 15360 pts/7    Ss+  Dec08  10:57 /usr/bin/perl /usr/share/astguiclient/AST_VDauto_dial_FILL.pl --debug
+root      8757  0.0  0.0   9116  2688 ?        Ss   Dec13   0:00 /usr/bin/SCREEN -d -m -S ASTupdate /usr/share/astguiclient/AST_update_AMI2.pl
+root      8758  0.9  0.5  28704 22016 pts/0    Ss+  Dec13  21:39 /usr/bin/perl /usr/share/astguiclient/AST_update_AMI2.pl
+root      8766  0.0  0.0   9116  2688 ?        Ss   Dec13   0:35 /usr/bin/SCREEN -d -m -S ASTVDauto /usr/share/astguiclient/AST_VDauto_dial.pl
+root      8767  0.3  0.6  33700 27008 pts/5    Ss+  Dec13   8:33 /usr/bin/perl /usr/share/astguiclient/AST_VDauto_dial.pl
+root     12463  0.0  0.0   9116  2688 ?        Ss   00:01   0:20 /usr/bin/SCREEN -d -m -S ASTVDadapt /usr/share/astguiclient/AST_VDadapt.pl --debug
+root     12464  0.3  0.5  27284 20864 pts/10   Ss+  00:01   3:29 /usr/bin/perl /usr/share/astguiclient/AST_VDadapt.pl --debug
+root     13845  0.0  0.0   9116  2688 ?        Ss   00:14   0:10 /usr/bin/SCREEN -d -m -S ASTVDremote /usr/share/astguiclient/AST_VDremote_agents.pl --debug
+root     13846  0.1  0.3  22144 15744 pts/9    Ss+  00:14   1:30 /usr/bin/perl /usr/share/astguiclient/AST_VDremote_agents.pl --debug
+=== ASTGUICLIENT-DIRS ===
+AST_VDadapt.pl
+AST_VDauto_dial.pl
+AST_VDauto_dial_FILL.pl
+AST_manager_listen.pl
+AST_manager_listenBUFFER.pl
+AST_manager_listen_AMI2.pl
+AST_update.pl
+AST_update_AMI2.pl
+=== VICIDIAL-LOG-TESTCALL ===
+=== MGR-NOW ===
+COUNT(*)
+0
+=== DONE ===
+
+--- EXIT: 0 ---

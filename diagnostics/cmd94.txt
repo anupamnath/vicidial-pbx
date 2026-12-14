@@ -1,0 +1,23 @@
+cd /tmp && rm -f cj s3.html s4.html
+echo '=== STEP3-POST-PHONELOGIN ==='
+curl -sk -b cj -c cj -e 'https://78.17.72.209/agc/vicidial.php' -d 'phone_login=gs103&phone_pass=Vici103!&DB=0&login_sub=SUBMIT' 'https://78.17.72.209/agc/vicidial.php' -o s3.html -w 'size=%{size_download} code=%{http_code}\n'
+grep -oE '<title>[^<]*' s3.html | head -3
+echo '--- selects ---'
+grep -oE '<select[^>]*>' s3.html | head -8
+echo '--- options ---'
+grep -oE '<option[^>]*>[^<]*' s3.html | head -15
+echo '--- hidden inputs ---'
+grep -oE '<input type="hidden"[^>]*>' s3.html | head -25
+echo '--- error strings ---'
+grep -oiE '(error|invalid|denied|not allowed|failed)[^<]{0,80}' s3.html | head -10
+echo '=== STEP4-POST-CAMPAIGN (adaptive) ==='
+SEL=$(grep -oE '<select[^>]*name="[a-zA-Z_0-9]+"' s3.html | head -1 | grep -oE 'name="[a-zA-Z_0-9]+"' | cut -d'"' -f2)
+VAL=$(grep -oE '<option[^>]*value="[^"]*"' s3.html | head -1 | grep -oE 'value="[^"]*"' | cut -d'"' -f2)
+echo "select_field=$SEL option_value=$VAL"
+if [ -n "$SEL" ]; then
+  curl -sk -b cj -c cj -e 'https://78.17.72.209/agc/vicidial.php' -d "$SEL=$VAL" 'https://78.17.72.209/agc/vicidial.php' -o s4.html -w 'size=%{size_download} code=%{http_code}\n'
+  grep -oE '<title>[^<]*' s4.html | head -3
+  grep -oE 'Dial Manually|dialnumber|SendManualDial|manager_send' s4.html | sort | uniq -c | head -10
+  grep -oiE '(error|invalid|denied|not allowed|failed)[^<]{0,80}' s4.html | head -10
+fi
+echo '=== DONE ==='

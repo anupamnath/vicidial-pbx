@@ -1,0 +1,79 @@
+=== A. cli= IN AGC TREE ===
+=== B. WEBPHONE DIR ===
+total 80
+drwxr-xr-x 2 root root  4096 Nov 25 15:55 .
+drwxrwxrwx 8 root root  4096 Nov 25 17:53 ..
+-rwxr-xr-x 1 root root 53898 Nov 25 15:55 loader.gif
+-rwxr-xr-x 1 root root  9387 Nov 25 15:55 zoiperweb.php
+-rwxr-xr-x 1 root root  2874 Nov 25 15:55 zoiperweb_redirect.php
+=== C. FILES REFERENCING VICIPHONE IN AGC ===
+=== D. REALTIME_REPORT CONTEXT ===
+					if ($line != '')
+						{
+						$webphone_settings_scrubbed = $webphone_settings_scrubbed . $line . '\n';
+						}
+					}
+				}
+			}
+		#	echo "<!-- debug: $webphone_dialpad|$webphone_dialpad_override|$monitor_phone|$extension -->";
+			if ( ($webphone_dialpad_override != 'DISABLED') and (strlen($webphone_dialpad_override) > 0) )
+				{$webphone_dialpad = $webphone_dialpad_override;}
+			$webphone_options='INITIAL_LOAD';
+			if ($webphone_dialpad == 'Y') {$webphone_options .= "--DIALPAD_Y";}
+			if ($webphone_dialpad == 'N') {$webphone_options .= "--DIALPAD_N";}
+			if ($webphone_dialpad == 'TOGGLE') {$webphone_options .= "--DIALPAD_TOGGLE";}
+			if ($webphone_dialpad == 'TOGGLE_OFF') {$webphone_options .= "--DIALPAD_OFF_TOGGLE";}
+			if ($webphone_auto_answer == 'Y') {$webphone_options .= "--AUTOANSWER_Y";}
+			if ($webphone_auto_answer == 'N') {$webphone_options .= "--AUTOANSWER_N";}
+			if (strlen($webphone_settings_scrubbed) > 0) {$webphone_options .= "--SETTINGS$webphone_settings_scrubbed";}
+			if (strlen($web_socket_url) > 5) {$webphone_options .= "--WEBSOCKETURL$web_socket_url";}
+			if ($DB > 0) {echo "<!-- debug: SOCKET:$web_socket_url|VERSION:$asterisk_version| -->";}
+
+			$session_name='RTS01234561234567890';
+
+			### base64 encode variables
+			$b64_phone_login =		base64_encode($extension);
+			$b64_phone_pass =		base64_encode($conf_secret);
+			$b64_session_name =		base64_encode($session_name);
+			$b64_server_ip =		base64_encode($webphone_server_ip);
+			$b64_callerid =			base64_encode($outbound_cid);
+			$b64_protocol =			base64_encode($protocol);
+			$b64_codecs =			base64_encode($codecs_list);
+			$b64_options =			base64_encode($webphone_options);
+			$b64_system_key =		base64_encode($system_key);
+
+			$WebPhonEurl = "$webphone_url?phone_login=$b64_phone_login&phone_login=$b64_phone_login&phone_pass=$b64_phone_pass&server_ip=$b64_server_ip&callerid=$b64_callerid&protocol=$b64_protocol&codecs=$b64_codecs&options=$b64_options&system_key=$b64_system_key";
+			$webphone_content = "<iframe src=\"$WebPhonEurl\" style=\"width:" . $webphone_width . ";height:" . $webphone_height . ";background-color:transparent;z-index:17;\" scrolling=\"auto\" frameborder=\"0\" allowtransparency=\"true\" id=\"webphone\" name=\"webphone\" width=\"" . $webphone_width . "\" height=\"" . $webphone_height . "\" allow=\"microphone *; speakers *;\"> </iframe>";
+			}
+		}
+	}
+##### END code for embedded webphone for monitoring #####
+
+
+
+?>
+
+<HTML>
+<HEAD>
+
+<script language="Javascript">
+
+window.onload = startup;
+
+// functions to detect the XY position on the page of the mouse
+function startup() 
+	{
+	hideDiv('webphone_content');
+	document.getElementById('campaign_select_list').innerHTML = select_list;
+	hideDiv('campaign_select_list');
+
+	hide_ingroup_info();
+	if (window.Event) 
+		{
+		document.captureEvents(Event.MOUSEMOVE);
+		}
+	document.onmousemove = getCursorXY;
+	realtime_refresh_display();
+=== E. DONE169 ===
+
+--- EXIT: 0 ---

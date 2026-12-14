@@ -1,0 +1,188 @@
+=== PHP-2280-2350 ===
+						$rslt=mysql_to_mysqli($stmt, $link);
+						$affected_rows = mysqli_affected_rows($link);
+						$url_id = mysqli_insert_id($link);
+
+						$URLstart_sec = date("U");
+
+						### grab the call_start_url ###
+					#	if ($DB > 0) {echo "$sms_url<BR>\n";}
+						$SCUfile = file("$sms_url");
+						if ( !($SCUfile) )
+							{
+							$error_array = error_get_last();
+							$error_type = $error_array["type"];
+							$error_message = $error_array["message"];
+							$error_line = $error_array["line"];
+							$error_file = $error_array["file"];
+							}
+
+						if ($DB > 0) {echo "$SCUfile[0]<BR>\n";}
+
+						### update url log entry
+						$URLend_sec = date("U");
+						$URLdiff_sec = ($URLend_sec - $URLstart_sec);
+						if ($SCUfile)
+							{
+							$SCUfile_contents = implode("", $SCUfile);
+							$SCUfile_contents = preg_replace('/;/','',$SCUfile_contents);
+							$SCUfile_contents = addslashes($SCUfile_contents);
+							}
+						else
+							{
+							$SCUfile_contents = "PHP ERROR: Type=$error_type - Message=$error_message - Line=$error_line - File=$error_file";
+							}
+						$stmt = "UPDATE vicidial_url_log SET response_sec='$URLdiff_sec',url_response='$SCUfile_contents' where url_log_id='$url_id';";
+						if ($DB) {echo "$stmt\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+						$affected_rows = mysqli_affected_rows($link);
+
+						$stmt = "INSERT INTO vicidial_agent_function_log set agent_log_id='0',user='$VD_login',function='2FA_send',event_time=NOW(),campaign_id='-ADMIN-',user_group='$LOGuser_group',lead_id='0',uniqueid='SUCCESS',caller_code='$ip',stage='$stage',comments='SMS: $LOGmobile_number';";
+						if ($DB) {echo "|$stmt|\n";}
+						$rslt=mysql_to_mysqli($stmt, $link);
+
+						echo "<br><FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=3>"._QXZ("Your authorization code has been sent by %1s to",0,'',$stage).": $OBSCUREmobile_number<br></FONT>\n";
+						}
+
+					echo "<title>"._QXZ("Agent web client: 2FA Auth")."</title>\n";
+					echo "</head>\n";
+					echo "<script language=\"JavaScript\">\n";
+					echo "var method_selected=0;\n";
+					echo "\n";
+					echo "function code_2FA(temp_method)\n";
+					echo "	{\n";
+					echo "	if (method_selected < 1)\n";
+					echo "		{\n";
+					echo "	    document.userform.stage.value = 'SUBMIT';\n";
+					echo "	    document.userform.rank.value = document.userform.authorization_code.value;\n";
+					echo "	    document.userform.submit();\n";
+					echo "		method_selected++;\n";
+					echo "		}\n";
+					echo "	}\n";
+					echo "function back_2FA()\n";
+					echo "	{\n";
+					echo "	if (method_selected < 1)\n";
+					echo "		{\n";
+					echo "	    document.userform.stage.value = '';\n";
+					echo "	    document.userform.auth_entry.value = '0';\n";
+					echo "	    document.userform.submit();\n";
+					echo "		method_selected++;\n";
+					echo "		}\n";
+					echo "	}\n";
+					echo "</script>\n";
+=== PHP-2360-2440 ===
+					echo "<input type=hidden name=auth_entry value='2'>\n";
+					echo "<input type=hidden name=rank value=''>\n";
+					echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+					echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+				#	echo "<input type=\"hidden\" name=\"relogin\" value=\"YES\" />\n";
+					echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+					echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+					echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+					echo "<input type=\"hidden\" name=\"VD_pass\" value=\"$VD_pass\" />\n";
+					echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+					echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+					echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+					echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+					echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+					echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+				#	echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"READONLY_PHONE\" />\n";
+					echo "<center><TABLE width=$section_width cellspacing=3>\n";
+
+					echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("Please enter the Auth Code that you have received by %1s into the field below, and click the SUBMIT button",0,'',$stage).". <a href=\"#\" onclick=\"back_2FA();\"><font color='black'>"._QXZ("To resend your auth code, click here to go back")."</font></a>.<br> &nbsp; </td></tr>\n";
+
+					echo "<tr bgcolor=#$SSstd_row4_background><td align=right>"._QXZ("Authorization Code").": </td><td align=left style=\"display:table-cell; vertical-align:middle;\" NOWRAP><input type=text id=authorization_code name=authorization_code size=11 maxlength=10></td></tr>\n";
+
+
+					echo "<tr bgcolor=#$SSstd_row4_background><td align=center colspan=2><button style='background-color:#$SSbutton_color' onclick=\"code_2FA();\">"._QXZ("SUBMIT")."</button></td></tr>\n";
+					echo "</TABLE></center></form>\n";
+					exit;
+					}
+				##### END send out AUTH CODE and show auth-code entry page #####
+
+				##### BEGIN choose how to send out AUTH CODE page #####
+				else
+					{
+					if ($show_form > 0)
+						{
+						echo "<title>"._QXZ("Agent web client: 2FA Auth")."</title>\n";
+						echo "</head>\n";
+						echo "<script language=\"JavaScript\">\n";
+						echo "var method_selected=0;\n";
+						echo "\n";
+						echo "function send_2FA(temp_method)\n";
+						echo "	{\n";
+						echo "	if (method_selected < 1)\n";
+						echo "		{\n";
+						echo "	    document.userform.stage.value = temp_method;\n";
+						echo "	    document.userform.submit();\n";
+						echo "		method_selected++;\n";
+						echo "		}\n";
+						echo "	}\n";
+						echo "</script>\n";
+
+						echo "<center>\n";
+						echo "<TABLE WIDTH=800><TR><TD>\n";
+						echo "<FONT FACE=\"ARIAL,HELVETICA\" COLOR=BLACK SIZE=2>";
+
+						echo "<br><form action=$PHP_SELF method=POST name=userform id=userform>\n";
+						echo "<input type=hidden name=ADD value=99999701>\n";
+						echo "<input type=hidden name=DB value=\"$DB\">\n";
+						echo "<input type=hidden name=stage value=\"\">\n";
+						echo "<input type=hidden name=auth_entry value='1'>\n";
+						echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+						echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+					#	echo "<input type=\"hidden\" name=\"relogin\" value=\"YES\" />\n";
+						echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+						echo "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_pass\" value=\"$VD_pass\" />\n";
+						echo "<input type=\"hidden\" name=\"VD_campaign\" value=\"$VD_campaign\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+						echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+					#	echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"READONLY_PHONE\" />\n";
+						echo "<center><TABLE width=$section_width cellspacing=3>\n";
+
+						echo "<tr bgcolor=#$SSstd_row4_background><td align=left colspan=2>"._QXZ("Your account has Two-Factor-Authorization enabled on it. In order to log in, you will need to verify your identity by submitting a temporary authorization code. Click on the icon below for the delivery method you would like to use to receive your authorization code").":</td></tr>\n";
+
+						echo "<tr bgcolor=#$SSstd_row4_background><td align=center><br>\n";
+
+						echo "<TABLE BORDER=0 CELLPADDING=5 CELLSPACING=5 WIDTH=400>\n";
+						$displayed_2FA=0;
+=== LOGIN-DISPLAY-MESSAGE-FIND ===
+1831:	$VDloginDISPLAY=0;
+1835:		$VDloginDISPLAY=1;
+2840:					$VDloginDISPLAY=1;
+2841:                    $VDdisplayMESSAGE = _QXZ("YOU MUST LOG IN TO THE TIMECLOCK FIRST")."<br />";
+2852:					$VDloginDISPLAY=1;
+2853:                    $VDdisplayMESSAGE = _QXZ("ERROR: There are no Shifts enabled for your user group")."<br />";
+2905:						$VDloginDISPLAY=1;
+2906:                        $VDdisplayMESSAGE = _QXZ("ERROR: You are not allowed to log in outside of your shift")."<br />";
+2909:				if ( ($shift_ok < 1) and ($VU_shift_override_flag < 1) and ($VDloginDISPLAY > 0) )
+2911:                    $VDdisplayMESSAGE.= "<br /><br />"._QXZ("MANAGER OVERRIDE:")."<br />\n";
+2912:                    $VDdisplayMESSAGE.= "<form action=\"$PHP_SELF\" method=\"post\">\n";
+2913:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"MGR_override\" value=\"1\" />\n";
+2914:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"relogin\" value=\"YES\" />\n";
+2915:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+2916:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\" />\n";
+2917:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"phone_pass\" value=\"$phone_pass\" />\n";
+2918:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"VD_login\" value=\"$VD_login\" />\n";
+2919:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"VD_pass\" value=\"$VD_pass\" />\n";
+2920:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+2921:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+2922:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+2923:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+2924:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+2925:                    $VDdisplayMESSAGE.= "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+2926:                    $VDdisplayMESSAGE.= "Manager Login: <input type=\"text\" name=\"MGR_login$loginDATE\" size=\"10\" maxlength=\"20\" /><br />\n";
+2927:                    $VDdisplayMESSAGE.= "Manager Password: <input type=\"password\" name=\"MGR_pass$loginDATE\" size=\"10\" maxlength=\"100\" /><br />\n";
+2928:                    $VDdisplayMESSAGE.= "<input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("SUBMIT")."\" /></form>\n";
+4327:				$VDloginDISPLAY=1;
+4328:                $VDdisplayMESSAGE = _QXZ("Campaign not active, please try again")."<br />";
+4338:			$VDloginDISPLAY=1;
+=== DONE ===
+
+--- EXIT: 0 ---

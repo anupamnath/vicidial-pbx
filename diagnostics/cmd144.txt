@@ -1,0 +1,37 @@
+cd /tmp
+M="mysql -ucron -p1234 asterisk"
+S1="http://127.0.0.1/agc/vicidial.php"
+echo '=== USER-LOG-COLUMNS ==='
+$M -e "SHOW COLUMNS FROM vicidial_user_log;" | head -30
+echo '=== USERLOG-RECENT ==='
+$M -e "SELECT user_log_id,user,event,campaign_id,event_date,data,phone_login,extension FROM vicidial_user_log ORDER BY user_log_id DESC LIMIT 15;"
+echo '=== FRESH-LOGIN: phone stage ==='
+rm -f cjd d1.html hdr1.txt
+curl -s -k -c cjd -D hdr1.txt -o d1.html -w "http=%{http_code}\n" -X POST "$S1" \
+ --data-urlencode "phone_login=gs103" --data-urlencode "phone_pass=Vici103" \
+ --data-urlencode "VD_login=1003" --data-urlencode "VD_pass=agent1003" --data-urlencode "VD_campaign=9001" \
+ --data-urlencode "logtype=phone_login" --data-urlencode "skipWelcome=Agent"
+grep -i '^location\|^set-cookie' hdr1.txt
+echo "-- d1 size: $(wc -c < d1.html)"; grep -o '<title>[^<]*</title>' d1.html | head -2
+grep -n 'phone_login\|VD_login\|VD_pass\|VD_campaign\|logtype\|LOGINvarONE\|VDphone' d1.html | grep -i 'input\|select' | head -20
+echo '=== FOLLOW location ==='
+LOC=$(grep -i '^location' hdr1.txt | head -1 | tr -d '\r' | cut -d' ' -f2-)
+case "$LOC" in http*) U="$LOC";; *) U="http://127.0.0.1${LOC}";; esac
+curl -s -k -c cjd -b cjd -o d2.html "$U"
+echo "-- d2 size: $(wc -c < d2.html)"; grep -o '<title>[^<]*</title>' d2.html | head -2
+echo '=== POST agent stage from d2 form fields ==='
+curl -s -k -c cjd -b cjd -D hdr2.txt -o d3.html -w "http=%{http_code}\n" -X POST "$U" \
+ --data-urlencode "VD_login=1003" --data-urlencode "VD_pass=agent1003" --data-urlencode "VD_campaign=9001" \
+ --data-urlencode "logtype=agent" --data-urlencode "logcode=agent_login" --data-urlencode "user_country_code=US" \
+ --data-urlencode "skipWelcome=Agent" --data-urlencode "phpManualDialNumber=" \
+ --data-urlencode "phone_login=gs103" --data-urlencode "phone_pass=Vici103" \
+ --data-urlencode "DB=0"
+grep -i '^location\|^set-cookie' hdr2.txt
+echo "-- d3 size: $(wc -c < d3.html)"; grep -o '<title>[^<]*</title>' d3.html | head -2
+for K in 'SendManualDial' 'NeWManuaLDiaLBox' 'MANUAL-DIAL' 'leads left to call in hopper' 'Sorry' 'Login Error' 'phone login and password' 'Logout' 'In use'; do
+  printf '%s => %s\n' "$K" "$(grep -ci "$K" d3.html)"
+done
+grep -n 'Sorry\|phone login and password\|Login Error' d3.html | head -5
+echo '=== LIVE-AGENTS ==='
+$M -e "SELECT user,campaign_id,status,conf_exten,server_ip,extension FROM vicidial_live_agents;"
+echo '=== DONE ==='
