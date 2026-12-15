@@ -220,6 +220,19 @@
  - GOTCHA 2: VICIPHONE_SETTINGS has dialRegExten:1 -> after registering, the
    phone auto-dials its own SESSION conf exten (standard Vicidial webphone
    audio-bridge behaviour). Set dialRegExten:0 in the container to disable.
+ ------------------------------------------------------------------------------
+ diag203-206 (2026-12-15 11:20 UTC): "still stuck after the fix" - the fix WAS
+ live; the browser never re-ran the login flow. The vicidial.php tab was opened
+ 09:35:32 (pre-fix, 151 KB POST) and never reloaded - only conf_exten_check.php
+ pollers followed. $webphone_content is built SERVER-SIDE at login only, so a
+ stale tab has no panel. The user's 11:18 fetches were the PARAMETER-LESS
+ bookmark tab (no referrer, no query). The 11:18:31 gs104 originate came from
+ manager_send.php (open-page status action), NOT a login.
+ USER FIX: LOG OUT + LOG IN AGAIN (or hard-reload vicidial.php) so the login
+ flow rebuilds the panel; or open the standalone gs104 URL directly:
+ https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==&system_key=
+ (verified diag206: renders gs104/Vici104/wss://calling.cloakshield.info:8089/ws)
+ ------------------------------------------------------------------------------
  - Rollback: UPDATE phones SET is_webphone='N' WHERE template_id=
    'VICIphonePJSIP';
  ==============================================================================

@@ -1,0 +1,53 @@
+=== 1. DATE ===
+Tue Dec 15 11:20:24 UTC 2026
+=== 2. VICIPHONE.PHP FETCHES SINCE 09:40 ===
+127.0.0.1 - - [15/Dec/2026:09:40:02 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 5626 "-" "curl/8.14.1"
+127.0.0.1 - - [15/Dec/2026:09:44:57 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==&system_key= HTTP/1.1" 200 5817 "https://calling.cloakshield.info/agc/vicidial.php" "curl/8.14.1"
+106.222.227.209 - - [15/Dec/2026:09:49:01 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:23 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:33 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. PARAM-FETCH COUNT vs BARE-FETCH COUNT SINCE 09:40 ===
+with params: 2
+bare: 4
+=== 4. VICIPHONE DEBUG LOG TAIL ===
+2026-12-15 09:10:24	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 09:36:14	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 09:39:57	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 09:40:02	127.0.0.1	https://viciphone.com	curl/8.14.1	
+2026-12-15 09:44:57	127.0.0.1	https://calling.cloakshield.info/agc/vicidial.php	curl/8.14.1	
+2026-12-15 09:49:01	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 11:18:23	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 11:18:33	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+=== 5. REGISTER ICONS SINCE 09:40 ===
+=== 6. GS104 IN MESSAGES SINCE 09:40 ===
+[2026-12-15 11:18:31.362] ERROR[25617] res_pjsip.c: Endpoint 'gs104': Could not create dialog to invalid URI 'gs104'.  Is endpoint registered and reachable?
+[2026-12-15 11:18:31.362] ERROR[25617] chan_pjsip.c: Failed to create outgoing session to endpoint 'gs104'
+=== 7. AUTH FAILS SINCE 09:40 ===
+=== 8. VICIDIAL_SESSION_DATA webphone_url ===
+*************************** 1. row ***************************
+        user: 1003
+   extension: gs103
+  login_time: 2026-12-15 08:56:33
+webphone_url: 
+*************************** 2. row ***************************
+        user: 1006
+   extension: gs106
+  login_time: 2026-12-15 09:10:04
+webphone_url: 
+*************************** 3. row ***************************
+        user: 1004
+   extension: gs104
+  login_time: 2026-12-15 09:35:32
+webphone_url: 
+=== 9. CONTACTS NOW ===
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       123.459
+  Contact:  gs103/sip:057a3h1s@106.222.227.209:30199;trans 1f716e43d7 NonQual         nan
+
+Objects found: 2
+
+=== 10. DONE203 ===
+
+--- EXIT: 0 ---

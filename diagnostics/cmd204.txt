@@ -1,0 +1,12 @@
+echo '=== 1. PHONES ROWS NOW ==='
+mysql asterisk -e "SELECT extension,login,pass,is_webphone,template_id,active FROM phones WHERE extension LIKE 'gs1%' ORDER BY extension\G" 2>&1 | head -60
+echo '=== 2. USERS phone_login/pass ==='
+mysql asterisk -e "SELECT user,phone_login,phone_pass FROM vicidial_users WHERE user IN ('1003','1004','1006')\G" 2>&1
+echo '=== 3. system_settings webphone columns ==='
+mysql asterisk -e "SHOW COLUMNS FROM system_settings LIKE 'webphone%'" 2>&1
+mysql asterisk -e "SELECT webphone_url,webphone_width,webphone_height FROM system_settings\G" 2>&1
+echo '=== 4. CODE vicidial.php 4665-4735 (phone lookup) ==='
+sed -n '4665,4735p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 5. CODE vicidial.php 5125-5168 (branch gate) ==='
+sed -n '5125,5168p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 6. DONE204 ==='

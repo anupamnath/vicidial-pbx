@@ -1,0 +1,81 @@
+=== 1. ALL is_webphone REFERENCES IN vicidial.php ===
+4677:		$stmt="SELECT extension,dialplan_number,voicemail_id,phone_ip,computer_ip,server_ip,login,pass,status,active,phone_type,fullname,company,picture,messages,old_messages,protocol,local_gmt,ASTmgrUSERNAME,ASTmgrSECRET,login_user,login_pass,login_campaign,park_on_extension,conf_on_extension,VICIDIAL_park_on_extension,VICIDIAL_park_on_filename,monitor_prefix,recording_exten,voicemail_exten,voicemail_dump_exten,ext_context,dtmf_send_extension,call_out_number_group,client_browser,install_directory,local_web_callerID_URL,VICIDIAL_web_URL,AGI_call_logging_enabled,user_switching_enabled,conferencing_enabled,admin_hangup_enabled,admin_hijack_enabled,admin_monitor_enabled,call_parking_enabled,updater_check_enabled,AFLogging_enabled,QUEUE_ACTION_enabled,CallerID_popup_enabled,voicemail_button_enabled,enable_fast_refresh,fast_refresh_rate,enable_persistant_mysql,auto_dial_next_number,VDstop_rec_after_each_call,DBX_server,DBX_database,DBX_user,DBX_pass,DBX_port,DBY_server,DBY_database,DBY_user,DBY_pass,DBY_port,outbound_cid,enable_sipsak_messages,email,template_id,conf_override,phone_context,phone_ring_timeout,conf_secret,is_webphone,use_external_server_ip,codecs_list,webphone_dialpad,phone_ring_timeout,on_hook_agent,webphone_auto_answer,webphone_dialbox,webphone_mute,webphone_volume,webphone_debug,webphone_layout,webphone_settings from phones where login='$phone_login' and pass='$phone_pass' and active = 'Y';";
+4745:		$is_webphone=$row[73];
+5150:			if ( ($is_webphone != 'Y') and ($is_webphone != 'Y_API_LAUNCH') )
+5281:				if ($is_webphone == 'Y')
+5838:if ($is_webphone) {$AVTheight = '20';}
+6696:	var is_webphone='<?php echo $is_webphone ?>';
+19660:					if (is_webphone=='Y')
+22355:			if (is_webphone!='Y')
+22512:			if ( (is_webphone=='Y') && (no_empty_session_warnings < 1) )
+24894:if ($is_webphone=='Y')
+=== 2. access_log vicidial.php + ViciPhone ACTIVITY 11:15-11:20 ===
+106.222.227.209 - - [15/Dec/2026:11:15:06 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 364 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:16:06 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 331 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:17:06 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:06 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:23 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:27 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:28 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:29 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:30 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:31 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:31 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:32 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:33 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:34 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:37 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:38 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 368 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:40 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:42 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:44 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:46 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 368 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:48 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:50 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:52 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:54 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 368 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:56 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. vicidial_user_dial_log RECENT 1004 ===
+*************************** 1. row ***************************
+  call_date: 2026-12-15 11:18:31
+caller_code: ACagcW179732770910041004100410
+       user: 1004
+  call_type: AC
+      notes: 
+*************************** 2. row ***************************
+  call_date: 2026-12-15 09:39:46
+caller_code: 20261215-150945_
+       user: 1004
+  call_type: RC
+      notes: 8309 default Local/58600053@default
+*************************** 3. row ***************************
+  call_date: 2026-12-15 09:39:42
+caller_code: ACagcW179732745210041004100410
+       user: 1004
+  call_type: AC
+      notes: 
+*************************** 4. row ***************************
+  call_date: 2026-12-15 09:35:32
+caller_code: S2612150935328600053
+       user: 1004
+  call_type: APL
+      notes: 8600053 default PJSIP/gs104
+=== 4. vicidial_manager 11:18 ===
+--------------
+SELECT uniqueid,uniqueid2,action,channel_status FROM vicidial_manager WHERE str_time LIKE '2026-12-15 11:1%' ORDER BY uniqueid DESC LIMIT 5
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'uniqueid2' in 'SELECT'
+=== 5. SESSION DATA LOGIN TIMES ===
+--------------
+SELECT user,session_id,extension,login_time,logout_time,webphone_url FROM vicidial_session_data WHERE user IN ('1003','1004','1006')
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'session_id' in 'SELECT'
+=== 6. error.log TAIL ===
+=== 7. DONE205 ===
+
+--- STDERR ---
+tail: cannot open '/var/log/apache2/error.log' for reading: No such file or directory
+
+--- EXIT: 0 ---

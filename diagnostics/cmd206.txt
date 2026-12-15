@@ -1,0 +1,9 @@
+echo '=== 1. REAL vicidial.php PAGE LOADS TODAY (not pollers) ==='
+grep -E '\[15/Dec/2026:(0[89]|1[012])' /var/log/apache2/access_log | grep -E '"(GET|POST) /agc/vicidial\.php' | grep -v 'conf_exten\|manager_send' | tail -15
+echo '=== 2. RENDER BOOKMARK URL FOR GS104 (vars check) ==='
+curl -sk "https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==&system_key=" | grep -n "var cid_name\|var sip_uri\|var auth_user\|var password\|var ws_server"
+echo '=== 3. manager_send.php RECENT HITS ==='
+grep 'manager_send' /var/log/apache2/access_log | tail -5
+echo '=== 4. DATE ==='
+date
+echo '=== 5. DONE206 ==='

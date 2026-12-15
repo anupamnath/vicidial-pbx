@@ -1,0 +1,33 @@
+=== 1. REAL vicidial.php PAGE LOADS TODAY (not pollers) ===
+106.222.227.209 - - [15/Dec/2026:08:51:16 +0000] "GET /agc/vicidial.php HTTP/1.1" 200 2325 "https://calling.cloakshield.info/vicidial/welcome.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:51:18 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2422 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:51:22 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2522 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:51:52 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2534 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:08 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 151661 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [15/Dec/2026:08:56:33 +0000] "GET /agc/vicidial.php HTTP/1.1" 200 6322 "-" "curl/8.14.1"
+127.0.0.1 - - [15/Dec/2026:08:56:33 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 975930 "https://127.0.0.1/agc/vicidial.php" "curl/8.14.1"
+106.222.227.209 - - [15/Dec/2026:09:04:14 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 151671 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:10:04 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 151669 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:34:24 +0000] "GET /agc/vicidial.php HTTP/1.1" 200 2325 "https://calling.cloakshield.info/vicidial/welcome.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:34:33 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2422 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:21 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2522 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:32 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 151660 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+127.0.0.1 - - [15/Dec/2026:09:41:34 +0000] "GET /agc/vicidial.php HTTP/1.1" 200 6322 "-" "curl/8.14.1"
+127.0.0.1 - - [15/Dec/2026:09:41:35 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 6322 "https://calling.cloakshield.info/agc/vicidial.php" "curl/8.14.1"
+=== 2. RENDER BOOKMARK URL FOR GS104 (vars check) ===
+113:		var cid_name = 'gs104';
+114:		var sip_uri = 'gs104@78.17.72.209';
+115:		var auth_user = 'gs104';
+116:		var password = 'Vici104';
+117:		var ws_server = 'wss://calling.cloakshield.info:8089/ws';
+=== 3. manager_send.php RECENT HITS ===
+106.222.227.209 - - [15/Dec/2026:09:04:49 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:09:51 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:42 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:46 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 161 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:18:31 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 4. DATE ===
+Tue Dec 15 11:22:16 UTC 2026
+=== 5. DONE206 ===
+
+--- EXIT: 0 ---

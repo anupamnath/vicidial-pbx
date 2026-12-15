@@ -917,6 +917,37 @@ Caveats:
 - `aor/max_contacts=1`: a bookmark tab for the same extension + the agent
   screen iframe fight over the contact slot (watchdog re-registers every
   20 s → flapping). Close the extra tab.
+### diag203–206 — "still stuck at Initializing" after the is_webphone fix: the browser never re-ran the login (2026-12-15 ~11:20 UTC)
+
+User reported 1004 still frozen after the `is_webphone='Y'` UPDATE. diag203–206:
+
+- Since 09:40 the only parameterized `viciphone.php?…` fetch was **my own curl
+  test** (09:44:57). The user's browser fetches (09:49:01, 11:18:23, 11:18:33)
+  were all **bare** `GET …/viciphone.php` with **no referrer** → manually
+  opened/reloaded bookmark tabs, not iframes (iframes send the parent URL as
+  Referer).
+- `vicidial_session_data.webphone_url` empty for ALL sessions (1003/1004/1006)
+  → the webphone block had never executed for anyone (all logins predate the fix).
+- Real `vicidial.php` page loads today: last one **09:35:32** (POST 200,
+  151 660 B = the 1004 agent screen). After that: only `conf_exten_check.php`
+  POSTs every ~2 s (open-page poller) and `manager_send.php`.
+- The 11:18:31 `Endpoint 'gs104': Could not create dialog` originate came from
+  a **manager_send.php** POST in the same second — an open-page status action,
+  not a fresh login (no APL row in `vicidial_user_dial_log` at 11:18; the APL
+  row is 09:35:32 `8600053 default PJSIP/gs104`).
+- Code path confirmed: `$is_webphone` assigned exactly once (`$row[73]`,
+  line 4745) from the phones SELECT; gate at 5150
+  `if (($is_webphone != 'Y') and ($is_webphone != 'Y_API_LAUNCH'))` → ring,
+  else → build iframe. DB now: phones.pass='Vici104' == users.phone_pass=
+  'Vici104', is_webphone='Y' → a fresh login WILL take the iframe branch.
+- Standalone bookmark URL for gs104 verified (diag206): renders
+  `cid_name='gs104'`, `password='Vici104'`, `ws_server='wss://
+  calling.cloakshield.info:8089/ws'`.
+
+Conclusion: nothing more to fix server-side — **the user must log out and log
+back in (or hard-reload vicidial.php)** so the login flow rebuilds the panel,
+or use the standalone URL. A stale tab can never acquire the panel because
+`$webphone_content` is built server-side at login.
 - `dialRegExten:1` → after registering the phone auto-dials its own SESSION
   conf exten (standard Vicidial webphone behaviour; not an error).
 - The agent must re-login / reload vicidial.php so the console re-renders

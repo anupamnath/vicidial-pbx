@@ -1,0 +1,203 @@
+=== 1. PHONES ROWS NOW ===
+*************************** 1. row ***************************
+  extension: gs102
+      login: gs102
+       pass: test
+is_webphone: N
+template_id: 
+     active: Y
+*************************** 2. row ***************************
+  extension: gs103
+      login: gs103
+       pass: Vici103
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 3. row ***************************
+  extension: gs104
+      login: gs104
+       pass: Vici104
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 4. row ***************************
+  extension: gs105
+      login: gs105
+       pass: Vici105
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 5. row ***************************
+  extension: gs106
+      login: gs106
+       pass: Vici106
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 6. row ***************************
+  extension: gs107
+      login: gs107
+       pass: Vici107
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 7. row ***************************
+  extension: gs108
+      login: gs108
+       pass: Vici108
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 8. row ***************************
+  extension: gs109
+      login: gs109
+       pass: Vici109
+is_webphone: Y
+template_id: VICIphonePJSIP
+     active: Y
+*************************** 9. row ***************************
+  extension: gs110
+      login: gs110
+       pass: Vici110
+=== 2. USERS phone_login/pass ===
+*************************** 1. row ***************************
+       user: 1003
+phone_login: gs103
+ phone_pass: Vici103
+*************************** 2. row ***************************
+       user: 1004
+phone_login: gs104
+ phone_pass: Vici104
+*************************** 3. row ***************************
+       user: 1006
+phone_login: gs106
+ phone_pass: Vici106
+=== 3. system_settings webphone columns ===
+Field	Type	Null	Key	Default	Extra
+webphone_url	varchar(255)	YES			
+webphone_systemkey	varchar(100)	YES			
+--------------
+SELECT webphone_url,webphone_width,webphone_height FROM system_settings
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'webphone_width' in 'SELECT'
+=== 4. CODE vicidial.php 4665-4735 (phone lookup) ===
+							}
+						}
+					}
+				$pb++;
+				}
+
+
+			echo "<!-- Phones balance selection: $phone_login|$pb_server_ip|$past_minutes_date|$pb_force_set|     |$pb_log -->\n";
+			}
+		##### END phone login load balancing functions #####
+
+		echo "<title>Agent web client</title>\n";
+		$stmt="SELECT extension,dialplan_number,voicemail_id,phone_ip,computer_ip,server_ip,login,pass,status,active,phone_type,fullname,company,picture,messages,old_messages,protocol,local_gmt,ASTmgrUSERNAME,ASTmgrSECRET,login_user,login_pass,login_campaign,park_on_extension,conf_on_extension,VICIDIAL_park_on_extension,VICIDIAL_park_on_filename,monitor_prefix,recording_exten,voicemail_exten,voicemail_dump_exten,ext_context,dtmf_send_extension,call_out_number_group,client_browser,install_directory,local_web_callerID_URL,VICIDIAL_web_URL,AGI_call_logging_enabled,user_switching_enabled,conferencing_enabled,admin_hangup_enabled,admin_hijack_enabled,admin_monitor_enabled,call_parking_enabled,updater_check_enabled,AFLogging_enabled,QUEUE_ACTION_enabled,CallerID_popup_enabled,voicemail_button_enabled,enable_fast_refresh,fast_refresh_rate,enable_persistant_mysql,auto_dial_next_number,VDstop_rec_after_each_call,DBX_server,DBX_database,DBX_user,DBX_pass,DBX_port,DBY_server,DBY_database,DBY_user,DBY_pass,DBY_port,outbound_cid,enable_sipsak_messages,email,template_id,conf_override,phone_context,phone_ring_timeout,conf_secret,is_webphone,use_external_server_ip,codecs_list,webphone_dialpad,phone_ring_timeout,on_hook_agent,webphone_auto_answer,webphone_dialbox,webphone_mute,webphone_volume,webphone_debug,webphone_layout,webphone_settings from phones where login='$phone_login' and pass='$phone_pass' and active = 'Y';";
+		if ($DB) {echo "|$stmt|\n";}
+		$rslt=mysql_to_mysqli($stmt, $link);
+			if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01025',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+		$row=mysqli_fetch_row($rslt);
+		$extension=$row[0];
+		$dialplan_number=$row[1];
+		$voicemail_id=$row[2];
+		$phone_ip=$row[3];
+		$computer_ip=$row[4];
+		$server_ip=$row[5];
+		$login=$row[6];
+		$pass=$row[7];
+		$status=$row[8];
+		$active=$row[9];
+		$phone_type=$row[10];
+		$fullname=$row[11];
+		$company=$row[12];
+		$picture=$row[13];
+		$messages=$row[14];
+		$old_messages=$row[15];
+		$protocol=$row[16];
+		$local_gmt=$row[17];
+		$ASTmgrUSERNAME=$row[18];
+		$ASTmgrSECRET=$row[19];
+		$login_user=$row[20];
+		$login_pass=$row[21];
+		$login_campaign=$row[22];
+		$park_on_extension=$row[23];
+		$conf_on_extension=$row[24];
+		$VICIDiaL_park_on_extension=$row[25];
+		$VICIDiaL_park_on_filename=$row[26];
+		$monitor_prefix=$row[27];
+		$recording_exten=$row[28];
+		$voicemail_exten=$row[29];
+		$voicemail_dump_exten=$row[30];
+		$ext_context=$row[31];
+		$dtmf_send_extension=$row[32];
+		$call_out_number_group=$row[33];
+		$client_browser=$row[34];
+		$install_directory=$row[35];
+		$local_web_callerID_URL=$row[36];
+		$VICIDiaL_web_URL=$row[37];
+		$AGI_call_logging_enabled=$row[38];
+		$user_switching_enabled=$row[39];
+		$conferencing_enabled=$row[40];
+		$admin_hangup_enabled=$row[41];
+		$admin_hijack_enabled=$row[42];
+		$admin_monitor_enabled=$row[43];
+		$call_parking_enabled=$row[44];
+		$updater_check_enabled=$row[45];
+		$AFLogging_enabled=$row[46];
+		$QUEUE_ACTION_enabled=$row[47];
+		$CallerID_popup_enabled=$row[48];
+		$voicemail_button_enabled=$row[49];
+		$enable_fast_refresh=$row[50];
+		$fast_refresh_rate=$row[51];
+		$enable_persistant_mysql=$row[52];
+		$auto_dial_next_number=$row[53];
+=== 5. CODE vicidial.php 5125-5168 (branch gate) ===
+				if ($DB) {echo "$login_kickall_stmt\n";}
+				$rslt=mysql_to_mysqli($login_kickall_stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01102',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$affected_rows = mysqli_affected_rows($link);
+				echo "<!-- kickall command issued: $session_id from phone: $phone_login -->\n";
+
+				sleep(2);
+				}
+
+			$WebPhonEurl='';
+			$webphone_content='';
+			$TEMP_SIP_user_DiaL = $SIP_user_DiaL;
+			if ($on_hook_agent == 'Y')
+				{$TEMP_SIP_user_DiaL = 'Local/8300@default';}
+			### insert a NEW record to the vicidial_manager table to be processed
+			$session_prepend = '';
+			if ( $conf_engine == 'CONFBRIDGE' ) { $session_prepend = 2; }
+			$agent_login_data="||$NOW_TIME|NEW|N|$server_ip||Originate|$SIqueryCID|Channel: $SIP_user_DiaL|Context: $login_context|Exten: $session_prepend$session_id|Priority: 1|Callerid: \"$SIqueryCID\" <$campaign_cid>|||||";
+			$agent_login_stmt="INSERT INTO vicidial_manager values('','','$NOW_TIME','NEW','N','$server_ip','','Originate','$SIqueryCID','Channel: $TEMP_SIP_user_DiaL','Context: $login_context','Exten: $session_prepend$session_id','Priority: 1','Callerid: \"$SIqueryCID\" <$campaign_cid>','','','','','');";
+
+			### log outbound call in the vicidial_user_dial_log
+			$stmt = "INSERT INTO vicidial_user_dial_log SET caller_code='$SIqueryCID',user='$VD_login',call_date='$NOW_TIME',call_type='APL',notes='$session_id $login_context $TEMP_SIP_user_DiaL';";
+			if ($DB) {echo "$stmt\n";}
+			$rslt=mysql_to_mysqli($stmt, $link);
+
+			if ( ($is_webphone != 'Y') and ($is_webphone != 'Y_API_LAUNCH') )
+				{
+				if ($DB) {echo "$agent_login_stmt\n";}
+				$rslt=mysql_to_mysqli($agent_login_stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01041',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$affected_rows = mysqli_affected_rows($link);
+				echo "<!-- call placed to session_id: $session_id from phone: $SIP_user $SIP_user_DiaL -->\n";
+				}
+			else
+				{
+				### build Iframe variable content for webphone here
+				$codecs_list = preg_replace("/ /",'',$codecs_list);
+				$codecs_list = preg_replace("/-/",'',$codecs_list);
+				$codecs_list = preg_replace("/&/",'',$codecs_list);
+				$webphone_server_ip = $server_ip;
+				if ($use_external_server_ip=='Y')
+					{
+					##### find external_server_ip if enabled for this phone account
+					$stmt="SELECT external_server_ip FROM servers where server_ip='$server_ip' LIMIT 1;";
+=== 6. DONE204 ===
+
+--- EXIT: 0 ---

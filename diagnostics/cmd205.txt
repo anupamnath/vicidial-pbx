@@ -1,0 +1,13 @@
+echo '=== 1. ALL is_webphone REFERENCES IN vicidial.php ==='
+grep -n 'is_webphone' /srv/www/htdocs/agc/vicidial.php
+echo '=== 2. access_log vicidial.php + ViciPhone ACTIVITY 11:15-11:20 ==='
+grep -E '\[15/Dec/2026:11:1[5-9]' /var/log/apache2/access_log | grep -E 'vicidial\.php|ViciPhone' | grep -v 'images/\|js/\|sounds/' | head -25
+echo '=== 3. vicidial_user_dial_log RECENT 1004 ==='
+mysql asterisk -e "SELECT call_date,caller_code,user,call_type,notes FROM vicidial_user_dial_log WHERE user='1004' ORDER BY call_date DESC LIMIT 5\G" 2>&1
+echo '=== 4. vicidial_manager 11:18 ==='
+mysql asterisk -e "SELECT uniqueid,uniqueid2,action,channel_status FROM vicidial_manager WHERE str_time LIKE '2026-12-15 11:1%' ORDER BY uniqueid DESC LIMIT 5\G" 2>&1 | head -30
+echo '=== 5. SESSION DATA LOGIN TIMES ==='
+mysql asterisk -e "SELECT user,session_id,extension,login_time,logout_time,webphone_url FROM vicidial_session_data WHERE user IN ('1003','1004','1006')\G" 2>&1
+echo '=== 6. error.log TAIL ==='
+tail -15 /var/log/apache2/error.log
+echo '=== 7. DONE205 ==='
