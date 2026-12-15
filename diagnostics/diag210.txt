@@ -1,0 +1,52 @@
+=== 1. USER -> PHONE MAPPING ===
+user	phone_login	phone_pass	pass	active
+1001			kane1001	Y
+1002			jake1002	Y
+1003	gs103	Vici103	agent1003	Y
+1004	gs104	Vici104	agent1004	Y
+1005	gs105	Vici105	agent1005	Y
+1006	gs106	Vici106	agent1006	Y
+1007	gs107	Vici107	agent1007	Y
+1008	gs108	Vici108	agent1008	Y
+1009	gs109	Vici109	agent1009	Y
+1010	gs110	Vici110	agent1010	Y
+1011	gs111	Vici111	agent1011	Y
+1012	gs112	Vici112	agent1012	Y
+1013	gs113	Vici113	agent1013	Y
+1014	gs114	Vici114	agent1014	Y
+6666			mryJan389005	Y
+=== 2. IP WHITELISTS ===
+*************************** 1. row ***************************
+   user_group: ADMIN
+agent_ip_list: 
+  api_ip_list: 
+admin_ip_list: 
+*************************** 2. row ***************************
+   user_group: Agent
+agent_ip_list: 
+  api_ip_list: 
+admin_ip_list: 
+=== 3. PHONES: one row per agent? ===
+extension	login	pass	template_id	is_webphone	active
+callin	callin	test		N	Y
+gs102	gs102	test		N	Y
+gs103	gs103	Vici103	VICIphonePJSIP	Y	Y
+gs104	gs104	Vici104	VICIphonePJSIP	Y	Y
+gs105	gs105	Vici105	VICIphonePJSIP	Y	Y
+gs106	gs106	Vici106	VICIphonePJSIP	Y	Y
+gs107	gs107	Vici107	VICIphonePJSIP	Y	Y
+gs108	gs108	Vici108	VICIphonePJSIP	Y	Y
+gs109	gs109	Vici109	VICIphonePJSIP	Y	Y
+gs110	gs110	Vici110	VICIphonePJSIP	Y	Y
+gs111	gs111	Vici111	VICIphonePJSIP	Y	Y
+gs112	gs112	Vici112	VICIphonePJSIP	Y	Y
+gs113	gs113	Vici113	VICIphonePJSIP	Y	Y
+gs114	gs114	Vici114	VICIphonePJSIP	Y	Y
+=== 4. DUPLICATE phone_login ACROSS USERS? ===
+=== 5. USERS WITHOUT A MATCHING PHONE ROW ===
+user	phone_login
+1001	
+1002	
+=== 6. DONE210 ===
+
+--- EXIT: 0 ---

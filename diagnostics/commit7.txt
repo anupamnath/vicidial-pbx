@@ -1,0 +1,13 @@
+[main b4b75cc] diag203-206: post-fix verification - stale vicidial.php tab (pre-fix login) explains 'still initializing'; standalone gs104 URL verified
+ 11 files changed, 473 insertions(+)
+ create mode 100644 diagnostics/cmd203.txt
+ create mode 100644 diagnostics/cmd204.txt
+ create mode 100644 diagnostics/cmd205.txt
+ create mode 100644 diagnostics/cmd206.txt
+ create mode 100644 diagnostics/commit6.txt
+ create mode 100644 diagnostics/diag203.txt
+ create mode 100644 diagnostics/diag204.txt
+ create mode 100644 diagnostics/diag205.txt
+ create mode 100644 diagnostics/diag206.txt
+To https://github.com/anupamnath/vicidial-pbx.git
+   84b79f7..b4b75cc  main -> main

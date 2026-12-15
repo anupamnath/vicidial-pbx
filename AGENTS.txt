@@ -232,6 +232,24 @@
  flow rebuilds the panel; or open the standalone gs104 URL directly:
  https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==&system_key=
  (verified diag206: renders gs104/Vici104/wss://calling.cloakshield.info:8089/ws)
+ ==============================================================================
+ AGENT CAPACITY / MULTIPLE AGENTS (diag207-210, 2026-12-15)
+ ==============================================================================
+ - Campaign 9001 "Manual Dial": max_logged_in_agents=0 = UNLIMITED;
+   Agent group allowed_campaigns=-ALL-CAMPAIGNS-; no IP whitelists;
+   vicidial_campaign_agents links 1001-1014 all to 9001. No cap exists.
+ - GOTCHAS that look like "can't all log in":
+   1. 1001/1002 have EMPTY phone_login/phone_pass -> no ViciPhone panel
+      (legacy phones gs102/callin, pass 'test', belong to no user).
+   2. Only 14 agent users exist (1001-1014) + admin 6666.
+   3. One browser = one PHP session cookie: a second agent logging in from
+      the same browser overwrites the first. Use separate browsers/machines/
+      profiles (incognito windows share cookies with each other).
+   4. aor max_contacts=1 per phone: never give two users the same
+      phone_login or they kick each other every 20 s (watchdog).
+ - gs104 webphone VERIFIED: login 11:26:56 -> wp_register_active.gif
+   11:26:59 -> contact gs104/sip:slsr8m4i@... registered.
+ ==============================================================================
  ------------------------------------------------------------------------------
  - Rollback: UPDATE phones SET is_webphone='N' WHERE template_id=
    'VICIphonePJSIP';

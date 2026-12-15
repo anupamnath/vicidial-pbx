@@ -1,0 +1,87 @@
+=== 1. CAMPAIGNS + LOGIN CAP ===
+--------------
+SELECT campaign_id,campaign_name,active,max_logged_in_agents,max_callers,agent_timeout FROM vicidial_campaigns
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'max_callers' in 'SELECT'
+=== 2. CAMPAIGN<->AGENT LINK TABLE ===
+Field	Type	Null	Key	Default	Extra
+user	varchar(20)	YES	MUL	NULL	
+campaign_id	varchar(20)	YES	MUL	NULL	
+campaign_rank	tinyint(1)	YES		0	
+campaign_weight	tinyint(1)	YES		0	
+calls_today	smallint(5) unsigned	YES		0	
+group_web_vars	varchar(255)	YES			
+campaign_grade	tinyint(2) unsigned	YES		1	
+hopper_calls_today	smallint(5) unsigned	YES		0	
+hopper_calls_hour	smallint(5) unsigned	YES		0	
+user	campaign_id	campaign_rank	campaign_weight	calls_today	group_web_vars	campaign_grade	hopper_calls_today	hopper_calls_hour
+1001	9001	0	0	0		1	0	0
+1002	9001	0	0	0		1	0	0
+1003	9001	0	0	0		1	0	0
+1004	9001	0	0	0		1	0	0
+1005	9001	0	0	0		1	0	0
+1006	9001	0	0	0		1	0	0
+1007	9001	0	0	0		1	0	0
+1008	9001	0	0	0		1	0	0
+1009	9001	0	0	0		1	0	0
+1010	9001	0	0	0		1	0	0
+1011	9001	0	0	0		1	0	0
+1012	9001	0	0	0		1	0	0
+1013	9001	0	0	0		1	0	0
+1014	9001	0	0	0		1	0	0
+=== 3. USERS key columns ===
+Field	Type	Null	Key	Default	Extra
+user_group	varchar(20)	YES		NULL	
+delete_user_groups	enum('0','1')	YES		0	
+delete_ingroups	enum('0','1')	YES		0	
+agent_choose_ingroups	enum('0','1')	YES		1	
+modify_ingroups	enum('0','1')	YES		0	
+modify_usergroups	enum('0','1')	YES		0	
+ignore_group_on_search	enum('1','0')	YES		0	
+max_inbound_filter_ingroups	text	YES		NULL	
+status_group_id	varchar(20)	YES			
+user_group_two	varchar(20)	YES			
+Field	Type	Null	Key	Default	Extra
+pass	varchar(100)	NO		NULL	
+phone_pass	varchar(100)	YES		NULL	
+qc_pass	enum('0','1')	YES		0	
+force_change_password	enum('Y','N')	YES		N	
+pass_hash	varchar(500)	YES			
+Field	Type	Null	Key	Default	Extra
+hotkeys_active	enum('0','1')	YES		0	
+active	enum('Y','N')	YES		Y	
+=== 4. USER LIST ===
+user	user_group	active	user_level
+1001	Agent	Y	1
+1002	Agent	Y	1
+1003	Agent	Y	1
+1004	Agent	Y	1
+1005	Agent	Y	1
+1006	Agent	Y	1
+1007	Agent	Y	1
+1008	Agent	Y	1
+1009	Agent	Y	1
+1010	Agent	Y	1
+1011	Agent	Y	1
+1012	Agent	Y	1
+1013	Agent	Y	1
+1014	Agent	Y	1
+6666	ADMIN	Y	9
+VDAD	ADMIN	N	1
+VDCL	ADMIN	N	1
+=== 5. GROUPS ===
+Field user_group group_name allowed_campaigns qc_allowed_campaigns qc_allowed_inbound_groups group_shifts forced_timeclock_login shift_enforcement agent_status_viewable_groups agent_status_view_time agent_call_log_view agent_xfer_consultative agent_xfer_dial_override agent_xfer_vm_transfer agent_xfer_blind_transfer agent_xfer_dial_with_customer agent_xfer_park_customer_dial agent_fullscreen allowed_reports webphone_url_override webphone_systemkey_override webphone_dialpad_override admin_viewable_groups admin_viewable_call_times allowed_custom_reports agent_allowed_chat_groups agent_xfer_park_3way admin_ip_list agent_ip_list api_ip_list webphone_layout allowed_queue_groups reports_header_override admin_home_url script_id modify_stamp 
+--------------
+SELECT user_group,user_pass,user_level,active,incoming_agent,inbound_auto,manual_preview,outbound_manual,auto_dial FROM vicidial_user_groups
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'user_pass' in 'SELECT'
+=== 6. CURRENT SESSIONS ===
+user	extension	login_time
+1004	gs104	2026-12-15 11:26:56
+1006	gs106	2026-12-15 09:10:04
+1003	gs103	2026-12-15 08:56:33
+=== 7. DONE208 ===
+
+--- EXIT: 0 ---

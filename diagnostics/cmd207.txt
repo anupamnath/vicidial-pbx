@@ -1,0 +1,14 @@
+echo '=== 1. CAMPAIGNS + LOGIN LIMITS ==='
+mysql asterisk -e "SELECT campaign_id,campaign_name,group_id,active,campaign_logged_in,max_linear_searchers,max_callers,max_closed_callers,agent_timeout FROM vicidial_campaigns\G" 2>&1
+echo '=== 2. ALL AGENT USERS ==='
+mysql asterisk -e "SELECT user,user_group,active,user_level,user_pass,phone_login,phone_pass FROM vicidial_users ORDER BY user" 2>&1
+echo '=== 3. USER GROUPS ==='
+mysql asterisk -e "SELECT group_id,user_group,user_pass,user_level,active,incoming_agent,inbound_auto,manual_preview,outbound_manual,auto_dial,external_campaigns FROM vicidial_user_groups\G" 2>&1
+echo '=== 4. CURRENTLY LOGGED-IN SESSIONS ==='
+mysql asterisk -e "SELECT user,extension,login_time,logout_time FROM vicidial_session_data ORDER BY login_time DESC LIMIT 20" 2>&1
+echo '=== 5. CAMPAIGN<->GROUP LINK + max/login COLUMNS ==='
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_campaigns LIKE '%max%'" 2>&1
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_campaigns LIKE '%login%'" 2>&1
+echo '=== 6. GROUP CAMPAIGN MEMBERSHIP TABLE ==='
+mysql asterisk -e "SHOW TABLES LIKE '%campaign%'" 2>&1
+echo '=== 7. DONE207 ==='

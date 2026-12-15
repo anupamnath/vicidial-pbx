@@ -1,0 +1,59 @@
+=== 1. CAMPAIGN 9001 + LOGIN CAP ===
+*************************** 1. row ***************************
+         campaign_id: 9001
+       campaign_name: Manual Dial
+              active: Y
+max_logged_in_agents: 0
+=== 2. GROUPS: allowed_campaigns + webphone overrides ===
+*************************** 1. row ***************************
+                 user_group: ADMIN
+                 group_name: VICIDIAL ADMINISTRATORS
+          allowed_campaigns:  -ALL-CAMPAIGNS- - -
+       qc_allowed_campaigns: NULL
+      webphone_url_override: 
+webphone_systemkey_override: 
+  webphone_dialpad_override: DISABLED
+            webphone_layout: 
+*************************** 2. row ***************************
+                 user_group: Agent
+                 group_name: Agent group
+          allowed_campaigns: -ALL-CAMPAIGNS-
+       qc_allowed_campaigns: NULL
+      webphone_url_override: 
+webphone_systemkey_override: 
+  webphone_dialpad_override: DISABLED
+            webphone_layout: 
+=== 3. ALL GROUPS ===
+user_group	group_name
+ADMIN	VICIDIAL ADMINISTRATORS
+Agent	Agent group
+=== 4. SESSION webphone_url (did the 11:26 login get the panel?) ===
+*************************** 1. row ***************************
+        user: 1004
+  login_time: 2026-12-15 11:26:56
+webphone_url: /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cy0tU0VTU0lPTjg2MDAwNTMtLVNFVFRJTkdTYXV0b0dhaW46MFxuZWNob0NhbjowXG5ub2lzZVN1cDowXG5kaWFsUmVnRXh0ZW46MVxucHJvZ1JlZzpuYVxubGFuZ0F0dGVtcHRpbmc6IkF0dGVtcHRpbmciXG5sYW5nQ29ubmVjdGVkOiJXUyBDb25uZWN0ZWQiXG5sYW5nRGlzY29ubmVjdGVkOiJXUyBEaXNjb25uZWN0ZWQiXG5sYW5nRXh0ZW46IkV4dGVuc2lvbiJcbmxhbmdJbmNhbGw6IkluY2FsbCJcbmxhbmdJbml0OiJJbml0aWFsaXppbmcuLi4iXG5sYW5nUmVkaXJlY3Q6IlJlZGlyZWN0IlxubGFuZ1JlZ0ZhaWxlZDoiUmVnLiBGYWlsZWQiXG5sYW5nUmVnaXN0ZXJpbmc6IlJlZ2lzdGVyaW5nIlxubGFuZ1JlZ2lzdGVyZWQ6IlJlZ2lzdGVyZWQiXG5sYW5nUmVqZWN0OiJSZWplY3RlZCJcbmxhbmdSaW5naW5nOiJSaW5naW5nIlxubGFuZ1NlbmQ6IlNlbmQiXG5sYW5nVHJ5aW5nOiJUcnlpbmciXG5sYW5nVW5yZWdGYWlsZWQ6IlVucmVnLiBGYWlsZWQiXG5sYW5nVW5yZWdpc3RlcmVkOiJVbnJlZ2lzdGVyZWQiXG5sYW5nVW5yZWdpc3RlcmluZzoiVW5yZWdpc3RlcmluZyJcbmxhbmdXZWJydGNFcnJvcjoiU29tZXRoaW5nIHdlbnQgd3Jvbmcgd2l0aCBXZWJSVEMuIEVpdGhlciB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCB0aGUgbmVjZXNzYXJ5IFdlYlJUQyBmdW5jdGlvbnMsIHlvdSBkaWQgbm90IGFsbG93IHlvdXIgYnJvd3NlciB0byBhY2Nlc3MgdGhlIG1pY3JvcGhvbmUsIG9yIHRoZXJlIGlzIGEgY29uZmlndXJhdGlvbiBpc3N1ZS4gUGxlYXNlIGNoZWNrIHlvdXIgYnJvd3NlcnMgZXJyb3IgY29uc29sZSBmb3IgbW9yZSBkZXRhaWxzLiBGb3IgYSBsaXN0IG9mIGNvbXBhdGlibGUgYnJvd3NlcnMgcGxlYXNlIHZpc3QgaHR0cDovL3dlYnJ0Yy5vcmcvIlxu&system_key=
+*************************** 2. row ***************************
+        user: 1006
+  login_time: 2026-12-15 09:10:04
+webphone_url: 
+*************************** 3. row ***************************
+        user: 1003
+  login_time: 2026-12-15 08:56:33
+webphone_url: 
+=== 5. PARAM FETCHES + REGISTER ICONS SINCE 11:26 ===
+106.222.227.209 - - [15/Dec/2026:11:26:59 +0000] "GET /agc/ViciPhone/src/images/wp_register_active.gif HTTP/1.1" 200 1191 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cy0tU0VTU0lPTjg2MDAwNTMtLVNFVFRJTkdTYXV0b0dhaW46MFxuZWNob0NhbjowXG5ub2lzZVN1cDowXG5kaWFsUmVnRXh0ZW46MVxucHJvZ1JlZzpuYVxubGFuZ0F0dGVtcHRpbmc6IkF0dGVtcHRpbmciXG5sYW5nQ29ubmVjdGVkOiJXUyBDb25uZWN0ZWQiXG5sYW5nRGlzY29ubmVjdGVkOiJXUyBEaXNjb25uZWN0ZWQiXG5sYW5nRXh0ZW46IkV4dGVuc2lvbiJcbmxhbmdJbmNhbGw6IkluY2FsbCJcbmxhbmdJbml0OiJJbml0aWFsaXppbmcuLi4iXG5sYW5nUmVkaXJlY3Q6IlJlZGlyZWN0IlxubGFuZ1JlZ0ZhaWxlZDoiUmVnLiBGYWlsZWQiXG5sYW5nUmVnaXN0ZXJpbmc6IlJlZ2lzdGVyaW5nIlxubGFuZ1JlZ2lzdGVyZWQ6IlJlZ2lzdGVyZWQiXG5sYW5nUmVqZWN0OiJSZWplY3RlZCJcbmxhbmdSaW5naW5nOiJSaW5naW5nIlxubGFuZ1NlbmQ6IlNlbmQiXG5sYW5nVHJ5aW5nOiJUcnlpbmciXG5sYW5nVW5yZWdGYWlsZWQ6IlVucmVnLiBGYWlsZWQiXG5sYW5nVW5yZWdpc3RlcmVkOiJVbnJlZ2lzdGVyZWQiXG5sYW5nVW5yZWdpc3RlcmluZzoiVW5yZWdpc3RlcmluZyJcbmxhbmdXZWJydGNFcnJvcjoiU29tZXRoaW5nIHdlbnQgd3Jvbmcgd2l0aCBXZWJSVEMuIEVpdGhlciB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCB0aGUgbmVjZXNzYXJ5IFdlYlJUQyBmdW5jdGlvbnMsIHlvdSBkaWQgbm90IGFsbG93IHlvdXIgYnJvd3NlciB0byBhY2Nlc3MgdGhlIG1pY3JvcGhvbmUsIG9yIHRoZXJlIGlzIGEgY29uZmlndXJhdGlvbiBpc3N1ZS4gUGxlYXNlIGNoZWNrIHlvdXIgYnJvd3NlcnMgZXJyb3IgY29uc29sZSBmb3IgbW9yZSBkZXRhaWxzLiBGb3IgYSBsaXN0IG9mIGNvbXBhdGlibGUgYnJvd3NlcnMgcGxlYXNlIHZpc3QgaHR0cDovL3dlYnJ0Yy5vcmcvIlxu&system_key=" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:28:57 +0000] "GET /agc/ViciPhone/src/images/wp_hangup.gif HTTP/1.1" 200 630 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cy0tU0VTU0lPTjg2MDAwNTMtLVNFVFRJTkdTYXV0b0dhaW46MFxuZWNob0NhbjowXG5ub2lzZVN1cDowXG5kaWFsUmVnRXh0ZW46MVxucHJvZ1JlZzpuYVxubGFuZ0F0dGVtcHRpbmc6IkF0dGVtcHRpbmciXG5sYW5nQ29ubmVjdGVkOiJXUyBDb25uZWN0ZWQiXG5sYW5nRGlzY29ubmVjdGVkOiJXUyBEaXNjb25uZWN0ZWQiXG5sYW5nRXh0ZW46IkV4dGVuc2lvbiJcbmxhbmdJbmNhbGw6IkluY2FsbCJcbmxhbmdJbml0OiJJbml0aWFsaXppbmcuLi4iXG5sYW5nUmVkaXJlY3Q6IlJlZGlyZWN0IlxubGFuZ1JlZ0ZhaWxlZDoiUmVnLiBGYWlsZWQiXG5sYW5nUmVnaXN0ZXJpbmc6IlJlZ2lzdGVyaW5nIlxubGFuZ1JlZ2lzdGVyZWQ6IlJlZ2lzdGVyZWQiXG5sYW5nUmVqZWN0OiJSZWplY3RlZCJcbmxhbmdSaW5naW5nOiJSaW5naW5nIlxubGFuZ1NlbmQ6IlNlbmQiXG5sYW5nVHJ5aW5nOiJUcnlpbmciXG5sYW5nVW5yZWdGYWlsZWQ6IlVucmVnLiBGYWlsZWQiXG5sYW5nVW5yZWdpc3RlcmVkOiJVbnJlZ2lzdGVyZWQiXG5sYW5nVW5yZWdpc3RlcmluZzoiVW5yZWdpc3RlcmluZyJcbmxhbmdXZWJydGNFcnJvcjoiU29tZXRoaW5nIHdlbnQgd3Jvbmcgd2l0aCBXZWJSVEMuIEVpdGhlciB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCB0aGUgbmVjZXNzYXJ5IFdlYlJUQyBmdW5jdGlvbnMsIHlvdSBkaWQgbm90IGFsbG93IHlvdXIgYnJvd3NlciB0byBhY2Nlc3MgdGhlIG1pY3JvcGhvbmUsIG9yIHRoZXJlIGlzIGEgY29uZmlndXJhdGlvbiBpc3N1ZS4gUGxlYXNlIGNoZWNrIHlvdXIgYnJvd3NlcnMgZXJyb3IgY29uc29sZSBmb3IgbW9yZSBkZXRhaWxzLiBGb3IgYSBsaXN0IG9mIGNvbXBhdGlibGUgYnJvd3NlcnMgcGxlYXNlIHZpc3QgaHR0cDovL3dlYnJ0Yy5vcmcvIlxu&system_key=" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:29:07 +0000] "GET /agc/ViciPhone/src/images/reg_status_blink.gif HTTP/1.1" 200 251 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cy0tU0VTU0lPTjg2MDAwNTMtLVNFVFRJTkdTYXV0b0dhaW46MFxuZWNob0NhbjowXG5ub2lzZVN1cDowXG5kaWFsUmVnRXh0ZW46MVxucHJvZ1JlZzpuYVxubGFuZ0F0dGVtcHRpbmc6IkF0dGVtcHRpbmciXG5sYW5nQ29ubmVjdGVkOiJXUyBDb25uZWN0ZWQiXG5sYW5nRGlzY29ubmVjdGVkOiJXUyBEaXNjb25uZWN0ZWQiXG5sYW5nRXh0ZW46IkV4dGVuc2lvbiJcbmxhbmdJbmNhbGw6IkluY2FsbCJcbmxhbmdJbml0OiJJbml0aWFsaXppbmcuLi4iXG5sYW5nUmVkaXJlY3Q6IlJlZGlyZWN0IlxubGFuZ1JlZ0ZhaWxlZDoiUmVnLiBGYWlsZWQiXG5sYW5nUmVnaXN0ZXJpbmc6IlJlZ2lzdGVyaW5nIlxubGFuZ1JlZ2lzdGVyZWQ6IlJlZ2lzdGVyZWQiXG5sYW5nUmVqZWN0OiJSZWplY3RlZCJcbmxhbmdSaW5naW5nOiJSaW5naW5nIlxubGFuZ1NlbmQ6IlNlbmQiXG5sYW5nVHJ5aW5nOiJUcnlpbmciXG5sYW5nVW5yZWdGYWlsZWQ6IlVucmVnLiBGYWlsZWQiXG5sYW5nVW5yZWdpc3RlcmVkOiJVbnJlZ2lzdGVyZWQiXG5sYW5nVW5yZWdpc3RlcmluZzoiVW5yZWdpc3RlcmluZyJcbmxhbmdXZWJydGNFcnJvcjoiU29tZXRoaW5nIHdlbnQgd3Jvbmcgd2l0aCBXZWJSVEMuIEVpdGhlciB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCB0aGUgbmVjZXNzYXJ5IFdlYlJUQyBmdW5jdGlvbnMsIHlvdSBkaWQgbm90IGFsbG93IHlvdXIgYnJvd3NlciB0byBhY2Nlc3MgdGhlIG1pY3JvcGhvbmUsIG9yIHRoZXJlIGlzIGEgY29uZmlndXJhdGlvbiBpc3N1ZS4gUGxlYXNlIGNoZWNrIHlvdXIgYnJvd3NlcnMgZXJyb3IgY29uc29sZSBmb3IgbW9yZSBkZXRhaWxzLiBGb3IgYSBsaXN0IG9mIGNvbXBhdGlibGUgYnJvd3NlcnMgcGxlYXNlIHZpc3QgaHR0cDovL3dlYnJ0Yy5vcmcvIlxu&system_key=" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:11:26:59 +0000] "GET /agc/ViciPhone/src/images/wp_register_active.gif HTTP/1.1" 200 1191 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=SU5JVElBTF9MT0FELS1ESUFMUEFEX1ktLUFVVE9BTlNXRVJfWS0tRElBTEJPWF9ZLS1NVVRFX1ktLVZPTFVNRV9ZLS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cy0tU0VTU0lPTjg2MDAwNTMtLVNFVFRJTkdTYXV0b0dhaW46MFxuZWNob0NhbjowXG5ub2lzZVN1cDowXG5kaWFsUmVnRXh0ZW46MVxucHJvZ1JlZzpuYVxubGFuZ0F0dGVtcHRpbmc6IkF0dGVtcHRpbmciXG5sYW5nQ29ubmVjdGVkOiJXUyBDb25uZWN0ZWQiXG5sYW5nRGlzY29ubmVjdGVkOiJXUyBEaXNjb25uZWN0ZWQiXG5sYW5nRXh0ZW46IkV4dGVuc2lvbiJcbmxhbmdJbmNhbGw6IkluY2FsbCJcbmxhbmdJbml0OiJJbml0aWFsaXppbmcuLi4iXG5sYW5nUmVkaXJlY3Q6IlJlZGlyZWN0IlxubGFuZ1JlZ0ZhaWxlZDoiUmVnLiBGYWlsZWQiXG5sYW5nUmVnaXN0ZXJpbmc6IlJlZ2lzdGVyaW5nIlxubGFuZ1JlZ2lzdGVyZWQ6IlJlZ2lzdGVyZWQiXG5sYW5nUmVqZWN0OiJSZWplY3RlZCJcbmxhbmdSaW5naW5nOiJSaW5naW5nIlxubGFuZ1NlbmQ6IlNlbmQiXG5sYW5nVHJ5aW5nOiJUcnlpbmciXG5sYW5nVW5yZWdGYWlsZWQ6IlVucmVnLiBGYWlsZWQiXG5sYW5nVW5yZWdpc3RlcmVkOiJVbnJlZ2lzdGVyZWQiXG5sYW5nVW5yZWdpc3RlcmluZzoiVW5yZWdpc3RlcmluZyJcbmxhbmdXZWJydGNFcnJvcjoiU29tZXRoaW5nIHdlbnQgd3Jvbmcgd2l0aCBXZWJSVEMuIEVpdGhlciB5b3VyIGJyb3dzZXIgZG9lcyBub3Qgc3VwcG9ydCB0aGUgbmVjZXNzYXJ5IFdlYlJUQyBmdW5jdGlvbnMsIHlvdSBkaWQgbm90IGFsbG93IHlvdXIgYnJvd3NlciB0byBhY2Nlc3MgdGhlIG1pY3JvcGhvbmUsIG9yIHRoZXJlIGlzIGEgY29uZmlndXJhdGlvbiBpc3N1ZS4gUGxlYXNlIGNoZWNrIHlvdXIgYnJvd3NlcnMgZXJyb3IgY29uc29sZSBmb3IgbW9yZSBkZXRhaWxzLiBGb3IgYSBsaXN0IG9mIGNvbXBhdGlibGUgYnJvd3NlcnMgcGxlYXNlIHZpc3QgaHR0cDovL3dlYnJ0Yy5vcmcvIlxu&system_key=" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 6. CONTACTS ===
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       122.560
+  Contact:  gs104/sip:slsr8m4i@106.222.227.209:18244;trans 0d826b8e06 NonQual         nan
+
+Objects found: 2
+
+=== 7. DONE209 ===
+
+--- EXIT: 0 ---

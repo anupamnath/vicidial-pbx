@@ -952,3 +952,40 @@ or use the standalone URL. A stale tab can never acquire the panel because
   conf exten (standard Vicidial webphone behaviour; not an error).
 - The agent must re-login / reload vicidial.php so the console re-renders
   with the phone panel on the right.
+### diag207–210 — gs104 registration CONFIRMED + "can all 15 agents log into one campaign?" (2026-12-15 ~11:35 UTC)
+
+**gs104 webphone verified working end-to-end:** user re-logged in 11:26:56 →
+`vicidial_session_data.webphone_url` stored the full parameterized URL
+(phone_login=Z3MxMDQ=, phone_pass, server_ip, options with --SESSION8600053
+and --SETTINGS) → iframe fetched with that URL → **`wp_register_active.gif`
+at 11:26:59 (3 s)** → `pjsip show contacts` lists
+`gs104/sip:slsr8m4i@106.222.227.209:18244`. The old gs103 bookmark tab is
+gone (contact list has only Cloak020 + gs104) — no more max_contacts fight.
+A `wp_hangup.gif` (11:28:57) + `reg_status_blink.gif` (11:29:07) followed —
+a call/hangup and a re-register cycle.
+
+**Campaign login capacity — there is NO cap:**
+
+- Campaign 9001 "Manual Dial": `active=Y`, **`max_logged_in_agents=0`
+  (= unlimited)**. This ViciCRM build has no `max_linear_searchers`/
+  `group_id` columns; limits live in `max_logged_in_agents`.
+- `vicidial_campaign_agents`: users 1001–1014 ALL linked to campaign 9001.
+- `vicidial_users`: 1001–1014 all `active=Y`, user_level 1, group `Agent`
+  (`allowed_campaigns=-ALL-CAMPAIGNS-`), no `agent_ip_list`/`api_ip_list`
+  whitelists (both groups empty).
+
+**Actual gaps found (what can look like "can't all log in"):**
+
+1. **1001 and 1002 have EMPTY `phone_login`/`phone_pass`** — no phone row
+   match → no ViciPhone panel (and a degraded agent screen). Legacy phones
+   `gs102` (pass `test`, no template, is_webphone=N) and `callin` are linked
+   to no one.
+2. **Only 14 agent users exist** (1001–1014) + admin 6666 — a "15th agent"
+   user does not exist.
+3. **One browser = one PHP session**: vicidial.php's session cookie is shared
+   across tabs of the same browser, so logging in agent B overwrites agent A's
+   session. Simultaneous agents need separate browsers/machines/profiles
+   (note: incognito windows share cookies with EACH OTHER).
+4. **Unique phones are fine**: no duplicate phone_login across users (checked
+   via GROUP BY … HAVING count>1 → empty), and each AOR's max_contacts=1 is
+   only a conflict risk if two users ever share one phone_login.

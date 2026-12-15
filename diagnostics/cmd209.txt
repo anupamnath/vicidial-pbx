@@ -1,0 +1,14 @@
+echo '=== 1. CAMPAIGN 9001 + LOGIN CAP ==='
+mysql asterisk -e "SELECT campaign_id,campaign_name,active,max_logged_in_agents FROM vicidial_campaigns\G" 2>&1
+echo '=== 2. GROUPS: allowed_campaigns + webphone overrides ==='
+mysql asterisk -e "SELECT user_group,group_name,allowed_campaigns,qc_allowed_campaigns,webphone_url_override,webphone_systemkey_override,webphone_dialpad_override,webphone_layout FROM vicidial_user_groups\G" 2>&1
+echo '=== 3. ALL GROUPS ==='
+mysql asterisk -e "SELECT user_group,group_name FROM vicidial_user_groups" 2>&1
+echo '=== 4. SESSION webphone_url (did the 11:26 login get the panel?) ==='
+mysql asterisk -e "SELECT user,login_time,webphone_url FROM vicidial_session_data ORDER BY login_time DESC LIMIT 5\G" 2>&1
+echo '=== 5. PARAM FETCHES + REGISTER ICONS SINCE 11:26 ==='
+grep -E '\[15/Dec/2026:11:(2[6-9]|[3-5][0-9])' /var/log/apache2/access_log | grep 'viciphone.php?' | tail -3
+grep -E '\[15/Dec/2026:11:(2[6-9]|[3-5][0-9])' /var/log/apache2/access_log | grep 'wp_register_active' | tail -3
+echo '=== 6. CONTACTS ==='
+asterisk -rx 'pjsip show contacts' 2>&1 | tail -8
+echo '=== 7. DONE209 ==='

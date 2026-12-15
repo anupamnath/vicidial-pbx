@@ -1,0 +1,18 @@
+echo '=== 1. CAMPAIGNS + LOGIN CAP ==='
+mysql asterisk -e "SELECT campaign_id,campaign_name,active,max_logged_in_agents,max_callers,agent_timeout FROM vicidial_campaigns\G" 2>&1
+echo '=== 2. CAMPAIGN<->AGENT LINK TABLE ==='
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_campaign_agents" 2>&1
+mysql asterisk -e "SELECT * FROM vicidial_campaign_agents" 2>&1 | head -30
+echo '=== 3. USERS key columns ==='
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_users LIKE '%group%'" 2>&1
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_users LIKE '%pass%'" 2>&1
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_users LIKE '%active%'" 2>&1
+echo '=== 4. USER LIST ==='
+mysql asterisk -e "SELECT user,user_group,active,user_level FROM vicidial_users ORDER BY user" 2>&1
+echo '=== 5. GROUPS ==='
+mysql asterisk -e "SHOW COLUMNS FROM vicidial_user_groups" 2>&1 | awk '{print $1}' | tr '\n' ' '
+echo ''
+mysql asterisk -e "SELECT user_group,user_pass,user_level,active,incoming_agent,inbound_auto,manual_preview,outbound_manual,auto_dial FROM vicidial_user_groups\G" 2>&1
+echo '=== 6. CURRENT SESSIONS ==='
+mysql asterisk -e "SELECT user,extension,login_time FROM vicidial_session_data ORDER BY login_time DESC LIMIT 20" 2>&1
+echo '=== 7. DONE208 ==='

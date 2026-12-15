@@ -1,0 +1,64 @@
+=== 1. CAMPAIGNS + LOGIN LIMITS ===
+--------------
+SELECT campaign_id,campaign_name,group_id,active,campaign_logged_in,max_linear_searchers,max_callers,max_closed_callers,agent_timeout FROM vicidial_campaigns
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'group_id' in 'SELECT'
+=== 2. ALL AGENT USERS ===
+--------------
+SELECT user,user_group,active,user_level,user_pass,phone_login,phone_pass FROM vicidial_users ORDER BY user
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'user_pass' in 'SELECT'
+=== 3. USER GROUPS ===
+--------------
+SELECT group_id,user_group,user_pass,user_level,active,incoming_agent,inbound_auto,manual_preview,outbound_manual,auto_dial,external_campaigns FROM vicidial_user_groups
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'group_id' in 'SELECT'
+=== 4. CURRENTLY LOGGED-IN SESSIONS ===
+--------------
+SELECT user,extension,login_time,logout_time FROM vicidial_session_data ORDER BY login_time DESC LIMIT 20
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'logout_time' in 'SELECT'
+=== 5. CAMPAIGN<->GROUP LINK + max/login COLUMNS ===
+Field	Type	Null	Key	Default	Extra
+adaptive_maximum_level	varchar(6)	YES		3.0	
+dead_max	smallint(5) unsigned	YES		0	
+dead_max_dispo	varchar(6)	YES		DCMX	
+dispo_max	smallint(5) unsigned	YES		0	
+dispo_max_dispo	varchar(6)	YES		DISMX	
+pause_max	smallint(5) unsigned	YES		0	
+max_inbound_calls	smallint(5) unsigned	YES		0	
+ready_max_logout	mediumint(7)	YES		0	
+max_inbound_calls_outcome	enum('DEFAULT','ALLOW_AGENTDIRECT','ALLOW_MI_PAUSE','ALLOW_AGENTDIRECT_AND_MI_PAUSE')	YES		DEFAULT	
+pause_max_dispo	varchar(6)	YES		PAUSMX	
+pause_max_exceptions	varchar(40)	YES			
+pause_max_url	text	YES		NULL	
+max_logged_in_agents	smallint(5) unsigned	YES		0	
+adaptive_percentmax_percentage	tinyint(2) unsigned	YES		50	
+Field	Type	Null	Key	Default	Extra
+campaign_logindate	datetime	YES		NULL	
+no_hopper_leads_logins	enum('Y','N')	YES		N	
+vtiger_screen_login	enum('Y','N','NEW_WINDOW')	YES		Y	
+crm_popup_login	enum('Y','N')	YES		N	
+crm_login_address	text	YES		NULL	
+=== 6. GROUP CAMPAIGN MEMBERSHIP TABLE ===
+Tables_in_asterisk (%campaign%)
+vicidial_agent_dial_campaigns
+vicidial_campaign_agents
+vicidial_campaign_cid_areacodes
+vicidial_campaign_dnc
+vicidial_campaign_hotkeys
+vicidial_campaign_hour_counts
+vicidial_campaign_hour_counts_archive
+vicidial_campaign_server_stats
+vicidial_campaign_stats
+vicidial_campaign_stats_debug
+vicidial_campaign_statuses
+vicidial_campaigns
+vicidial_campaigns_list_mix
+=== 7. DONE207 ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,11 @@
+echo '=== 1. USER -> PHONE MAPPING ==='
+mysql asterisk -e "SELECT user,phone_login,phone_pass,pass,active FROM vicidial_users WHERE user LIKE '10%' OR user='6666' ORDER BY user" 2>&1
+echo '=== 2. IP WHITELISTS ==='
+mysql asterisk -e "SELECT user_group,agent_ip_list,api_ip_list,admin_ip_list FROM vicidial_user_groups\G" 2>&1
+echo '=== 3. PHONES: one row per agent? ==='
+mysql asterisk -e "SELECT extension,login,pass,template_id,is_webphone,active FROM phones ORDER BY extension" 2>&1
+echo '=== 4. DUPLICATE phone_login ACROSS USERS? ==='
+mysql asterisk -e "SELECT phone_login,COUNT(*) c,GROUP_CONCAT(user) users FROM vicidial_users WHERE phone_login IS NOT NULL AND phone_login != '' GROUP BY phone_login HAVING c > 1" 2>&1
+echo '=== 5. USERS WITHOUT A MATCHING PHONE ROW ==='
+mysql asterisk -e "SELECT u.user,u.phone_login FROM vicidial_users u LEFT JOIN phones p ON p.login=u.phone_login AND p.pass=u.phone_pass AND p.active='Y' WHERE u.user LIKE '10%' AND p.extension IS NULL" 2>&1
+echo '=== 6. DONE210 ==='
