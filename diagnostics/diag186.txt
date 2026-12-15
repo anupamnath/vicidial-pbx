@@ -1,0 +1,299 @@
+=== 1. VP_INTERPRETER.PHP ===
+1291 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+7175 /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+8466 total
+     1	<?php
+     2		// default VICIphone variables
+     3		$layout = "css/default.css";
+     4		$cid_name = "100";
+     5		$sip_uri = "100@192.168.0.100";
+     6		$auth_user = "100";
+     7		$password = "1234";
+     8		$ws_server = "wss://yourdialerurl.com/8089";
+     9		$debug_enabled = false;
+    10		$hide_dialpad = false;
+    11		$hide_dialbox = false;
+    12		$hide_mute = false;
+    13		$hide_volume = false;
+    14		$auto_answer= false;
+    15	
+    16		// get / post data retrieval
+    17		$layout = get_post( "layout", $layout );
+    18		$cid_name = get_post( "cid_name", $cid_name ) ;
+    19		$sip_uri = get_post( "sip_uri", $sip_uri ) ;
+    20		$auth_user = get_post( "auth_user", $auth_user ) ;
+    21		$password = get_post( "password", $password ) ;
+    22		$ws_server = get_post( "ws_server", $ws_server ) ;
+    23		$debug_enabled = get_post( "debug_enabled", $debug_enabled ) ;
+    24		$hide_dialpad = get_post( "hide_dialpad", $hide_dialpad) ;
+    25		$hide_dialbox = get_post( "hide_dialbox", $hide_dialbox ) ;
+    26		$hide_mute = get_post( "hide_mute", $hide_mute ) ;
+    27		$hide_volume = get_post( "hide_volume", $hide_volume ) ;
+    28		$auto_answer= get_post( "auto_answer", $auto_answer ) ;
+    29	
+    30	
+    31		// call the template
+    32		require_once('vp_template.php');
+    33			
+    34		function get_post( $string, $variable ) {
+    35			if (isset($_GET[$string])) {
+    36				$variable = $_GET[$string];
+    37			} elseif (isset($_POST[$string])) {
+    38				$variable = $_POST[$string];
+    39			}
+    40			
+    41			return $variable;
+    42		}
+    43	?>
+    44	
+=== 2. VICIPHONE.PHP ===
+     1	<?php
+     2	
+     3	// Enable to enable the debug access log 
+     4	$debug_access_log = true;
+     5	
+     6	// GET / POST Options
+     7	// the phone login used as the auth_user
+     8	if (isset($_POST["phone_login"])) {
+     9		$phone_login=$_POST["phone_login"];
+    10	} elseif (isset($_GET["phone_login"])) {
+    11		$phone_login=$_GET["phone_login"];
+    12	}
+    13	
+    14	// the phone registration password
+    15	if (isset($_POST["phone_pass"])) {
+    16		$phone_pass=$_POST["phone_pass"];
+    17	} elseif (isset($_GET["phone_pass"])) {
+    18		$phone_pass=$_GET["phone_pass"];
+    19	}
+    20	
+    21	// the server IP to register to
+    22	if (isset($_POST["server_ip"])) {
+    23		$server_ip=$_POST["server_ip"];
+    24	} elseif (isset($_GET["server_ip"])) {
+    25		$server_ip=$_GET["server_ip"];
+    26	}
+    27	
+    28	// the audio codecs to use ( currently not supported )
+    29	if (isset($_POST["codecs"])) {
+    30		$codecs=$_POST["codecs"];
+    31	} elseif (isset($_GET["codecs"])) {
+    32		$codecs=$_GET["codecs"];
+    33	}
+    34	
+    35	// additional webphone options
+    36	if (isset($_POST["options"])) {
+    37		$options=$_POST["options"];
+    38	} elseif (isset($_GET["options"])) { 
+    39		$options=$_GET["options"];
+    40	}
+    41	
+    42	// decode the GET/POST data
+    43	$phone_login =              base64_decode($phone_login);
+    44	$phone_pass =               base64_decode($phone_pass);
+    45	$server_ip =                base64_decode($server_ip);
+    46	$codecs =                   base64_decode($codecs);
+    47	$options =                  base64_decode($options);
+    48	
+    49	// Encryption check
+    50	// Get remote address
+    51	$referring_url = "https://viciphone.com";
+    52	if (!empty($_SERVER['HTTP_REFERER'])) {
+    53		$referring_url = $_SERVER['HTTP_REFERER'];
+    54	}
+    55	$ref_url_array = parse_url( $referring_url );
+    56	
+    57	// Do not include 
+    58	// user / pass / port / get / post 
+    59	// data in the URL that is logged or displayed
+    60	$base_referring_url = $ref_url_array['scheme'] . "://" . $ref_url_array['host'] . $ref_url_array['path'];
+    61	
+    62	// Create the debug log string
+    63	$log_string = date("Y-m-d H:i:s");
+    64	$log_string .= "\t";
+    65	if (!empty($_SERVER['REMOTE_ADDR'])) {
+    66		$log_string .= $_SERVER['REMOTE_ADDR'];
+    67	}
+    68	$log_string .= "\t";
+    69	$log_string .= $base_referring_url;
+    70	$log_string .= "\t";
+    71	if (!empty($_SERVER['HTTP_USER_AGENT'])) {
+    72		$log_string .= $_SERVER['HTTP_USER_AGENT'];
+    73	}
+    74	$log_string .= "\t";
+    75	$log_string .= get_browser(null,true);
+    76	$log_string .= "\n";
+    77	
+    78	if ( $debug_access_log ) {
+    79		// log it
+    80		file_put_contents( "debug/viciphone_access.log",$log_string,FILE_APPEND );
+    81	}
+    82	
+    83	// Encryption Check
+    84	if ( $ref_url_array['scheme'] != 'https' ) {
+    85	        // Remote address is not https
+    86	        // Throw and Alert and exit
+    87	        echo "<script language='javascript'>";
+    88	        echo "alert('Referring URL ( $base_referring_url ) is not encrypted. VICIphone cannot load without encryption. Please make sure you are using the correct URL.')";
+    89	        echo "</script>";
+    90	        exit;
+    91	}
+    92	
+    93	
+    94	// whether debug should be enabled
+    95	$debug_enabled = false;
+    96	
+    97	// sip connection info
+    98	$cid_name = "$phone_login";
+    99	$sip_uri = "$phone_login@$server_ip";
+   100	$auth_user = "$phone_login";
+   101	$password = "$phone_pass";
+   102	
+   103	// process options
+   104	$options_array = explode("--", $options);
+   105	
+   106	// DEBUG options
+   107	if ( in_array( "DEBUG" , $options_array ) ) {
+   108	        $debug_enabled = true;
+   109	} else {
+   110	        // default to enabled
+   111	        $debug_enabled = false;
+   112	}
+   113	
+   114	// display restriction options
+   115	// whether to disable the dialpad
+   116	if ( in_array( "DIALPAD_N" , $options_array ) ) {
+   117		$hide_dialpad = true;
+   118	} else {
+   119		// default to enabled
+   120		$hide_dialpad = false;
+   121	}
+   122	// whether to disable the dial box
+   123	if ( in_array( "DIALBOX_N" , $options_array ) ) {
+   124		$hide_dialbox = true;
+   125	} else {
+   126		// default to enabled
+   127		$hide_dialbox = false;
+   128	}
+   129	// whether to disable the mute button
+   130	if ( in_array( "MUTE_N" , $options_array ) ) {
+   131		$hide_mute = true;
+   132	} else {
+   133		// default to enabled
+   134		$hide_mute = false;
+   135	}
+   136	// whether to disable the volume buttons
+   137	if ( in_array( "VOLUME_N" , $options_array ) ) {
+   138		$hide_volume = true;
+   139	} else {
+   140		// default to enabled
+   141		$hide_volume = false;
+   142	}
+   143	
+   144	// behavior options
+   145	// whether to enable auto answer
+   146	if ( in_array( "AUTOANSWER_Y" , $options_array ) ) {
+   147		$auto_answer = true;
+   148	} else {
+   149		$auto_answer = false;
+   150	}
+   151	
+   152	// WEBSOCKET url
+   153	$ws_server = '';
+   154	
+   155	// Layout file handling
+   156	$layout = '';
+   157	
+   158	// general settings
+   159	$settings = '';
+   160	
+   161	// session id
+   162	$session_id = '';
+   163	
+   164	foreach( $options_array as $value ) {
+   165		if ( strpos( $value, 'WEBSOCKETURL' ) !== false ) {
+   166			$ws_server = $value;
+   167			$ws_server = str_replace( 'WEBSOCKETURL', '', $ws_server );
+   168		}
+   169	
+   170		if ( strpos( $value, 'WEBPHONELAYOUT' ) !== false ) {
+   171	                $layout = $value;
+   172	                $layout = str_replace( 'WEBPHONELAYOUT', '', $layout );
+   173		}
+   174	
+   175		if ( strpos( $value, 'SETTINGS' ) !== false ) {
+   176	                $settings = $value;
+   177	                $settings = str_replace( 'SETTINGS', '', $settings );
+   178		}
+   179	
+   180		if ( strpos( $value, 'SESSION' ) !== false ) {
+   181	                $session_id = $value;
+   182	                $session_id = str_replace( 'SESSION', '', $session_id );
+   183	        }
+   184	}
+   185	
+   186	
+   187	if ( $layout == '' ) {
+   188		# layout is blank use the default
+   189		$layout = 'css/default.css';
+   190	} elseif ( preg_match('#^https?://#i', $layout) === 1 ) {
+   191		# layout begins with http:// or https:// so it is a link
+   192		# do nothing
+   193	} elseif ( preg_match('#^css/#i', $layout) === 1 ) {
+   194		# layout begins with css/ 
+   195		if ( preg_match('#\.css$#i', $layout) === 1 ) {
+   196			# layout ends in .css
+   197			# do nothing
+   198		} else {
+   199			# append .css to the layout
+   200			$layout .= ".css";
+   201		}
+   202	} elseif ( preg_match('#\.css$#i', $layout) === 1 ) {
+   203		# layout ends in .css
+   204		$layout = "css/" . $layout;
+   205	} else {
+   206		$layout = "css/" . $layout . ".css";
+   207	}
+   208	# sanitize the layout to try to prevent XSS
+   209	$layout = filter_var($layout, FILTER_SANITIZE_URL );
+   210	
+   211	# build the settings array
+   212	$settings_array = explode('\n',$settings);
+   213	foreach( $settings_array as $line ) {
+   214		$key = strstr( $line, ":", true );
+   215		$value = strstr( $line, ":" );
+   216		$value = preg_replace( '/:/', '', $value );
+   217		$value = preg_replace( '/"/', '', $value );
+   218	
+   219		if ( $key == 'autoGain' ) { $auto_gain_control = $value; }
+   220		if ( $key == 'echoCan' ) { $echo_cancellation = $value; }
+   221		if ( $key == 'noiseSup' ) { $noise_suppression = $value; }
+   222		if ( $key == 'dialRegExten' ) { $dial_reg_exten = $value; }
+   223		if ( $key == 'progReg' ) { $progress_region = $value; }
+   224		if ( $key == 'langAttempting' ) { $langAttempting = $value; }
+   225		if ( $key == 'langConnected' ) { $langConnected = $value; }
+   226		if ( $key == 'langDisconnected' ) { $langDisconnected = $value; }
+   227		if ( $key == 'langExten' ) { $langExten = $value; }
+   228		if ( $key == 'langIncall' ) { $langIncall = $value; }
+   229		if ( $key == 'langInit' ) { $langInit = $value; }
+   230		if ( $key == 'langRedirect' ) { $langRedirect = $value; }
+   231		if ( $key == 'langRegFailed' ) { $langRegFailed = $value; }
+   232		if ( $key == 'langRegistering' ) { $langRegistering = $value; }
+   233		if ( $key == 'langRegistered' ) { $langRegistered = $value; }
+   234		if ( $key == 'langReject' ) { $langReject = $value; }
+   235		if ( $key == 'langRinging' ) { $langRinging = $value; }
+   236		if ( $key == 'langSend' ) { $langSend = $value; }
+   237		if ( $key == 'langTrying' ) { $langTrying = $value; }
+   238		if ( $key == 'langUnregFailed' ) { $langUnregFailed = $value; }
+   239		if ( $key == 'langUnregistered' ) { $langUnregistered = $value; }
+   240		if ( $key == 'langUnregistering' ) { $langUnregistering = $value; }
+   241		if ( $key == 'langWebrtcError' ) { $langWebrtcError = $value; }
+   242	}
+   243	
+   244	
+   245	// call the template
+   246	require_once('vp_template.php');
+   247	?>
+=== 3. DONE186 ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,31 @@
+=== 1. BACKUP ===
+-rwxr-xr-x 1 wwwrun www  7175 Dec 14 17:12 viciphone.php
+-rwxr-xr-x 1 root   root 7175 Dec 14 17:12 viciphone.php.bak172
+-rwxr-xr-x 1 root   root 7175 Dec 15 08:58 viciphone.php.bak20261215
+-rwxr-xr-x 1 wwwrun www  1291 Dec 14 17:22 vp_interpreter.php
+-rwxr-xr-x 1 root   root 1291 Dec 14 17:22 vp_interpreter.php.bak176
+-rwxr-xr-x 1 root   root 1291 Dec 15 08:58 vp_interpreter.php.bak20261215
+=== 2. PATCH VICIPHONE.PHP (strip trailing ! after b64 decode) ===
+=== 3. PATCH VP_INTERPRETER.PHP ===
+=== 4. LINT ===
+No syntax errors detected in vp_interpreter.php
+No syntax errors detected in viciphone.php
+=== 5. PATCHED LINES ===
+44:$phone_pass =               base64_decode($phone_pass);
+45-// 2026-12-15: legacy agent passwords ended with "!" (Vici103!). Asterisk auth was normalized to the no-"!" form; strip a trailing "!" here so old bookmarks and open tabs still register.
+46-$phone_pass = rtrim($phone_pass, "!");
+21:	$password = get_post( "password", $password ) ;
+22-// 2026-12-15: strip legacy trailing "!" from agent passwords (Vici103! -> Vici103) so old URLs still register.
+23-$password = rtrim($password, "!");
+=== 6. RENDER: OLD URL password=Vici103! ===
+115:		var auth_user = 'gs103';
+116:		var password = 'Vici103';
+=== 7. RENDER: OLD B64 URL phone_pass=Vici103! ===
+115:		var auth_user = 'gs103';
+116:		var password = 'Vici103';
+=== 8. RENDER: CLEAN URL REGRESSION ===
+115:		var auth_user = 'gs103';
+116:		var password = 'Vici103';
+=== 9. DONE187 ===
+
+--- EXIT: 0 ---

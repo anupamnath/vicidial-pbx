@@ -1,0 +1,24 @@
+ M push2.txt
+?? bf183_out.txt
+?? diagnostics/bf183.py
+?? diagnostics/cmd181.txt
+?? diagnostics/cmd182.txt
+?? diagnostics/cmd183.txt
+?? diagnostics/cmd184.txt
+?? diagnostics/cmd185.txt
+?? diagnostics/cmd186.txt
+?? diagnostics/cmd187.txt
+?? diagnostics/diag181.txt
+?? diagnostics/diag182.txt
+?? diagnostics/diag183.txt
+?? diagnostics/diag184.txt
+?? diagnostics/diag185.txt
+?? diagnostics/diag186.txt
+?? diagnostics/diag187.txt
+?? gitstat3.txt
+?? nodecheck.txt
+a2dce8d ViciPhone outbound CLI fix: fire INVITE after CLI applied, CLI-loaded notice, cache-buster 20261214c + diag 165-180 captures
+14a2f0a Diag76-79: found empty vicidial_campaigns; create campaign 9001 Manual Dial + assign agents 1001-1014
+ddc5b53 Add AGENTS.txt: complete agent account details + ViciPhone URLs; backfill phone_login for 1005-1014
+
+---------- DIAGNOSTICS\REPORT.MD: 770

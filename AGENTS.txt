@@ -84,6 +84,9 @@
  longer contains '!' (Vici103 ... Vici114). If a softphone tab shows
  "Registering.../Unregistered" it is using an OLD URL with Vici1xx! --
  close it and reopen the URL below.
+ UPDATED 2026-12-15: viciphone.php + vp_interpreter.php now strip a
+ trailing '!' from the password server-side, so even OLD '!' bookmarks
+ render Vici1xx and register. A stuck tab only needs a reload (F5).
 ==============================================================================
  Open in a browser; phone registers over SIP-over-WebSocket.
  (Apache redirects http->https; opening by IP gives a cert warning

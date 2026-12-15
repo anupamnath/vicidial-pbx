@@ -1,0 +1,269 @@
+=== 1. ETC CHANGED RECENTLY ===
+total 864
+drwxr-x--x   3 root asterisk  4096 Dec 14 16:03 .
+-rw-r--r--   1 root root     13533 Dec 14 16:03 pjsip_wizard-vicidial.conf
+-rw-r-----   1 root asterisk  2058 Dec 14 16:01 pjsip.conf
+-rw-r--r--   1 root root      2465 Dec 14 11:55 pjsip_wizard-vicidial.conf.bak_20261214_users
+-rw-r--r--   1 root root     13318 Dec 13 16:54 extensions-vicidial.conf
+-rw-r-----   1 root asterisk 30375 Dec 13 16:45 extensions.conf
+-rw-r--r--   1 root root      3793 Dec 13 13:15 BUILDvoicemail-vicidial.conf
+-rw-r--r--   1 root root     12978 Dec 13 13:13 extensions-vicidial.conf.bak_20261213_cli
+-rw-r--r--   1 root root       853 Dec 13 11:51 pjsip-vicidial.conf
+-rw-r-----   1 root asterisk  3793 Dec 13 11:32 voicemail.conf
+drwxr-xr-x 120 root root     12288 Dec 13 11:08 ..
+-rw-r-----   1 root asterisk  5517 Nov 25 19:15 http.conf
+-rw-r--r--   1 root root      2639 Nov 25 17:28 modules.conf
+-rw-r-----   1 root asterisk  6802 Nov 25 17:26 sip.conf
+-rw-r--r--   1 root root       878 Nov 25 16:47 iax-vicidial.conf
+-rw-r--r--   1 root root       301 Nov 25 16:47 sip-vicidial.conf
+-rw-r--r--   1 root root       150 Nov 25 15:56 confbridge-vicidial.conf
+-rw-r--r--   1 root root      4958 Nov 25 15:56 meetme-vicidial.conf
+-rw-r--r--   1 root root       243 Nov 25 15:56 musiconhold-vicidial.conf
+=== 2. PHONE URL PARAMS TODAY ===
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/hash.wav HTTP/1.1" 206 3990 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/progress-na.mp3 HTTP/1.1" 206 30836 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/ringing.mp3 HTTP/1.1" 206 343315 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:43 +0000] "GET /favicon.ico HTTP/1.1" 200 200 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. GS103 AUTH CONFIG ===
+/etc/asterisk/extensions-vicidial.conf:261:exten => 103,1,Dial(${PJSIP_DIAL_CONTACTS(gs103)},60,)
+/etc/asterisk/pjsip_wizard-vicidial.conf:14:[gs103]
+/etc/asterisk/pjsip_wizard-vicidial.conf:18:inbound_auth/username=gs103
+/etc/asterisk/pjsip_wizard-vicidial.conf:22:endpoint/accountcode=gs103
+=== 4. PJSIP ENDPOINT GS103 FULL ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+
+ ParameterName                      : ParameterValue
+ ===================================================================================================
+ 100rel                             : yes
+ @pjsip_wizard                      : gs103
+ accept_multiple_sdp_answers        : false
+ accountcode                        : gs103
+ acl                                : 
+ aggregate_mwi                      : true
+ allow                              : (ulaw|alaw)
+ allow_overlap                      : true
+ allow_subscribe                    : true
+ allow_transfer                     : true
+ allow_unauthenticated_options      : false
+ aors                               : gs103
+ asymmetric_rtp_codec               : false
+ auth                               : gs103-iauth
+ bind_rtp_to_media_address          : false
+ bundle                             : false
+ call_group                         : 
+ callerid                           : Client Agent 03
+ callerid_privacy                   : allowed_not_screened
+ callerid_tag                       : 
+ codec_prefs_incoming_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_incoming_offer         : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_answer        : prefer:pending, operation:intersect, keep:all, transcode:allow
+ codec_prefs_outgoing_offer         : prefer:pending, operation:union, keep:all, transcode:allow
+ connected_line_method              : invite
+ contact_acl                        : 
+ context                            : default
+ cos_audio                          : 0
+ cos_video                          : 0
+ device_state_busy_at               : 0
+ direct_media                       : false
+ direct_media_glare_mitigation      : none
+ direct_media_method                : invite
+ disable_direct_media_on_nat        : false
+ dtls_auto_generate_cert            : No
+ dtls_ca_file                       : 
+ dtls_ca_path                       : 
+ dtls_cert_file                     : /etc/apache2/ssl.crt/vicibox.crt
+ dtls_cipher                        : 
+ dtls_fingerprint                   : SHA-256
+ dtls_private_key                   : /etc/apache2/ssl.key/vicibox.key
+ dtls_rekey                         : 0
+ dtls_setup                         : actpass
+ dtls_verify                        : No
+ dtmf_mode                          : rfc4733
+ fax_detect                         : false
+ fax_detect_timeout                 : 0
+ follow_early_media_fork            : true
+ force_avp                          : false
+ force_rport                        : true
+ from_domain                        : 
+ from_user                          : 
+ g726_non_standard                  : false
+ geoloc_incoming_call_profile       : 
+ geoloc_outgoing_call_profile       : 
+ ice_support                        : true
+ identify_by                        : username,ip
+ ignore_183_without_sdp             : false
+ inband_progress                    : false
+ incoming_call_offer_pref           : local
+ incoming_mwi_mailbox               : 
+ language                           : en
+ mailboxes                          : 103
+ max_audio_streams                  : 1
+ max_video_streams                  : 1
+ media_address                      : 
+ media_encryption                   : dtls
+ media_encryption_optimistic        : false
+ media_use_received_transport       : true
+ message_context                    : 
+ moh_passthrough                    : false
+ moh_suggest                        : default
+ mwi_from_user                      : 
+ mwi_subscribe_replaces_unsolicited : no
+ named_call_group                   : 
+ named_pickup_group                 : 
+ notify_early_inuse_ringing         : false
+ one_touch_recording                : false
+ outbound_auth                      : 
+ outbound_proxy                     : 
+ outgoing_call_offer_pref           : remote_merge
+ overlap_context                    : 
+ pickup_group                       : 
+ preferred_codec_only               : false
+ record_off_feature                 : automixmon
+ record_on_feature                  : automixmon
+ refer_blind_progress               : true
+ rewrite_contact                    : true
+ rpid_immediate                     : false
+ rtcp_mux                           : true
+ rtp_engine                         : asterisk
+ rtp_ipv6                           : false
+ rtp_keepalive                      : 0
+ rtp_symmetric                      : true
+ rtp_timeout                        : 60
+ rtp_timeout_hold                   : 0
+ sdp_owner                          : -
+ sdp_session                        : Asterisk
+ security_negotiation               : no
+ send_aoc                           : false
+ send_connected_line                : yes
+ send_diversion                     : true
+ send_history_info                  : false
+ send_pai                           : false
+ send_rpid                          : true
+ set_var                            : 
+ srtp_tag_32                        : false
+ stir_shaken                        : no
+ stir_shaken_profile                : 
+ sub_min_expiry                     : 0
+ subscribe_context                  : 
+ suppress_q850_reason_headers       : false
+ t38_bind_udptl_to_media_address    : false
+ t38_udptl                          : false
+ t38_udptl_ec                       : none
+ t38_udptl_ipv6                     : false
+ t38_udptl_maxdatagram              : 0
+ t38_udptl_nat                      : false
+ tenantid                           : 
+ timers                             : yes
+ timers_min_se                      : 90
+ timers_sess_expires                : 1800
+ tone_zone                          : 
+ tos_audio                          : 184
+ tos_video                          : 0
+ transport                          : transport-wss
+ trust_connected_line               : yes
+ trust_id_inbound                   : false
+ trust_id_outbound                  : false
+ use_avpf                           : false
+ use_ptime                          : true
+ user_eq_phone                      : false
+ voicemail_extension                : 
+ webrtc                             : no
+
+=== 5. HTTP WS BIND/CERT ===
+9:;   HTTP server is enabled in this file by setting the "enabled", "bindaddr",
+10:;   and "bindport" options, then you should be able to view the documentation
+12:;       http://<server_ip>:<bindport>/static/docs/index.html
+17:; response message headers, as well as the <address /> element in certain HTTP
+31:; Address to bind to, both for HTTP and HTTPS. You MUST specify
+32:; a bindaddr in order for the HTTP server to run. There is no
+35:bindaddr=0.0.0.0
+37:; Port to bind to for HTTP sessions (default is 8088)
+39:bindport=8088
+86:; and have a certificate somewhere.
+88:tlsbindaddr=0.0.0.0:8089    ; address and port to bind to - default is bindaddr and port 8089.
+90:tlscertfile=/root/.acme.sh//calling.cloakshield.info/fullchain.cer
+92:; If no path is given for tlscertfile or tlsprivatekey, default is to look in current
+93:; directory. If no tlsprivatekey is given, default is to search tlscertfile for private key.
+95:; To produce a certificate you can e.g. use openssl. This places both the cert and
+=== 6. GS103 NON-AUTHFAIL LOG TAIL ===
+From: "gs103" <sip:gs103@78.17.72.209>;tag=80nkgui1mm
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK9365869
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=4m0c01d7n5
+From: "gs103" <sip:gs103@78.17.72.209>;tag=4m0c01d7n5
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK5939229
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=4m0c01d7n5
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797324189/658b9b04a71234d5d316def046a4097c", uri="sip:78.17.72.209", response="6f949c461966829d26a80da5d54036a9", opaque="2309ae4148827a67", qop=auth, cnonce="00jjmtj0vntd", nc=00000001
+From: "gs103" <sip:gs103@78.17.72.209>;tag=4m0c01d7n5
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK2825685
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=s9c4dldhnp
+From: "gs103" <sip:gs103@78.17.72.209>;tag=s9c4dldhnp
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK3300533
+To: <sip:gs103@78.17.72.209>
+From: "gs103" <sip:gs103@78.17.72.209>;tag=s9c4dldhnp
+Authorization: Digest algorithm=MD5, username="gs103", realm="Asterisk", nonce="1797324196/05c4d4889fd099964845de3747f8a6e3", uri="sip:78.17.72.209", response="de8c8b6761982b9025bd5da0255e85f0", opaque="43c9ca98152a19e9", qop=auth, cnonce="cp2lkdi6lb0k", nc=00000001
+From: "gs103" <sip:gs103@78.17.72.209>;tag=s9c4dldhnp
+To: <sip:gs103@78.17.72.209>;tag=z9hG4bK9592285
+=== 7. AUTH FAIL TIMELINE ===
+  12647 [2026-12-12 02
+  12800 [2026-12-12 03
+  12464 [2026-12-12 04
+  16145 [2026-12-12 05
+  22195 [2026-12-12 06
+  21947 [2026-12-12 07
+  22078 [2026-12-12 08
+  18531 [2026-12-12 09
+   9383 [2026-12-12 10
+   9392 [2026-12-12 11
+   9616 [2026-12-12 12
+   9802 [2026-12-12 13
+   9621 [2026-12-12 14
+  10031 [2026-12-12 15
+  10216 [2026-12-12 16
+  10658 [2026-12-12 17
+  10955 [2026-12-12 18
+  11005 [2026-12-12 19
+  10961 [2026-12-12 20
+  10799 [2026-12-12 21
+  10623 [2026-12-12 22
+  10608 [2026-12-12 23
+  10382 [2026-12-13 00
+  10339 [2026-12-13 01
+  10469 [2026-12-13 02
+  10307 [2026-12-13 03
+   2942 [2026-12-13 04
+      2 [2026-12-13 12
+     14 [2026-12-14 16
+      3 [2026-12-15 08
+=== 8. ANY SUCCESSFUL REG EVER (gs103) ===
+[2026-12-14 17:14:43.656] VERBOSE[15181] res_pjsip_registrar.c: Added contact 'sip:t110snmh@106.222.227.209:1578;transport=ws;x-ast-orig-host=192.0.2.38:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 17:15:42.217] VERBOSE[15181] res_pjsip_registrar.c: Removed contact 'sip:t110snmh@106.222.227.209:1578;transport=ws;x-ast-orig-host=192.0.2.38:0' from AOR 'gs103' due to shutdown
+[2026-12-14 17:15:48.434] VERBOSE[6194] res_pjsip_registrar.c: Added contact 'sip:0qiu8ufe@106.222.227.209:17869;transport=ws;x-ast-orig-host=192.0.2.230:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 17:27:14.195] VERBOSE[6194] res_pjsip_registrar.c: Removed contact 'sip:0qiu8ufe@106.222.227.209:17869;transport=ws;x-ast-orig-host=192.0.2.230:0' from AOR 'gs103' due to shutdown
+[2026-12-14 17:27:18.060] VERBOSE[15181] res_pjsip_registrar.c: Added contact 'sip:2lmrovsf@106.222.227.209:20044;transport=ws;x-ast-orig-host=192.0.2.37:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 19:06:30.260] VERBOSE[8644] res_pjsip_registrar.c: Removed contact 'sip:2lmrovsf@106.222.227.209:20044;transport=ws;x-ast-orig-host=192.0.2.37:0' from AOR 'gs103' due to expiration
+[2026-12-14 20:28:28.692] VERBOSE[25617] res_pjsip_registrar.c: Added contact 'sip:4lagdl4a@106.222.227.209:30538;transport=ws;x-ast-orig-host=192.0.2.248:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 20:58:20.967] VERBOSE[25617] res_pjsip_registrar.c: Added contact 'sip:4lagdl4a@106.222.227.209:30538;transport=ws;x-ast-orig-host=192.0.2.248:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 21:48:11.356] VERBOSE[6194] res_pjsip_registrar.c: Added contact 'sip:4lagdl4a@106.222.227.209:30538;transport=ws;x-ast-orig-host=192.0.2.248:0' to AOR 'gs103' with expiration of 600 seconds
+[2026-12-14 22:31:10.579] VERBOSE[15181] res_pjsip_registrar.c: Removed contact 'sip:4lagdl4a@106.222.227.209:30538;transport=ws;x-ast-orig-host=192.0.2.248:0' from AOR 'gs103' due to shutdown
+=== 9. DONE182 ===
+
+--- EXIT: 0 ---

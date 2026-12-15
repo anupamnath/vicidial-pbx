@@ -1,0 +1,6 @@
+echo '=== 1. VP_INTERPRETER.PHP ==='
+wc -c /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+cat -n /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '=== 2. VICIPHONE.PHP ==='
+cat -n /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '=== 3. DONE186 ==='

@@ -1,0 +1,147 @@
+=== 1. GS103 WIZARD BLOCK (lines 10-30) ===
+
+; PJSIP_WIZ Phone Settings: 
+
+
+[gs103]
+type=wizard
+accepts_auth=yes
+accepts_registrations=yes
+inbound_auth/username=gs103
+inbound_auth/password=Vici103
+endpoint/callerid="Client Agent 03" <>
+endpoint/mailboxes=103
+endpoint/accountcode=gs103
+endpoint/disallow=all
+endpoint/allow=ulaw
+endpoint/allow=alaw
+inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+=== 2. DIFF bak1155 vs current wizard ===
+19c19
+< inbound_auth/password=Vici103!
+---
+> inbound_auth/password=Vici103
+61c61
+< inbound_auth/password=Vici104!
+---
+> inbound_auth/password=Vici104
+99a100,519
+> 
+> [gs105]
+> type=wizard
+> accepts_auth=yes
+> accepts_registrations=yes
+> inbound_auth/username=gs105
+> inbound_auth/password=Vici105
+> endpoint/callerid="Client Agent 05" <>
+> endpoint/mailboxes=105
+> endpoint/accountcode=gs105
+> endpoint/disallow=all
+> endpoint/allow=ulaw
+> endpoint/allow=alaw
+> inbound_auth/nonce_lifetime = 32
+> aor/max_contacts = 1
+> aor/maximum_expiration = 3600
+> aor/minimum_expiration = 60
+> aor/default_expiration = 120
+> 
+> endpoint/context = default
+> endpoint/dtmf_mode = rfc4733
+> endpoint/rtp_symmetric = yes
+> endpoint/rewrite_contact = yes
+> endpoint/rtp_timeout = 60
+> endpoint/use_ptime = yes
+> endpoint/moh_suggest = default
+> endpoint/direct_media = no
+> endpoint/trust_id_inbound = no
+> endpoint/send_rpid = yes
+> endpoint/inband_progress = no
+> endpoint/tos_audio = ef
+> endpoint/language = en
+> 
+> endpoint/ice_support = yes
+> endpoint/media_encryption = dtls
+> endpoint/media_use_received_transport=yes
+> endpoint/dtls_verify = no
+> endpoint/dtls_cert_file = /etc/apache2/ssl.crt/vicibox.crt
+> endpoint/dtls_private_key = /etc/apache2/ssl.key/vicibox.key
+> endpoint/dtls_setup = actpass
+> endpoint/transport=transport-wss
+> endpoint/rtcp_mux=yes
+> 
+> [gs106]
+> type=wizard
+> accepts_auth=yes
+> accepts_registrations=yes
+> inbound_auth/username=gs106
+> inbound_auth/password=Vici106
+> endpoint/callerid="Client Agent 06" <>
+> endpoint/mailboxes=106
+=== 3. PHONES DB PASSWORDS ===
+--------------
+select extension,login,pass,secret,active,template_id from phones where login like 'gs10%' order by extension
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'secret' in 'SELECT'
+=== 4. WHAT HAPPENED Dec14 22:31 ===
+[2026-12-14 22:30:01.704] VERBOSE[1115] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-14 22:30:01.705] VERBOSE[1115] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-14 22:30:02.199] VERBOSE[1128] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-14 22:30:02.964] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.82.192.131:56193' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:03.090] VERBOSE[1128] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-14 22:30:05.612] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '80.87.206.89:51285' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:06.710] VERBOSE[1153] manager.c: Manager 'sendcron' logged on from 127.0.0.1
+[2026-12-14 22:30:06.712] VERBOSE[1153] manager.c: Manager 'sendcron' logged off from 127.0.0.1
+[2026-12-14 22:30:07.400] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '15.204.179.39:51599' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:17.999] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.82.192.119:41981' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:22.763] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '91.98.33.233:40406' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:25.151] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '103.244.176.183:46897' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:45.579] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '91.98.33.233:46052' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:48.610] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '91.98.33.233:51090' (callid: 1) - No matching endpoint found
+[2026-12-14 22:30:57.536] NOTICE[6194] res_pjsip/pjsip_distributor.c: Request 'OPTIONS' from '<sip:1@1>' failed for '94.184.3.193:47970' (callid: 1) - No matching endpoint found
+=== 5. DECEMBER 15 AUTH FAILS IN DETAIL ===
+[2026-12-15 08:42:27.039] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:6565' (callid: 0rmjaa0k84rj78nlstka) - Failed to authenticate
+[2026-12-15 08:43:10.096] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:1261' (callid: 4krr4jq6531fkoikt477) - Failed to authenticate
+[2026-12-15 08:43:17.172] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:20654' (callid: p061vmidgqbkorpj0o8n) - Failed to authenticate
+=== 6. ALL PASSWORD LINES IN WIZARD ===
+19:inbound_auth/password=Vici103
+61:inbound_auth/password=Vici104
+106:inbound_auth/password=Vici105
+148:inbound_auth/password=Vici106
+190:inbound_auth/password=Vici107
+232:inbound_auth/password=Vici108
+274:inbound_auth/password=Vici109
+316:inbound_auth/password=Vici110
+358:inbound_auth/password=Vici111
+400:inbound_auth/password=Vici112
+442:inbound_auth/password=Vici113
+484:inbound_auth/password=Vici114
+=== 7. SERVER REALM/AUTH CHECK: send challenge test ===
+
+  I/OAuth:  <AuthId/UserName.............................................................>
+==========================================================================================
+
+     Auth:  gs103-iauth/gs103
+
+ ParameterName  : ParameterValue
+ ===============================
+ @pjsip_wizard  : gs103
+ auth_type      : userpass
+ md5_cred       : 
+ nonce_lifetime : 32
+=== 8. RELOAD STATE: module load times ===
+Module                         Description                              Use Count  Status      Support Level
+res_pjsip.so                   Basic SIP resource                       49         Running              core
+res_pjsip_acl.so               PJSIP ACL Resource                       0          Running              core
+res_pjsip_aoc.so               PJSIP AOC Support                        0          Running          extended
+res_pjsip_authenticator_digest.so PJSIP authentication resource            0          Running              core
+res_pjsip_caller_id.so         PJSIP Caller ID Support                  1          Running              core
+res_pjsip_config_wizard.so     PJSIP Config Wizard                      1          Running              core
+res_pjsip_dialog_info_body_generator.so PJSIP Extension State Dialog Info+XML Pr 0          Running              core
+=== 9. DONE183 ===
+
+--- EXIT: 0 ---

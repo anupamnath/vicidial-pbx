@@ -1,0 +1,17 @@
+echo '=== 1. GS103 WIZARD BLOCK (lines 10-30) ==='
+sed -n '10,30p' /etc/asterisk/pjsip_wizard-vicidial.conf
+echo '=== 2. DIFF bak1155 vs current wizard ==='
+diff /etc/asterisk/pjsip_wizard-vicidial.conf.bak_20261214_users /etc/asterisk/pjsip_wizard-vicidial.conf | head -60
+echo '=== 3. PHONES DB PASSWORDS ==='
+mysql -ucron -p1234 asterisk -e "select extension,login,pass,secret,active,template_id from phones where login like 'gs10%' order by extension;" 2>&1
+echo '=== 4. WHAT HAPPENED Dec14 22:31 ==='
+grep '2026-12-14 22:3' /var/log/asterisk/messages | grep -vi 'register\|Received\|Transmitting\|Contact' | head -15
+echo '=== 5. DECEMBER 15 AUTH FAILS IN DETAIL ==='
+grep '2026-12-15 08' /var/log/asterisk/messages | grep -i 'gs103\|Failed to auth' | head -20
+echo '=== 6. ALL PASSWORD LINES IN WIZARD ==='
+grep -n 'password' /etc/asterisk/pjsip_wizard-vicidial.conf
+echo '=== 7. SERVER REALM/AUTH CHECK: send challenge test ==='
+asterisk -rx 'pjsip show auth gs103-iauth' 2>&1 | head -12
+echo '=== 8. RELOAD STATE: module load times ==='
+asterisk -rx 'module show like res_pjsip' 2>&1 | head -8
+echo '=== 9. DONE183 ==='

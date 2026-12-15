@@ -1,0 +1,174 @@
+=== 1. DATE / UPTIME ===
+Tue Dec 15 08:53:36 UTC 2026
+ 08:53:36  up 7 days  3:22,  2 users,  load average: 1.47, 1.58, 1.63
+=== 2. ASTERISK PROC + WS PORTS ===
+root      2043  0.0  0.0   9248  2692 ?        Ss   Dec08   5:47 SCREEN -L -S asterisk
+root      2049  2.6  2.4 1200640 97244 pts/2   S<l+ Dec08 272:49 /usr/sbin/asterisk -vvvvvvvvvvvvvvvvvvvvvgcT
+root      4214 36.8  0.0   7296  3712 ?        Ss   08:53   0:00 bash -c echo '=== 1. DATE / UPTIME ===' date uptime echo '=== 2. ASTERISK PROC + WS PORTS ===' ps aux | grep -i [a]sterisk | head -5 ss -ltnp | grep -E ':8089|:5060|:8088|:8087'  echo '=== 3. PJSIP TRANSPORTS ===' asterisk -rx 'pjsip show transports' 2>&1 | head -20 echo '=== 4. WS BOUND / CONTACTS ===' asterisk -rx 'pjsip show contacts' 2>&1 | head -15 echo '=== 5. TRANSPORT SHOW ws ===' asterisk -rx 'pjsip show transport ws' 2>&1 | head -15 asterisk -rx 'pjsip show transport wss' 2>&1 | head -15 echo '=== 6. HTTP.CONF WS SECTION ===' grep -n -A8 '\[general\]' /etc/asterisk/http.conf | head -20 echo '=== 7. RECENT REGISTER/WS IN LOGS ===' ls -la /var/log/asterisk/ | head -15 grep -i 'register\|ws\|transport' /var/log/asterisk/messages 2>/dev/null | tail -25 echo '=== 8. APACHE: WHAT DID BROWSER FETCH ===' tail -40 /var/log/apache2/access_log | grep -i 'vici\|vp_'  echo '=== 9. APACHE ERR TAIL ===' tail -15 /var/log/apache2/error_log 2>/dev/null echo '=== 10. SIP PEERS ===' asterisk -rx 'pjsip show endpoints' 2>&1 | head -30 echo '=== 11. CERT EXPIRY (wss) ===' ls -la /etc/asterisk/keys/ 2>/dev/null || ls -la /etc/asterisk/certs/ 2>/dev/null || find /etc/asterisk -name '*.pem' -o -name '*.crt' 2>/dev/null | head echo '=== 12. DONE181 ==='
+LISTEN 0      10           0.0.0.0:8088       0.0.0.0:*    users:(("asterisk",pid=2049,fd=7))                                                                                                                                                                                                                                                                                                                                                                         
+LISTEN 0      10           0.0.0.0:8089       0.0.0.0:*    users:(("asterisk",pid=2049,fd=8))                                                                                                                                                                                                                                                                                                                                                                         
+=== 3. PJSIP TRANSPORTS ===
+
+Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress....................>
+==========================================================================================
+
+Transport:  transport-udp             udp      0     96  0.0.0.0:5060
+Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+Objects found: 2
+
+=== 4. WS BOUND / CONTACTS ===
+
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       123.404
+
+Objects found: 1
+
+=== 5. TRANSPORT SHOW ws ===
+Unable to find object ws.
+
+Unable to find object wss.
+
+=== 6. HTTP.CONF WS SECTION ===
+14:[general]
+15-;
+16-; The name of the server, advertised in both the Server field in HTTP
+17-; response message headers, as well as the <address /> element in certain HTTP
+18-; response message bodies. If not furnished here, "Asterisk/{version}" will be
+19-; used as a default value for the Server header field and the <address />
+20-; element. Setting this property to a blank value will result in the omission
+21-; of the Server header field from HTTP response message headers and the
+22-; <address /> element from HTTP response message bodies.
+=== 7. RECENT REGISTER/WS IN LOGS ===
+total 635512
+drwxr-x---  5 asterisk asterisk      4096 Dec 11 01:08 .
+drwxr-xr-x 17 root     root          4096 Dec 15 00:00 ..
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cdr-csv
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cdr-custom
+drwxr-x---  2 asterisk asterisk      4096 Nov 25 01:22 cel-custom
+-rw-r--r--  1 root     root     511145539 Dec 15 08:53 messages
+-rw-r--r--  1 root     root         17856 Nov 25 16:03 messages.2026-11-25---160537.xz
+-rw-r--r--  1 root     root         25852 Nov 25 16:38 messages.2026-11-25---163510.xz
+-rw-r--r--  1 root     root         23304 Nov 25 17:28 messages.2026-11-25---173035.xz
+-rw-r--r--  1 root     root     139503176 Dec  8 05:25 messages.2026-12-08---053208.xz
+-rw-r--r--  1 root     root           152 Dec 13 00:00 queue_log
+-rw-r--r--  1 root     root           144 Nov 25 17:30 queue_log.xz
+CSeq: 2 REGISTER
+Contact: <sip:m5vem5ua@192.0.2.87;transport=wss>;expires=600
+[2026-12-15 08:43:09.846] VERBOSE[6194] res_pjsip_logger.c: <--- Transmitting SIP response (452 bytes) to WSS:106.222.227.209:1261 --->
+CSeq: 2 REGISTER
+[2026-12-15 08:43:10.095] VERBOSE[25617] res_pjsip_logger.c: <--- Received SIP request (715 bytes) from WSS:106.222.227.209:1261 --->
+REGISTER sip:78.17.72.209 SIP/2.0
+CSeq: 3 REGISTER
+Contact: <sip:m5vem5ua@192.0.2.87;transport=wss>;expires=600
+[2026-12-15 08:43:10.096] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:1261' (callid: 4krr4jq6531fkoikt477) - Failed to authenticate
+[2026-12-15 08:43:10.096] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (452 bytes) to WSS:106.222.227.209:1261 --->
+CSeq: 3 REGISTER
+[2026-12-15 08:43:16.933] VERBOSE[25617] res_pjsip_logger.c: <--- Received SIP request (447 bytes) from WSS:106.222.227.209:20654 --->
+REGISTER sip:78.17.72.209 SIP/2.0
+CSeq: 2 REGISTER
+Contact: <sip:90ums1ri@192.0.2.20;transport=wss>;expires=600
+[2026-12-15 08:43:16.934] VERBOSE[25617] res_pjsip_logger.c: <--- Transmitting SIP response (453 bytes) to WSS:106.222.227.209:20654 --->
+CSeq: 2 REGISTER
+[2026-12-15 08:43:17.171] VERBOSE[15181] res_pjsip_logger.c: <--- Received SIP request (715 bytes) from WSS:106.222.227.209:20654 --->
+REGISTER sip:78.17.72.209 SIP/2.0
+CSeq: 3 REGISTER
+Contact: <sip:90ums1ri@192.0.2.20;transport=wss>;expires=600
+[2026-12-15 08:43:17.172] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:20654' (callid: p061vmidgqbkorpj0o8n) - Failed to authenticate
+[2026-12-15 08:43:17.172] VERBOSE[15181] res_pjsip_logger.c: <--- Transmitting SIP response (453 bytes) to WSS:106.222.227.209:20654 --->
+CSeq: 3 REGISTER
+[2026-12-15 08:52:09.077] ERROR[6194] res_pjsip.c: Endpoint 'gs106': Could not create dialog to invalid URI 'gs106'.  Is endpoint registered and reachable?
+=== 8. APACHE: WHAT DID BROWSER FETCH ===
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/5.wav HTTP/1.1" 206 3990 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/6.wav HTTP/1.1" 206 4046 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/8.wav HTTP/1.1" 206 4018 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/9.wav HTTP/1.1" 206 4018 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/star.wav HTTP/1.1" 206 4124 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/hash.wav HTTP/1.1" 206 3990 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/progress-na.mp3 HTTP/1.1" 206 30836 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:42 +0000] "GET /agc/ViciPhone/src/sounds/ringing.mp3 HTTP/1.1" 206 343315 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:43 +0000] "GET /favicon.ico HTTP/1.1" 200 200 "https://78.17.72.209/agc/ViciPhone/src/vp_interpreter.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:44 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:46 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:48 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:50 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:52 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:54 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:56 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:52:58 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:00 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:02 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:04 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:06 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:08 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:10 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:12 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 366 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:14 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:16 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:18 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:20 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 366 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:22 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:24 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:26 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:28 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 366 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:30 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:32 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:34 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 333 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:36 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 367 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:08:53:40 +0000] "POST /agc/conf_exten_check.php HTTP/1.1" 200 332 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 9. APACHE ERR TAIL ===
+[Tue Dec 15 08:52:40.931342 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langExten in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 142
+[Tue Dec 15 08:52:40.931350 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langIncall in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 143
+[Tue Dec 15 08:52:40.931358 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langInit in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 144
+[Tue Dec 15 08:52:40.931365 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langRedirect in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 145
+[Tue Dec 15 08:52:40.931423 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langRegFailed in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 146
+[Tue Dec 15 08:52:40.931431 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langRegistering in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 147
+[Tue Dec 15 08:52:40.931439 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langRegistered in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 148
+[Tue Dec 15 08:52:40.931447 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langReject in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 149
+[Tue Dec 15 08:52:40.931455 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langRinging in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 150
+[Tue Dec 15 08:52:40.931462 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langSend in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 151
+[Tue Dec 15 08:52:40.931470 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langTrying in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 152
+[Tue Dec 15 08:52:40.931478 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langUnregFailed in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 153
+[Tue Dec 15 08:52:40.931486 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langUnregistered in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 154
+[Tue Dec 15 08:52:40.931493 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langUnregistering in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 155
+[Tue Dec 15 08:52:40.931500 2026] [php:warn] [pid 32057:tid 32057] [client 106.222.227.209:28544] PHP Warning:  Undefined variable $langWebrtcError in /srv/www/htdocs/agc/ViciPhone/src/vp_template.php on line 156
+=== 10. SIP PEERS ===
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+   Identify:  <Identify/Endpoint.........................................................>
+        Match:  <criteria.........................>
+    Channel:  <ChannelId......................................>  <State.....>  <Time.....>
+        Exten: <DialedExten...........>  CLCID: <ConnectedLineCID.......>
+==========================================================================================
+
+ Endpoint:  Cloak020                                             Not in use    0 of inf
+        Aor:  Cloak020                                           1
+      Contact:  Cloak020/sip:cloak020@69.197.176.87        601a7d6cee Avail       123.404
+   Identify:  Cloak020/Cloak020
+        Match: 69.197.176.87/32
+
+ Endpoint:  gs103                                                Unavailable   0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+        Aor:  gs104                                              1
+  Transport:  transport-wss             wss      0      0  0.0.0.0:5060
+
+ Endpoint:  gs105                                                Unavailable   0 of inf
+     InAuth:  gs105-iauth/gs105
+=== 11. CERT EXPIRY (wss) ===
+total 8
+drwxr-xr-x 2 root root     4096 Jan 22  2025 .
+drwxr-x--x 3 root asterisk 4096 Dec 14 16:03 ..
+=== 12. DONE181 ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,17 @@
+echo '=== 1. ETC CHANGED RECENTLY ==='
+ls -lat /etc/asterisk/ | head -20
+echo '=== 2. PHONE URL PARAMS TODAY ==='
+grep 'vp_interpreter' /var/log/apache2/access_log | grep '15/Dec' | tail -4
+echo '=== 3. GS103 AUTH CONFIG ==='
+grep -rn 'gs103' /etc/asterisk/*.conf 2>/dev/null | head -40
+echo '=== 4. PJSIP ENDPOINT GS103 FULL ==='
+asterisk -rx 'pjsip show endpoint gs103' 2>&1
+echo '=== 5. HTTP WS BIND/CERT ==='
+grep -n -i 'bind\|cert\|8089\|8088' /etc/asterisk/http.conf | head -20
+echo '=== 6. GS103 NON-AUTHFAIL LOG TAIL ==='
+grep 'gs103' /var/log/asterisk/messages | grep -v 'Failed to authenticate' | tail -20
+echo '=== 7. AUTH FAIL TIMELINE ==='
+grep 'Failed to authenticate' /var/log/asterisk/messages | grep -o '^\[2026-12-1[0-9] [0-9]*' | uniq -c | tail -30
+echo '=== 8. ANY SUCCESSFUL REG EVER (gs103) ==='
+grep 'gs103' /var/log/asterisk/messages | grep -i 'regist' | grep -vi 'failed\|Received\|Transmitting' | tail -10
+echo '=== 9. DONE182 ==='

@@ -768,3 +768,47 @@ Final state, byte-identical captures in this folder:
 (`vp_served2.js`): CLI-loaded notice + `vp_cli_flash`, `CLI*DEST`
 passthrough in the digits field, and the Inviter/invite reorder. Server
 backups: `.bak167 .bak175 .bak177`, `.bad177` (diag177 casualty).
+---
+
+## diag181–188 (Dec 15): "Unregistered / stuck at Initializing" — legacy `!` password in an old phone tab
+
+**Symptom:** after shipping the CLI/outbound-dial fix, ViciPhone showed
+"Unregistered" (or sat at Initializing). First suspect was the JS reorder.
+
+**Ruled out:**
+- `node --check vici_phone_20261214c.js` → clean (node v26.13.1); the browser
+  had already loaded the new page (sounds + `conf_exten_check` polls at 08:52).
+- WSS transport healthy: asterisk listening on 8088/8089, `transport-wss`
+  bound, REGISTERs arriving from the user's IP (106.222.227.209).
+- gs103 endpoint/AOR intact (max_contacts=1, no stale contact).
+
+**Root cause — credential mismatch, not JS:**
+- Asterisk log: `Request 'REGISTER' from '"gs103"' … Failed to authenticate`
+  (08:42–08:43 ×3). Last successful gs103 registration: Dec 14 21:48.
+- Brute-forced the phone's digest responses offline (`bf183.py`, MD5 qop=auth
+  over realm/uri/nonce/cnonce from the log): both REGISTERs match password
+  **`Vici103!`** — the legacy form with `!`.
+- Server side had all been normalized to **`Vici103`** on Dec 14: wizard conf
+  line 19 (diff vs `.bak_20261214_users` confirms), phones DB, vicidial_users,
+  and the rendered agent page (`var phone_pass = 'Vici103';`).
+- The user's phone tab/bookmark predated Dec 14 and embeds `Vici103!` —
+  exactly the "OLD URL with Vici1xx!" case AGENTS.txt warned about.
+
+**Fix (server-side hardening, diag187):** strip a legacy trailing `!` where
+the password is ingested, so old bookmarks/tabs work forever:
+- `viciphone.php`, after base64 decode: `$phone_pass = rtrim($phone_pass, "!");`
+- `vp_interpreter.php`, after get_post: `$password = rtrim($password, "!");`
+Backups `.bak20261215`; `php -l` clean. Curl render tests: old
+`password=Vici103%21` URL, old base64 `VmljaTEwMyE=` URL, and clean `Vici103`
+URL all render `var password = 'Vici103';`.
+
+Byte-identical captures in this folder (pulled via `pull188.py`):
+
+| file | server path | size | md5 |
+|------|-------------|------|-----|
+| `vp_interpreter_20261215.php` | `/srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php` | 1438 | `5d25739d9884091662dddd3c57dbaa69` |
+| `viciphone_20261215.php` | `/srv/www/htdocs/agc/ViciPhone/src/viciphone.php` | 7401 | `55b4d4788623815c9698ab65281a009a` |
+
+**Client remedy:** reload the stuck phone tab (F5) — or reopen the AGENTS.txt
+URL. SIP.js re-REGISTERs on load with `Vici103`; status box goes to
+Registered. (Without a reload it would otherwise wait out the 600 s reg expiry.)

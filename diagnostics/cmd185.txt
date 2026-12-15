@@ -1,0 +1,9 @@
+echo '=== 1. PHONE LINK JS IN AGENT PAGE ==='
+grep -n 'viciphone\|ViciPhone\|vp_interpreter\|phone_login' s10.html | head -25
+echo '=== 2. CONTEXT AROUND phone_pass JS ==='
+grep -n -B2 -A4 'phone_pass' s10.html | head -60
+echo '=== 3. B64 LINKS IN PAGE ==='
+grep -oE '[A-Za-z0-9+/]{8}==?' s10.html | sort -u | head -10
+echo '=== 4. DECODE ANY B64 FOUND ==='
+for x in $(grep -oE '[A-Za-z0-9+/]{8}==' s10.html | sort -u | head -6); do echo -n "$x -> "; echo "$x" | base64 -d 2>/dev/null; echo; done
+echo '=== 5. DONE185 ==='

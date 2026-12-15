@@ -1,0 +1,15 @@
+R1 08:43:10 expected 6f949c461966829d26a80da5d54036a9
+    'Vici103' -> 5706e5e81bd2b9401fa02e8ffeea5d95 
+    'Vici103!' -> 6f949c461966829d26a80da5d54036a9 MATCH
+    'vici103' -> a05dfac01b29c7b47d05923f90986c49 
+    'Vici103 ' -> 279ccec20f86d4608660faca3e8ce25b 
+    'Vici103%21' -> ae3b18427b377f4e4c2132486dc5c06a 
+    'Vici103\n' -> 2606b8445ce3df714f4f3d4df13a8dd6 
+R2 08:43:17 expected de8c8b6761982b9025bd5da0255e85f0
+    'Vici103' -> 68d4cf2a5f7b17d42f60e5ab8c1c0d15 
+    'Vici103!' -> de8c8b6761982b9025bd5da0255e85f0 MATCH
+    'vici103' -> 156f68cb3c91f0dd3e7a7b713ba1fca6 
+    'Vici103 ' -> 6bfc6225a119ba2db98c7ef843e001e5 
+    'Vici103%21' -> 095e16be3e4c24be6d774ad923e0dcb9 
+    'Vici103\n' -> 7b148653aa29b608e325d077c2ae49d4 
+DONE_BF

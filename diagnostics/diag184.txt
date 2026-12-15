@@ -1,0 +1,41 @@
+=== 1. PHONES TABLE ===
+extension	login	pass	active	server_ip
+gs102	gs102	test	Y	78.17.72.209
+gs103	gs103	Vici103	Y	78.17.72.209
+gs104	gs104	Vici104	Y	78.17.72.209
+gs105	gs105	Vici105	Y	78.17.72.209
+gs106	gs106	Vici106	Y	78.17.72.209
+gs107	gs107	Vici107	Y	78.17.72.209
+gs108	gs108	Vici108	Y	78.17.72.209
+gs109	gs109	Vici109	Y	78.17.72.209
+=== 2. VICIDIAL_USERS ===
+user	phone_login	phone_pass
+1003	gs103	Vici103
+1004	gs104	Vici104
+1005	gs105	Vici105
+1006	gs106	Vici106
+1007	gs107	Vici107
+1008	gs108	Vici108
+1009	gs109	Vici109
+=== 3. WHERE THE PHONE LINK IS BUILT ===
+=== 4. SIMULATED AGENT LOGIN -> PHONE LINK ===
+g=975930
+<title>Agent web client
+phone_pass = 
+phone_pass=
+phone_pass + 
+phone_pass=
+phone_pass;
+phone_pass=
+=== 5. PHONE LINK SOURCE IN PHP ===
+791:if (isset($_GET["phone_pass"]))					{$phone_pass=$_GET["phone_pass"];}
+792:	elseif (isset($_POST["phone_pass"]))    {$phone_pass=$_POST["phone_pass"];}
+859:if (!isset($phone_pass))
+861:	if (isset($_GET["pp"]))            {$phone_pass=$_GET["pp"];}
+862:		elseif (isset($_POST["pp"]))   {$phone_pass=$_POST["pp"];}
+863:		else {$phone_pass="";}
+1031:	$phone_pass=preg_replace("/[^-_0-9a-zA-Z]/","",$phone_pass);
+1051:	$phone_pass=preg_replace("/[^-_0-9\p{L}]/u","",$phone_pass);
+=== 6. DONE184 ===
+
+--- EXIT: 0 ---

@@ -1,0 +1,27 @@
+echo '=== 1. DATE / UPTIME ==='
+date
+uptime
+echo '=== 2. ASTERISK PROC + WS PORTS ==='
+ps aux | grep -i [a]sterisk | head -5
+ss -ltnp | grep -E ':8089|:5060|:8088|:8087' 
+echo '=== 3. PJSIP TRANSPORTS ==='
+asterisk -rx 'pjsip show transports' 2>&1 | head -20
+echo '=== 4. WS BOUND / CONTACTS ==='
+asterisk -rx 'pjsip show contacts' 2>&1 | head -15
+echo '=== 5. TRANSPORT SHOW ws ==='
+asterisk -rx 'pjsip show transport ws' 2>&1 | head -15
+asterisk -rx 'pjsip show transport wss' 2>&1 | head -15
+echo '=== 6. HTTP.CONF WS SECTION ==='
+grep -n -A8 '\[general\]' /etc/asterisk/http.conf | head -20
+echo '=== 7. RECENT REGISTER/WS IN LOGS ==='
+ls -la /var/log/asterisk/ | head -15
+grep -i 'register\|ws\|transport' /var/log/asterisk/messages 2>/dev/null | tail -25
+echo '=== 8. APACHE: WHAT DID BROWSER FETCH ==='
+tail -40 /var/log/apache2/access_log | grep -i 'vici\|vp_' 
+echo '=== 9. APACHE ERR TAIL ==='
+tail -15 /var/log/apache2/error_log 2>/dev/null
+echo '=== 10. SIP PEERS ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | head -30
+echo '=== 11. CERT EXPIRY (wss) ==='
+ls -la /etc/asterisk/keys/ 2>/dev/null || ls -la /etc/asterisk/certs/ 2>/dev/null || find /etc/asterisk -name '*.pem' -o -name '*.crt' 2>/dev/null | head
+echo '=== 12. DONE181 ==='

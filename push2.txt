@@ -1,0 +1,408 @@
+warning: in the working copy of 'AGENTS.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/REPORT.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/run.vbs', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pfin4.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/b64.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd100.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd101.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd102.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd103.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd104.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd105.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd106.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd107.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd108.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd109.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd110.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd111.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd112.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd113.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd114.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd115.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd116.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd117.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd118.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd119.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd120.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd121.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd122.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd123.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd124.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd125.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd126.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd127.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd128.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd129.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd130.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd131.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd132.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd133.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd134.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd135.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd136.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd137.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd138.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd139.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd140.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd141.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd142.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd143.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd144.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd145.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd146.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd148.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd149.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd150.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd151.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd152.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd153.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd154.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd155.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd156.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd157.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd158.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd158b.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd159.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd159b.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd160.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd161.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd162.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd163.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd164.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd165.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd166.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd167.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd168.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd169.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd170.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd171.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd172.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd173.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd174.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd175.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd176.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd177.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd178.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd179.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd180.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd80.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd81.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd82.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd83.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd84.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd85.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd86.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd87.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd88.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd89.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd90.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd91.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd92.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd93.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd94.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd95.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd96.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd97.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd98.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd99.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag100.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag101.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag102.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag103.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag104.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag105.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag106.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag107.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag108.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag109.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag111.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag112.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag113.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag114.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag115.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag116.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag117.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag118.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag119.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag120.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag121.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag122.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag123.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag124.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag126.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag127.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag128.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag129.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag130.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag131.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag132.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag133.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag134.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag135.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag137.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag138.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag139.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag140.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag141.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag143.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag145.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag146.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag147.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag148.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag150.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag151.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag152.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag156.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag157.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag165.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag166.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag167.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag169.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag170.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag171.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag172.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag173.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag174.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag175.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag176.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag178.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag179.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag180.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag81.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag82.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag83.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag85.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag86.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag88.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag89.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag90.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag91.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag92.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag93.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag94.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag95.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag96.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag97.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag98.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag99.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/digest_check.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/pull180.py', CRLF will be replaced by LF the next time Git touches it
+[main a2dce8d] ViciPhone outbound CLI fix: fire INVITE after CLI applied, CLI-loaded notice, cache-buster 20261214c + diag 165-180 captures
+ 217 files changed, 13831 insertions(+), 53 deletions(-)
+ create mode 100644 diagnostics/b64.py
+ create mode 100644 diagnostics/cmd100.txt
+ create mode 100644 diagnostics/cmd101.txt
+ create mode 100644 diagnostics/cmd102.txt
+ create mode 100644 diagnostics/cmd103.txt
+ create mode 100644 diagnostics/cmd104.txt
+ create mode 100644 diagnostics/cmd105.txt
+ create mode 100644 diagnostics/cmd106.txt
+ create mode 100644 diagnostics/cmd107.txt
+ create mode 100644 diagnostics/cmd108.txt
+ create mode 100644 diagnostics/cmd109.txt
+ create mode 100644 diagnostics/cmd110.txt
+ create mode 100644 diagnostics/cmd111.txt
+ create mode 100644 diagnostics/cmd112.txt
+ create mode 100644 diagnostics/cmd113.txt
+ create mode 100644 diagnostics/cmd114.txt
+ create mode 100644 diagnostics/cmd115.txt
+ create mode 100644 diagnostics/cmd116.txt
+ create mode 100644 diagnostics/cmd117.txt
+ create mode 100644 diagnostics/cmd118.txt
+ create mode 100644 diagnostics/cmd119.txt
+ create mode 100644 diagnostics/cmd120.txt
+ create mode 100644 diagnostics/cmd121.txt
+ create mode 100644 diagnostics/cmd122.txt
+ create mode 100644 diagnostics/cmd123.txt
+ create mode 100644 diagnostics/cmd124.txt
+ create mode 100644 diagnostics/cmd125.txt
+ create mode 100644 diagnostics/cmd126.txt
+ create mode 100644 diagnostics/cmd127.txt
+ create mode 100644 diagnostics/cmd128.txt
+ create mode 100644 diagnostics/cmd129.txt
+ create mode 100644 diagnostics/cmd130.txt
+ create mode 100644 diagnostics/cmd131.txt
+ create mode 100644 diagnostics/cmd132.txt
+ create mode 100644 diagnostics/cmd133.txt
+ create mode 100644 diagnostics/cmd134.txt
+ create mode 100644 diagnostics/cmd135.txt
+ create mode 100644 diagnostics/cmd136.txt
+ create mode 100644 diagnostics/cmd137.txt
+ create mode 100644 diagnostics/cmd138.txt
+ create mode 100644 diagnostics/cmd139.txt
+ create mode 100644 diagnostics/cmd140.txt
+ create mode 100644 diagnostics/cmd141.txt
+ create mode 100644 diagnostics/cmd142.txt
+ create mode 100644 diagnostics/cmd143.txt
+ create mode 100644 diagnostics/cmd144.txt
+ create mode 100644 diagnostics/cmd145.txt
+ create mode 100644 diagnostics/cmd146.txt
+ create mode 100644 diagnostics/cmd148.txt
+ create mode 100644 diagnostics/cmd149.txt
+ create mode 100644 diagnostics/cmd150.txt
+ create mode 100644 diagnostics/cmd151.txt
+ create mode 100644 diagnostics/cmd152.txt
+ create mode 100644 diagnostics/cmd153.txt
+ create mode 100644 diagnostics/cmd154.txt
+ create mode 100644 diagnostics/cmd155.txt
+ create mode 100644 diagnostics/cmd156.txt
+ create mode 100644 diagnostics/cmd157.txt
+ create mode 100644 diagnostics/cmd158.txt
+ create mode 100644 diagnostics/cmd158b.txt
+ create mode 100644 diagnostics/cmd159.txt
+ create mode 100644 diagnostics/cmd159b.txt
+ create mode 100644 diagnostics/cmd160.txt
+ create mode 100644 diagnostics/cmd161.txt
+ create mode 100644 diagnostics/cmd162.txt
+ create mode 100644 diagnostics/cmd163.txt
+ create mode 100644 diagnostics/cmd164.txt
+ create mode 100644 diagnostics/cmd165.txt
+ create mode 100644 diagnostics/cmd166.txt
+ create mode 100644 diagnostics/cmd167.txt
+ create mode 100644 diagnostics/cmd168.txt
+ create mode 100644 diagnostics/cmd169.txt
+ create mode 100644 diagnostics/cmd170.txt
+ create mode 100644 diagnostics/cmd171.txt
+ create mode 100644 diagnostics/cmd172.txt
+ create mode 100644 diagnostics/cmd173.txt
+ create mode 100644 diagnostics/cmd174.txt
+ create mode 100644 diagnostics/cmd175.txt
+ create mode 100644 diagnostics/cmd176.txt
+ create mode 100644 diagnostics/cmd177.txt
+ create mode 100644 diagnostics/cmd178.txt
+ create mode 100644 diagnostics/cmd179.txt
+ create mode 100644 diagnostics/cmd180.txt
+ create mode 100644 diagnostics/cmd80.txt
+ create mode 100644 diagnostics/cmd81.txt
+ create mode 100644 diagnostics/cmd82.txt
+ create mode 100644 diagnostics/cmd83.txt
+ create mode 100644 diagnostics/cmd84.txt
+ create mode 100644 diagnostics/cmd85.txt
+ create mode 100644 diagnostics/cmd86.txt
+ create mode 100644 diagnostics/cmd87.txt
+ create mode 100644 diagnostics/cmd88.txt
+ create mode 100644 diagnostics/cmd89.txt
+ create mode 100644 diagnostics/cmd90.txt
+ create mode 100644 diagnostics/cmd91.txt
+ create mode 100644 diagnostics/cmd92.txt
+ create mode 100644 diagnostics/cmd93.txt
+ create mode 100644 diagnostics/cmd94.txt
+ create mode 100644 diagnostics/cmd95.txt
+ create mode 100644 diagnostics/cmd96.txt
+ create mode 100644 diagnostics/cmd97.txt
+ create mode 100644 diagnostics/cmd98.txt
+ create mode 100644 diagnostics/cmd99.txt
+ create mode 100644 diagnostics/diag100.txt
+ create mode 100644 diagnostics/diag101.txt
+ create mode 100644 diagnostics/diag102.txt
+ create mode 100644 diagnostics/diag103.txt
+ create mode 100644 diagnostics/diag104.txt
+ create mode 100644 diagnostics/diag105.txt
+ create mode 100644 diagnostics/diag106.txt
+ create mode 100644 diagnostics/diag107.txt
+ create mode 100644 diagnostics/diag108.txt
+ create mode 100644 diagnostics/diag109.txt
+ create mode 100644 diagnostics/diag110.txt
+ create mode 100644 diagnostics/diag111.txt
+ create mode 100644 diagnostics/diag112.txt
+ create mode 100644 diagnostics/diag113.txt
+ create mode 100644 diagnostics/diag114.txt
+ create mode 100644 diagnostics/diag115.txt
+ create mode 100644 diagnostics/diag116.txt
+ create mode 100644 diagnostics/diag117.txt
+ create mode 100644 diagnostics/diag118.txt
+ create mode 100644 diagnostics/diag119.txt
+ create mode 100644 diagnostics/diag120.txt
+ create mode 100644 diagnostics/diag121.txt
+ create mode 100644 diagnostics/diag122.txt
+ create mode 100644 diagnostics/diag123.txt
+ create mode 100644 diagnostics/diag124.txt
+ create mode 100644 diagnostics/diag125.txt
+ create mode 100644 diagnostics/diag126.txt
+ create mode 100644 diagnostics/diag127.txt
+ create mode 100644 diagnostics/diag128.txt
+ create mode 100644 diagnostics/diag129.txt
+ create mode 100644 diagnostics/diag130.txt
+ create mode 100644 diagnostics/diag131.txt
+ create mode 100644 diagnostics/diag132.txt
+ create mode 100644 diagnostics/diag133.txt
+ create mode 100644 diagnostics/diag134.txt
+ create mode 100644 diagnostics/diag135.txt
+ create mode 100644 diagnostics/diag136.txt
+ create mode 100644 diagnostics/diag137.txt
+ create mode 100644 diagnostics/diag138.txt
+ create mode 100644 diagnostics/diag139.txt
+ create mode 100644 diagnostics/diag140.txt
+ create mode 100644 diagnostics/diag141.txt
+ create mode 100644 diagnostics/diag142.txt
+ create mode 100644 diagnostics/diag143.txt
+ create mode 100644 diagnostics/diag144.txt
+ create mode 100644 diagnostics/diag145.txt
+ create mode 100644 diagnostics/diag146.txt
+ create mode 100644 diagnostics/diag147.txt
+ create mode 100644 diagnostics/diag148.txt
+ create mode 100644 diagnostics/diag149.txt
+ create mode 100644 diagnostics/diag150.txt
+ create mode 100644 diagnostics/diag151.txt
+ create mode 100644 diagnostics/diag152.txt
+ create mode 100644 diagnostics/diag153.txt
+ create mode 100644 diagnostics/diag154.txt
+ create mode 100644 diagnostics/diag155.txt
+ create mode 100644 diagnostics/diag156.txt
+ create mode 100644 diagnostics/diag157.txt
+ create mode 100644 diagnostics/diag158.txt
+ create mode 100644 diagnostics/diag158b.txt
+ create mode 100644 diagnostics/diag159.txt
+ create mode 100644 diagnostics/diag159b.txt
+ create mode 100644 diagnostics/diag160.txt
+ create mode 100644 diagnostics/diag161.txt
+ create mode 100644 diagnostics/diag162.txt
+ create mode 100644 diagnostics/diag163.txt
+ create mode 100644 diagnostics/diag164.txt
+ create mode 100644 diagnostics/diag165.txt
+ create mode 100644 diagnostics/diag166.txt
+ create mode 100644 diagnostics/diag167.txt
+ create mode 100644 diagnostics/diag168.txt
+ create mode 100644 diagnostics/diag169.txt
+ create mode 100644 diagnostics/diag170.txt
+ create mode 100644 diagnostics/diag171.txt
+ create mode 100644 diagnostics/diag172.txt
+ create mode 100644 diagnostics/diag173.txt
+ create mode 100644 diagnostics/diag174.txt
+ create mode 100644 diagnostics/diag175.txt
+ create mode 100644 diagnostics/diag176.txt
+ create mode 100644 diagnostics/diag177.txt
+ create mode 100644 diagnostics/diag178.txt
+ create mode 100644 diagnostics/diag179.txt
+ create mode 100644 diagnostics/diag180.txt
+ create mode 100644 diagnostics/diag80.txt
+ create mode 100644 diagnostics/diag81.txt
+ create mode 100644 diagnostics/diag82.txt
+ create mode 100644 diagnostics/diag83.txt
+ create mode 100644 diagnostics/diag84.txt
+ create mode 100644 diagnostics/diag85.txt
+ create mode 100644 diagnostics/diag86.txt
+ create mode 100644 diagnostics/diag87.txt
+ create mode 100644 diagnostics/diag88.txt
+ create mode 100644 diagnostics/diag89.txt
+ create mode 100644 diagnostics/diag90.txt
+ create mode 100644 diagnostics/diag91.txt
+ create mode 100644 diagnostics/diag92.txt
+ create mode 100644 diagnostics/diag93.txt
+ create mode 100644 diagnostics/diag94.txt
+ create mode 100644 diagnostics/diag95.txt
+ create mode 100644 diagnostics/diag96.txt
+ create mode 100644 diagnostics/diag97.txt
+ create mode 100644 diagnostics/diag98.txt
+ create mode 100644 diagnostics/diag99.txt
+ create mode 100644 diagnostics/digest_check.py
+ create mode 100644 diagnostics/pull180.py
+ create mode 100644 diagnostics/vici_phone_20261214c.js
+ create mode 100644 diagnostics/vici_phone_cli_fix.diff
+ create mode 100644 diagnostics/vp_template_20261214c.php
+ create mode 100644 push2.txt
+a2dce8d ViciPhone outbound CLI fix: fire INVITE after CLI applied, CLI-loaded notice, cache-buster 20261214c + diag 165-180 captures
+14a2f0a Diag76-79: found empty vicidial_campaigns; create campaign 9001 Manual Dial + assign agents 1001-1014
+ddc5b53 Add AGENTS.txt: complete agent account details + ViciPhone URLs; backfill phone_login for 1005-1014
+To https://github.com/anupamnath/vicidial-pbx.git
+   14a2f0a..a2dce8d  main -> main

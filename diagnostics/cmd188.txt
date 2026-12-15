@@ -1,0 +1,7 @@
+echo '=== MD5 ==='
+md5sum /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '===B64VPINTERP==='
+base64 /srv/www/htdocs/agc/ViciPhone/src/vp_interpreter.php
+echo '===B64VICIPHONE==='
+base64 /srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+echo '===DONE188==='
