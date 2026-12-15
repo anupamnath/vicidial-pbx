@@ -1,0 +1,16 @@
+echo '=== 1. WHO REFERENCES VICIPHONE ANYWHERE (any file type, excl ViciPhone dir) ==='
+grep -rln 'viciphone' /srv/www/htdocs/agc 2>/dev/null | grep -v '^/srv/www/htdocs/agc/ViciPhone/' | head -10
+grep -rln 'ViciPhone' /srv/www/htdocs/agc 2>/dev/null | grep -v '^/srv/www/htdocs/agc/ViciPhone/' | head -10
+echo '=== 2. RENDER PLAIN viciphone.php (no params) ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/viciphone.php' | grep -n 'var \|iframe\|vici_phone.js\|src=' | head -20
+echo '=== 3. RENDER vp_interpreter NO PARAMS ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php' | sed -n '105,135p'
+echo '=== 4. phones TABLE COLUMNS ==='
+mysql -N asterisk -e 'SHOW COLUMNS FROM phones;' 2>&1 | awk '{printf "%s ", $1}'; echo
+echo '=== 5. phones ROWS gs103/gs104 ==='
+mysql asterisk -e "SELECT * FROM phones WHERE extension IN ('gs103','gs104')\G" 2>&1 | head -50
+echo '=== 6. vicidial_users phone cols ==='
+mysql asterisk -e "SELECT user, phone_login, phone_pass, user_pass, user_level FROM vicidial_users WHERE user IN ('1003','1004');" 2>&1
+echo '=== 7. AGENT PAGE PHONE BUTTON/LINK (js + vicidial.php) ==='
+grep -rn 'ViciPhone\|viciphone' /srv/www/htdocs/agc/vicidial.php /srv/www/htdocs/agc/*.js 2>/dev/null | head -10
+echo '=== 8. DONE194 ==='

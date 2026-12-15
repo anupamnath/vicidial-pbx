@@ -859,3 +859,65 @@ served page for the old `!` URL shows `var password = 'Vici103';` and
 **Remaining client step:** reload the phone tab ONCE (it predates both the
 PHP patch and the watchdog JS). After that it should register immediately,
 and any future failure self-heals.
+### diag191–202 — "agent 1004 stuck, admin registers": the agent-screen webphone was never enabled (2026-12-15, ~09:38 UTC)
+
+User report: login as agent 1004 → phone frozen at "Initializing"; login as
+admin → registers. diag191:
+
+- gs103 WAS registered (contact `sip:057a3h1s@106.222.227.209:30199`);
+  gs104's endpoint existed but "Unavailable", **zero** REGISTERs from gs104
+  all day (no auth fails either — it never even tried).
+- messages 09:35:32: `Endpoint 'gs104': Could not create dialog to invalid
+  URI 'gs104'. Is endpoint registered and reachable?` — the same second the
+  agent screen loaded: vicidial's login-time Originate ringing gs104.
+- access_log: `Z3MxMDQ=` (b64 of gs104) appears **0 times** all day; the
+  09:36:14 phone-page fetch was a BARE `GET .../viciphone.php` with no query
+  string; 09:10:24 was the full gs103 bookmark URL (registered 2 s later,
+  `wp_register_active.gif`).
+
+diag192–199 — how the agent screen is supposed to embed the phone:
+
+- Bare `viciphone.php` (no params) renders `sip_uri='@'`, `auth_user=''`,
+  `password=''`, `ws_server=''` → SIP.js never connects → frozen "Initializing"
+  forever. (Bare `vp_interpreter.php` renders demo `100@192.168.0.100` /
+  `wss://yourdialerurl.com/8089` values — different file, red herring.)
+- No file outside `ViciPhone/src` references `viciphone` — the URL comes from
+  the DB: `system_settings.webphone_url = /agc/ViciPhone/src/viciphone.php`.
+- vicidial.php ~4677/5135–5300: on agent login SELECT the phones row by
+  (login, pass); `is_webphone != 'Y'` → INSERT login Originate ringing the
+  SIP endpoint; `='Y'` → build `$WebPhonEurl` = webphone_url + base64 params
+  (extension, **conf_secret**, server_ip, options with `--WEBSOCKETURL` from
+  `servers.web_socket_url`, `--SESSION<id>`, `--SETTINGS` from the
+  VICIPHONE_SETTINGS container) → 460×500 right-panel iframe
+  (`$webphone_location='right'`, echoed at line 24881 as `webphoneSpan`).
+- **All 14 phones had `is_webphone='N'`** despite template_id=VICIphonePJSIP,
+  conf_secret=Vici10x and the container being set up → the panel never
+  rendered for ANY agent; the "phone" was a manually-opened bare-URL bookmark.
+
+diag201 — FIX applied:
+
+```sql
+UPDATE phones SET is_webphone='Y' WHERE template_id='VICIphonePJSIP';
+-- 12 rows changed (gs103..gs114)
+```
+
+Preconditions verified first: gs104 conf_secret=`Vici104` == wizard
+`inbound_auth/password` (no "!"); `servers.web_socket_url =
+wss://calling.cloakshield.info:8089/ws`; VICIPHONE_SETTINGS container intact
+(lang strings, dialRegExten:1).
+
+diag202 — simulated the exact iframe URL vicidial.php builds for 1004:
+renders `cid_name='gs104'`, `sip_uri='gs104@78.17.72.209'`,
+`auth_user='gs104'`, `password='Vici104'`, `ws_server=
+'wss://calling.cloakshield.info:8089/ws'`, `auto_answer='1'`,
+`vici_phone.js?v=20261215a`. `$webphone_content` echoed at line 24881.
+
+Caveats:
+
+- `aor/max_contacts=1`: a bookmark tab for the same extension + the agent
+  screen iframe fight over the contact slot (watchdog re-registers every
+  20 s → flapping). Close the extra tab.
+- `dialRegExten:1` → after registering the phone auto-dials its own SESSION
+  conf exten (standard Vicidial webphone behaviour; not an error).
+- The agent must re-login / reload vicidial.php so the console re-renders
+  with the phone panel on the right.

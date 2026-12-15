@@ -1,0 +1,10 @@
+echo '=== 1. servers web_socket_url ==='
+mysql asterisk -e "SELECT server_ip, web_socket_url, external_web_socket_url FROM servers\G" 2>&1
+echo '=== 2. VICIPHONE_SETTINGS container ==='
+mysql asterisk -e "SELECT container_id, container_entry FROM vicidial_settings_containers WHERE container_id='VICIPHONE_SETTINGS'\G" 2>&1
+echo '=== 3. phones list ==='
+mysql asterisk -e "SELECT extension, template_id, is_webphone FROM phones;" 2>&1
+echo '=== 4. FIX: is_webphone=Y for all VICIphonePJSIP phones ==='
+mysql asterisk -e "UPDATE phones SET is_webphone='Y' WHERE template_id='VICIphonePJSIP'; SELECT ROW_COUNT() AS rows_changed;" 2>&1
+mysql asterisk -e "SELECT extension, is_webphone, conf_secret FROM phones WHERE template_id='VICIphonePJSIP';" 2>&1
+echo '=== 5. DONE201 ==='

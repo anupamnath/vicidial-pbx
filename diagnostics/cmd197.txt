@@ -1,0 +1,14 @@
+echo '=== 1. vicidial.php webphone CODE lines (non-comment) ==='
+grep -n 'webphone' /srv/www/htdocs/agc/vicidial.php | grep -v ':\s*#\|# [0-9]' | head -30
+echo '=== 2. webphone_url refs ==='
+grep -n 'webphone_url' /srv/www/htdocs/agc/vicidial.php | head -15
+echo '=== 3. system_settings phone/vici rows ==='
+mysql asterisk -e "SELECT setting_name, setting_value FROM system_settings WHERE setting_name LIKE '%phone%' OR setting_name LIKE '%vici%' OR setting_value LIKE '%viciphone%';" 2>&1 | head -12
+echo '=== 4. vicidial_settings_containers ==='
+mysql asterisk -e "SELECT * FROM vicidial_settings_containers LIMIT 8\G" 2>&1 | head -25
+echo '=== 5. LOGIN FORM FIELDS (vl.html) ==='
+grep -o '<input[^>]*name="[a-zA-Z_]*"' /tmp/vl.html | grep -o 'name="[a-zA-Z_]*"' | sort -u
+echo '=== 6. va.html identity ==='
+grep -o '<title>[^<]*</title>' /tmp/va.html
+grep -in 'webphone\|iframe\|viciphone' /tmp/va.html | head -8
+echo '=== 7. DONE197 ==='

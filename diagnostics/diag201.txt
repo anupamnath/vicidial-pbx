@@ -1,0 +1,77 @@
+=== 1. servers web_socket_url ===
+*************************** 1. row ***************************
+              server_ip: 78.17.72.209
+         web_socket_url: wss://calling.cloakshield.info:8089/ws
+external_web_socket_url: wss://calling.cloakshield.info:8089/ws
+=== 2. VICIPHONE_SETTINGS container ===
+*************************** 1. row ***************************
+   container_id: VICIPHONE_SETTINGS
+container_entry: # determines if automatic gain control is enabled
+autoGain : 0
+
+# determines if echo cancellation is enabled
+echoCan : 0
+
+# determines if noise suppression is enabled
+noiseSup :0
+
+# determines if the reg_exten is called upon successful registration
+dialRegExten : 1
+
+# determines the regional sound to use for progress audio
+progReg : na
+
+# English translation phrases
+langAttempting:"Attempting"
+langConnected:"WS Connected"
+langDisconnected:"WS Disconnected"
+langExten:"Extension"
+langIncall:"Incall"
+langInit:"Initializing..."
+langRedirect:"Redirect"
+langRegFailed:"Reg. Failed"
+langRegistering:"Registering"
+langRegistered:"Registered"
+langReject:"Rejected"
+langRinging:"Ringing"
+langSend:"Send"
+langTrying:"Trying"
+langUnregFailed:"Unreg. Failed"
+langUnregistered:"Unregistered"
+langUnregistering:"Unregistering"
+langWebrtcError:"Something went wrong with WebRTC. Either your browser does not support the necessary WebRTC functions, you did not allow your browser to access the microphone, or there is a configuration issue. Please check your browsers error console for more details. For a list of compatible browsers please vist http://webrtc.org/"
+=== 3. phones list ===
+extension	template_id	is_webphone
+gs102		N
+callin		N
+gs103	VICIphonePJSIP	N
+gs104	VICIphonePJSIP	N
+gs105	VICIphonePJSIP	N
+gs106	VICIphonePJSIP	N
+gs107	VICIphonePJSIP	N
+gs108	VICIphonePJSIP	N
+gs109	VICIphonePJSIP	N
+gs110	VICIphonePJSIP	N
+gs111	VICIphonePJSIP	N
+gs112	VICIphonePJSIP	N
+gs113	VICIphonePJSIP	N
+gs114	VICIphonePJSIP	N
+=== 4. FIX: is_webphone=Y for all VICIphonePJSIP phones ===
+rows_changed
+12
+extension	is_webphone	conf_secret
+gs103	Y	Vici103
+gs104	Y	Vici104
+gs105	Y	Vici105
+gs106	Y	Vici106
+gs107	Y	Vici107
+gs108	Y	Vici108
+gs109	Y	Vici109
+gs110	Y	Vici110
+gs111	Y	Vici111
+gs112	Y	Vici112
+gs113	Y	Vici113
+gs114	Y	Vici114
+=== 5. DONE201 ===
+
+--- EXIT: 0 ---

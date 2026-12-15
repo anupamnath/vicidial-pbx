@@ -1,0 +1,44 @@
+=== 1. TABLES (phone/template/setting/web) ===
+phone_favorites
+phones
+phones_alias
+system_settings
+vicidial_conf_templates
+vicidial_custom_leadloader_templates
+vicidial_filter_phone_groups
+vicidial_filter_phone_numbers
+vicidial_list_alt_phones
+vicidial_phone_codes
+vicidial_phone_number_call_daily_counts
+vicidial_settings_containers
+vicidial_webservers
+web_client_sessions
+=== 2. FULL HTDOCS GREP (no include filter, excl ViciPhone dir) ===
+=== 3. vicidial.php webphone/phone-url refs ===
+280:# 100131-2233 - Added functions to allow for a webphone loaded in a separate IFRAME
+311:# 100811-0810 - Added webphone_url_override option from user Groups
+315:# 100827-1436 - Added webphone dialpad options
+333:# 101227-1645 - Added dialplan off toggle options, and settings and code changes for top bar webphone
+356:# 110526-1723 - Added webphone_auto_answer option
+388:# 120819-1747 - Added vicidial_session_data logging for webphone api function
+519:# 160306-1019 - Added more webphone options
+569:# 171011-1524 - Added webphone_layout options
+581:# 180210-0001 - Added flag for WebRTC webphone compatibility in iframe
+626:# 191107-0935 - Added $webphone_call_seconds option
+657:# 210312-1520 - Force clearing of webphone panel upon logout
+706:# 221021-1022 - Added webphone_settings phones option
+=== 4. LOGIN AS AGENT 1004 ===
+name="hide_relogin_fields"
+name="login_sub"
+name="phone_login"
+name="phone_pass"
+name="vicidial_form"
+va.html size: 6322
+=== 5. PHONE REFS IN AGENT SCREEN HTML ===
+130:<tr><td align="right"><font class="skb_text">Phone Login:</font> </td><td align="left"><input type="text" name="phone_login" size="10" maxlength="20" value="" /></td></tr>
+=== 6. PHONE LINK CONTEXT (grep -B2 -A2 viciphone) ===
+=== 7. STILL-ON-LOGIN-PAGE? ===
+17
+=== 8. DONE196 ===
+
+--- EXIT: 0 ---

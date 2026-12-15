@@ -1,0 +1,22 @@
+echo '=== 1. DATE ==='
+date
+echo '=== 2. GS104 IN ASTERISK MESSAGES TODAY ==='
+grep '2026-12-15 09\|2026-12-15 1[0-9]' /var/log/asterisk/messages | grep -i gs104 | tail -20
+echo '=== 3. AUTH FAILS TODAY (tail 20) ==='
+grep '2026-12-15' /var/log/asterisk/messages | grep 'Failed to authenticate' | tail -20
+echo '=== 4. ENDPOINTS gs10x ==='
+asterisk -rx 'pjsip show endpoints' 2>&1 | grep -i 'gs10'
+echo '=== 5. CONTACTS NOW ==='
+asterisk -rx 'pjsip show contacts' 2>&1 | head -15
+echo '=== 6. WIZARD CONF gs103/gs104 LINES ==='
+grep -n 'gs103\|gs104' /etc/asterisk/pjsip_wizard-vicidial.conf | head -12
+echo '=== 7. PHONES + USERS DB PASSWORDS ==='
+for db in asteriskcdrcphones asteriskvad; do mysql -N -e "SELECT '$db', extension, server_ip, password FROM $db.phones WHERE extension IN ('gs103','gs104');" 2>/dev/null; done
+for db in asteriskcdrcphones asteriskvad; do mysql -N -e "SELECT '$db', user, pass FROM $db.vicidial_users WHERE user IN ('1003','1004');" 2>/dev/null; done
+echo '=== 8. AGENT PAGE PHONE LINK FETCHES (gs104 = Z3MxMDQ=) ==='
+grep 'Z3MxMDQ=' /var/log/apache2/access_log | grep 'viciphone.php' | tail -6
+echo '=== 9. RENDER WHAT THE AGENT PAGE SENT (last browser fetch) ==='
+u=$(grep 'viciphone.php?phone_login=Z3MxMDQ=' /var/log/apache2/access_log | grep -v curl | tail -1 | awk '{print $7}')
+echo "URL: $u"
+curl -sk "https://127.0.0.1$u" | grep -n "var password\|var auth_user\|var sip_uri\|var cid_name\|vici_phone.js?v="
+echo '=== 10. DONE191 ==='

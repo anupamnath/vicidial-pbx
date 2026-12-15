@@ -1,0 +1,49 @@
+=== 1. PHONE PAGE FETCHES 09:30-09:59 (the 1004 phone) ===
+106.222.227.209 - - [15/Dec/2026:09:36:14 +0000] "GET /agc/ViciPhone/src/viciphone.php HTTP/1.1" 200 1782 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 2. REGISTER ICON FETCHES SINCE 09:00 ===
+106.222.227.209 - - [15/Dec/2026:09:10:26 +0000] "GET /agc/ViciPhone/src/images/wp_register_active.gif HTTP/1.1" 200 1191 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. WHO REFERENCES VICIPHONE (all php under agc) ===
+/srv/www/htdocs/agc/ViciPhone/src/viciphone.php
+/srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+=== 4. vicidial.php viciphone LINES ===
+=== 5. agc.ini LOCATION + DB SETTINGS ===
+ls: cannot access '/srv/www/htdocs/agc.ini': No such file or directory
+ls: cannot access '/srv/www/htdocs/agc/agc.ini': No such file or directory
+=== 6. TABLES in asterisk db ===
+phones
+phones_alias
+vicidial_list_alt_phones
+vicidial_users
+=== 7. PHONE ROWS for gs103/gs104 (asterisk db) ===
+--------------
+SELECT extension, server_ip, password FROM phones WHERE extension IN ('gs103','gs104')
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'password' in 'SELECT'
+1003	agent1003
+1004	agent1004
+=== 8. HOW THE AGENT PAGE PASSES PHONE CREDENTIALS ===
+789:if (isset($_GET["phone_login"]))		{$phone_login=$_GET["phone_login"];}
+790:	elseif (isset($_POST["phone_login"]))   {$phone_login=$_POST["phone_login"];}
+853:if (!isset($phone_login)) 
+855:	if (isset($_GET["pl"]))            {$phone_login=$_GET["pl"];}
+856:		elseif (isset($_POST["pl"]))   {$phone_login=$_POST["pl"];}
+857:		else {$phone_login="";}
+1030:	$phone_login=preg_replace("/[^\,0-9a-zA-Z]/","",$phone_login);
+1050:	$phone_login=preg_replace("/[^\,0-9\p{L}]/u","",$phone_login);
+1114:$phone_login_webform	= '0';	# set to 1 or 2 to return to default of including the 'phone_login'(1) and 'phone_pass'(2) by default in webform URLs
+1571:	{$grey_link = "<font class=\"sb_text\"> | </font><a href=\"./vicidial-grey.php?pl=$phone_login&pp=$phone_pass&VD_login=$VD_login&VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Old Agent Screen")."</font></a>";}
+1579:		{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1596:		echo "<input type=\"hidden\" name=\"phone_login\" id=\"phone_login\" value=\"$phone_login\" />\n";
+1604:		echo "<input type=\"hidden\" name=\"phone_login\" id=\"phone_login\" value=\"$phone_login\" />\n";
+1615:		echo "<td align=\"left\"><b>$phone_login</b></td></tr>\n";
+1631:		echo "<td align=\"left\"><b>$phone_login</b></td></tr>\n";
+1636:		echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"20\" maxlength=\"20\" value=\"$phone_login\" /></td></tr>\n";
+1671:			{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+1679:		#echo "<input type=\"hidden\" name=\"phone_login\" value=\"$phone_login\">\n";
+1717:		if ( (strlen($phone_login)<2) or (strlen($phone_pass)<2) )
+1719:			$stmt="SELECT phone_login,phone_pass from vicidial_users where user='$VD_login' and user_level > 0 and active='Y' and api_only_user != '1';";
+1724:			$phone_login=$row[0];
+=== 9. DONE193 ===
+
+--- EXIT: 0 ---

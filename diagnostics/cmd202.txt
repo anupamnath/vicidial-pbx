@@ -1,0 +1,10 @@
+echo '=== 1. SIMULATE THE AGENT-SCREEN IFRAME URL FOR 1004 ==='
+OPT='INITIAL_LOAD--DIALPAD_Y--AUTOANSWER_Y--DIALBOX_Y--MUTE_Y--VOLUME_Y--WEBSOCKETURLwss://calling.cloakshield.info:8089/ws'
+B64O=$(printf '%s' "$OPT" | base64 -w0)
+echo "options b64: $B64O"
+curl -sk "https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDQ=&phone_login=Z3MxMDQ=&phone_pass=VmljaTEwNA==&server_ip=NzguMTcuNzIuMjA5&callerid=&protocol=UEpTSVA=&codecs=dWxhdyxhbGF3&options=$B64O&system_key=" -e 'https://calling.cloakshield.info/agc/vicidial.php' | grep -n 'var cid_name\|var sip_uri\|var auth_user\|var password\|var ws_server\|var auto_answer\|var dial_reg_exten\|var reg_exten\|vici_phone.js?v='
+echo '=== 2. webphone_content ECHOED IN AGENT SCREEN? ==='
+grep -n 'webphone_content' /srv/www/htdocs/agc/vicidial.php | head -8
+echo '=== 3. webphone_location default ==='
+grep -n "webphone_location" /srv/www/htdocs/agc/vicidial.php | head -5
+echo '=== 4. DONE202 ==='

@@ -1,0 +1,22 @@
+echo '=== 1. TABLES (phone/template/setting/web) ==='
+mysql -N asterisk -e 'show tables;' | grep -i 'phone\|templat\|setting\|web'
+echo '=== 2. FULL HTDOCS GREP (no include filter, excl ViciPhone dir) ==='
+grep -rln 'viciphone' /srv/www/htdocs 2>/dev/null | grep -v '/ViciPhone/' | head -8
+echo '=== 3. vicidial.php webphone/phone-url refs ==='
+grep -n 'webphone\|is_webphone\|VICIphone\|phone_url' /srv/www/htdocs/agc/vicidial.php 2>/dev/null | head -12
+echo '=== 4. LOGIN AS AGENT 1004 ==='
+rm -f /tmp/cj196.txt
+curl -sk -c /tmp/cj196.txt 'https://127.0.0.1/agc/vicidial.php' -o /tmp/vl.html
+grep -o 'name="[a-z_]*"' /tmp/vl.html | sort -u | head -15
+curl -sk -c /tmp/cj196.txt -b /tmp/cj196.txt -e 'https://calling.cloakshield.info/agc/vicidial.php' \
+  --data 'agent_user=1004&agent_pass=agent1004&cookie_path=/&subuser=&group_id=ALL&APIUserName=&APIPassword=&donotsendcontact=' \
+  'https://127.0.0.1/agc/vicidial.php' -o /tmp/va.html
+echo -n 'va.html size: '; wc -c < /tmp/va.html
+echo '=== 5. PHONE REFS IN AGENT SCREEN HTML ==='
+grep -io 'viciphone[^"'"'"' >]*' /tmp/va.html | head -8
+grep -in 'viciphone\|phone_login\|webphone' /tmp/va.html | head -15
+echo '=== 6. PHONE LINK CONTEXT (grep -B2 -A2 viciphone) ==='
+grep -n -i 'viciphone' /tmp/va.html | head -5
+echo '=== 7. STILL-ON-LOGIN-PAGE? ==='
+grep -c 'agent_pass\|login' /tmp/va.html
+echo '=== 8. DONE196 ==='

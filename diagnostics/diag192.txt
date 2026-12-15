@@ -1,0 +1,82 @@
+=== 1. DATE ===
+Tue Dec 15 09:38:39 UTC 2026
+=== 2. ALL PHONE PAGE FETCHES SINCE 09:00 (any UA) ===
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/images/wp_dial.gif HTTP/1.1" 200 387 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/images/wp_mic_on.gif HTTP/1.1" 200 371 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/images/wp_speaker_up.gif HTTP/1.1" 200 175 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/images/wp_speaker_down.gif HTTP/1.1" 200 169 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261215a HTTP/1.1" 200 8764 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:15 +0000] "GET /agc/ViciPhone/src/js/sip.js HTTP/1.1" 200 171130 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/1.wav HTTP/1.1" 206 4100 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/2.wav HTTP/1.1" 206 4018 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/5.wav HTTP/1.1" 206 3990 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/4.wav HTTP/1.1" 206 3990 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/0.wav HTTP/1.1" 206 4100 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/3.wav HTTP/1.1" 206 4046 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/7.wav HTTP/1.1" 206 4072 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/8.wav HTTP/1.1" 206 4018 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/9.wav HTTP/1.1" 206 4018 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/6.wav HTTP/1.1" 206 4046 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/hash.wav HTTP/1.1" 206 3990 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/star.wav HTTP/1.1" 206 4124 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/progress-na.mp3 HTTP/1.1" 206 30836 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:36:17 +0000] "GET /agc/ViciPhone/src/sounds/ringing.mp3 HTTP/1.1" 206 343315 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. gs104/gs103 base64 FETCH COUNTS (all day) ===
+Z3MxMDQ= (gs104): 0
+Z3MxMDM= (gs103): 182
+106.222.227.209 - - [15/Dec/2026:09:10:24 +0000] "GET /agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw== HTTP/1.1" 200 1853 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:10:24 +0000] "GET /agc/ViciPhone/src/js/vici_phone.js?v=20261215a HTTP/1.1" 200 8764 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:10:26 +0000] "GET /agc/ViciPhone/src/images/wp_register_active.gif HTTP/1.1" 200 1191 "https://calling.cloakshield.info/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&options=LS1XRUJTT0NLRVRVUkx3c3M6Ly9jYWxsaW5nLmNsb2Frc2hpZWxkLmluZm86ODA4OS93cw==" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 4. DATABASES ===
+asterisk
+information_schema
+mysql
+performance_schema
+sys
+test
+=== 5. agc.ini DB CREDENTIALS ===
+=== 6. WHO GENERATES viciphone LINKS ===
+=== 7. PHONE LINK CODE IN vicidial.php ===
+254:# 90827-1549 - Added list script override option, original_phone_login variable
+300:# 100513-2337 - Changed user_login_first to attempt full login if phone_login/pass are filled in
+521:# 160326-1001 - Fixed issue #934, phone_login
+678:# 210705-1626 - Added user_pass_webform and phone_login_webform options.php settings
+789:if (isset($_GET["phone_login"]))		{$phone_login=$_GET["phone_login"];}
+790:	elseif (isset($_POST["phone_login"]))   {$phone_login=$_POST["phone_login"];}
+791:if (isset($_GET["phone_pass"]))					{$phone_pass=$_GET["phone_pass"];}
+792:	elseif (isset($_POST["phone_pass"]))    {$phone_pass=$_POST["phone_pass"];}
+853:if (!isset($phone_login)) 
+855:	if (isset($_GET["pl"]))            {$phone_login=$_GET["pl"];}
+=== 8. AOR + ENDPOINT gs104 DETAIL ===
+
+      Aor:  <Aor..............................................>  <MaxContact>
+    Contact:  <Aor/ContactUri............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+      Aor:  gs104                                                1
+
+
+
+ Endpoint:  <Endpoint/CID.....................................>  <State.....>  <Channels.>
+    I/OAuth:  <AuthId/UserName...........................................................>
+        Aor:  <Aor............................................>  <MaxContact>
+      Contact:  <Aor/ContactUri..........................> <Hash....> <Status> <RTT(ms)..>
+  Transport:  <TransportId........>  <Type>  <cos>  <tos>  <BindAddress..................>
+     InAuth:  gs104-iauth/gs104
+ allow_unauthenticated_options      : false
+ auth                               : gs104-iauth
+ outbound_auth                      : 
+=== 9. VICIPHONE DEBUG LOG TAIL (referrers) ===
+2026-12-15 08:43:07	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 08:43:15	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 08:46:28	106.222.227.209	https://viciphone.com	Mozilla/5.0 (compatible; AgentBot/1.0)	
+2026-12-15 08:46:28	106.222.227.209	https://viciphone.com	Mozilla/5.0 (compatible; AgentBot/1.0)	
+2026-12-15 08:46:48	106.222.227.209	https://viciphone.com	curl/8.22.0	
+2026-12-15 08:46:49	106.222.227.209	https://viciphone.com	curl/8.22.0	
+2026-12-15 08:58:41	127.0.0.1	https://calling.cloakshield.info/agc/vicidial.php	curl/8.14.1	
+2026-12-15 09:07:50	127.0.0.1	https://viciphone.com	curl/8.14.1	
+2026-12-15 09:10:24	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+2026-12-15 09:36:14	106.222.227.209	https://viciphone.com	Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36	
+=== 10. DONE192 ===
+
+--- EXIT: 0 ---

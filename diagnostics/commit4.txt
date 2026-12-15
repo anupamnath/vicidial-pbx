@@ -1,0 +1,10 @@
+[main c593ae0] diag189-190: stuck-tab diagnosis + registration watchdog in vici_phone.js (20261215a)
+ 9 files changed, 1591 insertions(+), 1 deletion(-)
+ create mode 100644 diagnostics/cmd189.txt
+ create mode 100644 diagnostics/cmd190.txt
+ create mode 100644 diagnostics/diag189.txt
+ create mode 100644 diagnostics/diag190.txt
+ create mode 100644 diagnostics/vici_phone_20261215a.js
+ create mode 100644 push3.txt
+To https://github.com/anupamnath/vicidial-pbx.git
+   241a5ee..c593ae0  main -> main

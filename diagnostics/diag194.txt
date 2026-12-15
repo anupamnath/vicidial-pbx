@@ -1,0 +1,117 @@
+=== 1. WHO REFERENCES VICIPHONE ANYWHERE (any file type, excl ViciPhone dir) ===
+=== 2. RENDER PLAIN viciphone.php (no params) ===
+44:					<img id="logo_img" src="images/wp_logo.png">
+52:						<button class="button" id="register"><img id="reg_icon" src="images/wp_register_inactive.gif" alt="register"></button>
+53:						<button class="button" id="unregister"><img id="unreg_icon" src="images/wp_unregister_inactive.gif" alt="register"></button>
+57:						<button class="button" id="dial"><img id="dial_icon" src="images/wp_dial.gif" alt="register"></button>
+62:						<button class="button" id="mic_mute"><img id="mute_icon" src="images/wp_mic_on.gif" alt="mute"></button>
+63:						<button class="button" id="vol_up"><img id="vol_up_icon" src="images/wp_speaker_up.gif" alt="register"></button>
+64:						<button class="button" id="vol_down"><img id="vol_down_icon" src="images/wp_speaker_down.gif" alt="register"></button>
+109:		<!-- variables to pass vici_phone.js -->
+113:		var cid_name = '';
+114:		var sip_uri = '@';
+115:		var auth_user = '';
+116:		var password = '';
+117:		var ws_server = '';
+120:		var debug_enabled = '';
+123:		var hide_dialpad = '';
+124:		var hide_dialbox = '';
+125:		var hide_mute = '';
+126:		var hide_volume = '';
+129:		var auto_gain = '';
+130:		var echo_can = '';
+=== 3. RENDER vp_interpreter NO PARAMS ===
+		<div id="debug"></div>
+
+		<!--   -->
+
+		<!-- variables to pass vici_phone.js -->
+		<script>
+
+		// SIP configuration variables
+		var cid_name = '100';
+		var sip_uri = '100@192.168.0.100';
+		var auth_user = '100';
+		var password = '1234';
+		var ws_server = 'wss://yourdialerurl.com/8089';
+
+		// whether debug should be enabled
+		var debug_enabled = '';
+
+		// display restriction options
+		var hide_dialpad = '';
+		var hide_dialbox = '';
+		var hide_mute = '';
+		var hide_volume = '';
+
+		// audio settings
+		var auto_gain = '';
+		var echo_can = '';
+		var noise_sup = '';
+
+		// behavior options
+		var auto_answer = '';
+		var dial_reg_exten = '';
+=== 4. phones TABLE COLUMNS ===
+extension dialplan_number voicemail_id phone_ip computer_ip server_ip login pass status active phone_type fullname company picture messages old_messages protocol local_gmt ASTmgrUSERNAME ASTmgrSECRET login_user login_pass login_campaign park_on_extension conf_on_extension VICIDIAL_park_on_extension VICIDIAL_park_on_filename monitor_prefix recording_exten voicemail_exten voicemail_dump_exten ext_context dtmf_send_extension call_out_number_group client_browser install_directory local_web_callerID_URL VICIDIAL_web_URL AGI_call_logging_enabled user_switching_enabled conferencing_enabled admin_hangup_enabled admin_hijack_enabled admin_monitor_enabled call_parking_enabled updater_check_enabled AFLogging_enabled QUEUE_ACTION_enabled CallerID_popup_enabled voicemail_button_enabled enable_fast_refresh fast_refresh_rate enable_persistant_mysql auto_dial_next_number VDstop_rec_after_each_call DBX_server DBX_database DBX_user DBX_pass DBX_port DBY_server DBY_database DBY_user DBY_pass DBY_port outbound_cid enable_sipsak_messages email template_id conf_override phone_context phone_ring_timeout conf_secret delete_vm_after_email is_webphone use_external_server_ip codecs_list codecs_with_template webphone_dialpad on_hook_agent webphone_auto_answer voicemail_timezone voicemail_options user_group voicemail_greeting voicemail_dump_exten_no_inst voicemail_instructions on_login_report unavail_dialplan_fwd_exten unavail_dialplan_fwd_context nva_call_url nva_search_method nva_error_filename nva_new_list_id nva_new_phone_code nva_new_status webphone_dialbox webphone_mute webphone_volume webphone_debug outbound_alt_cid conf_qualify webphone_layout mohsuggest peer_status ping_time webphone_settings 
+=== 5. phones ROWS gs103/gs104 ===
+*************************** 1. row ***************************
+                   extension: gs103
+             dialplan_number: 103
+                voicemail_id: 103
+                    phone_ip: NULL
+                 computer_ip: 78.17.72.209
+                   server_ip: 78.17.72.209
+                       login: gs103
+                        pass: Vici103
+                      status: AGENT
+                      active: Y
+                  phone_type: NULL
+                    fullname: Client Agent 03
+                     company: NULL
+                     picture: NULL
+                    messages: 0
+                old_messages: 0
+                    protocol: PJSIP
+                   local_gmt: -5.00
+              ASTmgrUSERNAME: cron
+                ASTmgrSECRET: 1234
+                  login_user: NULL
+                  login_pass: NULL
+              login_campaign: NULL
+           park_on_extension: 8301
+           conf_on_extension: 8302
+  VICIDIAL_park_on_extension: 8301
+   VICIDIAL_park_on_filename: park
+              monitor_prefix: 8612
+             recording_exten: 8309
+             voicemail_exten: 8501
+        voicemail_dump_exten: 85026666666666
+                 ext_context: default
+         dtmf_send_extension: local/8500998@default
+       call_out_number_group: Zap/g2/
+              client_browser: /usr/bin/mozilla
+           install_directory: /usr/local/perl_TK
+      local_web_callerID_URL: http://www.vicidial.org/test_callerid_output.php
+            VICIDIAL_web_URL: http://www.vicidial.org/test_VICIDIAL_output.php
+    AGI_call_logging_enabled: 1
+      user_switching_enabled: 1
+        conferencing_enabled: 1
+        admin_hangup_enabled: 0
+        admin_hijack_enabled: 0
+       admin_monitor_enabled: 1
+        call_parking_enabled: 1
+       updater_check_enabled: 1
+           AFLogging_enabled: 1
+        QUEUE_ACTION_enabled: 1
+      CallerID_popup_enabled: 1
+=== 6. vicidial_users phone cols ===
+--------------
+SELECT user, phone_login, phone_pass, user_pass, user_level FROM vicidial_users WHERE user IN ('1003','1004')
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'user_pass' in 'SELECT'
+=== 7. AGENT PAGE PHONE BUTTON/LINK (js + vicidial.php) ===
+=== 8. DONE194 ===
+
+--- EXIT: 0 ---

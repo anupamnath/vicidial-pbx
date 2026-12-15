@@ -1,0 +1,92 @@
+=== 1. vicidial.php webphone CODE lines (non-comment) ===
+901:$webphone_width = 460;
+902:$webphone_height = 500;
+1112:$webphone_call_seconds	= '0';	# set to 1 or higher to have the agent phone(if set to webphone) called X seconds after login
+1126:$webphone_width			= 460;	# set the webphone frame width
+1127:$webphone_height		= 500;	# set the webphone frame height
+1128:$webphone_pad			= 0;	# set the table cellpadding for the webphone
+1129:$webphone_location		= 'right';	# set the location on the agent screen 'right' or 'bar'
+2707:			$stmt="SELECT forced_timeclock_login,shift_enforcement,group_shifts,agent_status_viewable_groups,agent_status_view_time,agent_call_log_view,agent_xfer_consultative,agent_xfer_dial_override,agent_xfer_vm_transfer,agent_xfer_blind_transfer,agent_xfer_dial_with_customer,agent_xfer_park_customer_dial,agent_fullscreen,webphone_url_override,webphone_dialpad_override,webphone_systemkey_override,admin_viewable_groups,agent_xfer_park_3way,webphone_layout,script_id from vicidial_user_groups where user_group='$VU_user_group';";
+2756:			$webphone_url =					$row[13];
+2757:			$webphone_dialpad_override =	$row[14];
+2760:			$webphone_layout_override =		$row[18];
+2780:			if ( ($webphone_dialpad_override != 'DISABLED') and (strlen($webphone_dialpad_override) > 0) )
+2781:				{$webphone_dialpad = $webphone_dialpad_override;}
+4677:		$stmt="SELECT extension,dialplan_number,voicemail_id,phone_ip,computer_ip,server_ip,login,pass,status,active,phone_type,fullname,company,picture,messages,old_messages,protocol,local_gmt,ASTmgrUSERNAME,ASTmgrSECRET,login_user,login_pass,login_campaign,park_on_extension,conf_on_extension,VICIDIAL_park_on_extension,VICIDIAL_park_on_filename,monitor_prefix,recording_exten,voicemail_exten,voicemail_dump_exten,ext_context,dtmf_send_extension,call_out_number_group,client_browser,install_directory,local_web_callerID_URL,VICIDIAL_web_URL,AGI_call_logging_enabled,user_switching_enabled,conferencing_enabled,admin_hangup_enabled,admin_hijack_enabled,admin_monitor_enabled,call_parking_enabled,updater_check_enabled,AFLogging_enabled,QUEUE_ACTION_enabled,CallerID_popup_enabled,voicemail_button_enabled,enable_fast_refresh,fast_refresh_rate,enable_persistant_mysql,auto_dial_next_number,VDstop_rec_after_each_call,DBX_server,DBX_database,DBX_user,DBX_pass,DBX_port,DBY_server,DBY_database,DBY_user,DBY_pass,DBY_port,outbound_cid,enable_sipsak_messages,email,template_id,conf_override,phone_context,phone_ring_timeout,conf_secret,is_webphone,use_external_server_ip,codecs_list,webphone_dialpad,phone_ring_timeout,on_hook_agent,webphone_auto_answer,webphone_dialbox,webphone_mute,webphone_volume,webphone_debug,webphone_layout,webphone_settings from phones where login='$phone_login' and pass='$phone_pass' and active = 'Y';";
+4745:		$is_webphone=$row[73];
+4748:		$webphone_dialpad=$row[76];
+4751:		$webphone_auto_answer=$row[79];
+4752:		$webphone_dialbox=$row[80];
+4753:		$webphone_mute=$row[81];
+4754:		$webphone_volume=$row[82];
+4755:		$webphone_debug=$row[83];
+4756:		$webphone_layout=$row[84];
+4757:		$webphone_settings=$row[85];
+4759:		if (strlen($webphone_layout_override)>0)
+4760:			{$webphone_layout = $webphone_layout_override;}
+5135:			$webphone_content='';
+5150:			if ( ($is_webphone != 'Y') and ($is_webphone != 'Y_API_LAUNCH') )
+5164:				$webphone_server_ip = $server_ip;
+5176:						$webphone_server_ip =$row[0];
+5179:				if (strlen($webphone_url) < 6)
+=== 2. webphone_url refs ===
+311:# 100811-0810 - Added webphone_url_override option from user Groups
+2707:			$stmt="SELECT forced_timeclock_login,shift_enforcement,group_shifts,agent_status_viewable_groups,agent_status_view_time,agent_call_log_view,agent_xfer_consultative,agent_xfer_dial_override,agent_xfer_vm_transfer,agent_xfer_blind_transfer,agent_xfer_dial_with_customer,agent_xfer_park_customer_dial,agent_fullscreen,webphone_url_override,webphone_dialpad_override,webphone_systemkey_override,admin_viewable_groups,agent_xfer_park_3way,webphone_layout,script_id from vicidial_user_groups where user_group='$VU_user_group';";
+2756:			$webphone_url =					$row[13];
+5179:				if (strlen($webphone_url) < 6)
+5181:					##### find webphone_url in system_settings and generate IFRAME code for it #####
+5182:					$stmt="SELECT webphone_url FROM system_settings LIMIT 1;";
+5190:						$webphone_url =$row[0];
+5266:				$webphone_url = preg_replace("/LOCALFQDN/",$FQDN,$webphone_url);
+5279:				$WebPhonEurl = "$webphone_url?phone_login=$b64_phone_login&phone_login=$b64_phone_login&phone_pass=$b64_phone_pass&server_ip=$b64_server_ip&callerid=$b64_callerid&protocol=$b64_protocol&codecs=$b64_codecs&options=$b64_options&system_key=$b64_system_key";
+5299:			$stmt="INSERT INTO vicidial_session_data SET session_name='$session_name',user='$VD_login',campaign_id='$VD_campaign',server_ip='$server_ip',conf_exten='$session_id',extension='$extension',login_time='$NOW_TIME',webphone_url='$WebPhonEurl',agent_login_call='$agent_login_data';";
+=== 3. system_settings phone/vici rows ===
+--------------
+SELECT setting_name, setting_value FROM system_settings WHERE setting_name LIKE '%phone%' OR setting_name LIKE '%vici%' OR setting_value LIKE '%viciphone%'
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'setting_name' in 'SELECT'
+=== 4. vicidial_settings_containers ===
+*************************** 1. row ***************************
+   container_id: AGENT_CALLBACK_EMAIL 
+container_notes: Scheduled callback email alert settings
+ container_type: OTHER
+     user_group: ---ALL---
+container_entry: ; sending email address
+email_from => vicidial@local.server
+
+; subject of the email
+email_subject => Scheduled callback alert for --A--agent_name--B--
+
+email_body_begin => 
+This is a reminder that you have a scheduled callback right now for the following lead:
+
+Name: --A--first_name--B-- --A--last_name--B--
+Phone: --A--phone_number--B--
+Alt. phone: --A--alt_phone--B--
+Email: --A--email--B--
+CB Comments: --A--callback_comments--B--
+Lead Comments: --A--comments--B--
+
+Please don't respond to this, fool.
+
+email_body_end
+   modify_stamp: 2026-11-25 15:55:15
+=== 5. LOGIN FORM FIELDS (vl.html) ===
+name="DB"
+name="JS_browser_height"
+name="JS_browser_width"
+name="LOGINvarFIVE"
+name="LOGINvarFOUR"
+name="LOGINvarONE"
+name="LOGINvarTHREE"
+name="LOGINvarTWO"
+name="hide_relogin_fields"
+name="login_sub"
+name="phone_login"
+name="phone_pass"
+=== 6. va.html identity ===
+<title>Agent web client:  Phone Login</title>
+=== 7. DONE197 ===
+
+--- EXIT: 0 ---

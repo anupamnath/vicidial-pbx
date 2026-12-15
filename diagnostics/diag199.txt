@@ -1,0 +1,87 @@
+=== 1. web_socket_url in vicidial.php ===
+607:# 181003-1737 - Added external_web_socket_url option
+4791:		$stmt="SELECT asterisk_version,web_socket_url,external_web_socket_url,conf_engine from servers where server_ip='$server_ip';";
+4797:		$web_socket_url =			$row[1];
+4798:		$external_web_socket_url =	$row[2];
+4800:		if ( ($use_external_server_ip=='Y') and (strlen($external_web_socket_url) > 5) )
+4801:			{$web_socket_url = $external_web_socket_url;}
+5262:				if (strlen($web_socket_url) > 5) {$webphone_options .= "--WEBSOCKETURL$web_socket_url";}
+=== 2. gs103/gs104 webphone-relevant cols ===
+*************************** 1. row ***************************
+             extension: gs103
+           is_webphone: N
+           conf_secret: Vici103
+              protocol: PJSIP
+           codecs_list: ulaw,alaw
+      webphone_dialpad: Y
+  webphone_auto_answer: Y
+      webphone_dialbox: Y
+         webphone_mute: Y
+       webphone_volume: Y
+        webphone_debug: N
+       webphone_layout: 
+     webphone_settings: VICIPHONE_SETTINGS
+use_external_server_ip: N
+         on_hook_agent: N
+          outbound_cid: NULL
+*************************** 2. row ***************************
+             extension: gs104
+           is_webphone: N
+           conf_secret: Vici104
+              protocol: PJSIP
+           codecs_list: ulaw,alaw
+      webphone_dialpad: Y
+  webphone_auto_answer: Y
+      webphone_dialbox: Y
+         webphone_mute: Y
+       webphone_volume: Y
+        webphone_debug: N
+       webphone_layout: 
+     webphone_settings: VICIPHONE_SETTINGS
+use_external_server_ip: N
+         on_hook_agent: N
+          outbound_cid: NULL
+=== 3. wizard conf gs104 block ===
+[gs104]
+type=wizard
+accepts_auth=yes
+accepts_registrations=yes
+inbound_auth/username=gs104
+inbound_auth/password=Vici104
+endpoint/callerid="Client Agent 04" <>
+endpoint/mailboxes=104
+endpoint/accountcode=gs104
+endpoint/disallow=all
+endpoint/allow=ulaw
+endpoint/allow=alaw
+inbound_auth/nonce_lifetime = 32
+aor/max_contacts = 1
+aor/maximum_expiration = 3600
+aor/minimum_expiration = 60
+aor/default_expiration = 120
+
+endpoint/context = default
+endpoint/dtmf_mode = rfc4733
+endpoint/rtp_symmetric = yes
+endpoint/rewrite_contact = yes
+endpoint/rtp_timeout = 60
+endpoint/use_ptime = yes
+endpoint/moh_suggest = default
+endpoint/direct_media = no
+endpoint/trust_id_inbound = no
+endpoint/send_rpid = yes
+endpoint/inband_progress = no
+=== 4. servers external ip ===
+server_ip	external_server_ip
+78.17.72.209	78.17.72.209
+=== 5. is_webphone distribution ===
+is_webphone	ct
+N	14
+=== 6. system_settings webphone cols ===
+*************************** 1. row ***************************
+      webphone_url: /agc/ViciPhone/src/viciphone.php
+webphone_systemkey: 
+  default_webphone: 0
+=== 7. DONE199 ===
+
+--- EXIT: 0 ---

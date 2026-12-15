@@ -1,0 +1,11 @@
+echo '=== 1. FULL ACCESS LOG 09:35:00-09:36:40 (excluding conf_exten_check) ==='
+awk '$4 ~ /15\/Dec\/2026:09:3[5-6]/' /var/log/apache2/access_log | grep -v 'conf_exten_check' | head -50
+echo '=== 2. AGENT/ADMIN vicidial.php LOGINS TODAY ==='
+grep -E '\[15/Dec/2026' /var/log/apache2/access_log | grep 'vicidial.php' | grep -v 'conf_exten_check\|ViciPhone' | tail -12
+echo '=== 3. gs103/gs104 PHONES KEY COLS ==='
+mysql asterisk -e "SELECT extension, login, pass, server_ip, status, active, is_webphone, template_id, webphone_settings FROM phones WHERE extension IN ('gs103','gs104')\G" 2>&1
+echo '=== 4. vicidial_users ROWS 1003/1004 ==='
+mysql asterisk -e "SELECT user, phone_login, phone_pass, pass, user_level FROM vicidial_users WHERE user IN ('1003','1004')\G" 2>&1 | head -30
+echo '=== 5. htdocs-WIDE refs to viciphone (excl ViciPhone dir) ==='
+grep -rln 'viciphone' /srv/www/htdocs --include=*.php --include=*.js --include=*.html --include=*.inc 2>/dev/null | grep -v '/ViciPhone/' | head -10
+echo '=== 6. DONE195 ==='

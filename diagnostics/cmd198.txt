@@ -1,0 +1,10 @@
+echo '=== 1. vicidial.php webphone build block 5135-5310 ==='
+sed -n '5135,5310p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 2. system_settings columns + webphone_url ==='
+mysql -N asterisk -e 'SHOW COLUMNS FROM system_settings;' | awk '{printf "%s ",$1}'; echo
+mysql asterisk -e 'SELECT webphone_url FROM system_settings LIMIT 1\G' 2>&1
+echo '=== 3. user group webphone overrides ==='
+mysql asterisk -e "SELECT user_group, webphone_url_override, webphone_dialpad_override, webphone_layout FROM vicidial_user_groups;" 2>&1
+echo '=== 4. SESSION keys vicidial.php sets (phone related) ==='
+grep -n "_SESSION\['phone_login'\]\|_SESSION\['phone_pass'\]\|_SESSION\['VD_login'\]\|_SESSION\['extension'\]" /srv/www/htdocs/agc/vicidial.php | head -8
+echo '=== 5. DONE198 ==='

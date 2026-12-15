@@ -1,0 +1,22 @@
+echo '=== 1. DATE ==='
+date
+echo '=== 2. ALL PHONE PAGE FETCHES SINCE 09:00 (any UA) ==='
+grep -E '\[15/Dec/2026:(09|1[0-9])' /var/log/apache2/access_log | grep 'viciphone.php\|vp_interpreter.php' | tail -20
+echo '=== 3. gs104/gs103 base64 FETCH COUNTS (all day) ==='
+echo -n 'Z3MxMDQ= (gs104): '; grep -c 'Z3MxMDQ=' /var/log/apache2/access_log
+echo -n 'Z3MxMDM= (gs103): '; grep -c 'Z3MxMDM=' /var/log/apache2/access_log
+grep 'Z3MxMDM=' /var/log/apache2/access_log | tail -3
+echo '=== 4. DATABASES ==='
+mysql -N -e 'show databases;' 2>&1 | head -10
+echo '=== 5. agc.ini DB CREDENTIALS ==='
+grep -i 'DB_' /srv/www/htdocs/agc/agc.ini 2>/dev/null | head -6
+echo '=== 6. WHO GENERATES viciphone LINKS ==='
+grep -rln 'viciphone.php\|vp_interpreter.php' /srv/www/htdocs/agc/*.php 2>/dev/null | head -10
+echo '=== 7. PHONE LINK CODE IN vicidial.php ==='
+grep -n 'viciphone\|phone_login\|phone_pass' /srv/www/htdocs/agc/vicidial.php 2>/dev/null | head -10
+echo '=== 8. AOR + ENDPOINT gs104 DETAIL ==='
+asterisk -rx 'pjsip show aor gs104' 2>&1 | head -8
+asterisk -rx 'pjsip show endpoint gs104' 2>&1 | sed -n '1,6p;/Mailbox\|auth/p' | head -14
+echo '=== 9. VICIPHONE DEBUG LOG TAIL (referrers) ==='
+tail -10 /srv/www/htdocs/agc/ViciPhone/src/debug/viciphone_access.log 2>/dev/null
+echo '=== 10. DONE192 ==='

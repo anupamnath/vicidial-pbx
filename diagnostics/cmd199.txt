@@ -1,0 +1,13 @@
+echo '=== 1. web_socket_url in vicidial.php ==='
+grep -n 'web_socket_url' /srv/www/htdocs/agc/vicidial.php | head -12
+echo '=== 2. gs103/gs104 webphone-relevant cols ==='
+mysql asterisk -e "SELECT extension, is_webphone, conf_secret, protocol, codecs_list, webphone_dialpad, webphone_auto_answer, webphone_dialbox, webphone_mute, webphone_volume, webphone_debug, webphone_layout, webphone_settings, use_external_server_ip, on_hook_agent, outbound_cid FROM phones WHERE extension IN ('gs103','gs104')\G" 2>&1
+echo '=== 3. wizard conf gs104 block ==='
+sed -n '56,84p' /etc/asterisk/pjsip_wizard-vicidial.conf
+echo '=== 4. servers external ip ==='
+mysql asterisk -e "SELECT server_ip, external_server_ip FROM servers WHERE server_ip='78.17.72.209';" 2>&1
+echo '=== 5. is_webphone distribution ==='
+mysql asterisk -e "SELECT is_webphone, COUNT(*) AS ct FROM phones GROUP BY is_webphone;" 2>&1
+echo '=== 6. system_settings webphone cols ==='
+mysql asterisk -e "SELECT webphone_url, webphone_systemkey, default_webphone FROM system_settings\G" 2>&1
+echo '=== 7. DONE199 ==='

@@ -182,3 +182,44 @@
  -- remove 1003/1004 (2026-12-13): same pattern with '1003'..'1004',
     gs103/gs104; DB backup: /root/vici-backup-2026-12-13-1131.sql
 ==============================================================================
+ ==============================================================================
+ AGENT-SCREEN WEBPHONE (phone inside vicidial.php) - fixed 2026-12-15 diag191-202
+ ==============================================================================
+ On agent login the ViciPhone renders INSIDE the agent screen (right panel,
+ span id=webphoneSpan / webphonecontent, iframe 460x500) - not as a separate
+ tab. Mechanics:
+
+ - vicidial.php ~4677: SELECT ... from phones WHERE login=$phone_login AND
+   pass=$phone_pass AND active='Y' (vicidial_users.phone_login/phone_pass
+   map to the phones row; 1004 -> gs104/Vici104).
+ - ~5150: if is_webphone != 'Y' -> inserts a login-time Originate that
+   RINGS the agent's SIP endpoint instead of showing a phone panel (this was
+   the "Endpoint 'gs104': Could not create dialog to invalid URI 'gs104'"
+   error whenever gs104 was not registered).
+ - is_webphone='Y' -> builds $WebPhonEurl (~5279):
+   system_settings.webphone_url (=/agc/ViciPhone/src/viciphone.php) +
+   ?phone_login=b64(extension)&phone_pass=b64(conf_secret)&server_ip=b64
+   &callerid=&protocol=&codecs=&options=b64("INITIAL_LOAD--DIALPAD_Y--
+   AUTOANSWER_Y--DIALBOX_Y--MUTE_Y--VOLUME_Y--WEBSOCKETURL<
+   servers.web_socket_url>--SESSION<session_id>--SETTINGS<
+   VICIPHONE_SETTINGS container>")&system_key=  -> right-panel iframe.
+ - ROOT CAUSE of "agent 1004 stuck at Initializing": ALL 14 phones had
+   is_webphone='N', so the panel never rendered; the phone was opened as a
+   bare bookmark (no params) -> sip_uri='@', ws_server='' -> SIP.js can
+   never register, frozen at "Initializing...". (The working "admin" test
+   09:10 used the full gs103 bookmark URL -> registered in 2 s.)
+ - FIX (2026-12-15, cmd201): UPDATE phones SET is_webphone='Y'
+   WHERE template_id='VICIphonePJSIP';   -- 12 rows, gs103..gs114.
+   Preconditions verified: conf_secret=Vici10x (no "!") matches pjsip_wizard;
+   servers.web_socket_url=wss://calling.cloakshield.info:8089/ws;
+   VICIPHONE_SETTINGS container present; simulated iframe URL renders
+   gs104/Vici104/wss correctly (diag202).
+ - GOTCHA 1: aor/max_contacts=1 - do NOT keep a bookmark tab for the same
+   extension open alongside the agent screen; they fight over the single
+   contact slot (watchdog re-registers every 20 s -> status flap).
+ - GOTCHA 2: VICIPHONE_SETTINGS has dialRegExten:1 -> after registering, the
+   phone auto-dials its own SESSION conf exten (standard Vicidial webphone
+   audio-bridge behaviour). Set dialRegExten:0 in the container to disable.
+ - Rollback: UPDATE phones SET is_webphone='N' WHERE template_id=
+   'VICIphonePJSIP';
+ ==============================================================================

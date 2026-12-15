@@ -1,0 +1,102 @@
+=== 1. FULL ACCESS LOG 09:35:00-09:36:40 (excluding conf_exten_check) ===
+106.222.227.209 - - [15/Dec/2026:09:35:03 +0000] "POST /agc/vdc_db_query.php HTTP/1.1" 200 123 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:18 +0000] "POST /agc/vdc_db_query.php HTTP/1.1" 200 140 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:21 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 2522 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:21 +0000] "GET /agc/confetti.php HTTP/1.1" 200 1391 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:31 +0000] "-" 408 - "-" "-"
+106.222.227.209 - - [15/Dec/2026:09:35:32 +0000] "GET /agc/confetti.php HTTP/1.1" 200 1391 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:32 +0000] "POST /agc/vicidial.php HTTP/1.1" 200 151660 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/agent_loading_done.gif HTTP/1.1" 200 2372 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/blank.gif HTTP/1.1" 200 43 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/agc_live_call_OFF.gif HTTP/1.1" 200 541 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/agc_live_call_ON.gif HTTP/1.1" 200 793 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/agc_live_call_DEAD.gif HTTP/1.1" 200 1499 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:39 +0000] "GET /agc/images/agc_live_chat_ON.gif HTTP/1.1" 200 1564 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/agc_live_chat_DEAD.gif HTTP/1.1" 200 1153 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/agc_live_email_ON.gif HTTP/1.1" 200 1088 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/vdc_LB_dialnextnumber.gif HTTP/1.1" 200 831 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/vdc_LB_hangupcustomer.gif HTTP/1.1" 200 803 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/vdc_LB_transferconf.gif HTTP/1.1" 200 732 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/images/vdc_LB_grabparkedcall.gif HTTP/1.1" 200 804 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/vdc_form_display.php?lead_id=&list_id=&stage=WELCOME HTTP/1.1" 200 4 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/vdc_email_display.php?lead_id=&list_id=&stage=WELCOME HTTP/1.1" 200 5 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/vdc_chat_display.php?lead_id=&list_id=&dial_method=MANUAL&stage=WELCOME&server_ip=78.17.72.209&user=1004 HTTP/1.1" 200 19 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:40 +0000] "GET /agc/agc_agent_manager_chat_interface.php?action=BLANK HTTP/1.1" 200 - "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_parkcall.gif HTTP/1.1" 200 601 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_tab_script.gif HTTP/1.1" 200 1437 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_senddtmf.gif HTTP/1.1" 200 567 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_startrecording.gif HTTP/1.1" 200 778 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_dialnextnumber_OFF.gif HTTP/1.1" 200 827 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_hangupcustomer_OFF.gif HTTP/1.1" 200 803 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_transferconf_OFF.gif HTTP/1.1" 200 732 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:41 +0000] "GET /agc/images/vdc_LB_parkcall_OFF.gif HTTP/1.1" 200 607 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_LB_webform_OFF.gif HTTP/1.1" 200 615 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_parkxferline_OFF.gif HTTP/1.1" 200 1085 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_LB_webform_two_OFF.gif HTTP/1.1" 200 565 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_volume_up_off.gif HTTP/1.1" 200 379 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_volume_down_off.gif HTTP/1.1" 200 343 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_header.gif HTTP/1.1" 200 884 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_localcloser_OFF.gif HTTP/1.1" 200 728 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_hangupxferline_OFF.gif HTTP/1.1" 200 803 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_seconds.gif HTTP/1.1" 200 352 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_channel.gif HTTP/1.1" 200 314 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:42 +0000] "GET /agc/images/vdc_XB_hangupbothlines.gif HTTP/1.1" 200 849 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_number.gif HTTP/1.1" 200 480 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_blindtransfer_OFF.gif HTTP/1.1" 200 774 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_leave3waycall.gif HTTP/1.1" 200 816 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_dialwithcustomer.gif HTTP/1.1" 200 881 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_parkcustomerdial.gif HTTP/1.1" 200 896 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_XB_ammessage_OFF.gif HTTP/1.1" 200 403 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/alert.gif HTTP/1.1" 200 2410 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:43 +0000] "GET /agc/images/vdc_LB_webform.gif HTTP/1.1" 200 542 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 2. AGENT/ADMIN vicidial.php LOGINS TODAY ===
+106.222.227.209 - - [15/Dec/2026:09:35:45 +0000] "GET /agc/images/vdc_tab_chat_customer.gif HTTP/1.1" 200 1628 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:46 +0000] "GET /agc/images/vdc_tab_chat_customer_blink.gif HTTP/1.1" 200 5324 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:46 +0000] "GET /agc/images/vdc_volume_UNMUTE.gif HTTP/1.1" 200 624 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:46 +0000] "GET /agc/images/vdc_volume_MUTE.gif HTTP/1.1" 200 601 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:46 +0000] "GET /agc/images/vdc_LB_mute_recording_DISABLED.gif HTTP/1.1" 200 987 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:46 +0000] "GET /agc/images/vdc_LB_mute_recording_AVAILABLE.gif HTTP/1.1" 200 1506 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:35:47 +0000] "GET /agc/images/vdc_LB_mute_recording_ON.gif HTTP/1.1" 200 5270 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:38 +0000] "GET /agc/sounds/chat_alert.mp3 HTTP/1.1" 206 3086 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:39 +0000] "GET /agc/sounds/email_alert.mp3 HTTP/1.1" 206 3086 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:42 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 111 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:46 +0000] "POST /agc/manager_send.php HTTP/1.1" 200 161 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+106.222.227.209 - - [15/Dec/2026:09:39:47 +0000] "GET /agc/images/vdc_LB_webform_two.gif HTTP/1.1" 200 571 "https://calling.cloakshield.info/agc/vicidial.php" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+=== 3. gs103/gs104 PHONES KEY COLS ===
+*************************** 1. row ***************************
+        extension: gs103
+            login: gs103
+             pass: Vici103
+        server_ip: 78.17.72.209
+           status: AGENT
+           active: Y
+      is_webphone: N
+      template_id: VICIphonePJSIP
+webphone_settings: VICIPHONE_SETTINGS
+*************************** 2. row ***************************
+        extension: gs104
+            login: gs104
+             pass: Vici104
+        server_ip: 78.17.72.209
+           status: AGENT
+           active: Y
+      is_webphone: N
+      template_id: VICIphonePJSIP
+webphone_settings: VICIPHONE_SETTINGS
+=== 4. vicidial_users ROWS 1003/1004 ===
+*************************** 1. row ***************************
+       user: 1003
+phone_login: gs103
+ phone_pass: Vici103
+       pass: agent1003
+ user_level: 1
+*************************** 2. row ***************************
+       user: 1004
+phone_login: gs104
+ phone_pass: Vici104
+       pass: agent1004
+ user_level: 1
+=== 5. htdocs-WIDE refs to viciphone (excl ViciPhone dir) ===
+=== 6. DONE195 ===
+
+--- EXIT: 0 ---

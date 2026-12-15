@@ -1,0 +1,56 @@
+=== 1. DATE ===
+Tue Dec 15 09:37:57 UTC 2026
+=== 2. GS104 IN ASTERISK MESSAGES TODAY ===
+[2026-12-15 09:35:32.183] ERROR[15181] res_pjsip.c: Endpoint 'gs104': Could not create dialog to invalid URI 'gs104'.  Is endpoint registered and reachable?
+[2026-12-15 09:35:32.183] ERROR[15181] chan_pjsip.c: Failed to create outgoing session to endpoint 'gs104'
+=== 3. AUTH FAILS TODAY (tail 20) ===
+[2026-12-15 08:42:27.039] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:6565' (callid: 0rmjaa0k84rj78nlstka) - Failed to authenticate
+[2026-12-15 08:43:10.096] NOTICE[25617] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:1261' (callid: 4krr4jq6531fkoikt477) - Failed to authenticate
+[2026-12-15 08:43:17.172] NOTICE[15181] res_pjsip/pjsip_distributor.c: Request 'REGISTER' from '"gs103" <sip:gs103@78.17.72.209>' failed for '106.222.227.209:20654' (callid: p061vmidgqbkorpj0o8n) - Failed to authenticate
+=== 4. ENDPOINTS gs10x ===
+ Endpoint:  gs103                                                Not in use    0 of inf
+     InAuth:  gs103-iauth/gs103
+        Aor:  gs103                                              1
+      Contact:  gs103/sip:057a3h1s@106.222.227.209:30199;t 1f716e43d7 NonQual         nan
+ Endpoint:  gs104                                                Unavailable   0 of inf
+     InAuth:  gs104-iauth/gs104
+        Aor:  gs104                                              1
+ Endpoint:  gs105                                                Unavailable   0 of inf
+     InAuth:  gs105-iauth/gs105
+        Aor:  gs105                                              1
+ Endpoint:  gs106                                                Unavailable   0 of inf
+     InAuth:  gs106-iauth/gs106
+        Aor:  gs106                                              1
+ Endpoint:  gs107                                                Unavailable   0 of inf
+     InAuth:  gs107-iauth/gs107
+        Aor:  gs107                                              1
+ Endpoint:  gs108                                                Unavailable   0 of inf
+     InAuth:  gs108-iauth/gs108
+        Aor:  gs108                                              1
+ Endpoint:  gs109                                                Unavailable   0 of inf
+     InAuth:  gs109-iauth/gs109
+        Aor:  gs109                                              1
+=== 5. CONTACTS NOW ===
+
+  Contact:  <Aor/ContactUri..............................> <Hash....> <Status> <RTT(ms)..>
+==========================================================================================
+
+  Contact:  Cloak020/sip:cloak020@69.197.176.87            601a7d6cee Avail       122.882
+  Contact:  gs103/sip:057a3h1s@106.222.227.209:30199;trans 1f716e43d7 NonQual         nan
+
+Objects found: 2
+
+=== 6. WIZARD CONF gs103/gs104 LINES ===
+14:[gs103]
+18:inbound_auth/username=gs103
+22:endpoint/accountcode=gs103
+56:[gs104]
+60:inbound_auth/username=gs104
+64:endpoint/accountcode=gs104
+=== 7. PHONES + USERS DB PASSWORDS ===
+=== 8. AGENT PAGE PHONE LINK FETCHES (gs104 = Z3MxMDQ=) ===
+=== 9. RENDER WHAT THE AGENT PAGE SENT (last browser fetch) ===
+URL: 
+=== 10. DONE191 ===
+
+--- EXIT: 0 ---

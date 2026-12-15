@@ -1,0 +1,19 @@
+echo '=== 1. PHONE PAGE FETCHES 09:30-09:59 (the 1004 phone) ==='
+grep -E '\[15/Dec/2026:(09:3|09:4|09:5)' /var/log/apache2/access_log | grep -E 'viciphone\.php\?|viciphone\.php |vp_interpreter' | head -10
+echo '=== 2. REGISTER ICON FETCHES SINCE 09:00 ==='
+grep -E '\[15/Dec/2026:(09|1[0-9])' /var/log/apache2/access_log | grep 'wp_register_active\|wp_unregister_active' | tail -10
+echo '=== 3. WHO REFERENCES VICIPHONE (all php under agc) ==='
+grep -rln 'viciphone' /srv/www/htdocs/agc --include=*.php 2>/dev/null | head -12
+echo '=== 4. vicidial.php viciphone LINES ==='
+grep -n 'viciphone' /srv/www/htdocs/agc/vicidial.php 2>/dev/null | head -12
+echo '=== 5. agc.ini LOCATION + DB SETTINGS ==='
+ls -la /srv/www/htdocs/agc.ini /srv/www/htdocs/agc/agc.ini 2>&1 | head -4
+grep -i 'db_user\|db_port\|db_name\|db_server' /srv/www/htdocs/agc.ini 2>/dev/null | head -8
+echo '=== 6. TABLES in asterisk db ==='
+mysql -N asterisk -e "show tables like '%phones%'; show tables like 'vicidial_users';" 2>&1
+echo '=== 7. PHONE ROWS for gs103/gs104 (asterisk db) ==='
+mysql -N asterisk -e "SELECT extension, server_ip, password FROM phones WHERE extension IN ('gs103','gs104');" 2>&1
+mysql -N asterisk -e "SELECT user, pass FROM vicidial_users WHERE user IN ('1003','1004');" 2>&1
+echo '=== 8. HOW THE AGENT PAGE PASSES PHONE CREDENTIALS ==='
+grep -n 'phone_login\|original_phone_login' /srv/www/htdocs/agc/vicidial.php 2>/dev/null | sed -n '5,25p'
+echo '=== 9. DONE193 ==='
