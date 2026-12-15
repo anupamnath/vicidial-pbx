@@ -1,0 +1,11 @@
+[main 52a5c45] diag207-210: gs104 webphone registration CONFIRMED live; campaign login capacity audit (no cap; 1001/1002 lack phones)
+ 11 files changed, 388 insertions(+), 1 deletion(-)
+ create mode 100644 diagnostics/cmd207.txt
+ create mode 100644 diagnostics/cmd208.txt
+ create mode 100644 diagnostics/cmd209.txt
+ create mode 100644 diagnostics/cmd210.txt
+ create mode 100644 diagnostics/commit7.txt
+ create mode 100644 diagnostics/diag207.txt
+ create mode 100644 diagnostics/diag208.txt
+ create mode 100644 diagnostics/diag209.txt
+ create mode 100644 diagnostics/diag210.txt
