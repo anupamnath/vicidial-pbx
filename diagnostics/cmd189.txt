@@ -1,0 +1,21 @@
+echo '=== 1. DATE ==='
+date
+echo '=== 2. RECENT PHONE PAGE FETCHES (with params) ==='
+grep 'vp_interpreter.php?\|viciphone.php?' /var/log/apache2/access_log | tail -8
+echo '=== 3. GS103 ASTERISK ACTIVITY TODAY 09h+ ==='
+grep '2026-12-15 09\|2026-12-15 1[0-9]' /var/log/asterisk/messages | grep -i 'gs103' | tail -20
+echo '=== 4. AUTH FAILS TODAY (all) ==='
+grep '2026-12-15' /var/log/asterisk/messages | grep 'Failed to authenticate' | tail -10
+echo '=== 5. CONTACTS NOW ==='
+asterisk -rx 'pjsip show contacts' 2>&1 | head -12
+echo '=== 6. VICIPHONE DEBUG ACCESS LOG ==='
+tail -8 /srv/www/htdocs/agc/ViciPhone/src/debug/viciphone_access.log 2>/dev/null
+echo '=== 7. SERVED PAGE CHECK (old ! URL) ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/vp_interpreter.php?cid_name=gs103&auth_user=gs103&password=Vici103%21&sip_uri=gs103%4078.17.72.209&ws_server=wss%3A%2F%2Fcalling.cloakshield.info%3A8089%2Fws' | grep -n 'vici_phone.js\|var password\|var ws_server' | head -6
+echo '=== 8. JS MARKER CHECK ==='
+grep -c 'VP-MOVE-DONE' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo '=== 9. ESTABLISHED WSS (8089) CONNECTIONS ==='
+ss -tnp state established '( sport = :8089 )' | head -8
+echo '=== 10. LAST 25 ACCESS LOG LINES ==='
+tail -25 /var/log/apache2/access_log
+echo '=== 11. DONE189 ==='

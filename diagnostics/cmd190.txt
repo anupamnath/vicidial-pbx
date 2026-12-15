@@ -1,0 +1,55 @@
+echo '=== 1. PATCH vici_phone.js (registration watchdog) ==='
+python3 - <<'PYEOF'
+import shutil
+f = '/srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js'
+s = open(f, encoding='utf-8').read()
+if 'VP-WATCHDOG' in s:
+    print('ALREADY PATCHED')
+else:
+    shutil.copy(f, f + '.bak190')
+    wd = (
+"// AGC: registration watchdog -- re-REGISTER every 20s while not Registered\n"
+"// (self-heals after failed auth / stale registration; VP-WATCHDOG)\n"
+"var vp_reg_last_try = 0;\n"
+"function vp_reg_watchdog() {\n"
+"\ttry {\n"
+"\t\tif ( !myRegisterer || incall ) { return; }\n"
+"\t\tif ( myRegisterer.state == SIP.RegistererState.Registered ) { return; }\n"
+"\t\tif ( ( Date.now() - vp_reg_last_try ) < 20000 ) { return; }\n"
+"\t\tvp_reg_last_try = Date.now();\n"
+"\t\tdebugOut( 'VP-WATCHDOG: re-registering (state ' + myRegisterer.state + ')' );\n"
+"\t\tmyRegisterer.register()\n"
+"\t\t\t.then((request) => { handleRegRegistering(request); })\n"
+"\t\t\t.catch((error) => { handleRegFailed(error); });\n"
+"\t} catch (err) {\n"
+"\t\tdebugOut( 'VP-WATCHDOG error: ' + err );\n"
+"\t}\n"
+"}\n\n"
+    )
+    anchor = 'function handleRegFailed(error) {'
+    i = s.index(anchor)
+    s = s[:i] + wd + s[i:]
+    old = 'function handleRegRegistering(request) {'
+    new = 'function handleRegRegistering(request) {\n\tvp_reg_last_try = Date.now();'
+    assert s.count(old) == 1
+    s = s.replace(old, new, 1)
+    old2 = '\t// set the reg status variable'
+    new2 = '\t// AGC: registration watchdog\n\tsetInterval( vp_reg_watchdog, 10000 );\n\n\t// set the reg status variable'
+    assert s.count(old2) == 1
+    s = s.replace(old2, new2, 1)
+    open(f, 'w', encoding='utf-8').write(s)
+    print('PATCHED ok; watchdog lines:', s.count('VP-WATCHDOG'), 'flag refs:', s.count('vp_reg_last_try'))
+PYEOF
+echo '=== 2. BUMP CACHE BUSTER ==='
+sed -i 's/vici_phone.js?v=20261214c/vici_phone.js?v=20261215a/' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+grep -n 'vici_phone.js?v=' /srv/www/htdocs/agc/ViciPhone/src/vp_template.php
+echo '=== 3. VERIFY PATCH IN JS ==='
+grep -n 'VP-WATCHDOG\|vp_reg_last_try\|vp_reg_watchdog' /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo '=== 4. FETCH PATCHED JS (base64) ==='
+echo '===JSBEGIN==='
+base64 -w0 /srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js
+echo
+echo '===JSEND==='
+echo '=== 5. RENDERED PAGE CHECK (old ! URL, full chain) ==='
+curl -sk 'https://127.0.0.1/agc/ViciPhone/src/viciphone.php?phone_login=Z3MxMDM=&phone_pass=VmljaTEwMyE=&server_ip=NzguMTcuNzIuMjA5&codecs=&options=V0VCU09DS0VUVVJMd3NzOi8vY2FsbGluZy5jbG9ha3NoaWVsZC5pbmZvOjgwODkvd3M=' | grep -n "vici_phone.js?v=\|var password\|var ws_server"
+echo '=== 6. DONE190 ==='

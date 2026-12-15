@@ -1,0 +1,4 @@
+To https://github.com/anupamnath/vicidial-pbx.git
+   a2dce8d..241a5ee  main -> main
+241a5ee ViciPhone registration fix: server strips legacy trailing '!' from agent password in viciphone.php + vp_interpreter.php; diag 181-188 (digest brute-force proof, b64 captures)
+a2dce8d ViciPhone outbound CLI fix: fire INVITE after CLI applied, CLI-loaded notice, cache-buster 20261214c + diag 165-180 captures

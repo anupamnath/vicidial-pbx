@@ -812,3 +812,50 @@ Byte-identical captures in this folder (pulled via `pull188.py`):
 **Client remedy:** reload the stuck phone tab (F5) — or reopen the AGENTS.txt
 URL. SIP.js re-REGISTERs on load with `Vici103`; status box goes to
 Registered. (Without a reload it would otherwise wait out the 600 s reg expiry.)
+
+### diag189 — why the tab was STILL stuck after the rtrim fix
+
+The phone tab had never been reloaded. Timeline from `access_log` +
+`messages` + `ss`:
+
+- 08:43:15 — last browser fetch of `viciphone.php?...phone_pass=VmljaTEwMyE=`
+  (the OLD `!` URL), i.e. **15 min before** the 08:58 rtrim patch went in.
+  Page embedded `var password = 'Vici103!'`.
+- 08:43:17 — REGISTER challenge auth failed (`Failed to authenticate`,
+  port 20654). SIP.js `Registerer` gave up; the WSS transport stayed open
+  (`ss`: `78.17.72.209:8089 <- 106.222.227.209:20654` still ESTABLISHED
+  22 min later), so no reconnect ever re-triggered a REGISTER.
+- 09:00+ — zero gs103 REGISTERs in `messages`; status box frozen
+  ("Initializing..."/"Unregistered").
+- Meanwhile the served page was already correct: curl of the exact old
+  `!` URL at 08:58 and 09:05 rendered `var password = 'Vici103';`.
+
+Lesson: a 403 on the FIRST REGISTER is terminal for that tab — SIP.js does
+not retry, and a live WS socket means no reconnect-driven retry either.
+
+### diag190 — registration watchdog in vici_phone.js (20261215a)
+
+Server-side patch of `/srv/www/htdocs/agc/ViciPhone/src/js/vici_phone.js`
+(backup `.bak190`), cache buster in `vp_template.php` bumped to
+`?v=20261215a`:
+
+- New `vp_reg_watchdog()` (inserted before `handleRegFailed`): every
+  10 s (`setInterval` added in `initialize()`), if `myRegisterer` exists,
+  not `incall`, and `myRegisterer.state != SIP.RegistererState.Registered`,
+  and ≥20 s since the last attempt (`vp_reg_last_try`), it calls
+  `myRegisterer.register()` again (routed through the existing
+  `handleRegRegistering`/`handleRegFailed` handlers, whole body in try/catch).
+- `handleRegRegistering()` now stamps `vp_reg_last_try = Date.now();` so
+  an in-flight REGISTER is not raced by the watchdog.
+
+Result: any REGISTER failure (bad password, 403, transient 5xx) self-heals
+within ~20 s once credentials are correct — no tab reload needed.
+
+Verification: full JS pulled as base64 → `vici_phone_20261215a.js`
+(38 069 B, md5 `7073d745d2bf2722eaaa89f050e54ac5`), `node --check` clean;
+served page for the old `!` URL shows `var password = 'Vici103';` and
+`js/vici_phone.js?v=20261215a`.
+
+**Remaining client step:** reload the phone tab ONCE (it predates both the
+PHP patch and the watchdog JS). After that it should register immediately,
+and any future failure self-heals.

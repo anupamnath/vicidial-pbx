@@ -1,0 +1,48 @@
+warning: in the working copy of 'AGENTS.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/REPORT.md', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'bf183_out.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/bf183.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd181.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd182.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd183.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd184.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd185.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd186.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd187.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/cmd188.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag183.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag184.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag186.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag187.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/diag188.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'diagnostics/pull188.py', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'gitstat3.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'nodecheck.txt', CRLF will be replaced by LF the next time Git touches it
+warning: in the working copy of 'pull188_out.txt', CRLF will be replaced by LF the next time Git touches it
+[main 241a5ee] ViciPhone registration fix: server strips legacy trailing '!' from agent password in viciphone.php + vp_interpreter.php; diag 181-188 (digest brute-force proof, b64 captures)
+ 28 files changed, 2188 insertions(+), 1 deletion(-)
+ create mode 100644 bf183_out.txt
+ create mode 100644 commit3.txt
+ create mode 100644 diagnostics/bf183.py
+ create mode 100644 diagnostics/cmd181.txt
+ create mode 100644 diagnostics/cmd182.txt
+ create mode 100644 diagnostics/cmd183.txt
+ create mode 100644 diagnostics/cmd184.txt
+ create mode 100644 diagnostics/cmd185.txt
+ create mode 100644 diagnostics/cmd186.txt
+ create mode 100644 diagnostics/cmd187.txt
+ create mode 100644 diagnostics/cmd188.txt
+ create mode 100644 diagnostics/diag181.txt
+ create mode 100644 diagnostics/diag182.txt
+ create mode 100644 diagnostics/diag183.txt
+ create mode 100644 diagnostics/diag184.txt
+ create mode 100644 diagnostics/diag185.txt
+ create mode 100644 diagnostics/diag186.txt
+ create mode 100644 diagnostics/diag187.txt
+ create mode 100644 diagnostics/diag188.txt
+ create mode 100644 diagnostics/pull188.py
+ create mode 100644 diagnostics/viciphone_20261215.php
+ create mode 100644 diagnostics/vp_interpreter_20261215.php
+ create mode 100644 gitstat3.txt
+ create mode 100644 nodecheck.txt
+ create mode 100644 pull188_out.txt
