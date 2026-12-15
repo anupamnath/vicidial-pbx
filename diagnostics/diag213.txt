@@ -1,0 +1,202 @@
+=== 1. auth_message ASSIGNMENTS ===
+1351:		$auth_message = user_authorization($MGR_login,$MGR_pass,'MGR',0,0,0,0,'vicidial_mgr_ovrd');
+1352:		if (preg_match("/^GOOD/",$auth_message))
+1840:		$auth_message = user_authorization($VD_login,$VD_pass,'',1,0,1,0,'vicidial');
+1841:		if (preg_match("/^GOOD/",$auth_message))
+1844:			$pass_hash = preg_replace("/GOOD\|/",'',$auth_message);
+1852:				$auth_message='ERRCASE';
+1887:						$auth_message='ERRCAMPAGENTS';
+4341:			if ($auth_message == 'LOCK')
+4343:			if ($auth_message == 'ERRNETWORK')
+4345:			if ($auth_message == 'ERRSERVERS')
+4347:			if ($auth_message == 'ERRPHONES')
+4349:			if ($auth_message == 'ERRDUPLICATE')
+4351:			if ($auth_message == 'ERRAGENTS')
+4353:			if ($auth_message == 'ERRCAMPAGENTS')
+4355:			if ($auth_message == 'ERRCASE')
+4357:			if ($auth_message == 'IPBLOCK')
+=== 2. AUTH BLOCK 1780-1960 ===
+	}
+
+if ( (strlen($phone_login)<2) or (strlen($phone_pass)<2) )
+	{
+	echo "<title>"._QXZ("Agent web client:  Phone Login")."</title>\n";
+	echo "</head>\n";
+	echo "<body onresize=\"browser_dimensions();\"  onload=\"browser_dimensions();\">\n";
+	if ($hide_timeclock_link < 1)
+		{echo "<a href=\"./timeclock.php?referrer=agent&amp;pl=$phone_login&amp;pp=$phone_pass&amp;VD_login=$VD_login&amp;VD_pass=$VD_pass\"> <font class=\"sb_text\">"._QXZ("Timeclock")."</font></a>$grey_link<br />\n";}
+	echo "<table width=100%><tr><td></td>\n";
+	echo "<!-- INTERNATIONALIZATION-LINKS-PLACEHOLDER-VICIDIAL -->\n";
+	echo "</tr></table>\n";
+	echo "<form name=\"vicidial_form\" id=\"vicidial_form\" action=\"$agcPAGE\" method=\"post\" $LOGINformSUBtrigger>\n";
+	echo "<input type=\"hidden\" name=\"DB\" value=\"$DB\" />\n";
+	echo "<input type=\"hidden\" name=\"JS_browser_height\" id=\"JS_browser_height\" value=\"\" />\n";
+	echo "<input type=\"hidden\" name=\"JS_browser_width\" id=\"JS_browser_width\" value=\"\" />\n";
+	echo "<input type=\"hidden\" name=\"LOGINvarONE\" id=\"LOGINvarONE\" value=\"$LOGINvarONE\" />\n";
+	echo "<input type=\"hidden\" name=\"LOGINvarTWO\" id=\"LOGINvarTWO\" value=\"$LOGINvarTWO\" />\n";
+	echo "<input type=\"hidden\" name=\"LOGINvarTHREE\" id=\"LOGINvarTHREE\" value=\"$LOGINvarTHREE\" />\n";
+	echo "<input type=\"hidden\" name=\"LOGINvarFOUR\" id=\"LOGINvarFOUR\" value=\"$LOGINvarFOUR\" />\n";
+	echo "<input type=\"hidden\" name=\"LOGINvarFIVE\" id=\"LOGINvarFIVE\" value=\"$LOGINvarFIVE\" />\n";
+	echo "<input type=\"hidden\" name=\"hide_relogin_fields\" id=\"hide_relogin_fields\" value=\"$hide_relogin_fields\" />\n";
+	echo "<br /><br /><br /><center><table width=\"460px\" cellpadding=\"3\" cellspacing=\"0\" bgcolor=\"#$SSframe_background\"><tr bgcolor=\"white\">";
+	echo "<td align=\"left\" valign=\"bottom\" bgcolor=\"#$SSmenu_background\" width=\"170\"><img src=\"$selected_logo\" border=\"0\" height=\"45\" width=\"170\" alt=\"Agent Screen\" /></td>";
+	echo "<td align=\"center\" valign=\"middle\" bgcolor=\"#$SSmenu_background\"> <font class=\"sh_text_white\">"._QXZ("phone login")."</font> </td>";
+	echo "</tr>\n";
+	echo "<tr><td align=\"left\" colspan=\"2\"><font size=\"1\"> &nbsp; </font></td></tr>\n";
+	echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("Phone Login:")."</font> </td>";
+	echo "<td align=\"left\"><input type=\"text\" name=\"phone_login\" size=\"10\" maxlength=\"20\" value=\"\" /></td></tr>\n";
+	echo "<tr><td align=\"right\"><font class=\"skb_text\">"._QXZ("Phone Password:")."</font>  </td>";
+	echo "<td align=\"left\"><input type=\"password\" name=\"phone_pass\" size=\"10\" maxlength=\"100\" value=\"\" /></td></tr>\n";
+	if ($login_submit_once > 0)
+		{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" id=\"login_sub\" name=\"login_sub\" value=\""._QXZ("SUBMIT")."\" onclick=\"login_click()\"> &nbsp; \n";}
+	else
+		{echo "<tr><td align=\"center\" colspan=\"2\"><input type=\"submit\" name=\"SUBMIT\" value=\""._QXZ("SUBMIT")."\" /> &nbsp; \n";}
+	echo "<span id=\"LogiNReseT\"></span></td></tr>\n";
+	echo "<tr><td align=\"left\" colspan=\"2\"><font class=\"body_tiny\"><br />"._QXZ("VERSION:")." $version &nbsp; &nbsp; &nbsp; "._QXZ("BUILD:")." $build</font></td></tr>\n";
+	echo "</table>\n";
+	echo "</form>\n\n";
+	echo "\n\n";
+	echo "$LoginLoadingBox";
+	echo "</center>\n";
+	echo "$INSERT_before_body_close";
+	echo "</body>\n\n";
+	echo "</html>\n\n";
+	exit;
+	}
+else
+	{
+	if ($WeBRooTWritablE > 0)
+		{$fp = fopen ("./vicidial_auth_entries.txt", "w");}
+	$VDloginDISPLAY=0;
+
+	if ( (strlen($VD_login)<2) or (strlen($VD_pass)<2) or (strlen($VD_campaign)<2) )
+		{
+		$VDloginDISPLAY=1;
+		}
+	else
+		{
+		$auth=0;
+		$auth_message = user_authorization($VD_login,$VD_pass,'',1,0,1,0,'vicidial');
+		if (preg_match("/^GOOD/",$auth_message))
+			{
+			$auth=1;
+			$pass_hash = preg_replace("/GOOD\|/",'',$auth_message);
+			}
+		# case-sensitive check for user
+		if($auth>0)
+			{
+			if ($VD_login != "$VUuser") 
+				{
+				$auth=0;
+				$auth_message='ERRCASE';
+				}
+			}
+		# check for campaign max agents
+		if($auth>0)
+			{
+			if ($SSmax_logged_in_agents > 0) 
+				{
+				$stmt="SELECT max_logged_in_agents from vicidial_campaigns where campaign_id='$VD_campaign' $LOGallowed_campaignsSQL;";
+				if ($non_latin > 0) {$rslt=mysql_to_mysqli("SET NAMES 'UTF8'", $link);}
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01099',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$camps_to_print = mysqli_num_rows($rslt);
+				if ($camps_to_print > 0) 
+					{
+					$max_logged_in_agents=999999999;
+					$rowx=mysqli_fetch_row($rslt);
+					$rowx[0]=preg_replace("/[^0-9]/","",$rowx[0]);
+					if (strlen($rowx[0]) > 0)
+						{$max_logged_in_agents = $rowx[0];}
+
+					$stmt = "SELECT count(*) FROM vicidial_live_agents where campaign_id='$VD_campaign' and user!='$VD_login';";
+					$rslt=mysql_to_mysqli($stmt, $link);
+						if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01100',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$mvla_ct = mysqli_num_rows($rslt);
+					if ($mvla_ct > 0)
+						{
+						$rowx=mysqli_fetch_row($rslt);
+						$vla_camp_agents =	$rowx[0];
+						}
+
+					if ( ($max_logged_in_agents <= $vla_camp_agents) and ($max_logged_in_agents > 0) )
+						{
+						$auth=0;
+						$auth_message='ERRCAMPAGENTS';
+						}
+					}
+				}
+			}
+
+		if($auth>0)
+			{
+			# check for 2FA being active, and if so, see if there is a non-expired 2FA auth
+			$VALID_2FA=1;
+
+			if ( ($SStwo_factor_auth_hours > 0) and ($SStwo_factor_container != '') and ($SStwo_factor_container != '---DISABLED---') )
+				{
+				$stmt="SELECT count(*) from vicidial_two_factor_auth where user='$VD_login' and auth_stage='1' and auth_exp_date > NOW();";
+				if ($DB) {echo "$stmt\n";}
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01105',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$auth_check_to_print = mysqli_num_rows($rslt);
+				if ($auth_check_to_print < 1)
+					{$VALID_2FA=0;}
+				else
+					{
+					$row=mysqli_fetch_row($rslt);
+					$VALID_2FA = $row[0];
+					}
+				}
+			if ($VALID_2FA < 1)
+				{
+				$subhead_font = "style=\"font-family:HELVETICA;font-size:14;color:BLACK;font-weight:bold;\"";
+
+				echo "<img src=\"images/2FA_icon.png\" alt=\"Two-Factor-Authentication\" width=42 height=42> <FONT FACE=\"ARIAL,HELVETICA\" SIZE=4><B> "._QXZ("Two-Factor-Authentication")."</B></FONT><BR><CENTER>\n";
+
+				if ( ($SStwo_factor_auth_hours < 1) or ($SStwo_factor_container == '') or ($SStwo_factor_container == '---DISABLED---') )
+					{
+					echo _QXZ("Two-Factor-Authentication is disabled on your system. Please contact your system administrator")." $SStwo_factor_auth_hours|$SStwo_factor_container\n";
+					exit;
+					}
+
+				$stmt="SELECT full_name,email,mobile_number,user_group from vicidial_users where user='$VD_login' and active='Y' and api_only_user != '1';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+					if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01106',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				$row=mysqli_fetch_row($rslt);
+				$LOGfullname =							$row[0];
+				$LOGemail =								$row[1];
+				$LOGmobile_number =						$row[2];
+				$LOGuser_group =						$row[3];
+				$OBSCUREemail = $LOGemail;
+				$OBSCUREmobile_number = $LOGmobile_number;
+
+				# first character and last 6 characters
+				$temp_emailARY = explode('@',$OBSCUREemail);
+				$field_temp_val = $temp_emailARY[0];
+				if (strlen($field_temp_val) > 1)
+					{$OBSCUREemail = substr($field_temp_val,0,2) . str_repeat(".", (strlen($field_temp_val) - 2)) . '@' . $temp_emailARY[1];}
+				else
+					{$OBSCUREemail = '<'._QXZ("none").'>';}
+				# first 3 digits and last 2 digits
+				$field_temp_val = $OBSCUREmobile_number;
+				if (strlen($field_temp_val) > 1)
+					{$OBSCUREmobile_number = substr($field_temp_val,0,3) . str_repeat("x", (strlen($field_temp_val) - 5)) . substr($field_temp_val,-2,2);}
+				else
+					{$OBSCUREmobile_number = '<'._QXZ("none").'>';}
+
+				### BEGIN Gather 2FA settings container details ###
+				$valid_2FA_config=0;
+				$active_2FA_methods=0;
+				$auth_code_expire_minutes='30';
+				$auth_code_attempts='10';
+				$auth_code_length='6';
+				$email_auth='';
+				$email_from='';
+				$email_subject='';
+				$email_message='';
+				$phone_auth='';
+=== 3. DONE213 ===
+
+--- EXIT: 0 ---

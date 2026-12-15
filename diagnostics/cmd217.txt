@@ -1,0 +1,11 @@
+echo '=== 1. WHO IS POLLING conf_exten_check NOW (last 25) ==='
+grep 'conf_exten_check' /var/log/httpd/access_log | tail -25
+echo '=== 2. COOKIE REPLAY: GET vicidial.php WITH 1005 JAR (no login POST) ==='
+curl -sk -b /tmp/cj216 'https://127.0.0.1/agc/vicidial.php' -o /tmp/s217_replay.html
+wc -c /tmp/s217_replay.html
+grep -oE 'Logged in as User|vicidial_form|Phone Login|gs105' /tmp/s217_replay.html | sort | uniq -c
+echo '=== 3. CLEANUP 1005 ZOMBIE (test artifact; 1003 kept for now) ==='
+mysql asterisk -e "DELETE FROM vicidial_session_data WHERE user='1005'; DELETE FROM vicidial_live_agents WHERE user='1005'; SELECT user FROM vicidial_live_agents; SELECT user,login_time FROM vicidial_session_data;" 2>&1
+echo '=== 4. ASTERISK CHANNELS (zombie conf bridges?) ==='
+asterisk -rx 'core show channels' 2>/dev/null | grep -i 'local/55\|586000' | head -10
+echo '=== 5. DONE217 ==='

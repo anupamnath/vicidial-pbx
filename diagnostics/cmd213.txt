@@ -1,0 +1,5 @@
+echo '=== 1. auth_message ASSIGNMENTS ==='
+grep -n "auth_message" /srv/www/htdocs/agc/vicidial.php | head -30
+echo '=== 2. AUTH BLOCK 1780-1960 ==='
+sed -n '1780,1960p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 3. DONE213 ==='

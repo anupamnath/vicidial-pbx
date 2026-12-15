@@ -1,0 +1,7 @@
+echo '=== 1. TODAY vicidial.php PAGE LOADS (non-poll, all day) ==='
+grep -E '\[15/Dec/2026' /var/log/apache2/access_log | grep -E '"(GET|POST) /agc/vicidial\.php' | grep -v 'conf_exten\|manager_send' | tail -35
+echo '=== 2. conf_exten_check POLLERS (last 12) ==='
+grep 'conf_exten_check' /var/log/apache2/access_log | tail -12
+echo '=== 3. cj216 COOKIE JAR ==='
+cat /tmp/cj216
+echo '=== 4. DONE218 ==='

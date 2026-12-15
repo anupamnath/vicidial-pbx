@@ -1,0 +1,11 @@
+echo '=== 1. system_settings GLOBAL LIMITS ==='
+mysql asterisk -e "SELECT max_logged_in_agents,login_kickall,allow_web_debug FROM system_settings\G" 2>&1
+echo '=== 2. CODE vicidial.php 4290-4360 (already-logged-in gate) ==='
+sed -n '4290,4360p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 3. ALL max_logged_in_agents REFS IN vicidial.php ==='
+grep -n 'max_logged_in_agents' /srv/www/htdocs/agc/vicidial.php
+echo '=== 4. vicidial_session_data STRUCTURE ==='
+mysql asterisk -e "SHOW CREATE TABLE vicidial_session_data\G" 2>&1 | head -30
+echo '=== 5. CURRENT SESSION ROWS ==='
+mysql asterisk -e "SELECT user,extension,login_time,session_name FROM vicidial_session_data" 2>&1
+echo '=== 6. DONE212 ==='

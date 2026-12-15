@@ -1,0 +1,9 @@
+echo '=== 1. vicidial_user_log TODAY (login events) ==='
+mysql asterisk -e "SELECT user,event,campaign_id,event_date,phone_login,computer_ip,extension FROM vicidial_user_log WHERE event_date > '2026-12-15 08:00:00' ORDER BY event_date DESC LIMIT 40" 2>&1
+echo '=== 2. GZIP VERIFY (compressed fresh GET size) ==='
+curl -sk --compressed -o /dev/null -w 'size_download=%{size_download}\n' 'https://127.0.0.1/agc/vicidial.php'
+echo '=== 3. phones TABLE gs10x CREDENTIALS ==='
+mysql asterisk -e "SELECT login,pass,active,is_webphone,server_ip,template_id FROM phones WHERE login LIKE 'gs1%' ORDER BY login" 2>&1
+echo '=== 4. CLEANUP ZOMBIES 1003+1005 (keep 1004,1006) ==='
+mysql asterisk -e "DELETE FROM vicidial_session_data WHERE user IN ('1003','1005'); DELETE FROM vicidial_live_agents WHERE user IN ('1003','1005'); SELECT user,login_time FROM vicidial_session_data; SELECT user,extension FROM vicidial_live_agents;" 2>&1
+echo '=== 5. DONE220 ==='

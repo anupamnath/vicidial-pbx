@@ -254,3 +254,52 @@
  - Rollback: UPDATE phones SET is_webphone='N' WHERE template_id=
    'VICIphonePJSIP';
  ==============================================================================
+ ==============================================================================
+ AGENT SCREEN: CONCURRENT LOGINS PROVEN + "PHONE LOGIN ERROR" ROOT CAUSE
+ (diag211-220, 15 Dec 2026 afternoon)
+ ==============================================================================
+ SYMPTOM: "only 1004 logs in; the rest fail while 1004 is logged in."
+ VERDICT: NOT a server-side cap. Two-stage login, stage-2 (phone
+ credentials) failure on both test machines.
+
+ PROOF CONCURRENT LOGIN WORKS (while 1004 was logged in):
+ - curl two-stage login of 1005 (gs105/Vici105) -> 979 KB full screen +
+   ViciPhone panel; session row created 13:25:03. Same for 1003.
+ - vicidial_live_agents held 1003+1004+1006 SIMULTANEOUSLY in campaign
+   9001; vicidial_user_log shows 1003, 1004 (x2), 1006 (x3) all logged
+   in on 15 Dec.
+ - No caps anywhere: campaigns.max_logged_in_agents=0,
+   system_settings.max_logged_in_agents=0 (the ERRCAMPAGENTS check in
+   vicidial.php is gated by SSmax>0 so it NEVER runs), login_kickall=0,
+   ERRPHONES is COMMENTED OUT (functions.php:257), ERRDUPLICATE has no
+   assignment (dead message), servers.active_agent_login_server='Y'.
+
+ ROOT CAUSE OF THE FAILURES (access_log + curl repro):
+ - vicidial.php login = TWO POSTs: (1) VD_login/VD_pass/VD_campaign ->
+   "Phone Login" form; (2) phone_login/phone_pass -> screen OR error.
+ - Both machines failed at step 2 all afternoon:
+   GET 2325 -> POST 2423 (phone form) -> POST 2440/2439 = ERROR PAGE.
+   Access_log sizes are GZIP'd: compressed fresh GET measured 2316 B;
+   raw phone form 6335 B, raw error page 6804 B, raw screen 979 KB.
+ - Repro: stage-2 with WRONG phone_pass -> 6804 B page "Sorry, your
+   phone login and password are not active in this system, please try
+   again"; stage-2 with gs105/Vici105 -> full screen. Exact match.
+ - The auth query (~vicidial.php:4447): SELECT count(*) FROM phones,
+   servers WHERE login=.. AND pass=.. AND phones.active='Y' AND
+   phones.server_ip=servers.server_ip AND active_agent_login_server='Y'.
+   0 rows -> error page. Failed attempts leave NO vicidial_user_log row.
+ - Test machines: 139.5.240.68 (Windows Chrome 159) and 106.222.227.209
+   (Mac Chrome 158 = the box running the 1004/1006 tabs).
+
+ FIX / CREDENTIAL TABLE (the SECOND form!):
+   Form 1: user 100X / pass agent100X  (+ campaign 9001)
+   Form 2: Phone Login = gs10X / Phone Pass = Vici10X
+   NOT agent100X in the phone-pass field; NOT '100X' as phone login.
+   gs103..gs114 = Vici103..Vici114 (phones table, plaintext, active=Y).
+   1001/1002 still have no usable phone (gs102 pass 'test', is_webphone=N).
+
+ NOTE: several agent tabs can co-exist in ONE browser (each tab's JS posts
+ its own session_name in conf_exten_check/logout), but a NEW page load in
+ that browser uses the LAST login's cookie. Separate profiles/machines
+ remain the clean setup for 14 agents.
+ ==============================================================================

@@ -1,0 +1,7 @@
+echo '=== 1. ERR* LOCATIONS IN funcs.php ==='
+grep -n 'ERRDUPLICATE\|ERRPHONES\|ERRAGENTS\|ERRSERVERS' /srv/www/htdocs/agc/funcs.php
+echo '=== 2. user_authorization LOCATION ==='
+grep -n 'function user_authorization' /srv/www/htdocs/agc/funcs.php
+echo '=== 3. PHONE BALANCE BLOCK vicidial.php 4560-4677 ==='
+sed -n '4560,4677p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 4. DONE214 ==='

@@ -1,0 +1,21 @@
+echo '=== 1. ERR* IN agc/functions.php ==='
+grep -n 'ERRDUPLICATE\|ERRPHONES\|ERRAGENTS\|ERRSERVERS\|IPBLOCK' /srv/www/htdocs/agc/functions.php
+echo '=== 2. servers FLAGS ==='
+mysql asterisk -e "SELECT server_ip,active,active_agent_login_server FROM servers\G" 2>&1
+echo '=== 3. vicidial_live_agents NOW ==='
+mysql asterisk -e "SELECT user,campaign_id,server_ip,extension FROM vicidial_live_agents" 2>&1
+echo '=== 4. CURL LOGIN 1005 (fresh jar, while 1004 logged in) ==='
+cd /tmp && rm -f cj216
+curl -sk -c cj216 -X POST 'https://127.0.0.1/agc/vicidial.php' -d 'VD_login=1005&VD_pass=agent1005&VD_campaign=9001&phone_login=gs105&phone_pass=Vici105&login_sub=SUBMIT&DB=0' -o s216_1005.html
+wc -c s216_1005.html
+grep -oE 'Sorry[^<]{0,90}|already logged in[^<]{0,60}|Login incorrect[^<]{0,60}|Too many[^<]{0,80}|not allowed[^<]{0,60}|Phone Login Error|phone login' s216_1005.html | sort -u | head -10
+echo -n 'ViciPhone hits: '; grep -c 'ViciPhone' s216_1005.html
+echo '=== 5. CURL LOGIN 1003 ==='
+rm -f cj216b
+curl -sk -c cj216b -X POST 'https://127.0.0.1/agc/vicidial.php' -d 'VD_login=1003&VD_pass=agent1003&VD_campaign=9001&phone_login=gs103&phone_pass=Vici103&login_sub=SUBMIT&DB=0' -o s216_1003.html
+wc -c s216_1003.html
+grep -oE 'Sorry[^<]{0,90}|already logged in[^<]{0,60}|Login incorrect[^<]{0,60}|Too many[^<]{0,80}|not allowed[^<]{0,60}|Phone Login Error' s216_1003.html | sort -u | head -10
+echo -n 'ViciPhone hits: '; grep -c 'ViciPhone' s216_1003.html
+echo '=== 6. SESSION ROWS AFTER TEST ==='
+mysql asterisk -e "SELECT user,login_time,session_name FROM vicidial_session_data" 2>&1
+echo '=== 7. DONE216 ==='

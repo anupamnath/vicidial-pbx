@@ -1,0 +1,26 @@
+=== 1. FRESH GET (no cookie) ===
+6322 g_fresh.html
+<title>Agent web client:  Phone Login</title>
+=== 2. STAGE1: POST user/pass only (1005) ===
+6335 g_s1.html
+<title>Agent web client:  Phone Login</title>
+Phone Login
+=== 3. STAGE2: POST phone creds CORRECT (gs105/Vici105) ===
+979556 g_s2.html
+<title>Agent web client</title>
+Logged in as User
+ViciPhone
+=== 4. STAGE2 WITH WRONG PHONE PASS (agent1005 instead of Vici105) ===
+6804 g_s2w.html
+<title>Agent web client: Phone Login Error</title>
+Phone Login Error
+Sorry, your phone login and password are not active in this system, please try again: 
+=== 5. SESSION ROWS NOW ===
+user	login_time
+1003	2026-12-15 13:25:03
+1006	2026-12-15 09:10:04
+1004	2026-12-15 11:26:56
+1005	2026-12-15 13:27:46
+=== 6. DONE219 ===
+
+--- EXIT: 0 ---

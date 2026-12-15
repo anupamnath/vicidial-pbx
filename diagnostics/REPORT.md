@@ -989,3 +989,81 @@ a call/hangup and a re-register cycle.
 4. **Unique phones are fine**: no duplicate phone_login across users (checked
    via GROUP BY … HAVING count>1 → empty), and each AOR's max_contacts=1 is
    only a conflict risk if two users ever share one phone_login.
+---
+
+### diag211–220 (15 Dec afternoon) — "only 1004 can log in" SOLVED: stage-2 phone-credential error, NOT a capacity cap
+
+**Symptom (user):** only agent 1004 gets logged into campaign 9001; the
+others can't log in while 1004 is logged in.
+
+**Code walk (diag211–215):**
+- vicidial.php login is **two POSTs**. POST#1 carries `VD_login/VD_pass/
+  VD_campaign`; if `phone_login`/`phone_pass` are <2 chars it renders the
+  "Phone Login" form and exits (~line 1780). POST#2 carries the phone
+  credentials → `user_authorization()` (agc/functions.php) → phone-auth
+  query (~4447):
+  `SELECT count(*) FROM phones,servers WHERE login=.. AND pass=.. AND phones.active='Y' AND phones.server_ip=servers.server_ip AND servers.active_agent_login_server='Y'`
+  — 0 rows ⇒ **"Sorry, your phone login and password are not active in
+  this system, please try again"** error page + exit.
+- `$auth_message` catalogue: LOCK, ERRNETWORK, ERRSERVERS, ERRPHONES,
+  ERRDUPLICATE, ERRAGENTS, ERRCAMPAGENTS, ERCASE, IPBLOCK. But:
+  - the ERRCAMPAGENTS block is gated by `system_settings.max_logged_in_agents > 0`
+    — it is **0**, so the check NEVER runs;
+  - ERRPHONES' assignment is **commented out** (functions.php:257);
+  - ERRDUPLICATE has no assignment anywhere in functions.php (dead message);
+  - `login_kickall=0`.
+- The `phones_auto` load-balancing block only runs when `phone_login`
+  contains a comma (multi-phone pool) — not our case.
+
+**No-cap proof (diag212, 216, 220):**
+- `vicidial_campaigns.max_logged_in_agents=0`, `system_settings.
+  max_logged_in_agents=0`, `login_kickall=0`,
+  `servers.active='Y'` + `active_agent_login_server='Y'`.
+- curl two-stage login of **1005** (gs105/Vici105) at 13:25:03 **while
+  1004 was logged in** → **979,556-byte full agent screen** incl. the
+  ViciPhone panel; session + live_agents rows created. Same for **1003**.
+- `vicidial_live_agents` held **1003 + 1004 + 1006 simultaneously**.
+- `vicidial_user_log` 15 Dec: 1003 (08:56), 1006 (08:52/09:04/09:10),
+  1004 (09:35/11:26) — all successful LOGINs into campaign 9001.
+
+**Failure pattern in access_log (diag218–220):**
+- Two client machines: **139.5.240.68** (Windows Chrome 159) and
+  **106.222.227.209** (Mac Chrome 158 — the box running the 1004/1006 tabs).
+- Windows 12:47–13:20 and Mac 13:16–13:23: every attempt is
+  `GET 2325 → POST 2423 → POST 2440/2439`, then back to `GET 2325`.
+  **Not one screen-sized response all day.**
+- Access_log sizes are **gzip'd**: `curl --compressed` fresh GET =
+  **2316 B** ≈ 2325; raw phone form 6335 B (≈2423 gz); raw error page
+  6804 B (≈2440 gz); raw screen 979,556 B (≈151–166 K gz).
+- Repro (diag219): stage-2 with `phone_pass=agent1005` (wrong) → 6804 B
+  **"Phone Login Error … not active in this system"**; stage-2 with
+  `Vici105` → full screen. **Exact match with the browser failures.**
+- Failed attempts write NO `vicidial_user_log` row (they die before the
+  session insert) — only successes ever appear there.
+
+**Verdict:** the server accepts unlimited concurrent agents. Every failing
+attempt died at **stage 2 (phone credentials)** with the "phone login and
+password are not active" error — the second form was fed credentials that
+don't match `phones.login/pass` (most likely the agent password `agent100X`
+or the user id `100X` typed into the phone-login fields).
+
+**Credential cheat-sheet (second form):**
+
+| Agent user | Pass (form 1)   | Phone Login (form 2) | Phone Pass (form 2) |
+|------------|-----------------|----------------------|---------------------|
+| 1003       | agent1003       | gs103                | Vici103             |
+| 1004       | agent1004       | gs104                | Vici104             |
+| 1005       | agent1005       | gs105                | Vici105             |
+| …          | …               | gs10X                | Vici10X (up to gs114/Vici114) |
+| 1001/1002  | agent1001/2     | *(no phone yet — gs102 'test' is unassigned, is_webphone=N)* | |
+
+**Cleanup (diag220):** zombie test sessions 1003/1005 removed from
+`vicidial_session_data` + `vicidial_live_agents`; only the real 1004 and
+1006 tabs remain.
+
+**One-browser multi-tab note:** each agent tab's JS posts its own
+`session_name` (conf_exten_check/logout queries carry it as a POST field),
+so several tabs can stay logged in inside ONE browser (this morning's Mac
+ran 1004+1006 tabs side by side, polling conf_exten_check every second at
+13:26) — but any NEW page load in that browser uses the last login's
+cookie. Separate browser profiles/machines remain the clean setup.

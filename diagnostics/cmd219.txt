@@ -1,0 +1,23 @@
+echo '=== 1. FRESH GET (no cookie) ==='
+cd /tmp && rm -f cj219a
+curl -sk -c cj219a 'https://127.0.0.1/agc/vicidial.php' -o g_fresh.html
+wc -c g_fresh.html
+grep -oE '<title>[^<]*</title>' g_fresh.html
+echo '=== 2. STAGE1: POST user/pass only (1005) ==='
+curl -sk -b cj219a -c cj219a -X POST 'https://127.0.0.1/agc/vicidial.php' -d 'VD_login=1005&VD_pass=agent1005&VD_campaign=9001&DB=0' -o g_s1.html
+wc -c g_s1.html
+grep -oE '<title>[^<]*</title>' g_s1.html
+grep -oE 'Sorry[^<]{0,90}|not active[^<]{0,60}|Phone Login' g_s1.html | sort -u
+echo '=== 3. STAGE2: POST phone creds CORRECT (gs105/Vici105) ==='
+curl -sk -b cj219a -c cj219a -X POST 'https://127.0.0.1/agc/vicidial.php' -d 'VD_login=1005&VD_pass=agent1005&VD_campaign=9001&phone_login=gs105&phone_pass=Vici105&DB=0&login_sub=SUBMIT' -o g_s2.html
+wc -c g_s2.html
+grep -oE '<title>[^<]*</title>' g_s2.html
+grep -oE 'Sorry[^<]{0,90}|not active[^<]{0,90}|Logged in as User|ViciPhone' g_s2.html | sort -u | head -5
+echo '=== 4. STAGE2 WITH WRONG PHONE PASS (agent1005 instead of Vici105) ==='
+curl -sk -b cj219a -c cj219a -X POST 'https://127.0.0.1/agc/vicidial.php' -d 'VD_login=1005&VD_pass=agent1005&VD_campaign=9001&phone_login=gs105&phone_pass=agent1005&DB=0&login_sub=SUBMIT' -o g_s2w.html
+wc -c g_s2w.html
+grep -oE '<title>[^<]*</title>' g_s2w.html
+grep -oE 'Sorry[^<]{0,90}|not active[^<]{0,90}|Phone Login Error' g_s2w.html | sort -u | head -5
+echo '=== 5. SESSION ROWS NOW ==='
+mysql asterisk -e "SELECT user,login_time FROM vicidial_session_data" 2>&1
+echo '=== 6. DONE219 ==='

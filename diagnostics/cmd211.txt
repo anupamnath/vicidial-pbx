@@ -1,0 +1,11 @@
+echo '=== 1. LOGIN FORM (fresh cookie jar, not logged in) ==='
+cd /tmp && rm -f cj211 form211.html
+curl -sk -c cj211 'https://127.0.0.1/agc/vicidial.php' -o form211.html
+wc -c form211.html
+grep -oE '<form[^>]*>' form211.html
+grep -oE '<input[^>]*>' form211.html
+echo '=== 2. KICKALL BLOCK: vicidial.php 5040-5130 ==='
+sed -n '5040,5130p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 3. KICK / ALREADY-LOGGED-IN STRINGS ==='
+grep -n -i 'kick\|already logged\|logged in as' /srv/www/htdocs/agc/vicidial.php | head -25
+echo '=== 4. DONE211 ==='

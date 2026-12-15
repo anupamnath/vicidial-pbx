@@ -1,0 +1,32 @@
+=== 1. ERR* IN agc/functions.php ===
+252:			$auth_key='ERRSERVERS';
+257:	#		$auth_key='ERRPHONES';
+262:			$auth_key='ERRAGENTS';
+334:				$auth_key='IPBLOCK';
+=== 2. servers FLAGS ===
+*************************** 1. row ***************************
+                server_ip: 78.17.72.209
+                   active: Y
+active_agent_login_server: Y
+=== 3. vicidial_live_agents NOW ===
+user	campaign_id	server_ip	extension
+1006	9001	78.17.72.209	PJSIP/gs106
+1003	9001	78.17.72.209	PJSIP/gs103
+1004	9001	78.17.72.209	PJSIP/gs104
+=== 4. CURL LOGIN 1005 (fresh jar, while 1004 logged in) ===
+979551 s216_1005.html
+not allowed. 
+ViciPhone hits: 2
+=== 5. CURL LOGIN 1003 ===
+979556 s216_1003.html
+not allowed. 
+ViciPhone hits: 2
+=== 6. SESSION ROWS AFTER TEST ===
+user	login_time	session_name
+1003	2026-12-15 13:25:03	1797341103_gs10317371438
+1006	2026-12-15 09:10:04	1797325804_gs10611128887
+1004	2026-12-15 11:26:56	1797334016_gs10413319780
+1005	2026-12-15 13:25:03	1797341103_gs10510403041
+=== 7. DONE216 ===
+
+--- EXIT: 0 ---

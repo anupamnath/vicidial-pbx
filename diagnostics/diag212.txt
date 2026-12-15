@@ -1,0 +1,109 @@
+=== 1. system_settings GLOBAL LIMITS ===
+*************************** 1. row ***************************
+max_logged_in_agents: 0
+       login_kickall: 0
+     allow_web_debug: 0
+=== 2. CODE vicidial.php 4290-4360 (already-logged-in gate) ===
+					{
+					##### grab the active group aliases
+					$stmt="SELECT group_alias_id,group_alias_name,caller_id_number FROM groups_alias WHERE active='Y' $LOGadmin_viewable_groupsSQL order by group_alias_id limit 1000;";
+					$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01054',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+					if ($DB) {echo "$stmt\n";}
+					$VD_group_aliases = mysqli_num_rows($rslt);
+					$j=0;
+					while ($j < $VD_group_aliases)
+						{
+						$row=mysqli_fetch_row($rslt);
+						$group_alias_id[$i] =	$row[0];
+						$group_alias_name[$i] = $row[1];
+						$caller_id_number[$i] = $row[2];
+						$VARgroup_alias_ids = "$VARgroup_alias_ids'$group_alias_id[$i]',";
+						$VARgroup_alias_names = "$VARgroup_alias_names'$group_alias_name[$i]',";
+						$VARcaller_id_numbers = "$VARcaller_id_numbers'$caller_id_number[$i]',";
+						$i++;
+						$j++;
+						}
+					$VD_group_aliases_ct = ($VD_group_aliases_ct+$VD_group_aliases);
+					$VARgroup_alias_ids = substr("$VARgroup_alias_ids", 0, -1); 
+					$VARgroup_alias_names = substr("$VARgroup_alias_names", 0, -1); 
+					$VARcaller_id_numbers = substr("$VARcaller_id_numbers", 0, -1); 
+					}
+
+				##### grab the number of leads in the hopper for this campaign
+				$stmt="SELECT count(*) FROM vicidial_hopper where campaign_id = '$VD_campaign' and status='READY';";
+				$rslt=mysql_to_mysqli($stmt, $link);
+				if ($mel > 0) {mysql_error_logging($NOW_TIME,$link,$mel,$stmt,'01017',$VD_login,$server_ip,$session_name,$one_mysql_log);}
+				if ($DB) {echo "$stmt\n";}
+				$row=mysqli_fetch_row($rslt);
+				$campaign_leads_to_call = $row[0];
+				echo "<!-- $campaign_leads_to_call - leads left to call in hopper -->\n";
+				}
+			else
+				{
+				$VDloginDISPLAY=1;
+                $VDdisplayMESSAGE = _QXZ("Campaign not active, please try again")."<br />";
+				}
+			}
+		else
+			{
+			if ($WeBRooTWritablE > 0)
+				{
+				fwrite ($fp, "vdweb|FAIL|$date|$browser|\n");
+				fclose($fp);
+				}
+			$VDloginDISPLAY=1;
+
+            $VDdisplayMESSAGE = _QXZ("Login incorrect, please try again")."<br />";
+			if ($auth_message == 'LOCK')
+				{$VDdisplayMESSAGE = _QXZ("Too many login attempts, try again in 15 minutes")."<br />";}
+			if ($auth_message == 'ERRNETWORK')
+				{$VDdisplayMESSAGE = _QXZ("Too many network errors, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRSERVERS')
+				{$VDdisplayMESSAGE = _QXZ("No available servers, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRPHONES')
+				{$VDdisplayMESSAGE = _QXZ("No available phones, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRDUPLICATE')
+				{$VDdisplayMESSAGE = _QXZ("You are already logged in, please log out of your other session first")."<br />";}
+			if ($auth_message == 'ERRAGENTS')
+				{$VDdisplayMESSAGE = _QXZ("Too many agents logged in, please contact your administrator")."<br />";}
+			if ($auth_message == 'ERRCAMPAGENTS')
+				{$VDdisplayMESSAGE = _QXZ("Too many agents logged in to this campaign, please contact your manager")."<br />";}
+			if ($auth_message == 'ERRCASE')
+				{$VDdisplayMESSAGE = _QXZ("Login incorrect, user names are case sensitive")."<br />";}
+			if ($auth_message == 'IPBLOCK')
+				{$VDdisplayMESSAGE = _QXZ("Your IP Address is not allowed").": $ip<br />";}
+			}
+		}
+=== 3. ALL max_logged_in_agents REFS IN vicidial.php ===
+697:# 220623-0911 - Added max_logged_in_agents campaign setting and list dial_prefix override
+911:$stmt = "SELECT use_non_latin,vdc_header_date_format,vdc_customer_date_format,vdc_header_phone_format,webroot_writable,timeclock_end_of_day,vtiger_url,enable_vtiger_integration,outbound_autodial_active,enable_second_webform,user_territories_active,static_agent_url,custom_fields_enabled,pllb_grouping_limit,qc_features_active,allow_emails,callback_time_24hour,enable_languages,language_method,meetme_enter_login_filename,meetme_enter_leave3way_filename,enable_third_webform,default_language,active_modules,allow_chats,chat_url,default_phone_code,agent_screen_colors,manual_auto_next,agent_xfer_park_3way,admin_web_directory,agent_script,agent_push_events,agent_push_url,agent_logout_link,agentonly_callback_campaign_lock,manual_dial_validation,mute_recordings,enable_second_script,enable_first_webform,recording_buttons,outbound_cid_any,browser_call_alerts,manual_dial_phone_strip,require_password_length,pass_hash_enabled,agent_hidden_sound_seconds,agent_hidden_sound,agent_hidden_sound_volume,agent_screen_timer,agent_hide_hangup,allow_web_debug,max_logged_in_agents,login_kickall,agent_notifications,inbound_credits,two_factor_auth_agent_hours,two_factor_container,sip_event_logging,stereo_recording,agent_hide_dial_fail,agent_man_dial_filter,agent_3way_dial_filter,recording_dtmf_detection,recording_dtmf_muting,xfer_min_container,max_inbound_auto_reenable,webrtc_ping_url,webrtc_ping_auth_token FROM system_settings;";
+971:	$SSmax_logged_in_agents =			$row[52];
+1858:			if ($SSmax_logged_in_agents > 0) 
+1860:				$stmt="SELECT max_logged_in_agents from vicidial_campaigns where campaign_id='$VD_campaign' $LOGallowed_campaignsSQL;";
+1867:					$max_logged_in_agents=999999999;
+1871:						{$max_logged_in_agents = $rowx[0];}
+1884:					if ( ($max_logged_in_agents <= $vla_camp_agents) and ($max_logged_in_agents > 0) )
+=== 4. vicidial_session_data STRUCTURE ===
+*************************** 1. row ***************************
+       Table: vicidial_session_data
+Create Table: CREATE TABLE `vicidial_session_data` (
+  `session_name` varchar(40) NOT NULL,
+  `user` varchar(20) DEFAULT NULL,
+  `campaign_id` varchar(8) DEFAULT NULL,
+  `server_ip` varchar(15) NOT NULL,
+  `conf_exten` varchar(20) DEFAULT NULL,
+  `extension` varchar(100) NOT NULL,
+  `login_time` datetime NOT NULL,
+  `webphone_url` text DEFAULT NULL,
+  `agent_login_call` text DEFAULT NULL,
+  UNIQUE KEY `session_name` (`session_name`)
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci
+=== 5. CURRENT SESSION ROWS ===
+user	extension	login_time	session_name
+1003	gs103	2026-12-15 08:56:33	1797324993_gs10314476685
+1006	gs106	2026-12-15 09:10:04	1797325804_gs10611128887
+1004	gs104	2026-12-15 11:26:56	1797334016_gs10413319780
+=== 6. DONE212 ===
+
+--- EXIT: 0 ---

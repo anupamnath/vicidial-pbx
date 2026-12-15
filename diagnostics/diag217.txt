@@ -1,0 +1,21 @@
+=== 1. WHO IS POLLING conf_exten_check NOW (last 25) ===
+=== 2. COOKIE REPLAY: GET vicidial.php WITH 1005 JAR (no login POST) ===
+6322 /tmp/s217_replay.html
+      2 Phone Login
+      9 vicidial_form
+=== 3. CLEANUP 1005 ZOMBIE (test artifact; 1003 kept for now) ===
+user
+1003
+1004
+1006
+user	login_time
+1003	2026-12-15 13:25:03
+1006	2026-12-15 09:10:04
+1004	2026-12-15 11:26:56
+=== 4. ASTERISK CHANNELS (zombie conf bridges?) ===
+=== 5. DONE217 ===
+
+--- STDERR ---
+grep: /var/log/httpd/access_log: No such file or directory
+
+--- EXIT: 0 ---

@@ -1,0 +1,9 @@
+echo '=== 1. FIND user_authorization DEFINITION ==='
+grep -rln 'function user_authorization' /srv/www/htdocs/ /usr/share/astguiclient/ 2>/dev/null
+echo '=== 2. phones_auto SOURCE ==='
+grep -n 'phones_auto' /srv/www/htdocs/agc/vicidial.php | head -15
+echo '=== 3. BALANCE BLOCK START 4440-4562 ==='
+sed -n '4440,4562p' /srv/www/htdocs/agc/vicidial.php
+echo '=== 4. INCLUDES IN vicidial.php ==='
+grep -n 'require_once\|include_once\|require (\|include (' /srv/www/htdocs/agc/vicidial.php | head -15
+echo '=== 5. DONE215 ==='
