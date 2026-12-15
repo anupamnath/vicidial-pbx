@@ -1,0 +1,27 @@
+[main 9e5d669] diag191-202: enable agent-screen webphone (is_webphone=Y for VICIphonePJSIP phones) - fixes agent 1004 stuck at Initializing
+ 25 files changed, 1205 insertions(+), 2 deletions(-)
+ create mode 100644 diagnostics/cmd191.txt
+ create mode 100644 diagnostics/cmd192.txt
+ create mode 100644 diagnostics/cmd193.txt
+ create mode 100644 diagnostics/cmd194.txt
+ create mode 100644 diagnostics/cmd195.txt
+ create mode 100644 diagnostics/cmd196.txt
+ create mode 100644 diagnostics/cmd197.txt
+ create mode 100644 diagnostics/cmd198.txt
+ create mode 100644 diagnostics/cmd199.txt
+ create mode 100644 diagnostics/cmd201.txt
+ create mode 100644 diagnostics/cmd202.txt
+ create mode 100644 diagnostics/commit4.txt
+ create mode 100644 diagnostics/diag191.txt
+ create mode 100644 diagnostics/diag192.txt
+ create mode 100644 diagnostics/diag193.txt
+ create mode 100644 diagnostics/diag194.txt
+ create mode 100644 diagnostics/diag195.txt
+ create mode 100644 diagnostics/diag196.txt
+ create mode 100644 diagnostics/diag197.txt
+ create mode 100644 diagnostics/diag198.txt
+ create mode 100644 diagnostics/diag199.txt
+ create mode 100644 diagnostics/diag201.txt
+ create mode 100644 diagnostics/diag202.txt
+To https://github.com/anupamnath/vicidial-pbx.git
+   c593ae0..9e5d669  main -> main
